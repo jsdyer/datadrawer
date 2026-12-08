@@ -101,3 +101,51 @@ def check(p, w):
             "document.querySelector('#credit').textContent.includes('City of Calgary')"
         )
         assert p.locator("#bars button, #chart circle").count() > 0
+
+    p.select_option("#scope", "")
+    p.fill("#search", "")
+    p.click("#surprise")
+    p.wait_for_selector("#gallery .eventBadge")
+    initial = p.locator("#gallery a").first.get_attribute("href")
+    p.click("#surprise")
+    p.wait_for_function(
+        "url=>document.querySelector('#gallery a')?.getAttribute('href') && document.querySelector('#gallery a').getAttribute('href')!==url",
+        arg=initial,
+    )
+    shuffled = p.locator("#gallery a").first.get_attribute("href")
+    p.reload()
+    p.wait_for_selector("#gallery .eventBadge")
+    assert p.locator("#gallery a").first.get_attribute("href") == shuffled
+    p.fill("#search", "coal")
+    p.select_option("#kind", "cross")
+    p.fill("#eventYear", "2016")
+    p.locator("#gallery a[href*='NGETPUS'][href*='CLETPUS']").first.click()
+    p.wait_for_function(
+        "document.getElementById('other').value==='CLETPUS' && document.getElementById('a').value==='2015-01'"
+    )
+    assert p.input_value("#b") == "2016-01"
+    assert p.evaluate("document.documentElement.scrollWidth <= innerWidth")
+    p.goto(p.get_attribute("#share", "href"))
+    p.wait_for_selector("#gallery .eventBadge")
+    assert p.input_value("#eventYear") == "2016" and p.input_value("#kind") == "cross"
+    p.click("#allCharts")
+    p.fill("#search", "Halifax radio")
+    assert p.locator("#reading a").first.get_attribute("href").endswith("pdf#page=149")
+    p.fill("#search", "cloud consumption")
+    assert "/cloud-ledger/stories/statcan-azure/#consumption" in p.locator(
+        "#reading a"
+    ).first.get_attribute("href")
+    if p.locator("#scope option[value=sam]").count():
+        p.fill("#search", "groundhog")
+        p.locator("#gallery a[href*='drawer=sam&']").first.click()
+        p.wait_for_function(
+            "document.getElementById('legend').textContent.includes('early springs')"
+        )
+        assert "Shadow" in p.inner_text("#point")
+    if p.locator("#scope option[value=eclipse]").count():
+        p.fill("#search", "solar eclipses")
+        p.locator("#gallery a[href*='drawer=eclipse&']").first.click()
+        p.wait_for_function("document.getElementById('a').value==='1601-01'")
+        assert p.input_value("#b") == "2100-01"
+        assert "SE2001-2100.html" in p.locator("#point a").first.get_attribute("href")
+    assert p.evaluate("document.documentElement.scrollWidth <= innerWidth")

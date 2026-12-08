@@ -157,3 +157,32 @@ test("a province connects jobs, migration and agriculture while county figures s
   assert.deepEqual(matches("nsbirth"), ["ns"]);
   assert.deepEqual(matches("pop"), []);
 });
+import { spread, selectEvents } from "../web/findings.mjs";
+test("a shared shuffle is reproducible and mixes collections before repeating", () => {
+  const cards = Array.from({ length: 18 }, (_, i) => ({ k: i % 3, id: i }));
+  const a = spread(cards, 14);
+  assert.deepEqual(a, spread(cards, 14));
+  assert.notDeepEqual(a, spread(cards, 15));
+  assert.equal(new Set(a.slice(0, 3).map((x) => x.k)).size, 3);
+  assert.equal(new Set(a).size, cards.length);
+});
+test("a crossover can be found by either partner and the later year", () => {
+  const data = {
+    eia: [["cross", "gas", "2015-01", "2016-01", 1, 3, "coal", 2, 2]],
+  };
+  const index = {
+    eia: {
+      cards: [
+        ["gas", "Gas", "GWh", [], 2],
+        ["coal", "Coal", "GWh", [], 2],
+      ],
+      dates: [],
+    },
+  };
+  const hits = [{ k: "eia", id: "coal" }];
+  assert.equal(
+    selectEvents(data, index, hits, "cross", "2016", 1)[0].partner.name,
+    "Coal",
+  );
+  assert.equal(selectEvents(data, index, hits, "mix", "2015", 1).length, 0);
+});

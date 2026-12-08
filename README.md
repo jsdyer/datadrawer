@@ -3,7 +3,7 @@
 Search historical charts by subject or place. Open a graph to compare dates and download the source records.
 
 <!-- coolcode:guide -->
-Search Langley to distinguish the Township and City, or Canada to see population, Internet use, life expectancy and electricity together. Open any chart to inspect the dates and download the series.
+Choose Surprise me for a mix of places and subjects, or search for coal, select One overtakes another and enter 2016. Open a card to see both readings, the full history and the original source.
 <!-- /coolcode:guide -->
 
 By Jeffrey Dyer. Free access without an account. The public interface reads saved files. Searches stay in the browser. Shared URLs can contain the selection.
@@ -15,6 +15,16 @@ Data Drawer is a permanent home for independent small archives. A dedicated repo
 ### Finding charts
 
 The offline build creates a search index from the selected edition for each period. Search matches a record, collection, publisher or keyword. Results interleave collections. Preview plots scale independently and show the latest numeric reading. For dense series the preview retains interval minima, maxima and endpoints. Open a result for all points, source links and exact values. Fast feeds preview their newest month. Shared comparison links preserve their original month, including links made before a second month existed. Annual series store January as a sorting key. One-date collections show a ranked comparison in a common unit. When a matching name appears in another collection, its chart appears below the detail plot. Compare two compatible records in the same collection on one axis. Shared links and CSV downloads retain both records. The selected dates mark comparison endpoints on the full chart. Select “Show only the selected dates” to zoom. CSV keeps the complete series for the loaded archive window. Related charts match place names at the same geographic level or library branches by name. A provincial series can lead to migration, jobs, agriculture and vital statistics for that province. County records stay separate from province totals. Search favours a matching collection title and exact phrases.
+
+### Exploring by change
+
+Choose **Surprise me** for six discoveries, then **Shuffle** for another selection. Choose **Shuffle all matching charts** to include short series, categorical predictions and single observations. Clear the search to explore everything. The URL saves the filter and shuffle seed. The order is reproducible for the same archive. Results alternate collections before repeating one.
+
+The offline build writes data/discoveries.json from full observations before simplifying chart previews. The browser requests it when someone uses a discovery filter. A high or low uses all available numeric observations in that series. A rise or drop is measured in the original units over one expected reporting interval. These four modes require five readings and some variation. Ties use the latest occurrence. Gold dots mark the selected dates. Each card opens those dates in the full record. The year filter matches the later date.
+
+Overtakes use explicit comparable pairs in scripts/findings.py, including births and deaths within one county and arrivals and departures within one province. Both series must have the same units and switch order strictly between consecutive observations. A tie or missing period breaks the comparison. The two points bound the change. They cannot identify its exact timing or cause. Survey changes, reporting revisions, seasonal effects and incomplete coverage can all affect a result.
+
+To expand the comparisons, add stable record IDs to PAIRS or a same-geography rule to pairs(). Use interval_months in about.json for a regular survey that skips calendar years. Add link-only sources to references in web/findings.mjs with searchable terms and a precise page or table. The 1974 Halifax radio link points to Table 8.3 on PDF page 149. The BBM figures stay outside the archive pending reuse clarification. The SSC link opens the separate consumption chart in Cloud Ledger.
 
 ### When the archive updates
 

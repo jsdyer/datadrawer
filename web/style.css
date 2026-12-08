@@ -581,3 +581,113 @@ summary {
 .updatesLink {
   margin: 0.3rem 0 1rem;
 }
+.wander {
+  display: flex;
+  align-items: end;
+  flex-wrap: wrap;
+  gap: 0.7rem;
+  padding: 0.85rem 0 0.2rem;
+  border-top: 1px solid #9abdb4;
+}
+.wander label {
+  flex: 1 1 12rem;
+}
+.wander label:last-of-type {
+  flex: 0 1 10rem;
+}
+#surprise {
+  background: #164652;
+  color: #fff;
+  font-weight: 750;
+  border-color: #164652;
+  min-height: 3rem;
+}
+#surprise:hover {
+  background: #106158;
+}
+#howFind {
+  margin: 0.8rem 0;
+}
+#reading article {
+  background: #fff9eb;
+  border-left: 5px solid #b6691f;
+  border-radius: 0.4rem;
+  margin-top: 1rem;
+  padding: 1rem;
+}
+#reading small {
+  display: block;
+  margin: 0.3rem 0;
+}
+#reading p {
+  margin: 0.35rem 0;
+}
+.eventBadge {
+  align-self: flex-start;
+  background: #e3f1ec;
+  color: #154c49;
+  font-weight: 750;
+  font-size: 0.86rem;
+  padding: 0.15rem 0.55rem;
+  border-radius: 0.35rem;
+  margin: 0.45rem 0 0.15rem;
+}
+.cards .leader,
+.cards .runner {
+  font-size: 0.93rem;
+  padding-left: 0.65rem;
+  margin: 0.17rem 0;
+}
+.leader {
+  border-left: 4px solid #00685e;
+  color: #00685e;
+}
+.runner {
+  border-left: 4px dashed #7352a2;
+  color: #583c82;
+}
+#gallery a:only-child {
+  grid-column: 1/-1;
+  max-width: 38rem;
+}
+#gallery:has(.eventBadge) {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+}
+@media (max-width: 620px) {
+  #examples {
+    display: flex;
+    overflow-x: auto;
+    align-items: center;
+    gap: 0.35rem;
+    padding: 0.25rem 0.1rem 0.5rem;
+    scrollbar-width: thin;
+  }
+  #examples button {
+    flex: none;
+    white-space: nowrap;
+  }
+  .wander {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 0.55rem;
+  }
+  .wander button {
+    width: 100%;
+    grid-row: 1;
+    padding: 0.6rem 0.2rem;
+  }
+  .wander label {
+    grid-row: 2;
+    min-width: 0;
+  }
+  .wander :is(select, input) {
+    width: 100%;
+    font-size: 1rem;
+  }
+  #surprise:has(+ label) {
+    min-height: 2.8rem;
+  }
+  .wander:has(#allCharts[hidden]) #surprise {
+    grid-column: 1/-1;
+  }
+}

@@ -1,6 +1,7 @@
 """Build a compact, searchable chart index from each period's selected edition."""
 
 import json, math
+from findings import find
 from collections import defaultdict
 from pathlib import Path
 
@@ -14,6 +15,7 @@ def generate(stage):
     if not (root / "status.json").exists():
         return
     result = {}
+    discoveries = {}
     for k, d in read(root / "status.json")["drawers"].items():
         if not d["periods"]:
             continue
@@ -31,7 +33,9 @@ def generate(stage):
                     versions[item["period"]] = item
         if set(versions) != set(index):
             raise ValueError("Missing dates in " + k)
-        step = {"year": 12, "quarter": 3, "month": 1}.get(d.get("period"))
+        step = d.get("interval_months") or {"year": 12, "quarter": 3, "month": 1}.get(
+            d.get("period")
+        )
         months = [12 * int(t[:4]) + int(t[5:7]) for t in periods]
         gaps = {
             i
@@ -45,6 +49,10 @@ def generate(stage):
                 names[r["id"]] = r
                 if r["value"] is not None:
                     rows[r["id"]][i] = r["value"]
+        units = {key: r.get("unit", d["unit"]) for key, r in names.items()}
+        discoveries[k] = find(
+            k, periods, rows, units, step, d.get("categorical", False)
+        )
         cards = []
         for key, r in names.items():
             values = rows[key]
@@ -83,6 +91,9 @@ def generate(stage):
             )
         )
         result[k] = {"dates": periods, "cards": cards}
+    (root / "discoveries.json").write_text(
+        json.dumps(discoveries, separators=(",", ":"), allow_nan=False)
+    )
     (root / "charts.json").write_text(
         json.dumps(result, ensure_ascii=False, separators=(",", ":"))
     )

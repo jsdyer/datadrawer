@@ -1,4 +1,5 @@
 import { $, el, fold, fmt, get, svg } from "./shared.mjs";
+import { reading, selectEvents, decorate, spread } from "./findings.mjs";
 export const yearOnly = (k, d) => k === "licences" || d.period === "year";
 export function monthFor(periods, p) {
   const months = [...new Set(periods.map((t) => t.slice(0, 7)))]
@@ -124,6 +125,28 @@ function mini(c) {
       "stroke-linejoin": "round",
     }),
   );
+  if (c.event && c.event[0] !== "cross") {
+    const [, , from, to, v, w] = c.event;
+    for (const [date, value] of from === to
+      ? [[to, w]]
+      : [
+          [from, v],
+          [to, w],
+        ]) {
+      const i = c.dates.indexOf(date);
+      if (i >= 0)
+        plot.append(
+          svg("circle", {
+            cx: x(i),
+            cy: y(value),
+            r: 5,
+            fill: "#ffbc46",
+            stroke: "#172736",
+            "stroke-width": 1.8,
+          }),
+        );
+    }
+  }
   return plot;
 }
 // Match a named geography within the publisher's level of reporting.
@@ -146,6 +169,12 @@ function subject(k, name, d) {
       "nsbirth",
       "honey",
       "maple",
+      "radio",
+      "tv",
+      "movies",
+      "drivein",
+      "music",
+      "tapes",
     ].includes(k)
   )
     return place === "canada" ? "country/canada" : "province/" + place;
@@ -184,6 +213,8 @@ export async function discover(meta, open) {
       "CTrain Boarding Passengers",
       "Calgary buses and CTrain",
     ],
+    ["music", "v1045572999", "v98179223", "Streaming and CD sales"],
+    ["drivein", "v26563433", "v26563419", "Drive-ins and movie theatres"],
     ["eia", "CLETPUS", "NGETPUS", "US coal and natural gas"],
   ]) {
     if (
@@ -201,20 +232,76 @@ export async function discover(meta, open) {
   }
   const initial = new URLSearchParams(location.search).get("scope");
   if (index[initial]) scope.value = initial;
-  let limit = 6;
-  function show() {
-    const hits = rank(index, meta, search.value, scope.value).filter(
+  const kind = $("kind"),
+    year = $("eventYear"),
+    initialURL = new URLSearchParams(location.search);
+  kind.value = initialURL.get("kind") || "";
+  if (!kind.value) kind.value = "";
+  year.value = initialURL.get("year")?.match(/^\d{1,4}$/)?.[0] || "";
+  if (year.value && !kind.value) kind.value = "mix";
+  let seed = Number(initialURL.get("mix")) >>> 0 || 1,
+    limit = 6,
+    requested = 0,
+    events;
+  function filters(params) {
+    for (const [key, v] of [
+      ["kind", kind.value],
+      ["year", year.value],
+      ["mix", kind.value ? String(seed) : ""],
+    ])
+      v ? params.set(key, v) : params.delete(key);
+  }
+  async function show() {
+    const ticket = ++requested;
+    const random = kind.value === "random";
+    const exploring = !!kind.value && !random;
+    $("allCharts").hidden = !kind.value;
+    $("howFind").hidden = !exploring;
+    year.disabled = random;
+    $("surprise").textContent = kind.value ? "↻ Shuffle" : "✦ Surprise me";
+    reading(search.value, scope.value);
+    let hits = rank(index, meta, search.value, scope.value).filter(
       (h) => h.count,
     );
+    if (exploring) {
+      $("found").textContent = "Finding dates in the full archive…";
+      grid.replaceChildren();
+      $("showMore").hidden = true;
+      try {
+        events ||= get("./data/discoveries.json");
+        const data = await events;
+        if (ticket !== requested) return;
+        hits = selectEvents(data, index, hits, kind.value, year.value, seed);
+      } catch {
+        events = null;
+        if (ticket === requested)
+          $("found").textContent =
+            "Discoveries could not load. Choose All charts or try again.";
+        return;
+      }
+    }
+    if (random) hits = spread(hits, seed);
     const collections = new Set(hits.map((h) => h.k)).size;
     $("found").textContent =
-      fmt(hits.length) +
-      (hits.length === 1 ? " chart in " : " charts in ") +
-      fmt(collections) +
-      (collections === 1 ? " collection. " : " collections. ") +
-      (hits.length
-        ? "Open a chart for exact values, dates and sources."
-        : "Try a shorter search or choose all collections.");
+      !hits.length && !$("reading").hidden
+        ? "This search found a linked source. Its figures are available in the original report."
+        : fmt(hits.length) +
+          (exploring
+            ? hits.length === 1
+              ? " discovery in "
+              : " discoveries in "
+            : hits.length === 1
+              ? " chart in "
+              : " charts in ") +
+          fmt(collections) +
+          (collections === 1 ? " collection. " : " collections. ") +
+          (hits.length
+            ? exploring
+              ? "Open a card to inspect the highlighted dates and sources."
+              : "Open a chart for exact values, dates and sources."
+            : exploring
+              ? "Try another year, clear the search or choose All charts."
+              : "Try a shorter search or choose all collections.");
     grid.replaceChildren();
     const maxima = new Map();
     for (const h of hits)
@@ -239,6 +326,13 @@ export async function discover(meta, open) {
       params.set("from", c.dates[first[0]]);
       params.set("to", c.dates[last[0]]);
     }
+    if (c.event) {
+      const [, , , to, , , other] = c.event;
+      params.set("from", c.event[2]);
+      params.set("to", to);
+      if (other) params.set("compare", other);
+    }
+    filters(params);
     if (search.value) params.set("search", search.value);
     if (scope.value) params.set("scope", scope.value);
     const a = el("a");
@@ -267,6 +361,26 @@ export async function discover(meta, open) {
       el("b", last ? fmt(last[1]) + " " + c.unit : "Unavailable"),
       el("small", caption),
     );
+    if (c.event) decorate(a, c, d, visual);
+    if (d.categorical && last) {
+      a.querySelector("b").textContent = last[1]
+        ? "Long winter predicted"
+        : "Early spring predicted";
+      visual.replaceChildren();
+      pts.forEach((p, i) =>
+        visual.append(
+          svg("rect", {
+            x: 3 + (i * 294) / pts.length,
+            y: 12,
+            width: Math.max(1, 294 / pts.length - 2),
+            height: 56,
+            rx: 2,
+            fill: p[1] ? "#334c78" : "#e1a233",
+          }),
+        ),
+      );
+      a.append(el("small", "Blue · long winter / Gold · early spring"));
+    }
     a.onclick = (ev) => {
       if (ev.ctrlKey || ev.metaKey || ev.shiftKey || ev.altKey) return;
       ev.preventDefault();
@@ -283,12 +397,30 @@ export async function discover(meta, open) {
       ["scope", scope.value],
     ])
       v ? u.searchParams.set(k, v) : u.searchParams.delete(k);
+    filters(u.searchParams);
     u.hash = "";
     history.replaceState(null, "", u);
     u.hash = "explore";
     if ($("share").hasAttribute("href")) $("share").href = u.href;
     limit = 6;
     show();
+  };
+  kind.onchange = () => {
+    if (!kind.value || kind.value === "random") year.value = "";
+    search.oninput();
+  };
+  year.oninput = () => {
+    if (year.value && !kind.value) kind.value = "mix";
+    search.oninput();
+  };
+  $("surprise").onclick = () => {
+    if (!kind.value) kind.value = "mix";
+    seed = crypto.getRandomValues(new Uint32Array(1))[0] || 1;
+    search.oninput();
+  };
+  $("allCharts").onclick = () => {
+    kind.value = "";
+    kind.onchange();
   };
   $("showMore").onclick = () => {
     limit += 12;
@@ -297,6 +429,8 @@ export async function discover(meta, open) {
   for (const b of $("examples").querySelectorAll("button"))
     b.onclick = () => {
       scope.value = "";
+      kind.value = "";
+      year.value = "";
       search.value = b.value;
       search.oninput();
       search.focus();
@@ -318,6 +452,7 @@ export async function discover(meta, open) {
   document.addEventListener("chartchange", nearby);
   show();
   nearby();
+  if (location.hash === "#find") $("find").scrollIntoView();
   if (location.hash === "#updates") $("updates").scrollIntoView();
   if (location.hash === "#explore") $("explore").scrollIntoView();
 }

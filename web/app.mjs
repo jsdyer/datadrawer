@@ -53,7 +53,7 @@ async function start() {
       ? "No row"
       : r.value == null
         ? "Unavailable"
-        : k === "checkpointtime"
+        : k === "checkpointtime" || d.categorical
           ? r.detail
           : fmt(r.value) + " " + (r.unit || d.unit);
   const source = (e, r) => r?.source || e.source;
@@ -274,11 +274,11 @@ async function start() {
     $("seriesName").textContent = other ? d.name : d.name + " · " + label(id);
     $("figures").replaceChildren();
     function change(key) {
-      if (a === b) return "";
+      if (a === b || d.categorical) return "";
       const diff = delta(row(a, key), row(b, key));
       if (diff == null)
         return "Change unavailable because an endpoint is missing or the units differ.";
-      const unit = d.unit.startsWith("%")
+      const unit = (row(b, key).unit || d.unit).startsWith("%")
         ? "percentage points"
         : row(b, key).unit || d.unit;
       return (
@@ -297,7 +297,7 @@ async function start() {
         el("div", date(e.period)),
         el("div", value(r), compact ? "pairedValue" : "big"),
       );
-      if (r && k !== "checkpointtime" && !compact)
+      if (r && k !== "checkpointtime" && !d.categorical && !compact)
         box.append(el("p", r.detail));
       const links = el(compact ? "details" : "div");
       if (compact) {
@@ -461,8 +461,21 @@ async function start() {
         "Use the date slider for exact readings",
       ].join(". "),
     );
+    if (d.categorical) {
+      const counts = displayed.filter((x) => x.r?.value != null);
+      const shadows = counts.filter((x) => x.r.value === 1).length;
+      $("legend").replaceChildren(
+        el(
+          "span",
+          shadows +
+            " long winters · " +
+            (counts.length - shadows) +
+            " early springs predicted in the displayed years",
+        ),
+      );
+    }
     const bottom = Math.min(0, ...vals),
-      top = Math.max(bottom === 0 ? 0.000001 : 0, ...vals),
+      top = d.categorical ? 1 : Math.max(bottom === 0 ? 0.000001 : 0, ...vals),
       time = displayed.map((x) => Date.parse(x.e.period));
     xs = time.map(
       (t) => 90 + (720 * (t - time[0])) / Math.max(1, time.at(-1) - time[0]),
@@ -487,12 +500,18 @@ async function start() {
             "text-anchor": "end",
             "font-size": 18,
           },
-          Math.abs(n) >= 100000
-            ? new Intl.NumberFormat("en-CA", {
-                notation: "compact",
-                maximumFractionDigits: 2,
-              }).format(n)
-            : fmt(n),
+          d.categorical
+            ? n === 1
+              ? "Long"
+              : n === 0
+                ? "Early"
+                : ""
+            : Math.abs(n) >= 100000
+              ? new Intl.NumberFormat("en-CA", {
+                  notation: "compact",
+                  maximumFractionDigits: 2,
+                }).format(n)
+              : fmt(n),
         ),
       );
     }
@@ -507,7 +526,8 @@ async function start() {
           "stroke-dasharray": "5 4",
         }),
       );
-    const step = { year: 12, quarter: 3, month: 1 }[d.period];
+    const step =
+      d.interval_months || { year: 12, quarter: 3, month: 1 }[d.period];
     const monthNumber = (t) =>
       Number(t.slice(0, 4)) * 12 + Number(t.slice(5, 7));
     const gap = (i) =>
@@ -523,15 +543,15 @@ async function start() {
         pen = false;
         return;
       }
-      if (gap(i)) pen = false;
+      if (gap(i) || d.categorical) pen = false;
       path += (pen ? "L" : "M") + xs[i] + "," + y(r.value);
       pen = true;
       chart.append(
         svg("circle", {
           cx: xs[i],
           cy: y(r.value),
-          r: displayed.length > 100 ? 2 : 4,
-          fill: "#ffc370",
+          r: d.categorical ? 8 : displayed.length > 100 ? 2 : 4,
+          fill: d.categorical && !r.value ? "#88e6ed" : "#ffc370",
         }),
       );
     });
@@ -568,6 +588,27 @@ async function start() {
           fill: "none",
         }),
       );
+    }
+    // Mark the actual comparison endpoints even when they fall inside a long series.
+    for (const i of new Set([
+      displayed.findIndex((x) => x.e.period === $("a").value),
+      displayed.findIndex((x) => x.e === b),
+    ])) {
+      if (i < 0) continue;
+      for (const r of [displayed[i].r, displayed[i].other]) {
+        if (r?.value == null) continue;
+        chart.append(
+          svg("ellipse", {
+            cx: xs[i],
+            cy: y(r.value),
+            rx: 9,
+            ry: 9,
+            stroke: "white",
+            "stroke-width": 2,
+            fill: "none",
+          }),
+        );
+      }
     }
     if (displayed.length > 8 && time.at(-1) - time[0] > 6 * 365 * 86400000) {
       for (const fraction of [0.25, 0.5, 0.75]) {
@@ -629,7 +670,11 @@ async function start() {
       draw();
     };
     $("point").replaceChildren(
-      date(e.period) + " · " + value(r) + " · ",
+      date(e.period) +
+        " · " +
+        value(r) +
+        (r && !d.categorical && r.detail ? " · " + r.detail : "") +
+        " · ",
       link("Source", source(e, r)),
       " ",
       use,

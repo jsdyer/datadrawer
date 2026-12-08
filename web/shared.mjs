@@ -25,7 +25,12 @@ export function select(id, options, value) {
 export const query = () => new URLSearchParams(location.search);
 export function state(obj) {
   const u = new URL(location.href);
+  const filters = ["kind", "year", "mix"].map((k) => [
+    k,
+    u.searchParams.get(k),
+  ]);
   u.search = "";
+  for (const [k, v] of filters) if (v) u.searchParams.set(k, v);
   for (const [k, v] of Object.entries(obj))
     if (v != null && v !== "") u.searchParams.set(k, v);
   history.replaceState(null, "", u);
