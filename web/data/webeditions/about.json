@@ -1,0 +1,15 @@
+{
+  "id": "webeditions",
+  "name": "Government homepages",
+  "question": "What did a fresh browser request when it opened a public homepage?",
+  "publisher": "CoolCode · Government Tracker Census",
+  "url": "https://github.com/jsdyer/govtrackercensus",
+  "terms": "Derived measurements and source methodology",
+  "licence": "https://github.com/jsdyer/govtrackercensus#readme",
+  "minutes": 720,
+  "cadence": "Check twice daily for new captures",
+  "unit": "requests",
+  "notes": "Each point comes from one short browser visit with no consent choice. Counts vary with page behaviour and collection conditions. A service label describes an observed request. It cannot establish a privacy violation or identify a visitor. This series preserves measurements. See the original capture for hosts, methods and exceptions.",
+  "default": "canada",
+  "related": "/govtrackercensus/"
+}

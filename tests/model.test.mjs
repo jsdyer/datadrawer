@@ -1,21 +1,26 @@
-import test from 'node:test';
-import assert from 'node:assert/strict';
-import { cleanLines } from '../web/model.mjs';
-test('trims, removes blanks and preserves first-seen order', () => {
-  assert.deepEqual(cleanLines('  Halifax\nLangley\nHalifax\n\nVancouver  '), {
-    text: 'Halifax\nLangley\nVancouver', count: 3, removed: 1,
-  });
+import test from "node:test";
+import assert from "node:assert/strict";
+import { delta, changed, csv, latest, match } from "../web/model.mjs";
+test("missing is distinct from zero, incompatible units cannot be subtracted", () => {
+  assert.equal(delta({ value: 0 }, { value: 2 }), 2);
+  assert.equal(delta({ value: null }, { value: 0 }), null);
+  assert.equal(
+    delta({ value: 1, unit: "HA" }, { value: 2, unit: "SQ-M" }),
+    null,
+  );
+  assert(changed({ detail: "Owned" }, { detail: "Leased" }));
 });
-test('supports Windows and old Mac line endings', () => {
-  assert.equal(cleanLines('a\r\nb\ra').text, 'a\nb');
+test("select indexed revision, normalized search and safe CSV", () => {
+  assert.deepEqual(
+    latest(
+      [
+        { period: "x", hash: "a" },
+        { period: "x", hash: "b" },
+      ],
+      { x: { hash: "b" } },
+    ),
+    [{ period: "x", hash: "b" }],
+  );
+  assert(match({ name: "Québec" }, "quebec"));
+  assert(csv([["=1+1"]]).includes("'="));
 });
-test('empty text and whitespace produce an empty result', () => {
-  assert.deepEqual(cleanLines(' \n\t'), { text: '', count: 0, removed: 0 });
-});
-test('preserves case and Unicode', () => {
-  assert.equal(cleanLines('Québec\nquébec\n東京\nQuébec').text, 'Québec\nquébec\n東京');
-});
-test('treats markup as ordinary text', () => {
-  assert.equal(cleanLines('<script>alert(1)</script>\n<script>alert(1)</script>').text, '<script>alert(1)</script>');
-});
-test('rejects non-text input', () => { assert.throws(() => cleanLines(null), TypeError); });

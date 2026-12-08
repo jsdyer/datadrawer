@@ -1,40 +1,23 @@
 <!doctype html>
-<html lang="en-CA" data-theme="forest">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="description" content="{{DESCRIPTION}}">
-  <title>{{TITLE}} · CoolCode</title>
-  <link rel="stylesheet" href="./style.css">
-  <script type="module" src="./app.mjs"></script>
-  {{VISIT_COUNTER}}
-</head>
-<body data-tool-id="{{TOOL_ID}}">
-  <a class="skip" href="#main">Skip to content</a>
-  <header><a href="https://coolcode.ca/">← CoolCode.ca</a><a href="{{SOURCE_URL}}">Source &amp; instructions ↗</a></header>
-  <main id="main">
-    <h1>{{TITLE}}</h1>
-    <p class="intro">{{DESCRIPTION}}</p>
-    {{COMMITMENTS}}
-    <section aria-labelledby="example-title">
-      <h2 id="example-title">Remove duplicate lines</h2>
-      <p>Edit the city names or paste your own list, one item per line. The first copy of each line keeps its place.</p>
-      <p id="status" role="status" aria-live="polite">3 unique lines. 1 duplicate removed.</p>
-      <div class="panels">
-        <div><label for="input">Original lines</label><textarea id="input" rows="5" maxlength="100000" spellcheck="false" placeholder="Paste one item per line">Halifax
-Langley
-Halifax
-Vancouver</textarea></div>
-        <div><label for="output">Cleaned lines</label><textarea id="output" rows="5" readonly spellcheck="false">Halifax
-Langley
-Vancouver</textarea></div>
-      </div>
-      <div class="actions"><button id="sample" type="button">Restore example</button><button id="clear" type="button">Clear</button><button id="copy" type="button" hidden>Copy result</button></div>
-      <noscript><p>This tool needs JavaScript to process your text. The source is available above.</p></noscript>
-    </section>
-    <!-- common-use-links -->
-    <aside aria-label="Privacy"><strong>Stays on your device.</strong> The browser processes your text in this tab. Reloading clears it.</aside>
-  </main>
-  <footer>Part of <a href="https://coolcode.ca/">the CoolCode collection</a>. {{ISSUE_LINK}}</footer>
-</body>
-</html>
+<html lang="en-CA" data-theme="custom"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="{{DESCRIPTION}}"><title>What changed in Canada? Browse historical Canadian data · CoolCode</title>
+<link rel="icon" href="./mark.svg"><link rel="stylesheet" href="./style.css">
+<script type="module" src="./app.mjs"></script>{{VISIT_COUNTER}}</head>
+<body data-tool-id="{{TOOL_ID}}"><a class="skip" href="#main">Skip to the tool</a>
+<header class="mast"><div class="wrap"><a href="/">CoolCode.ca</a> / <a href="./">{{TITLE}}</a><a class="right" href="{{SOURCE_URL}}">Source code ↗</a></div></header>
+<main id="main" class="wrap"><div class="intro"><div class="eyebrow">Canadian public records  /  A growing archive</div><h1>Data Drawer</h1><p class="lead">{{DESCRIPTION}}</p>{{COMMITMENTS}}</div>
+<noscript>Enable JavaScript for the explorer. <a href="./data/status.json">Download the archive index</a>.</noscript>
+<p id="notice" role="status">Opening saved records…</p>
+<section aria-label="Choose a collection" id="drawers"></section>
+<section class="panel space"><div class="tag" id="cadence"></div><h2 id="question"></h2><p id="intro"></p>
+<div class="row"><label>Search this collection<input id="q" type="search" placeholder="Place, name or identifier"></label><label style="flex-grow:2">Record to follow<select id="series"></select></label><label id="window" hidden>Archive month<select id="month"></select></label></div>
+<div class="row space"><label>Compare from<select id="a"></select></label><label>Compare to<select id="b"></select></label><a class="btn" id="share">Link to this view</a></div></section>
+<p role="status" id="message"></p>
+<div id="results"><section class="dark"><div class="tag" id="seriesName"></div><div class="grid" id="figures"></div><p id="delta"></p>
+<div id="plot"><svg id="chart" viewBox="0 0 840 255" role="img" aria-label="Saved values over time"></svg><label>Explore by date<input type="range" id="cursor" min="0" value="0"></label><p id="point"></p></div></section>
+<div class="grid space"><section class="panel"><h2>What the numbers mean</h2><p id="notes"></p><p id="credit"></p><p id="health" class="fine"></p></section>
+<section class="panel"><h2>Use these records</h2><div class="row"><button id="csv">Series CSV</button><button id="json">Selected edition JSON</button></div><p id="archive"></p><p>Downloads include source links. Check each publisher’s reuse terms. Dates with a time are in UTC. A blank value means no comparable reading.</p></section></div>
+<section class="panel space"><h2>Compare the records</h2><p id="caption"></p><label><select id="filter" aria-label="Show records"><option value="">All matching records</option><option value="change">Changed or present on only one date</option></select></label><div class="scroll"><table><thead><tr><th>Record</th><th id="left"></th><th id="right"></th><th>Detail at the later date</th></tr></thead><tbody id="rows"></tbody></table></div><button id="more" class="space">Show more</button></section></div>
+<h2>Why a shared archive?</h2><p>Some useful records disappear as soon as a new figure replaces them. Data Drawer keeps small collections together so you can see earlier figures, check what changed and reuse the data. A collection can stay here indefinitely or grow into a tool of its own.</p><p>Each collection has its own source, files and check history. When a publisher revises a period, the chart uses the latest saved edition of it. The archive files keep earlier versions. Gaps can reflect a missed check or a change in coverage. A record disappearing from a file cannot by itself explain why.</p><p id="checked"></p>
+<footer><p><a href="/warningreplay/">Warning Replay</a> · <a href="/documenttrail/">Document Trail</a> · <a href="/crtcfile/">CRTC File</a></p><p>By Jeffrey Dyer · <a href="./data/status.json">Collection status and data</a> · <a href="https://github.com/jsdyer/datadrawer#readme">Method and code</a> · {{ISSUE_LINK}}</p><p>Search and comparison run in your browser. Opening a source visits the publisher. Shared links include your selection.</p></footer></main></body></html>

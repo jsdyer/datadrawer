@@ -1,0 +1,15 @@
+{
+  "id": "checkpointtime",
+  "name": "Airport screening queues",
+  "question": "Which wait range did CATSA display at your checkpoint?",
+  "publisher": "Canadian Air Transport Security Authority (CATSA)",
+  "url": "https://www.catsa-acsta.gc.ca/en/current-wait-times",
+  "terms": "CATSA non-commercial reproduction terms",
+  "licence": "https://www.catsa-acsta.gc.ca/en/important-notices",
+  "minutes": 0,
+  "cadence": "Each run, roughly half-hourly",
+  "unit": "minutes",
+  "notes": "Unofficial observations from CATSA, reproduced independently without affiliation or endorsement. The chart follows the upper end of each displayed range. The table keeps both bounds. Unavailable readings have no numeric value. Collection time can differ from the underlying estimate. Screening queues exclude check-in, screening itself and the walk to the gate. Consult CATSA and your airline for travel planning.",
+  "default": "Halifax",
+  "related": ""
+}

@@ -1,0 +1,15 @@
+{
+  "id": "parkingspaces",
+  "name": "Victoria parkades",
+  "question": "When were empty spaces reported at each parkade?",
+  "publisher": "City of Victoria",
+  "url": "https://www.victoria.ca/getting-around/parking/find-parkade-spaces",
+  "terms": "City feed · factual observations",
+  "licence": "https://www.victoria.ca/getting-around/parking/find-parkade-spaces",
+  "minutes": 0,
+  "cadence": "Each run, roughly half-hourly",
+  "unit": "empty spaces",
+  "notes": "Times are when CoolCode read the feed. The operator reading may be older. The two Broughton entrance counters are kept separate and should never be added together. Invalid readings stay unavailable. Check the City before travelling.",
+  "default": "5367",
+  "related": ""
+}

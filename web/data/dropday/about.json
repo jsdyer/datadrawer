@@ -1,0 +1,15 @@
+{
+  "id": "dropday",
+  "name": "The .ca domain drop",
+  "question": "How many names did each registrar receive in a completed release session?",
+  "publisher": "Canadian Internet Registration Authority (CIRA)",
+  "url": "https://www.cira.ca/en/ca-domains/tbr/",
+  "terms": "CIRA session results · derived counts",
+  "licence": "https://www.cira.ca/en/ca-domains/tbr/",
+  "minutes": 720,
+  "cadence": "Weekly sessions, checked twice daily",
+  "unit": "names",
+  "notes": "Counts group the successful results CIRA lists by reported registrar name. These are successful registrations in the session. The larger list offered for release, unsuccessful attempts, registrants and prices are outside this series. The original results link rolls forward. Only aggregate counts are retained.",
+  "default": "all",
+  "related": ""
+}

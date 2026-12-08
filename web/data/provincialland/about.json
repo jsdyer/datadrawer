@@ -1,0 +1,15 @@
+{
+  "id": "provincialland",
+  "name": "BC government properties",
+  "question": "Which buildings and parcels does BC own or lease in your town?",
+  "publisher": "Province of British Columbia",
+  "url": "https://catalogue.data.gov.bc.ca/dataset/fa25ff2c-be2f-41a5-97d9-6d34afa74754",
+  "terms": "Open Government Licence – British Columbia",
+  "licence": "https://www2.gov.bc.ca/gov/content/data/open-data/open-government-licence-bc",
+  "minutes": 40320,
+  "cadence": "Check every four weeks",
+  "unit": "source area",
+  "notes": "Search a town, street, identifier or tenure. The provincial inventory includes sites outside BC. Multiple identifiers can share an address. Areas use square metres or hectares exactly as labelled. Each identifier stays separate. A missing entry does not establish a sale.",
+  "default": "Victoria",
+  "related": "/federal-property-atlas/"
+}

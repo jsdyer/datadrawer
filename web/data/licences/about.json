@@ -1,0 +1,15 @@
+{
+  "id": "licences",
+  "name": "Vancouver business licences",
+  "question": "How many licence records appear for each year and status?",
+  "publisher": "City of Vancouver",
+  "url": "https://opendata.vancouver.ca/explore/dataset/business-licences/",
+  "terms": "Open Government Licence – Vancouver",
+  "licence": "https://opendata.vancouver.ca/pages/licence/",
+  "minutes": 10080,
+  "cadence": "Annual groups, checked weekly",
+  "unit": "licence rows",
+  "notes": "Counts use the licence year and status printed in the City extract. These are records, including renewals. They cannot measure openings, closures or unique businesses. We use the legacy file through 2023 and the current file from 2024, excluding the overlap. Neighbourhoods are shown only where supplied. Categories and coverage can change. The latest year may be incomplete.",
+  "default": "city|Issued",
+  "related": ""
+}

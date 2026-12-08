@@ -1,40 +1,463 @@
-import { cleanLines } from './model.mjs';
-const input = document.querySelector('#input');
-const output = document.querySelector('#output');
-const status = document.querySelector('#status');
-const copy = document.querySelector('#copy');
-function update() {
-  const result = cleanLines(input.value);
-  output.value = result.text;
-  status.textContent = result.count
-    ? `${result.count} unique ${result.count === 1 ? 'line' : 'lines'}. ${result.removed} ${result.removed === 1 ? 'duplicate' : 'duplicates'} removed.`
-    : 'Paste one item per line or restore the example.';
-  copy.disabled = result.count === 0;
-}
-input.addEventListener('input', update);
-document.querySelector('#sample').addEventListener('click', () => {
-  input.value = input.defaultValue;
-  update();
-});
-document.querySelector('#clear').addEventListener('click', () => {
-  input.value = '';
-  update();
-  input.focus();
-});
-if (navigator.clipboard && window.isSecureContext) {
-  copy.hidden = false;
-  copy.disabled = true;
-  copy.addEventListener('click', async () => {
-    try {
-      await navigator.clipboard.writeText(output.value);
-      status.textContent = 'Result copied.';
-    } catch {
-      output.focus();
-      output.select();
-      status.textContent = 'Copy was unavailable. The result is selected so you can copy it manually.';
+import {
+  $,
+  el,
+  link,
+  get,
+  select,
+  query,
+  state,
+  fail,
+  status,
+  stamp,
+  fmt,
+  fold,
+  download,
+  svg,
+} from "./shared.mjs";
+import { latest, match, delta, changed, csv } from "./model.mjs";
+async function start() {
+  const s = await get("./data/status.json"),
+    p = query();
+  status(s);
+  const order = [
+    ...new Set([
+      "jobbank",
+      "licences",
+      "provincialland",
+      "parkingspaces",
+      "checkpointtime",
+      "dropday",
+      "webeditions",
+      ...Object.keys(s.drawers),
+    ]),
+  ].filter((k) => s.drawers[k]?.periods);
+  let k,
+    d,
+    base,
+    index,
+    editions = [],
+    names = new Map(),
+    serial = 0,
+    limit = 35,
+    points = [],
+    xs = [],
+    selected;
+  const cache = new Map();
+  const date = (t) => (k === "licences" ? t.slice(0, 4) : stamp(t));
+  const value = (r) =>
+    !r
+      ? "No row"
+      : r.value == null
+        ? "Unavailable"
+        : k === "checkpointtime"
+          ? r.detail
+          : fmt(r.value) + " " + (r.unit || d.unit);
+  const source = (e, r) => r?.source || e.source;
+  const row = (e, id) => e.map.get(id);
+  for (const id of order) {
+    const b = el("button");
+    b.value = id;
+    const v = s.drawers[id];
+    b.append(
+      el("b"),
+      v.name,
+      el(
+        "small",
+        fmt(v.periods) +
+          " " +
+          (v.periods === 1 ? "date" : "dates") +
+          " · " +
+          (id === "licences" ? v.last.slice(0, 4) : v.last.slice(0, 10)),
+      ),
+    );
+    b.onclick = () => open(id).catch(fail);
+    $("drawers").append(b);
+  }
+  async function open(id, opt = new URLSearchParams()) {
+    const token = ++serial;
+    k = id;
+    d = s.drawers[id];
+    base = "./data/" + id + "/";
+    $("results").hidden = true;
+    $("message").textContent = "Reading the archive…";
+    $("share").removeAttribute("href");
+    $("q").value = "";
+    $("filter").value = "";
+    for (const b of $("drawers").children)
+      b.setAttribute("aria-pressed", b.value === id);
+    $("question").textContent = d.question;
+    $("cadence").textContent = d.cadence;
+    $("intro").textContent =
+      date(d.first) +
+      " to " +
+      date(d.last) +
+      " · " +
+      fmt(d.rows) +
+      " saved rows across " +
+      fmt(d.periods) +
+      " dates · " +
+      d.publisher;
+    $("notes").textContent = d.notes;
+    $("credit").replaceChildren(
+      link(d.publisher, d.url),
+      " · ",
+      link(d.terms, d.licence),
+    );
+    if (d.related)
+      $("credit").append(" · ", link("Related CoolCode tool", d.related));
+    $("health").textContent =
+      (d.errors.length
+        ? "Incomplete check · " + d.errors.join(" · ") + " · "
+        : "") +
+      "Last successful check " +
+      stamp(d.checked);
+    const data = await get(base + "index.json");
+    if (token !== serial) return;
+    index = data.latest;
+    const months = [...new Set(Object.keys(index).map((t) => t.slice(0, 7)))]
+      .sort()
+      .reverse();
+    const frequent = d.last.includes("T") && d.minutes === 0;
+    $("window").hidden = !frequent || months.length < 2;
+    select(
+      "month",
+      frequent
+        ? [...months.map((m) => [m, m]), ["all", "All saved months"]]
+        : [["all", "All dates"]],
+      opt.get("month"),
+    );
+    await load(opt);
+  }
+  async function load(opt = new URLSearchParams()) {
+    const token = ++serial,
+      m = $("month").value;
+    $("results").hidden = true;
+    $("message").textContent = "Opening saved dates…";
+    const paths = [
+      ...new Set(
+        Object.entries(index)
+          .filter(([t]) => m === "all" || t.startsWith(m))
+          .map(([, x]) => base + x.file),
+      ),
+    ];
+    const chunks = await Promise.all(
+      paths.map((f) => {
+        if (!cache.has(f)) cache.set(f, get(f));
+        return cache.get(f);
+      }),
+    );
+    if (token !== serial) return;
+    editions = latest(chunks.flat(), index).map((e) => ({
+      ...e,
+      map: new Map(e.rows.map((r) => [r.id, r])),
+    }));
+    if (!editions.length) throw Error("Missing selected editions");
+    names = new Map();
+    for (const e of editions) for (const r of e.rows) names.set(r.id, r);
+    const opts = editions.map((e) => [e.period, date(e.period)]);
+    const end = editions.at(-1).period;
+    const annual =
+      k === "jobbank" ? Number(end.slice(0, 4)) - 1 + end.slice(4) : "";
+    select(
+      "a",
+      opts,
+      opt.get("from") || (index[annual] ? annual : editions[0].period),
+    );
+    select("b", opts, opt.get("to") || end);
+    $("archive").replaceChildren(
+      link("All dates and edition hashes", base + "index.json"),
+      " · ",
+      link("Source notes", base + "about.json"),
+      " · ",
+      link(
+        "Browse archive files",
+        "https://github.com/jsdyer/datadrawer/tree/main/web/data/" + k,
+      ),
+    );
+    series(opt.get("id"));
+  }
+  function series(id) {
+    const matches = [...names.values()]
+      .filter((r) => match(r, $("q").value))
+      .sort((a, b) => a.name.localeCompare(b.name));
+    const preferred =
+      matches.find((x) => x.id === d.default) ||
+      matches.find((x) => match(x, d.default) && x.value != null);
+    select(
+      "series",
+      matches.map((r) => [r.id, r.name]),
+      matches.some((r) => r.id === id) ? id : preferred?.id,
+    );
+    draw();
+  }
+  function draw() {
+    const id = $("series").value,
+      a = editions[$("a").selectedIndex],
+      b = editions[$("b").selectedIndex];
+    $("results").hidden = true;
+    $("share").removeAttribute("href");
+    if (!id || !a || !b || a.period > b.period) {
+      $("message").textContent = !id
+        ? "No matches. Try a shorter name."
+        : "Choose a start date on or before the end date.";
+      return;
     }
-  });
+    state({
+      drawer: k,
+      id,
+      from: a.period,
+      to: b.period,
+      month: $("window").hidden ? "" : $("month").value,
+    });
+    $("results").hidden = false;
+    $("message").textContent =
+      editions.length === 1
+        ? "First saved date. Browse the records now. A time comparison will appear after another date is available."
+        : "";
+    $("seriesName").textContent = names.get(id).name;
+    $("figures").replaceChildren();
+    for (const e of a === b ? [b] : [a, b]) {
+      const r = row(e, id),
+        box = el("div");
+      box.append(el("div", date(e.period)), el("div", value(r), "big"));
+      if (r && k !== "checkpointtime") box.append(el("p", r.detail));
+      box.append(
+        link("Source ↗", source(e, r)),
+        " · ",
+        link("Saved file", "./data/" + k + "/" + index[e.period].file),
+        el("p", "Read " + stamp(r?.read_at || e.observed), "fine"),
+      );
+      $("figures").append(box);
+    }
+    const diff = delta(row(a, id), row(b, id));
+    $("delta").textContent =
+      a === b
+        ? ""
+        : diff == null
+          ? "No comparable pair. A missing value is left blank."
+          : (k === "checkpointtime" ? "Change in upper bound" : "Change") +
+            " · " +
+            (diff > 0 ? "+" : "") +
+            fmt(diff) +
+            " " +
+            (row(b, id).unit || d.unit) +
+            " (later minus earlier)";
+    points = editions.map((e) => ({ e, r: row(e, id) }));
+    chart(b);
+    limit = 35;
+    table();
+    $("json").onclick = () => {
+      const { map, ...data } = b;
+      download(
+        k + "-" + b.period.replaceAll(":", "") + ".json",
+        JSON.stringify({ collection: d, edition: data }, null, 2),
+        "application/json",
+      );
+    };
+    $("csv").onclick = () =>
+      download(
+        k + "-series.csv",
+        csv([
+          [
+            "period",
+            "id",
+            "name",
+            "value",
+            "unit",
+            "detail",
+            "observed_utc",
+            "source",
+          ],
+          ...points.map(({ e, r }) => [
+            k === "licences" ? e.period.slice(0, 4) : e.period,
+            id,
+            r?.name,
+            r?.value,
+            r?.unit || d.unit,
+            r?.detail,
+            r?.read_at || e.observed,
+            source(e, r),
+          ]),
+        ]),
+        "text/csv",
+      );
+  }
+  function chart(b) {
+    const chart = $("chart");
+    chart.replaceChildren();
+    const vals = points.map((x) => x.r?.value).filter((v) => v != null);
+    $("plot").hidden = points.length < 2 || !vals.length;
+    if ($("plot").hidden) return;
+    const top = Math.max(1, ...vals),
+      time = points.map((x) => Date.parse(x.e.period));
+    xs = time.map(
+      (t) => 90 + (720 * (t - time[0])) / Math.max(1, time.at(-1) - time[0]),
+    );
+    const y = (v) => 205 - (175 * v) / top;
+    for (const n of [0, top / 2, top]) {
+      chart.append(
+        svg("line", {
+          x1: 90,
+          x2: 810,
+          y1: y(n),
+          y2: y(n),
+          stroke: "#88a6ac",
+          "stroke-opacity": 0.5,
+        }),
+        svg(
+          "text",
+          {
+            x: 83,
+            y: y(n) + 6,
+            fill: "white",
+            "text-anchor": "end",
+            "font-size": 18,
+          },
+          fmt(n),
+        ),
+      );
+    }
+    let path = "",
+      pen = false;
+    points.forEach(({ r }, i) => {
+      if (r?.value == null) {
+        pen = false;
+        return;
+      }
+      path += (pen ? "L" : "M") + xs[i] + "," + y(r.value);
+      pen = true;
+      chart.append(
+        svg("circle", {
+          cx: xs[i],
+          cy: y(r.value),
+          r: points.length > 100 ? 2 : 4,
+          fill: "#ffc370",
+        }),
+      );
+    });
+    chart.append(
+      svg("path", {
+        d: path,
+        stroke: "#ffc370",
+        "stroke-width": 3,
+        fill: "none",
+      }),
+    );
+    for (const i of [0, points.length - 1])
+      chart.append(
+        svg(
+          "text",
+          {
+            x: xs[i],
+            y: 240,
+            fill: "white",
+            "font-size": 19,
+            "text-anchor": i ? "end" : "start",
+          },
+          date(points[i].e.period),
+        ),
+      );
+    chart.append(
+      svg("line", {
+        id: "guide",
+        y1: 15,
+        y2: 210,
+        stroke: "white",
+        "stroke-dasharray": "5 4",
+        "stroke-width": 2,
+      }),
+    );
+    $("cursor").max = points.length - 1;
+    inspect(editions.indexOf(b));
+  }
+  function inspect(i) {
+    if (!points[i] || !$("guide")) return;
+    selected = i;
+    $("cursor").value = i;
+    const { e, r } = points[i];
+    $("guide").setAttribute("x1", xs[i]);
+    $("guide").setAttribute("x2", xs[i]);
+    const use = el("button", "Compare to this date");
+    use.onclick = () => {
+      $("b").value = e.period;
+      if ($("a").value > e.period) $("a").value = editions[0].period;
+      draw();
+    };
+    $("point").replaceChildren(
+      date(e.period) + " · " + value(r) + " · ",
+      link("Source", source(e, r)),
+      " ",
+      use,
+    );
+  }
+  function table() {
+    const a = editions[$("a").selectedIndex],
+      b = editions[$("b").selectedIndex];
+    if (!a || !b) return;
+    $("left").hidden = a === b;
+    $("left").textContent = date(a.period);
+    $("right").textContent = date(b.period);
+    $("rows").replaceChildren();
+    const ids = [...new Set([...b.map.keys(), ...a.map.keys()])].filter(
+      (id) =>
+        (match(row(b, id) || row(a, id), $("q").value) ||
+          (row(a, id) && match(row(a, id), $("q").value))) &&
+        (!$("filter").value || changed(row(a, id), row(b, id))),
+    );
+    $("caption").textContent =
+      fmt(ids.length) +
+      " matching records. Choose a name to follow it across the saved dates. Totals can overlap their components.";
+    for (const id of ids.slice(0, limit)) {
+      const x = row(a, id),
+        y = row(b, id),
+        tr = el("tr"),
+        td = el("td"),
+        btn = el("button", (y || x).name);
+      btn.onclick = () => {
+        $("q").value = "";
+        series(id);
+        $("series").focus();
+      };
+      td.append(btn);
+      tr.append(td);
+      for (const [e, r] of a === b
+        ? [[b, y]]
+        : [
+            [a, x],
+            [b, y],
+          ]) {
+        const cell = el("td");
+        cell.append(r ? link(value(r), source(e, r)) : "No row");
+        tr.append(cell);
+      }
+      tr.append(el("td", y?.detail || "—"));
+      $("rows").append(tr);
+    }
+    $("more").hidden = ids.length <= limit;
+  }
+  $("chart").onpointermove = $("chart").onclick = (e) => {
+    const x = new DOMPoint(e.clientX, e.clientY).matrixTransform(
+      $("chart").getScreenCTM().inverse(),
+    ).x;
+    const n = xs.reduce(
+      (best, v, i) => (Math.abs(v - x) < Math.abs(xs[best] - x) ? i : best),
+      0,
+    );
+    if (n !== selected) inspect(n);
+  };
+  $("cursor").oninput = () => inspect(+$("cursor").value);
+  $("more").onclick = () => {
+    limit += 50;
+    table();
+  };
+  $("filter").onchange = () => {
+    limit = 35;
+    table();
+  };
+  $("q").oninput = () => series($("series").value);
+  $("month").onchange = () =>
+    load(new URLSearchParams({ id: $("series").value })).catch(fail);
+  for (const id of ["a", "b", "series"]) $(id).onchange = draw;
+  await open(order.includes(p.get("drawer")) ? p.get("drawer") : order[0], p);
 }
-if (input.value) update();
-// Namespace future preference storage as coolcode:<tool-id>:<key>.
-// Do not persist pasted text or uploads by default.
+start().catch(fail);

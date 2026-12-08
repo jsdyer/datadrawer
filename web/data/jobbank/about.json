@@ -1,0 +1,15 @@
+{
+  "id": "jobbank",
+  "name": "Job Bank postings",
+  "question": "How many posting records did Job Bank publish for your province?",
+  "publisher": "Employment and Social Development Canada",
+  "url": "https://open.canada.ca/data/en/dataset/ea639e28-c0fc-48bf-b5dd-b8899bd43072",
+  "terms": "Open Government Licence – Canada",
+  "licence": "https://open.canada.ca/en/open-government-licence-canada",
+  "minutes": 1440,
+  "cadence": "Monthly files, checked daily",
+  "unit": "posting rows",
+  "notes": "Counts come from the province or territory field of each English monthly export. A posting can cover multiple openings. Repeat listings and multiple locations can affect counts. The source code NA is kept as a separate unspecified location. These files cover Job Bank advertisers across sectors. Compare the same month across years to reduce seasonal effects.",
+  "default": "British Columbia",
+  "related": ""
+}

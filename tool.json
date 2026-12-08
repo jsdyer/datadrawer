@@ -1,16 +1,30 @@
 {
-  "id": "coolcode-tool-template",
-  "title": "CoolCode Tool Starter",
-  "description": "A browser-only example that trims lines and removes exact duplicates.",
-  "category": "security",
-  "tags": ["text", "lines", "duplicates"],
-  "icon": "scan-search",
-  "url": "/coolcode-tool-template/",
-  "source": "https://github.com/jsdyer/coolcode-tool-template",
+  "id": "datadrawer",
+  "title": "Data Drawer",
+  "description": "Explore Canadian records that change over time. Pick a collection, compare dates and download the observations behind the chart.",
+  "category": "explorers",
+  "tags": [
+    "historical",
+    "data",
+    "archive",
+    "snapshots",
+    "parking",
+    "Victoria",
+    "buildings",
+    "BC",
+    "Vancouver",
+    "business",
+    "licences",
+    "jobs",
+    "websites"
+  ],
+  "icon": "database",
+  "url": "/datadrawer/",
+  "source": "https://github.com/jsdyer/datadrawer",
   "hosting": "project",
   "access": "browser",
   "data_info": {
-    "mode": "local",
-    "detail": "The browser reads the text you paste and compares its lines."
+    "mode": "snapshot",
+    "detail": "Canadian public sources and dated CoolCode captures. Each collection names its publisher, units, coverage and check time."
   }
 }
