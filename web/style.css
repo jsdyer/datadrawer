@@ -407,10 +407,10 @@ td:first-child {
 .cards a:focus-visible {
   outline: 3px solid #166659;
 }
-.cards a:nth-child(3n + 2) {
+.cards .preview:nth-child(3n + 2) > a:first-child {
   color: #904817;
 }
-.cards a:nth-child(3n) {
+.cards .preview:nth-child(3n) > a:first-child {
   color: #474c92;
 }
 .cards strong {
@@ -646,7 +646,7 @@ summary {
   border-left: 4px dashed #7352a2;
   color: #583c82;
 }
-#gallery a:only-child {
+#gallery > :only-child {
   grid-column: 1/-1;
   max-width: 38rem;
 }
@@ -703,4 +703,50 @@ summary {
     grid-row: auto;
     grid-column: 1/-1;
   }
+}
+.preview {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.cards .preview > a:first-child {
+  flex: 1;
+  border-radius: 0.7rem 0.7rem 0 0;
+}
+.cards .onward {
+  background: #f6faf8;
+  color: #155e55;
+  border-radius: 0 0 0.7rem 0.7rem;
+  padding: 0.65rem 1rem;
+  border-top: 0;
+  font-size: 0.9rem;
+  font-weight: 650;
+  text-decoration: underline;
+}
+#deeper {
+  margin: 1.6rem 0 2rem;
+}
+#toolLinks {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
+  gap: 0.8rem;
+}
+#toolLinks a {
+  display: block;
+  background: #fff;
+  border: 1px solid #aec7c0;
+  border-left: 5px solid #18736a;
+  border-radius: 0.55rem;
+  padding: 1rem;
+  text-decoration: none;
+}
+#toolLinks strong {
+  display: block;
+  text-decoration: underline;
+  color: #00655c;
+  margin-bottom: 0.3rem;
+}
+#toolLinks a:hover,
+#toolLinks a:focus-visible {
+  outline: 3px solid #166659;
 }

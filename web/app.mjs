@@ -1,3 +1,4 @@
+import { destinations } from "./tools.mjs";
 import { updates, credit, verification } from "./updates.mjs";
 import { discover, monthFor, yearOnly } from "./discover.mjs";
 import {
@@ -110,7 +111,10 @@ async function start() {
     );
     if (d.attribution || d.stat_product)
       $("credit").append(el("p", credit(k, d)));
-    if (d.related)
+    if (
+      d.related &&
+      !destinations(k, "").some((t) => t.path.split(/[?#]/)[0] === d.related)
+    )
       $("credit").append(" · ", link("Related CoolCode tool", d.related));
     $("health").replaceChildren(
       "Last successful check ",
@@ -231,6 +235,29 @@ async function start() {
       options.length === 0 || editions.length === 1 || k === "boc";
     if ($("pair").hidden) $("other").value = "";
   }
+  function deeper(edition) {
+    const tools = destinations(
+      k,
+      $("series").value,
+      $("other").value,
+      edition.period,
+    );
+    $("deeper").hidden = !tools.length;
+    if (k === "webeditions" && !row(edition, $("series").value))
+      tools[0] = {
+        ...tools[0],
+        path: "/govtrackercensus/",
+        description:
+          "This date has no saved visit for this site. Browse other visits.",
+      };
+    $("toolLinks").replaceChildren(
+      ...tools.map((t) => {
+        const a = link("", t.path);
+        a.append(el("strong", t.title + " →"), el("span", t.description));
+        return a;
+      }),
+    );
+  }
   function draw() {
     const id = $("series").value,
       a = editions[$("a").selectedIndex],
@@ -265,6 +292,7 @@ async function start() {
       editions.length === 1
         ? "First saved date. Browse the records now. A time comparison will appear after another date is available."
         : "";
+    deeper(b);
     const other = $("other").value;
     const label = (key) =>
       names.get(key).name +
@@ -661,6 +689,7 @@ async function start() {
     selected = i;
     $("cursor").value = i;
     const { e, r, other } = displayed[i];
+    if (k === "webeditions" || k === "tapes") deeper(e);
     $("guide").setAttribute("x1", xs[i]);
     $("guide").setAttribute("x2", xs[i]);
     const use = el("button", "Compare to this date");

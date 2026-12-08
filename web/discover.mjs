@@ -1,3 +1,4 @@
+import { destinations } from "./tools.mjs";
 import { $, el, fold, fmt, get, svg } from "./shared.mjs";
 import { reading, selectEvents, decorate, spread } from "./findings.mjs";
 export const yearOnly = (k, d) => k === "licences" || d.period === "year";
@@ -388,7 +389,23 @@ export async function discover(meta, open) {
       $("explore").focus();
       $("explore").scrollIntoView();
     };
-    return a;
+    const [next] = destinations(
+      c.k,
+      c.id,
+      params.get("compare") || "",
+      params.get("to") || "",
+    );
+    if (!next) return a;
+    const group = el("article", null, "preview");
+    const onward = el("a", next.title + " →", "onward");
+    onward.href = next.path;
+    onward.title = next.description;
+    onward.setAttribute(
+      "aria-label",
+      next.title + ". " + next.description + " (" + c.name + ")",
+    );
+    group.append(a, onward);
+    return group;
   }
   search.oninput = scope.onchange = () => {
     const u = new URL(location.href);

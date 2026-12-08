@@ -1,7 +1,7 @@
 {
   "id": "datadrawer",
   "title": "Data Drawer",
-  "description": "Search historical charts by place or subject. Compare dates and download the records behind each graph, from local ferry trips to global Internet use.",
+  "description": "Search historical charts by place or subject. Compare dates, download the records and follow each graph into related CoolCode tools.",
   "category": "explorers",
   "tags": [
     "historical",

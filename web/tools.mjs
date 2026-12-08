@@ -1,0 +1,577 @@
+// Reviewed public destinations. Only carry identifiers supported by the receiving tool.
+const titles = {
+  airpair: "Air Pair",
+  atlanticdial: "Atlantic Dial",
+  auroratrace: "Aurora Trace",
+  bankrates: "BankRate Lab",
+  bikecounts: "Bike Counts",
+  bookgraveyard: "Book Graveyard",
+  broadbandatlas: "Broadband Atlas",
+  buildingreport: "Building Report",
+  businessbench: "Business Bench",
+  canadian78s: "Canadian 78s",
+  "cancon-atlas": "CanCon Atlas",
+  canopycensus: "Canopy Census",
+  carecompass: "Care Compass",
+  "ccts-ledger": "CCTS Ledger",
+  "census-lens": "Census Lens",
+  charttimemachine: "Chart Time Machine",
+  collisionledger: "Collision Ledger",
+  crtcfile: "CRTC File",
+  dockdiary: "Dock Diary",
+  "domain-biography": "Website History & Domain Check",
+  domainalmanac: "Domain Market Almanac",
+  exportneighbours: "Export Neighbours",
+  "federal-property-atlas": "Federal Property Atlas",
+  firefootprints: "Fire Footprints",
+  flightweather: "Flight Weather",
+  formatshift: "Format Shift",
+  fxreceipt: "Currency Converter & Card Charge Comparison",
+  govtrackercensus: "Gov Tracker Census",
+  gridpulse: "Grid Pulse",
+  gridreceipt: "Grid Receipt",
+  halifaxnext: "Halifax Next",
+  halifaxtimelens: "Halifax Time Lens",
+  harbournow: "Harbour Now",
+  highwayframe: "Highway Frame",
+  "housing-pulse": "Housing Pulse",
+  importtrail: "Import Trail",
+  internetbills: "Internet Bills",
+  langleychanges: "Langley Changes",
+  libraryworkbench: "Library Workbench",
+  lmiatrail: "LMIA Trail",
+  mainstreetcensus: "Main Street Census",
+  metermath: "Meter Math",
+  movebench: "Move Bench",
+  namewaves: "Name Waves",
+  nightfinder: "Nightfinder",
+  occurrenceatlas: "Occurrence Atlas",
+  parkvisits: "Park Visits",
+  pollutantledger: "Pollutant Ledger",
+  prairiegrain: "Prairie Grain",
+  railcrossings: "Rail Crossings",
+  rinkweather: "Rink Weather",
+  riverpulse: "River Pulse",
+  sameflight: "Same Flight",
+  screenplaces: "Screen Places",
+  screenradar: "Screen Radar",
+  sightlines: "Sightlines",
+  skygeometry: "Sky Geometry",
+  stormtracks: "Storm Tracks",
+  sunledger: "Sun Ledger",
+  telecompulse: "Telecom Pulse",
+  terminalpulse: "Terminal Pulse",
+  trackerxray: "Tracker X-Ray",
+  transitreceipt: "Transit Receipt",
+  tripbrief: "Trip Brief",
+  wagewindow: "Wage Window",
+  weatherarchive: "Weather Archive",
+  winterroadcalendar: "Winter Road Calendar",
+  yesterdaysgroceries: "Yesterday’s Groceries",
+};
+const guides = {
+  checkpointtime: {
+    terminalpulse: "See how passenger traffic changed at this airport.",
+    flightweather: "Compare visibility, wind and cloud at Canadian airports.",
+  },
+  dropday: {
+    domainalmanac: "Explore reported resale prices by extension.",
+    "domain-biography":
+      "Pick a domain and look for earlier versions of its website.",
+  },
+  jobbank: {
+    wagewindow: "Look up pay for an occupation across regions.",
+    lmiatrail:
+      "See which employers received positive foreign worker decisions.",
+  },
+  licences: {
+    mainstreetcensus: "Find places where the same industry stands out.",
+    businessbench: "Compare revenue and expenses within an industry.",
+  },
+  parkingspaces: {
+    metermath:
+      "Try the cost of the same parking stay under different city rates.",
+    dockdiary: "Explore hourly availability at Canadian bike stations.",
+  },
+  provincialland: {
+    "federal-property-atlas":
+      "Find nearby land and buildings held by federal agencies.",
+  },
+  webeditions: {
+    govtrackercensus:
+      "Inspect the requests and cookies from the selected visit.",
+    trackerxray: "Compare the network requests in your own browser captures.",
+  },
+  pop: {
+    "census-lens":
+      "Compare age groups, households and housing in the 2021 Census.",
+    "housing-pulse": "Follow rent, construction and earnings across Canada.",
+  },
+  bcmun: {
+    "census-lens":
+      "Explore local households and age groups in the 2021 Census.",
+    "housing-pulse": "See monthly property transfers in BC.",
+  },
+  vanpermits: {
+    buildingreport: "Look up city records for a Vancouver rental address.",
+    sightlines: "Explore the views Vancouver protects as buildings get taller.",
+  },
+  tpl: {
+    libraryworkbench:
+      "See what you can make at Toronto and other public libraries.",
+    bookgraveyard: "Open a passage from a Canadian classic.",
+  },
+  loans: {
+    libraryworkbench:
+      "See what you can make at Toronto and other public libraries.",
+    bookgraveyard: "Open a passage from a Canadian classic.",
+  },
+  cards: {
+    libraryworkbench:
+      "See what you can make at Toronto and other public libraries.",
+    bookgraveyard: "Open a passage from a Canadian classic.",
+  },
+  boc: {
+    bankrates: "Switch from monthly averages to daily exchange rates.",
+    fxreceipt: "Reconstruct a foreign purchase and compare card charges.",
+  },
+  internet: {
+    broadbandatlas: "Zoom in on reported Canadian broadband coverage.",
+    internetbills: "Compare your bill with Canadian price studies.",
+  },
+  lifecsv: {
+    "census-lens": "See how the share of older residents varies across Canada.",
+  },
+  renew: {
+    gridpulse: "Break down the Canadian electricity mix by region and source.",
+    gridreceipt: "Compare Ontario hourly demand with its forecast.",
+  },
+  eia: {
+    gridpulse: "Break down the Canadian electricity mix by region and source.",
+    gridreceipt: "Compare Ontario hourly demand with its forecast.",
+  },
+  temp: {
+    weatherarchive: "Explore individual Canadian weather stations by date.",
+    winterroadcalendar:
+      "See how long northern winter roads stayed open each season.",
+  },
+  ustemp: {
+    weatherarchive: "Explore individual Canadian weather stations by date.",
+    winterroadcalendar:
+      "See how long northern winter roads stayed open each season.",
+  },
+  usrain: {
+    riverpulse: "Follow seasonal water levels at Canadian river gauges.",
+    stormtracks: "Replay Atlantic storms and compare coastal water levels.",
+  },
+  co2: {
+    pollutantledger:
+      "Switch from atmospheric concentration to releases reported by Canadian facilities.",
+    airpair: "Compare local air quality readings with model estimates.",
+  },
+  sun: {
+    auroratrace: "Replay a magnetic storm at opposite ends of Canada.",
+    sunledger: "Compare solar energy by month in Canadian cities.",
+  },
+  halifax: {
+    halifaxnext: "Check departures at the ferry terminal.",
+    harbournow:
+      "See when passenger ferries were observed moving around Halifax Harbour.",
+    transitreceipt:
+      "Compare Halifax bus predictions with later vehicle sightings and saved alerts.",
+  },
+  move: {
+    "census-lens":
+      "Compare the places people moved between in the 2021 Census.",
+    movebench: "Try a move using two rents, job offers and moving costs.",
+  },
+  mobile: {
+    telecompulse:
+      "Compare mobile coverage and plan prices across Canadian regions.",
+    "ccts-ledger": "See what customers reported about wireless service.",
+  },
+  fertility: {
+    namewaves: "Follow the rise and fall of a baby name.",
+    carecompass:
+      "Explore Canadian child care directories and reported capacity.",
+  },
+  air: {
+    terminalpulse: "Break Canadian passenger traffic down by airport.",
+    sameflight: "Read complaint outcomes for passengers on the same flight.",
+  },
+  forest: {
+    firefootprints: "Explore Canadian wildfire perimeters across years.",
+    canopycensus: "Zoom in to individual trees in Canadian cities.",
+  },
+  rail: {
+    railcrossings:
+      "Find Canadian crossings and compare reported train traffic.",
+    occurrenceatlas: "Read the records behind Canadian rail incidents.",
+  },
+  visitors: {
+    parkvisits: "Which Canadian parks and historic sites draw the most visits?",
+    tripbrief: "Explore Canadian travel advisories by destination.",
+  },
+  cal: {
+    transitreceipt:
+      "Switch from Calgary ridership to individual bus visits in Halifax and Langley.",
+    highwayframe: "Explore Calgary road cameras.",
+  },
+  cstation: {
+    transitreceipt:
+      "Switch from Calgary ridership to individual bus visits in Halifax and Langley.",
+    highwayframe: "Explore Calgary road cameras.",
+  },
+  gb: {
+    collisionledger: "Compare Canadian collision rates per distance travelled.",
+    bikecounts: "Switch to individual bicycle counters in Canadian cities.",
+  },
+  gblocal: {
+    collisionledger: "Compare Canadian collision rates per distance travelled.",
+    bikecounts: "Switch to individual bicycle counters in Canadian cities.",
+  },
+  honey: {
+    importtrail: "Look up honey imports and the countries they come from.",
+    prairiegrain: "Explore another harvest by crop and shipping point.",
+  },
+  maple: {
+    exportneighbours: "Find the countries that buy Canadian maple syrup.",
+    yesterdaysgroceries:
+      "Build a grocery basket at historical Canadian prices.",
+  },
+  ns: {
+    halifaxtimelens: "See how Halifax changed during these decades.",
+    "census-lens": "Compare Nova Scotia households in the 2021 Census.",
+  },
+  nsbirth: {
+    namewaves: "Find the years when a first name peaked.",
+    "census-lens": "Explore the age distribution in Nova Scotia communities.",
+  },
+  drivein: {
+    screenplaces: "Find places where films were shot in Canada.",
+    screenradar: "Explore Canadian films and actors by birthplace.",
+  },
+  movies: {
+    screenplaces: "Find places where films were shot in Canada.",
+    screenradar: "Explore Canadian films and actors by birthplace.",
+  },
+  eclipse: {
+    skygeometry: "Explore the sky above a Canadian city.",
+    nightfinder: "See how the Moon changes the hours of darkness.",
+  },
+  music: {
+    formatshift:
+      "Follow one album from vinyl to tape, disc and digital editions.",
+    charttimemachine: "Find a number one single on Canada’s RPM charts.",
+    canadian78s: "Listen to recordings from the shellac era.",
+  },
+  tapes: {
+    formatshift:
+      "Follow one album from vinyl to tape, disc and digital editions.",
+    charttimemachine: "Find a number one single on Canada’s RPM charts.",
+    canadian78s: "Listen to recordings from the shellac era.",
+  },
+  radio: {
+    atlanticdial: "Tune in to an Atlantic Canadian station.",
+    "cancon-atlas": "Explore Canadian music and broadcast decisions.",
+    crtcfile: "Follow a broadcast application through the CRTC.",
+  },
+  sam: {
+    weatherarchive:
+      "Check Sam’s calls against the next 42 days of local weather.",
+    rinkweather: "Explore a Montréal winter through daily skating conditions.",
+  },
+  tv: {
+    crtcfile: "Read applications, interventions and broadcasting decisions.",
+    screenradar: "Browse TV shows and Canadian films.",
+  },
+};
+const airports = {
+  Abbotsford: "annual-Abbotsford, British Columbia",
+  Calgary: "annual-Calgary International, Alberta",
+  Edmonton: "annual-Edmonton International, Alberta",
+  Halifax: "annual-Halifax/Robert L Stanfield International, Nova Scotia",
+  Hamilton: "annual-Hamilton, Ontario",
+  Kelowna: "annual-Kelowna, British Columbia",
+  Montréal: "annual-Montréal/Pierre Elliott Trudeau International, Quebec",
+  Ottawa: "annual-Ottawa/Macdonald-Cartier International, Ontario",
+  Québec: "annual-Québec/Jean Lesage International, Quebec",
+  Regina: "annual-Regina International, Saskatchewan",
+  Saskatoon: "annual-Saskatoon/John G Diefenbaker International, Saskatchewan",
+  "St. John's": "annual-St John's International, Newfoundland and Labrador",
+  "Toronto - Billy Bishop": "annual-Toronto/Billy Bishop Toronto City, Ontario",
+  "Toronto - Pearson": "annual-Toronto/Lester B Pearson International, Ontario",
+  Vancouver: "annual-Vancouver International, British Columbia",
+  Victoria: "annual-Victoria International, British Columbia",
+  Winnipeg:
+    "annual-Winnipeg/James Armstrong Richardson International, Manitoba",
+};
+const provinces = {
+  "Newfoundland and Labrador": "2021A000210",
+  "Prince Edward Island": "2021A000211",
+  "Nova Scotia": "2021A000212",
+  "New Brunswick": "2021A000213",
+  Quebec: "2021A000224",
+  Ontario: "2021A000235",
+  Manitoba: "2021A000246",
+  Saskatchewan: "2021A000247",
+  Alberta: "2021A000248",
+  "British Columbia": "2021A000259",
+  Yukon: "2021A000260",
+  "Northwest Territories": "2021A000261",
+  Nunavut: "2021A000262",
+  Canada: "2021A000011124",
+  Québec: "2021A000224",
+};
+const municipalities = [
+  "1003",
+  "1006",
+  "1012",
+  "1022",
+  "1028",
+  "1039",
+  "1040",
+  "1043",
+  "15001",
+  "15002",
+  "15004",
+  "15007",
+  "15011",
+  "15015",
+  "15022",
+  "15025",
+  "15029",
+  "15034",
+  "15036",
+  "15038",
+  "15039",
+  "15043",
+  "15046",
+  "15051",
+  "15055",
+  "15062",
+  "15065",
+  "15070",
+  "15075",
+  "17005",
+  "17010",
+  "17015",
+  "17021",
+  "17030",
+  "17034",
+  "17040",
+  "17041",
+  "17042",
+  "17044",
+  "17047",
+  "17049",
+  "17052",
+  "19008",
+  "19012",
+  "19016",
+  "19021",
+  "21007",
+  "21008",
+  "21018",
+  "21023",
+  "23008",
+  "23019",
+  "23025",
+  "24025",
+  "24029",
+  "24030",
+  "24034",
+  "24039",
+  "26005",
+  "26010",
+  "26014",
+  "27008",
+  "27806",
+  "29005",
+  "29011",
+  "29803",
+  "3004",
+  "3011",
+  "3015",
+  "3019",
+  "3023",
+  "3027",
+  "3032",
+  "3045",
+  "3050",
+  "31006",
+  "31012",
+  "31020",
+  "31026",
+  "33006",
+  "33015",
+  "33019",
+  "33024",
+  "33028",
+  "33035",
+  "33042",
+  "33045",
+  "33054",
+  "33067",
+  "33074",
+  "35010",
+  "35016",
+  "35018",
+  "35029",
+  "37005",
+  "37010",
+  "37014",
+  "37024",
+  "37028",
+  "37033",
+  "39007",
+  "39019",
+  "39032",
+  "39045",
+  "41005",
+  "41009",
+  "41013",
+  "41025",
+  "43008",
+  "43012",
+  "43017",
+  "43023",
+  "47007",
+  "47012",
+  "47023",
+  "47026",
+  "47030",
+  "49005",
+  "49011",
+  "49022",
+  "49024",
+  "49032",
+  "5005",
+  "5009",
+  "5014",
+  "5018",
+  "5023",
+  "5032",
+  "5037",
+  "5042",
+  "51007",
+  "51009",
+  "51013",
+  "51022",
+  "51032",
+  "51034",
+  "51038",
+  "51043",
+  "53007",
+  "53012",
+  "53023",
+  "53033",
+  "55003",
+  "55005",
+  "55010",
+  "55014",
+  "55025",
+  "55030",
+  "55034",
+  "59007",
+  "7005",
+  "7009",
+  "7014",
+  "7024",
+  "7035",
+  "7041",
+  "9009",
+  "9020",
+  "9027",
+  "9032",
+  "9052",
+  "9056",
+];
+function geography(k, id) {
+  if (!id) return;
+  if (k === "ns" || k === "nsbirth") return provinces["Nova Scotia"];
+  if (k === "bcmun") {
+    if (id === "0") return provinces["British Columbia"];
+    if (municipalities.includes(id)) return "2021A000559" + id.padStart(5, "0");
+    return;
+  }
+  return provinces[id.replace(/-(in|out)$/, "")];
+}
+
+export function destinations(k, id, other = "", period = "") {
+  const guide = { ...guides[k] };
+  if (k === "bcmun" && [id, other].some((i) => ["15001", "15002"].includes(i)))
+    guide.langleychanges =
+      "Follow development applications and Township permits around Langley.";
+  return Object.entries(guide).map(([tool, description]) => {
+    let path = "/" + tool + "/";
+    const query = (values) => "?" + new URLSearchParams(values);
+    if (
+      tool === "census-lens" &&
+      ["pop", "move", "bcmun", "ns", "nsbirth"].includes(k)
+    ) {
+      const left = geography(k, id),
+        peer = geography(k, other);
+      if (left) {
+        const right =
+          peer && peer !== left
+            ? peer
+            : k === "bcmun" && left !== provinces["British Columbia"]
+              ? provinces["British Columbia"]
+              : left === provinces.Canada
+                ? provinces["British Columbia"]
+                : provinces.Canada;
+        path += query({ left, right });
+        description =
+          peer && peer === right
+            ? "Compare both selected places in the 2021 Census. Names and boundaries can differ."
+            : "Open the 2021 Census profile and compare ages, households and housing.";
+      } else if (k === "bcmun")
+        description =
+          "Choose a community in Census Lens. This area has no direct profile match.";
+    }
+    if (tool === "govtrackercensus" && period)
+      path += "#" + new URLSearchParams({ visit: period, id });
+    if (tool === "bankrates") {
+      const series = id.replace(/^FXM/, "FX");
+      path += query({
+        view: "fx",
+        series,
+        compare: series === "FXUSDCAD" ? "FXEURCAD" : "FXUSDCAD",
+      });
+    }
+    if (tool === "terminalpulse" && k === "checkpointtime") {
+      const airport = airports[id.split("|")[0]],
+        against = airports[other.split("|")[0]];
+      if (airport)
+        path += query({
+          airport,
+          ...(against && against !== airport ? { against } : {}),
+        });
+      else description = "Explore passenger traffic at Canadian airports.";
+    }
+    if (tool === "halifaxnext") {
+      const start = id[5];
+      const terminal = {
+        D: "alderney-ferry",
+        H: "halifax-ferry-terminal",
+        W: "woodside-ferry",
+      }[start];
+      if (terminal) path += terminal + ".html";
+    }
+    if (tool === "harbournow") path += "passenger-ferries/halifax/";
+    if (tool === "transitreceipt" && k === "halifax")
+      path += "?agency=halifax#explorer";
+    if (k === "sam" && tool === "weatherarchive") path += "groundhog/";
+    if (
+      tool === "charttimemachine" &&
+      +period.slice(0, 4) >= 1965 &&
+      +period.slice(0, 4) <= 1999
+    ) {
+      const year = period.slice(0, 4);
+      path += "?date=" + year + "-07-01";
+      description = "Find the Canadian number one around July 1, " + year + ".";
+    }
+    return { title: titles[tool], path, description };
+  });
+}

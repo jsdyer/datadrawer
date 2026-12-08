@@ -29,10 +29,12 @@ def check(p, w):
     p.fill("#search", "Langley")
     p.wait_for_selector("#gallery a[href*='bcmun']")
     assert "Langley, City" in p.inner_text("#gallery")
+    assert p.locator("#gallery .onward[href*=census-lens]").count() > 0
     p.locator("#gallery a[href*='15001']").first.click()
     p.wait_for_function("document.getElementById('series').value==='15001'")
     p.select_option("#other", "15002")
     assert "Langley, City" in p.inner_text("#legend")
+    assert p.locator("#toolLinks a").first.get_attribute("href").endswith("/census-lens/?left=2021A00055915001&right=2021A00055915002")
     assert p.locator("#figures .paired strong").count() == 2
     assert "Langley, City" in p.inner_text("#figures")
     p.reload()
@@ -42,6 +44,7 @@ def check(p, w):
     p.locator("#gallery a[href*='drawer=sun&']").first.click()
     p.wait_for_function("document.getElementById('a').value==='1700-01'")
     assert p.locator("#chart circle").count() >= 325
+    assert "Aurora Trace" in p.inner_text("#toolLinks")
     p.fill("#search", "climate")
     p.locator("#gallery a[href*='drawer=temp&']").first.click()
     p.wait_for_function("document.getElementById('series').value==='global'")

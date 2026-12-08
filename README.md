@@ -3,7 +3,7 @@
 Search historical charts by subject or place. Open a graph to compare dates and download the source records.
 
 <!-- coolcode:guide -->
-Choose Surprise me for a mix of places and subjects, or search for coal, select One overtakes another and enter 2016. Open a card to see both readings, the full history and the original source.
+Follow the link below a search result or open its chart for more CoolCode tools. Compare both Langleys in Census Lens, check departures from the selected Halifax ferry terminal or move the date slider on a government website chart to inspect that exact visit. Choose Surprise me for a mix of places and subjects, or search for coal, select One overtakes another and enter 2016. Open a card to see both readings, the full history and the original source.
 <!-- /coolcode:guide -->
 
 By Jeffrey Dyer. Free access without an account. The public interface reads saved files. Searches stay in the browser. Shared URLs can contain the selection.
@@ -11,6 +11,10 @@ By Jeffrey Dyer. Free access without an account. The public interface reads save
 ## Expand or customize
 
 Data Drawer is a permanent home for independent small archives. A dedicated repository becomes useful when a collection needs a distinct search, interface or schedule. A long history alone does not require a move. Start at web/data/status.json. Each folder in web/data has its own about.json with source, reuse terms, coverage and units, an index.json with check times and errors, and self-contained JSON history files. Code lives in scripts/drawers beside its source-specific fixtures or configuration.
+
+### Links from charts
+
+`web/tools.mjs` maps each collection to reviewed destinations. The first appears beneath each preview. The open graph explains what each tool adds. Pass only supported public identifiers. The BC crosswalk uses reviewed 2021 census subdivision codes, with leading zeroes restored. Unincorporated aggregates have no direct match. Check the destination and its filters when adding a collection. Free-text searches stay in Data Drawer.
 
 ### Finding charts
 
