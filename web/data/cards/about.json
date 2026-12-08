@@ -1,0 +1,20 @@
+{
+  "id": "cards",
+  "name": "Toronto library card registrations",
+  "question": "How have card registrations changed at your library branch?",
+  "publisher": "Toronto Public Library",
+  "url": "https://open.toronto.ca/dataset/library-card-registrations/",
+  "terms": "Open Government Licence – Toronto",
+  "licence": "https://open.toronto.ca/open-data-licence/",
+  "minutes": 10080,
+  "cadence": "Checked weekly",
+  "unit": "registrations",
+  "default": "AB",
+  "notes": "Registrations differ from active cardholders. Match annual counts by branch code. Names come from the 2023 branch list where available. Closures, service changes and special reporting categories affect comparisons.",
+  "keywords": "Ontario Toronto public libraries books borrowing readers card registrations Canada",
+  "period": "year",
+  "feed": "https://ckan0.cf.opendata.inter.prod-toronto.ca/dataset/21385cdf-25dc-48f5-84f9-442f5115f2ec/resource/e6930f18-ce6d-46ba-a7e2-39724cc5fb7f/download/tpl-card-registrations-annual-by-branch.csv",
+  "adapter": "historical",
+  "related": "",
+  "lookup": "https://ckan0.cf.opendata.inter.prod-toronto.ca/dataset/f5aa9b07-da35-45e6-b31f-d6790eb9bd9b/resource/1c9e7b16-c8fc-4925-9639-1253b6e02422/download/tpl-branch-general-information-2023.csv"
+}

@@ -1,3 +1,4 @@
+import { discover, monthFor, yearOnly } from "./discover.mjs";
 import {
   $,
   el,
@@ -39,11 +40,12 @@ async function start() {
     names = new Map(),
     serial = 0,
     limit = 35,
+    displayed = [],
     points = [],
     xs = [],
     selected;
   const cache = new Map();
-  const date = (t) => (k === "licences" ? t.slice(0, 4) : stamp(t));
+  const date = (t) => (yearOnly(k, d) ? t.slice(0, 4) : stamp(t));
   const value = (r) =>
     !r
       ? "No row"
@@ -67,7 +69,7 @@ async function start() {
           " " +
           (v.periods === 1 ? "date" : "dates") +
           " · " +
-          (id === "licences" ? v.last.slice(0, 4) : v.last.slice(0, 10)),
+          (yearOnly(id, v) ? v.last.slice(0, 4) : v.last.slice(0, 10)),
       ),
     );
     b.onclick = () => open(id).catch(fail);
@@ -81,6 +83,7 @@ async function start() {
     $("results").hidden = true;
     $("message").textContent = "Reading the archive…";
     $("share").removeAttribute("href");
+    $("zoom").checked = opt.get("zoom") === "1";
     $("q").value = "";
     $("filter").value = "";
     for (const b of $("drawers").children)
@@ -124,7 +127,7 @@ async function start() {
       frequent
         ? [...months.map((m) => [m, m]), ["all", "All saved months"]]
         : [["all", "All dates"]],
-      opt.get("month"),
+      frequent ? monthFor(Object.keys(index), opt) : "all",
     );
     await load(opt);
   }
@@ -174,9 +177,23 @@ async function start() {
         "https://github.com/jsdyer/datadrawer/tree/main/web/data/" + k,
       ),
     );
-    series(opt.get("id"));
+    series(
+      opt.get("id"),
+      opt.get("compare"),
+      !opt.has("from") && !opt.has("to"),
+    );
   }
-  function series(id) {
+  function fitDates() {
+    if (d.adapter !== "historical") return;
+    const valid = editions.filter(
+      (e) => row(e, $("series").value)?.value != null,
+    );
+    if (valid.length) {
+      $("a").value = valid[0].period;
+      $("b").value = valid.at(-1).period;
+    }
+  }
+  function series(id, comparison = $("other").value, fit = true) {
     const matches = [...names.values()]
       .filter((r) => match(r, $("q").value))
       .sort((a, b) => a.name.localeCompare(b.name));
@@ -188,7 +205,26 @@ async function start() {
       matches.map((r) => [r.id, r.name]),
       matches.some((r) => r.id === id) ? id : preferred?.id,
     );
+    if (fit) fitDates();
+    partners(comparison);
     draw();
+  }
+  function partners(wanted) {
+    const primary = names.get($("series").value);
+    const options = primary
+      ? [...names.values()]
+          .filter(
+            (r) =>
+              r.id !== primary.id &&
+              (r.unit || d.unit) === (primary.unit || d.unit),
+          )
+          .sort((a, b) => a.name.localeCompare(b.name))
+          .map((r) => [r.id, r.name])
+      : [];
+    select("other", [["", "Just this record"], ...options], wanted);
+    $("pair").hidden =
+      options.length === 0 || editions.length === 1 || k === "boc";
+    if ($("pair").hidden) $("other").value = "";
   }
   function draw() {
     const id = $("series").value,
@@ -204,17 +240,27 @@ async function start() {
     }
     state({
       drawer: k,
+      zoom: $("zoom").checked ? "1" : "",
+      search: $("search").value,
+      scope:
+        $("scope").value ||
+        ($("scope").options.length === 1 ? p.get("scope") : ""),
+      compare: $("other").value,
       id,
       from: a.period,
       to: b.period,
-      month: $("window").hidden ? "" : $("month").value,
+      month:
+        $("month").value === "all" && $("window").hidden
+          ? ""
+          : $("month").value,
     });
+    document.dispatchEvent(new Event("chartchange"));
     $("results").hidden = false;
     $("message").textContent =
       editions.length === 1
         ? "First saved date. Browse the records now. A time comparison will appear after another date is available."
         : "";
-    $("seriesName").textContent = names.get(id).name;
+    $("seriesName").textContent = d.name + " · " + names.get(id).name;
     $("figures").replaceChildren();
     for (const e of a === b ? [b] : [a, b]) {
       const r = row(e, id),
@@ -240,9 +286,26 @@ async function start() {
             (diff > 0 ? "+" : "") +
             fmt(diff) +
             " " +
-            (row(b, id).unit || d.unit) +
+            (d.unit.startsWith("%")
+              ? "percentage points"
+              : row(b, id).unit || d.unit) +
             " (later minus earlier)";
-    points = editions.map((e) => ({ e, r: row(e, id) }));
+    const other = $("other").value;
+    points = editions.map((e) => ({
+      e,
+      r: row(e, id),
+      other: other ? row(e, other) : null,
+    }));
+    $("legend").replaceChildren(
+      el(
+        "span",
+        names.get(id).name + " · " + (names.get(id).unit || d.unit),
+        "primaryLine",
+      ),
+    );
+    if (other)
+      $("legend").append(el("span", names.get(other).name, "otherLine"));
+    bars(b, id);
     chart(b);
     limit = 35;
     table();
@@ -268,33 +331,92 @@ async function start() {
             "observed_utc",
             "source",
           ],
-          ...points.map(({ e, r }) => [
-            k === "licences" ? e.period.slice(0, 4) : e.period,
-            id,
-            r?.name,
-            r?.value,
-            r?.unit || d.unit,
-            r?.detail,
-            r?.read_at || e.observed,
-            source(e, r),
-          ]),
+          ...[$("series").value, $("other").value]
+            .filter(Boolean)
+            .flatMap((key) =>
+              points.map(({ e }) => {
+                const r = row(e, key);
+                return [
+                  yearOnly(k, d) ? e.period.slice(0, 4) : e.period,
+                  key,
+                  r?.name,
+                  r?.value,
+                  r?.unit || d.unit,
+                  r?.detail,
+                  r?.read_at || e.observed,
+                  source(e, r),
+                ];
+              }),
+            ),
         ]),
         "text/csv",
       );
   }
+  function bars(b, id) {
+    const box = $("bars");
+    box.replaceChildren();
+    if (editions.length > 1) return;
+    const unit = row(b, id)?.unit || d.unit;
+    const items = b.rows
+      .filter(
+        (r) =>
+          r.value != null &&
+          (r.unit || d.unit) === unit &&
+          !(k === "dropday" && r.id === "all") &&
+          match(r, $("q").value),
+      )
+      .sort((a, b) => b.value - a.value);
+    if (!items.length) return;
+    box.append(
+      el("h3", "Largest reported values · " + unit),
+      el(
+        "p",
+        "Up to ten records on " +
+          date(b.period) +
+          ". Select one to inspect it.",
+      ),
+    );
+    for (const r of items.slice(0, 10)) {
+      const btn = el("button", r.name + " · " + fmt(r.value));
+      btn.className = "bar";
+      btn.style.setProperty(
+        "--width",
+        (100 * r.value) / (items[0].value || 1) + "%",
+      );
+      btn.onclick = () => series(r.id);
+      box.append(btn);
+    }
+  }
   function chart(b) {
+    const all = points;
+    displayed = $("zoom").checked
+      ? all.slice($("a").selectedIndex, $("b").selectedIndex + 1)
+      : all;
+
     const chart = $("chart");
     chart.replaceChildren();
-    const vals = points.map((x) => x.r?.value).filter((v) => v != null);
-    $("plot").hidden = points.length < 2 || !vals.length;
+    const vals = displayed
+      .flatMap((x) => [x.r?.value, x.other?.value])
+      .filter((v) => v != null);
+    $("zoomLabel").hidden = all.length < 2;
+    $("plot").hidden = all.length < 2 || !vals.length;
     if ($("plot").hidden) return;
-    const top = Math.max(1, ...vals),
-      time = points.map((x) => Date.parse(x.e.period));
+    chart.setAttribute(
+      "aria-label",
+      [
+        $("legend").textContent,
+        date(displayed[0].e.period) + " to " + date(displayed.at(-1).e.period),
+        "Use the date slider for exact readings",
+      ].join(". "),
+    );
+    const bottom = Math.min(0, ...vals),
+      top = Math.max(bottom === 0 ? 0.000001 : 0, ...vals),
+      time = displayed.map((x) => Date.parse(x.e.period));
     xs = time.map(
       (t) => 90 + (720 * (t - time[0])) / Math.max(1, time.at(-1) - time[0]),
     );
-    const y = (v) => 205 - (175 * v) / top;
-    for (const n of [0, top / 2, top]) {
+    const y = (v) => 205 - (175 * (v - bottom)) / (top - bottom);
+    for (const n of [bottom, (top + bottom) / 2, top]) {
       chart.append(
         svg("line", {
           x1: 90,
@@ -313,24 +435,50 @@ async function start() {
             "text-anchor": "end",
             "font-size": 18,
           },
-          fmt(n),
+          Math.abs(n) >= 100000
+            ? new Intl.NumberFormat("en-CA", {
+                notation: "compact",
+                maximumFractionDigits: 2,
+              }).format(n)
+            : fmt(n),
         ),
       );
     }
+    if (bottom < 0 && top > 0)
+      chart.append(
+        svg("line", {
+          x1: 90,
+          x2: 810,
+          y1: y(0),
+          y2: y(0),
+          stroke: "white",
+          "stroke-dasharray": "5 4",
+        }),
+      );
+    const step = { year: 12, quarter: 3, month: 1 }[d.period];
+    const monthNumber = (t) =>
+      Number(t.slice(0, 4)) * 12 + Number(t.slice(5, 7));
+    const gap = (i) =>
+      i > 0 &&
+      step &&
+      monthNumber(displayed[i].e.period) -
+        monthNumber(displayed[i - 1].e.period) >
+        step;
     let path = "",
       pen = false;
-    points.forEach(({ r }, i) => {
+    displayed.forEach(({ r }, i) => {
       if (r?.value == null) {
         pen = false;
         return;
       }
+      if (gap(i)) pen = false;
       path += (pen ? "L" : "M") + xs[i] + "," + y(r.value);
       pen = true;
       chart.append(
         svg("circle", {
           cx: xs[i],
           cy: y(r.value),
-          r: points.length > 100 ? 2 : 4,
+          r: displayed.length > 100 ? 2 : 4,
           fill: "#ffc370",
         }),
       );
@@ -343,7 +491,52 @@ async function start() {
         fill: "none",
       }),
     );
-    for (const i of [0, points.length - 1])
+    if ($("other").value) {
+      let stroke = "",
+        connected = false;
+      displayed.forEach(({ other }, i) => {
+        if (other?.value == null) {
+          connected = false;
+          return;
+        }
+        const v = y(other.value);
+        if (gap(i)) connected = false;
+        stroke += (connected ? "L" : "M") + xs[i] + "," + v;
+        connected = true;
+        chart.append(
+          svg("circle", { cx: xs[i], cy: v, r: 2, fill: "#88e6ed" }),
+        );
+      });
+      chart.append(
+        svg("path", {
+          d: stroke,
+          stroke: "#88e6ed",
+          "stroke-width": 2.5,
+          "stroke-dasharray": "7 4",
+          fill: "none",
+        }),
+      );
+    }
+    if (displayed.length > 8 && time.at(-1) - time[0] > 6 * 365 * 86400000) {
+      for (const fraction of [0.25, 0.5, 0.75]) {
+        const i = Math.round((displayed.length - 1) * fraction);
+        if (xs[i] > 235 && xs[i] < 665)
+          chart.append(
+            svg(
+              "text",
+              {
+                x: xs[i],
+                y: 240,
+                fill: "#c1d8de",
+                "font-size": 18,
+                "text-anchor": "middle",
+              },
+              displayed[i].e.period.slice(0, 4),
+            ),
+          );
+      }
+    }
+    for (const i of new Set([0, displayed.length - 1]))
       chart.append(
         svg(
           "text",
@@ -354,7 +547,7 @@ async function start() {
             "font-size": 19,
             "text-anchor": i ? "end" : "start",
           },
-          date(points[i].e.period),
+          date(displayed[i].e.period),
         ),
       );
     chart.append(
@@ -367,14 +560,14 @@ async function start() {
         "stroke-width": 2,
       }),
     );
-    $("cursor").max = points.length - 1;
-    inspect(editions.indexOf(b));
+    $("cursor").max = displayed.length - 1;
+    inspect(displayed.findIndex((x) => x.e === b));
   }
   function inspect(i) {
-    if (!points[i] || !$("guide")) return;
+    if (!displayed[i] || !$("guide")) return;
     selected = i;
     $("cursor").value = i;
-    const { e, r } = points[i];
+    const { e, r, other } = displayed[i];
     $("guide").setAttribute("x1", xs[i]);
     $("guide").setAttribute("x2", xs[i]);
     const use = el("button", "Compare to this date");
@@ -389,6 +582,13 @@ async function start() {
       " ",
       use,
     );
+    if ($("other").value) {
+      $("point").append(
+        el("br"),
+        names.get($("other").value).name + " · " + value(other) + " · ",
+        link("Source", source(e, other)),
+      );
+    }
   }
   function table() {
     const a = editions[$("a").selectedIndex],
@@ -445,6 +645,7 @@ async function start() {
     );
     if (n !== selected) inspect(n);
   };
+  $("zoom").onchange = draw;
   $("cursor").oninput = () => inspect(+$("cursor").value);
   $("more").onclick = () => {
     limit += 50;
@@ -456,8 +657,20 @@ async function start() {
   };
   $("q").oninput = () => series($("series").value);
   $("month").onchange = () =>
-    load(new URLSearchParams({ id: $("series").value })).catch(fail);
-  for (const id of ["a", "b", "series"]) $(id).onchange = draw;
+    load(
+      new URLSearchParams({ id: $("series").value, compare: $("other").value }),
+    ).catch(fail);
+  $("series").onchange = () => {
+    fitDates();
+    partners($("other").value);
+    draw();
+  };
+  for (const id of ["a", "b", "other"]) $(id).onchange = draw;
+  $("search").value = p.get("search") || "";
+  discover(s.drawers, (id, opt) => open(id, opt).catch(fail)).catch(() => {
+    $("found").textContent =
+      "Chart search is unavailable. Browse all collections below.";
+  });
   await open(order.includes(p.get("drawer")) ? p.get("drawer") : order[0], p);
 }
 start().catch(fail);

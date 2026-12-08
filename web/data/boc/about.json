@@ -1,0 +1,19 @@
+{
+  "id": "boc",
+  "name": "Canadian dollar exchange rates",
+  "question": "How many Canadian dollars bought one unit of another currency?",
+  "publisher": "Bank of Canada · Valet",
+  "url": "https://www.bankofcanada.ca/rates/exchange/monthly-exchange-rates/",
+  "terms": "Bank of Canada terms",
+  "licence": "https://www.bankofcanada.ca/terms/",
+  "minutes": 10080,
+  "cadence": "Checked weekly",
+  "unit": "CAD",
+  "default": "FXMUSDCAD",
+  "notes": "Monthly average Canadian dollars per unit of foreign currency, starting in 2017. These are indicative rates. A rise means that currency cost more Canadian dollars.",
+  "keywords": "Canada money currency US dollar yen pound euro foreign FX",
+  "period": "month",
+  "feed": "https://www.bankofcanada.ca/valet/observations/FXMUSDCAD,FXMEURCAD,FXMGBPCAD,FXMJPYCAD/json?start_date=2017-01-01",
+  "adapter": "historical",
+  "related": ""
+}

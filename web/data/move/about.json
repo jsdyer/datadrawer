@@ -1,0 +1,20 @@
+{
+  "id": "move",
+  "name": "Moves between provinces",
+  "question": "How many people moved into or out of each province or territory?",
+  "publisher": "Statistics Canada · Table 17-10-0020-01",
+  "url": "https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=1710002001",
+  "terms": "Statistics Canada Open Licence",
+  "licence": "https://www.statcan.gc.ca/en/reference/licence",
+  "minutes": 10080,
+  "cadence": "Checked weekly",
+  "unit": "people",
+  "default": "Nova Scotia",
+  "notes": "The plain province name shows net migration, calculated as arrivals minus departures. The two components are also charted separately. A negative net value means more people left for other provinces or territories than arrived from them. International moves are excluded. Dates mark quarter starts. Estimates and historical boundaries can change.",
+  "keywords": "Canada interprovincial migration population moving arrivals departures demographics inflow outflow",
+  "period": "quarter",
+  "feed": "https://www150.statcan.gc.ca/n1/tbl/csv/17100020-eng.zip",
+  "adapter": "historical",
+  "related": "",
+  "signed": true
+}

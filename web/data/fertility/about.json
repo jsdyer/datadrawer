@@ -1,0 +1,20 @@
+{
+  "id": "fertility",
+  "name": "Total fertility rate",
+  "question": "How have estimated fertility rates changed?",
+  "publisher": "World Bank · World Development Indicators",
+  "url": "https://data.worldbank.org/indicator/SP.DYN.TFRT.IN",
+  "terms": "CC BY 4.0 · adapted for charting",
+  "licence": "https://creativecommons.org/licenses/by/4.0/",
+  "minutes": 10080,
+  "cadence": "Checked weekly",
+  "unit": "births per woman",
+  "default": "CAN",
+  "notes": "UN, national statistical offices and Eurostat estimates. This is the lifetime number of births implied by the age-specific rates in a given year. Includes economies and overlapping regional aggregates. See the indicator page for country coverage.",
+  "keywords": "world international global countries birth rate children families population demographics",
+  "period": "year",
+  "feed": "https://api.worldbank.org/v2/en/indicator/SP.DYN.TFRT.IN?downloadformat=csv",
+  "adapter": "historical",
+  "related": "",
+  "indicator": "SP.DYN.TFRT.IN"
+}

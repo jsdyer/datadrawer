@@ -1,0 +1,248 @@
+"""Source-specific transformations for the longer public time series."""
+
+from drawers import *
+from collections import defaultdict
+from urllib.parse import urlencode
+from zoneinfo import ZoneInfo
+import csv, io, re, zipfile
+
+
+def csvrows(b):
+    return csv.DictReader(io.StringIO(b.decode("utf-8-sig")))
+
+
+# NOAA state codes differ from postal and Census FIPS codes. See state-readme.txt.
+STATES = (
+    "Alabama|Arizona|Arkansas|California|Colorado|Connecticut|Delaware|Florida|Georgia|Idaho|Illinois|Indiana|Iowa|Kansas|Kentucky|Louisiana|Maine|Maryland|Massachusetts|Michigan|Minnesota|Mississippi|Missouri|Montana|Nebraska|Nevada|New Hampshire|New Jersey|New Mexico|New York|North Carolina|North Dakota|Ohio|Oklahoma|Oregon|Pennsylvania|Rhode Island|South Carolina|South Dakota|Tennessee|Texas|Utah|Vermont|Virginia|Washington|West Virginia|Wisconsin|Wyoming|Hawaii|Alaska"
+).split("|")
+
+
+def statewide(directory, fetch, url, temperature):
+    field = "tmpcst" if temperature else "pcpnst"
+    filenames = re.findall(
+        r'href="(climdiv-' + field + r'-v[\d.]+-\d{8})"', directory.decode()
+    )
+    file = max(filenames, key=lambda x: x[-8:])
+    covered = set()
+    for line in fetch(file, url + file).decode().splitlines():
+        key = line[:3]
+        if not 1 <= int(key) <= len(STATES):
+            continue
+        if line[3:6] != ("002" if temperature else "001"):
+            raise ValueError("NOAA variable changed")
+        months = [float(line[i : i + 7]) for i in range(10, 94, 7)]
+        if (-99.90 if temperature else -9.99) in months:
+            continue
+        value = (sum(months) / 12 - 32) * 5 / 9 if temperature else sum(months) * 25.4
+        covered.add(key)
+        yield line[6:10], row(
+            key,
+            STATES[int(key) - 1],
+            round(value, 2),
+            "12 months · NOAA state " + key,
+            source=url,
+        )
+    if len(covered) != len(STATES):
+        raise ValueError("Missing NOAA states")
+
+
+def records(meta, fetch):
+    k = meta["id"]
+    url = meta["feed"]
+    if k == "halifax":
+        totals = defaultdict(lambda: [0, 0, set()])
+        offset = 0
+        seen = set()
+        while True:
+            params = dict(
+                where="1=1",
+                outFields="OBJECTID,ROUTE_NUMBER,ROUTE_NAME,RIDERSHIP_TOTAL,ROUTE_DATETIME",
+                orderByFields="OBJECTID",
+                resultOffset=offset,
+                resultRecordCount=2000,
+                returnGeometry="false",
+                f="json",
+            )
+            raw = json.loads(fetch("f" + str(offset), url + "?" + urlencode(params)))
+            if not raw.get("features"):
+                raise ValueError("Missing ferry page")
+            for f in raw["features"]:
+                x = f["attributes"]
+                oid = x["OBJECTID"]
+                if oid in seen:
+                    raise ValueError("Overlapping ferry pages")
+                seen.add(oid)
+                t = datetime.fromtimestamp(
+                    x["ROUTE_DATETIME"] / 1000, ZoneInfo("America/Halifax")
+                )
+                if x["RIDERSHIP_TOTAL"] is None:
+                    continue
+                if x["RIDERSHIP_TOTAL"] < 0:
+                    raise ValueError("Unexpected negative boarding count")
+                v = totals[t.strftime("%Y-%m"), x["ROUTE_NUMBER"], x["ROUTE_NAME"]]
+                v[0] += int(x["RIDERSHIP_TOTAL"])
+                v[1] += 1
+                v[2].add(t.date())
+            offset += len(raw["features"])
+            if not raw.get("exceededTransferLimit"):
+                break
+        expected = json.loads(
+            fetch("fcount", url + "?where=1%3D1&returnCountOnly=true&f=json")
+        )["count"]
+        if len(seen) != expected:
+            raise ValueError("Incomplete Halifax ferry download")
+        for (month, key, name), (n, hours, days) in totals.items():
+            yield month, row(
+                key, name, n, f"{hours:,} source records on {len(days)} dates · {key}"
+            )
+        return
+    b = fetch(k, url)
+    if k in ("ustemp", "usrain"):
+        yield from statewide(b, fetch, url, k == "ustemp")
+    elif k == "move":
+        pairs = defaultdict(dict)
+        with zipfile.ZipFile(io.BytesIO(b)) as z:
+            for x in csvrows(z.read("17100020.csv")):
+                if x["UOM"] != "Persons" or x["SCALAR_FACTOR"] != "units":
+                    raise ValueError("Migration unit changed")
+                if x["GEO"] == "Canada":
+                    continue
+                pair = pairs[x["REF_DATE"], x["GEO"]]
+                kind = x["Interprovincial migration"]
+                if kind in pair:
+                    raise ValueError("Duplicate migration component")
+                pair[kind] = (int(x["VALUE"]) if x["VALUE"] else None, x["VECTOR"])
+        for (t, place), pair in pairs.items():
+            a, av = pair["In-migrants"]
+            b, bv = pair["Out-migrants"]
+            yield t, row(
+                place,
+                place,
+                a - b if a is not None and b is not None else None,
+                "Net moves · " + av + " minus " + bv,
+            )
+            yield t, row(place + "-in", place + " · arrivals", a, av)
+            yield t, row(place + "-out", place + " · departures", b, bv)
+    elif k == "pop":
+        with zipfile.ZipFile(io.BytesIO(b)) as z:
+            for x in csvrows(z.read("17100009.csv")):
+                if x["UOM"] != "Persons" or x["SCALAR_FACTOR"] != "units":
+                    raise ValueError("Population unit changed")
+                yield x["REF_DATE"][:7], row(
+                    x["GEO"],
+                    x["GEO"],
+                    int(x["VALUE"]) if x["VALUE"] else None,
+                    x["VECTOR"] + " · " + x["REF_DATE"],
+                )
+    elif k == "bcmun":
+        for x in csvrows(b):
+            if x["Gender"] == "T" and x["Type"] == "Estimate":
+                yield x["Year"], row(
+                    x["Region"],
+                    x["Region.Name"],
+                    int(x["Total"]),
+                    "BC Stats region " + x["Region"],
+                )
+    elif k == "vanpermits":
+        totals = defaultdict(int)
+        for x in json.loads(b):
+            t = x["yearmonth"]
+            n = int(x["n"])
+            if not t:
+                continue
+            totals[t] += n
+            name = x["geolocalarea"] or "Area unspecified"
+            yield t, row(name, name, n, "Vancouver · local area")
+        for t, n in totals.items():
+            yield t, row("city", "Vancouver · all areas", n, "Sum across local areas")
+    elif k in ("tpl", "loans", "cards"):
+        names = {
+            x["BranchCode"]: x["BranchName"]
+            for x in csvrows(fetch("names", meta["lookup"]))
+        }
+        for x in csvrows(b):
+            key = x["BranchCode"]
+            v = x[dict(tpl="Visits", loans="Circulation", cards="Registrations")[k]]
+            yield x["Year"], row(
+                key,
+                names.get(key, key) + " · " + key if key in names else key,
+                float(v) if v else None,
+                "Toronto Public Library · " + key,
+            )
+    elif k == "boc":
+        d = json.loads(b)
+        for x in d["observations"]:
+            for key, series in d["seriesDetail"].items():
+                v = x.get(key, {}).get("v")
+                yield x["d"][:7], row(
+                    key, series["label"], float(v) if v else None, series["description"]
+                )
+    elif meta.get("indicator"):
+        with zipfile.ZipFile(io.BytesIO(b)) as z:
+            name = next(
+                n
+                for n in z.namelist()
+                if n.startswith("API_" + meta["indicator"] + "_")
+            )
+            lines = z.read(name).decode("utf-8-sig").splitlines()
+            start = next(
+                i for i, l in enumerate(lines) if l.startswith('"Country Name"')
+            )
+            for x in csv.DictReader(lines[start:]):
+                if x["Indicator Code"] != meta["indicator"]:
+                    raise ValueError("Wrong indicator")
+                for t, v in x.items():
+                    if t and re.fullmatch(r"\d{4}", t) and v:
+                        yield t, row(
+                            x["Country Code"],
+                            x["Country Name"],
+                            float(v),
+                            x["Indicator Code"] + " · " + x["Country Code"],
+                        )
+    elif k == "temp":
+        for x in csv.DictReader(b.decode().splitlines()[1:]):
+            if x["J-D"] != "***":
+                yield x["Year"], row(
+                    "global",
+                    "Earth · land and ocean",
+                    float(x["J-D"]),
+                    "January–December · relative to 1951–1980",
+                )
+    elif k == "co2":
+        for line in b.decode().splitlines():
+            if re.match(r"^\s*\d{4}\s", line):
+                year, value, uncertainty = line.split()[:3]
+                yield year, row(
+                    "mlo",
+                    "Mauna Loa, Hawaii",
+                    float(value),
+                    "Reported uncertainty ±" + uncertainty + " ppm",
+                )
+    elif k == "sun":
+        for x in csv.reader(b.decode().splitlines(), delimiter=";"):
+            if x:
+                yield x[0][:4], row(
+                    "sun",
+                    "Sun · annual mean",
+                    float(x[1]) if float(x[1]) >= 0 else None,
+                    "SILSO v2 · "
+                    + ("provisional" if x[4].strip() == "0" else "definitive"),
+                )
+    else:
+        raise ValueError("Unknown historical source")
+
+
+def collect_source(meta, seed, index, errors):
+    def fetch(key, url):
+        return (seed / ("src-" + key)).read_bytes() if seed else get(url, 120000000)
+
+    groups = defaultdict(list)
+    for t, r in records(meta, fetch):
+        if meta["period"] == "year":
+            t += "-01"
+        groups[t].append(r)
+    if len(groups) < 2 or len(groups) < len(index["latest"]) * 0.8:
+        raise ValueError("Incomplete series")
+    observed = now()
+    for period, rows in sorted(groups.items()):
+        yield period, meta["feed"], rows, observed

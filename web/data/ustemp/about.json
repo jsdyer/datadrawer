@@ -1,0 +1,20 @@
+{
+  "id": "ustemp",
+  "name": "US state temperatures",
+  "question": "How has the average temperature changed by state?",
+  "publisher": "NOAA National Centers for Environmental Information · nClimDiv",
+  "url": "https://www.ncei.noaa.gov/access/monitoring/climate-at-a-glance/statewide/time-series",
+  "terms": "NOAA use and attribution",
+  "licence": "https://www.noaa.gov/disclaimer",
+  "minutes": 10080,
+  "cadence": "Checked weekly",
+  "unit": "°C",
+  "default": "045",
+  "notes": "Statewide area-weighted climate estimates. Only years with all twelve months are shown. Coverage varies by state and NOAA can revise earlier months. Calculated as the simple mean of monthly temperatures, converted from °F to °C.",
+  "keywords": "USA United States America climate weather history annual heat cold warming average temperature",
+  "period": "year",
+  "feed": "https://www.ncei.noaa.gov/monitoring-content/data/us/climdiv/monthly/current/",
+  "adapter": "historical",
+  "related": "",
+  "signed": true
+}

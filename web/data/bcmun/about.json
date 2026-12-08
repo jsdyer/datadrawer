@@ -1,0 +1,19 @@
+{
+  "id": "bcmun",
+  "name": "BC municipal populations",
+  "question": "How fast has your municipality grown?",
+  "publisher": "BC Stats",
+  "url": "https://catalogue.data.gov.bc.ca/dataset/86839277-986a-4a29-9f70-fa9b1166f6cb",
+  "terms": "Open Government Licence – BC",
+  "licence": "https://www2.gov.bc.ca/gov/content/data/open-data/open-government-licence-bc",
+  "minutes": 10080,
+  "cadence": "Checked weekly",
+  "unit": "people",
+  "default": "15001",
+  "notes": "Annual population estimates from the municipal file, all genders. Projections are excluded. Boundaries and methods can change. Langley District Municipality is the Township.",
+  "keywords": "British Columbia BC population estimates residents city township Canada",
+  "period": "year",
+  "feed": "https://catalogue.data.gov.bc.ca/dataset/86839277-986a-4a29-9f70-fa9b1166f6cb/resource/0e15d04d-127c-457a-b999-20800c929927/download/municipality-population.csv",
+  "adapter": "historical",
+  "related": ""
+}

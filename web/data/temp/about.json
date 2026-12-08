@@ -1,0 +1,20 @@
+{
+  "id": "temp",
+  "name": "Global temperature change",
+  "question": "How far was each year above or below the 1951–1980 average?",
+  "publisher": "NASA GISS · GISTEMP v4",
+  "url": "https://data.giss.nasa.gov/gistemp/",
+  "terms": "GISTEMP citation and methods",
+  "licence": "https://data.giss.nasa.gov/gistemp/",
+  "minutes": 10080,
+  "cadence": "Checked weekly",
+  "unit": "°C",
+  "default": "global",
+  "notes": "Global land and ocean temperature anomaly, relative to the 1951–1980 mean. Annual January to December values only. Zero marks the baseline. Source estimates can be revised.",
+  "keywords": "Earth climate warming global NASA weather science USA temperature anomaly",
+  "period": "year",
+  "feed": "https://data.giss.nasa.gov/gistemp/tabledata_v4/GLB.Ts+dSST.csv",
+  "adapter": "historical",
+  "related": "",
+  "signed": true
+}

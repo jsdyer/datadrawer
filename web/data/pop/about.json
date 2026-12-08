@@ -1,0 +1,19 @@
+{
+  "id": "pop",
+  "name": "Population by province",
+  "question": "How has the population changed since the first quarterly estimates?",
+  "publisher": "Statistics Canada · Table 17-10-0009-01",
+  "url": "https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=1710000901",
+  "terms": "Statistics Canada Open Licence",
+  "licence": "https://www.statcan.gc.ca/en/reference/licence",
+  "minutes": 10080,
+  "cadence": "Checked weekly",
+  "unit": "people",
+  "default": "Nova Scotia",
+  "notes": "Estimates on the first day of the quarter. Coverage varies by geography. Revisions can change earlier estimates. Canada includes the provinces and territories.",
+  "keywords": "Canada demographics residents census Atlantic population",
+  "period": "quarter",
+  "feed": "https://www150.statcan.gc.ca/n1/tbl/csv/17100009-eng.zip",
+  "adapter": "historical",
+  "related": ""
+}

@@ -366,3 +366,159 @@ td:first-child {
     min-height: 9rem;
   }
 }
+.finder {
+  padding: 1.25rem;
+  background: #d3e6e0;
+  border-radius: 1rem;
+}
+.finder .row label:first-child {
+  flex: 2 1 19rem;
+}
+#search {
+  font-size: 1.15rem;
+  padding: 0.82rem;
+}
+#examples {
+  margin: 0.65rem 0;
+}
+#examples button {
+  font-size: 0.88rem;
+  padding: 0.35rem 0.7rem;
+  border-radius: 2rem;
+  margin: 0.15rem 0;
+}
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+  gap: 0.85rem;
+}
+.cards a {
+  display: flex;
+  flex-direction: column;
+  background: #fff;
+  padding: 1rem;
+  border: 1px solid #aec7c0;
+  border-radius: 0.7rem;
+  text-decoration: none;
+  min-width: 0;
+  color: #00685e;
+}
+.cards a:hover,
+.cards a:focus-visible {
+  outline: 3px solid #166659;
+}
+.cards a:nth-child(3n + 2) {
+  color: #904817;
+}
+.cards a:nth-child(3n) {
+  color: #474c92;
+}
+.cards strong {
+  font-size: 1.15rem;
+  line-height: 1.2;
+  color: #123e4a;
+  margin: 0.3rem 0;
+}
+.cards small {
+  color: #3c5158;
+}
+.cards svg {
+  width: 100%;
+  height: 5rem;
+  margin: auto 0 0.35rem;
+}
+.cards b {
+  font-size: 1.17rem;
+}
+#showMore,
+#drawers {
+  margin-top: 0.85rem;
+}
+#collections {
+  padding: 1rem 0;
+}
+summary {
+  cursor: pointer;
+  font-weight: 700;
+}
+#explore {
+  scroll-margin-top: 1rem;
+}
+.bar {
+  display: block;
+  text-align: left;
+  width: 100%;
+  margin: 0.5rem 0;
+  background: linear-gradient(
+    to right,
+    #ffcc86 var(--width),
+    white var(--width)
+  );
+  color: #142a35;
+}
+@media (max-width: 620px) {
+  .finder {
+    padding: 0.75rem;
+  }
+  .cards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.45rem;
+  }
+  .cards a {
+    padding: 0.6rem;
+  }
+  .cards strong,
+  .cards b {
+    font-size: 0.98rem;
+  }
+  .cards svg {
+    height: 3.8rem;
+  }
+}
+#legend span {
+  display: inline-block;
+  margin-right: 1.1rem;
+}
+#legend span:before {
+  content: "";
+  display: inline-block;
+  vertical-align: middle;
+  width: 2rem;
+  border-top: 3px solid #ffc370;
+  margin-right: 0.45rem;
+}
+#legend .otherLine:before {
+  border-top: 3px dashed #88e6ed;
+}
+.snapshot {
+  margin: auto 0 1.3rem;
+  padding-top: 1.4rem;
+  border-bottom: 1px solid #8aaca8;
+}
+.snapshot:after {
+  content: "";
+  display: block;
+  height: 0.8rem;
+  background: currentColor;
+  width: var(--size);
+}
+
+.compareLinks {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 0.45rem 1rem;
+  margin-top: 1.15rem;
+}
+#neighbors {
+  margin-bottom: 1rem;
+}
+#zoomLabel {
+  font-weight: 400;
+}
+#zoomLabel input {
+  vertical-align: middle;
+}
+#chart text {
+  font-variant-numeric: tabular-nums;
+}

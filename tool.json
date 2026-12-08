@@ -1,7 +1,7 @@
 {
   "id": "datadrawer",
   "title": "Data Drawer",
-  "description": "Explore Canadian records that change over time. Pick a collection, compare dates and download the observations behind the chart.",
+  "description": "Search historical charts by place or subject. Compare dates and download the records behind each graph, from local ferry trips to global Internet use.",
   "category": "explorers",
   "tags": [
     "historical",
@@ -16,7 +16,18 @@
     "business",
     "licences",
     "jobs",
-    "websites"
+    "websites",
+    "charts",
+    "Halifax",
+    "Langley",
+    "population",
+    "Internet",
+    "sunspots",
+    "climate",
+    "libraries",
+    "ferries",
+    "international",
+    "exchange rates"
   ],
   "icon": "database",
   "url": "/datadrawer/",
@@ -25,6 +36,6 @@
   "access": "browser",
   "data_info": {
     "mode": "snapshot",
-    "detail": "Canadian public sources and dated CoolCode captures. Each collection names its publisher, units, coverage and check time."
+    "detail": "Dated municipal, provincial, federal and international records. Each collection gives its publisher, units, coverage and last check."
   }
 }

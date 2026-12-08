@@ -1,0 +1,87 @@
+"""Build a compact, searchable chart index from each period's selected edition."""
+
+import json, math
+from collections import defaultdict
+from pathlib import Path
+
+
+def read(p):
+    return json.loads(p.read_text())
+
+
+def generate(stage):
+    root = stage / "data"
+    if not (root / "status.json").exists():
+        return
+    result = {}
+    for k, d in read(root / "status.json")["drawers"].items():
+        if not d["periods"]:
+            continue
+        folder = root / k
+        index = read(folder / "index.json")["latest"]
+        # Fast feeds can grow indefinitely. Read only files needed by the preview.
+        periods = sorted(index)
+        if d["minutes"] == 0 and "T" in periods[-1]:
+            periods = [t for t in periods if t.startswith(periods[-1][:7])]
+            index = {t: index[t] for t in periods}
+        versions = {}
+        for name in {v["file"] for v in index.values()}:
+            for item in read(folder / name):
+                if index.get(item["period"], {}).get("hash") == item["hash"]:
+                    versions[item["period"]] = item
+        if set(versions) != set(index):
+            raise ValueError("Missing dates in " + k)
+        step = {"year": 12, "quarter": 3, "month": 1}.get(d.get("period"))
+        months = [12 * int(t[:4]) + int(t[5:7]) for t in periods]
+        gaps = {
+            i
+            for i in range(1, len(months))
+            if step and months[i] - months[i - 1] > step
+        }
+        rows = defaultdict(dict)
+        names = {}
+        for i, t in enumerate(periods):
+            for r in versions[t]["rows"]:
+                names[r["id"]] = r
+                if r["value"] is not None:
+                    rows[r["id"]][i] = r["value"]
+        cards = []
+        for key, r in names.items():
+            values = rows[key]
+            points = list(values)
+            if len(points) > 100:
+                # Keep the extrema of each interval, including the endpoints.
+                size = math.ceil(len(points) / 48)
+                bins = [points[i : i + size] for i in range(0, len(points), size)]
+                points = sorted(
+                    {
+                        points[0],
+                        points[-1],
+                        *(
+                            fn(chunk, key=values.get)
+                            for chunk in bins
+                            for fn in (min, max)
+                        ),
+                    }
+                )
+            line = []
+            prev = None
+            for i in points:
+                if prev is not None and any(
+                    j not in values or j in gaps for j in range(prev + 1, i + 1)
+                ):
+                    line.append(None)
+                line.append([i, round(values[i], 6)])
+                prev = i
+            cards.append([key, r["name"], r.get("unit", d["unit"]), line, len(values)])
+        cards.sort(
+            key=lambda x: (
+                x[0] != d["default"] and d["default"].lower() not in x[1].lower(),
+                -x[4],
+                x[1],
+            )
+        )
+        result[k] = {"dates": periods, "cards": cards}
+    (root / "charts.json").write_text(
+        json.dumps(result, ensure_ascii=False, separators=(",", ":"))
+    )

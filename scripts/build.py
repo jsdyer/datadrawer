@@ -129,6 +129,8 @@ def build(root=ROOT):
             body = render_page(definition.read_text(encoding="utf-8"), preset, "../")
             (directory / "index.html").write_text(body, encoding="utf-8")
         if is_coolcode(tool):
+            from gallery import generate
+            generate(stage)
             finish_navigation(stage)
         (stage / ".nojekyll").touch()
         if output.exists():

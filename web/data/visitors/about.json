@@ -1,0 +1,20 @@
+{
+  "id": "visitors",
+  "name": "International tourist arrivals",
+  "question": "How many international arrivals were recorded?",
+  "publisher": "World Bank · World Development Indicators",
+  "url": "https://data.worldbank.org/indicator/ST.INT.ARVL",
+  "terms": "CC BY 4.0 · adapted for charting",
+  "licence": "https://creativecommons.org/licenses/by/4.0/",
+  "minutes": 10080,
+  "cadence": "Checked weekly",
+  "unit": "arrivals",
+  "default": "CAN",
+  "notes": "UN Tourism historical counts can include same-day visitors where overnight counts are unavailable. A person can arrive more than once. Definitions vary by country. The series can end years before the present. Includes economies and overlapping regional aggregates. See the indicator page for country coverage.",
+  "keywords": "world international global countries tourism tourists visitors travel holidays",
+  "period": "year",
+  "feed": "https://api.worldbank.org/v2/en/indicator/ST.INT.ARVL?downloadformat=csv",
+  "adapter": "historical",
+  "related": "",
+  "indicator": "ST.INT.ARVL"
+}

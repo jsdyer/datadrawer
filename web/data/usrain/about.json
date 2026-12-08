@@ -1,0 +1,20 @@
+{
+  "id": "usrain",
+  "name": "US state precipitation",
+  "question": "How wet or dry was each year by state?",
+  "publisher": "NOAA National Centers for Environmental Information · nClimDiv",
+  "url": "https://www.ncei.noaa.gov/access/monitoring/climate-at-a-glance/statewide/time-series",
+  "terms": "NOAA use and attribution",
+  "licence": "https://www.noaa.gov/disclaimer",
+  "minutes": 10080,
+  "cadence": "Checked weekly",
+  "unit": "mm",
+  "default": "045",
+  "notes": "Statewide area-weighted climate estimates. Only years with all twelve months are shown. Coverage varies by state and NOAA can revise earlier months. Monthly precipitation totals summed and converted from inches to millimetres. Includes the water equivalent of snow.",
+  "keywords": "USA United States America climate weather history annual rainfall snow drought precipitation",
+  "period": "year",
+  "feed": "https://www.ncei.noaa.gov/monitoring-content/data/us/climdiv/monthly/current/",
+  "adapter": "historical",
+  "related": "",
+  "signed": false
+}

@@ -1,0 +1,20 @@
+{
+  "id": "loans",
+  "name": "Toronto library circulation",
+  "question": "How have circulation changed at your library branch?",
+  "publisher": "Toronto Public Library",
+  "url": "https://open.toronto.ca/dataset/library-circulation/",
+  "terms": "Open Government Licence – Toronto",
+  "licence": "https://open.toronto.ca/open-data-licence/",
+  "minutes": 10080,
+  "cadence": "Checked weekly",
+  "unit": "circulation transactions",
+  "default": "AB",
+  "notes": "Circulation counts transactions under the library’s reporting rules. Match annual counts by branch code. Names come from the 2023 branch list where available. Closures, service changes and special reporting categories affect comparisons.",
+  "keywords": "Ontario Toronto public libraries books borrowing readers circulation Canada",
+  "period": "year",
+  "feed": "https://ckan0.cf.opendata.inter.prod-toronto.ca/dataset/80f89d58-fc77-41b4-8d7d-c8f056168a6a/resource/d27bb12b-2575-442f-a410-a720e1de09bf/download/tpl-circulation-annual-by-branch.csv",
+  "adapter": "historical",
+  "related": "",
+  "lookup": "https://ckan0.cf.opendata.inter.prod-toronto.ca/dataset/f5aa9b07-da35-45e6-b31f-d6790eb9bd9b/resource/1c9e7b16-c8fc-4925-9639-1253b6e02422/download/tpl-branch-general-information-2023.csv"
+}

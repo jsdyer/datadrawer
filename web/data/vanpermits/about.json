@@ -1,0 +1,19 @@
+{
+  "id": "vanpermits",
+  "name": "Vancouver building permits",
+  "question": "How many permits did the city issue each month?",
+  "publisher": "City of Vancouver",
+  "url": "https://opendata.vancouver.ca/explore/dataset/issued-building-permits/",
+  "terms": "Open Government Licence – Vancouver",
+  "licence": "https://opendata.vancouver.ca/pages/licence/",
+  "minutes": 10080,
+  "cadence": "Checked weekly",
+  "unit": "permit records",
+  "default": "city",
+  "notes": "Counts by issue month and local area. A permit can cover alterations or several units. City totals include unnamed areas. The current month can be incomplete.",
+  "keywords": "development construction housing neighbourhoods BC British Columbia Canada",
+  "period": "month",
+  "feed": "https://opendata.vancouver.ca/api/explore/v2.1/catalog/datasets/issued-building-permits/exports/json?select=yearmonth%2Cgeolocalarea%2Ccount%28%2A%29+as+n&group_by=yearmonth%2Cgeolocalarea&limit=-1",
+  "adapter": "historical",
+  "related": ""
+}

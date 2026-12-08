@@ -1,0 +1,19 @@
+{
+  "id": "sun",
+  "name": "Sunspots since 1700",
+  "question": "When did the Sun have unusually active years?",
+  "publisher": "SILSO, Royal Observatory of Belgium, Brussels",
+  "url": "https://www.sidc.be/SILSO/datafiles",
+  "terms": "SILSO data credit and conditions",
+  "licence": "https://www.sidc.be/SILSO/infosnytot",
+  "minutes": 10080,
+  "cadence": "Checked weekly",
+  "unit": "sunspot number",
+  "default": "sun",
+  "notes": "Yearly mean International Sunspot Number, version 2.0. This index combines groups and individual spots. The earliest observations have different coverage. Adapted from the SILSO data series.",
+  "keywords": "astronomy solar cycle space science stars Belgium sunspots",
+  "period": "year",
+  "feed": "https://www.sidc.be/SILSO/DATA/SN_y_tot_V2.0.csv",
+  "adapter": "historical",
+  "related": ""
+}

@@ -43,9 +43,73 @@ class Archive(unittest.TestCase):
             for bucket in set(x["file"] for x in idx.values()):
                 seen = {}
                 for x in c.read(folder / bucket):
-                    c.validate(x["rows"])
+                    c.validate(x["rows"], d.get("signed", False))
                     self.assertEqual(c.sha(c.dump([x["rows"], x["source"]])), x["hash"])
                     seen[x["period"]] = x["hash"]
                 self.assertEqual(
                     seen, {t: r["hash"] for t, r in idx.items() if r["file"] == bucket}
                 )
+
+    def test_ferry_calendar_and_page_integrity(self):
+        import json
+        from drawers.historical import records
+
+        meta = dict(id="halifax", feed="https://example.org")
+        data = dict(
+            f0=dict(
+                features=[
+                    dict(
+                        attributes=dict(
+                            OBJECTID=1,
+                            ROUTE_DATETIME=1735693200000,
+                            ROUTE_NUMBER="DH",
+                            ROUTE_NAME="Dartmouth",
+                            RIDERSHIP_TOTAL=9,
+                        )
+                    )
+                ]
+            ),
+            fcount=dict(count=1),
+        )
+
+        def read(k, url):
+            return json.dumps(data[k])
+
+        period, r = list(records(meta, read))[0]
+        self.assertEqual((period, r["value"]), ("2024-12", 9))
+        data["fcount"]["count"] = 2
+        with self.assertRaises(ValueError):
+            list(records(meta, read))
+        data["f0"]["features"] *= 2
+        with self.assertRaises(ValueError):
+            list(records(meta, read))
+
+    def test_full_year_state_data(self):
+        from drawers.historical import statewide
+
+        for temperature, field, code, m, missing, expected in [
+            (True, "tmpcst", "002", 14.0, -99.9, -10.0),
+            (False, "pcpnst", "001", 1.0, -9.99, 304.8),
+        ]:
+            directory = f'<a href="climdiv-{field}-v1.0.0-20261101">'.encode()
+
+            def line(i, yr, jan):
+                return f"{i:03}{code}{yr}" + f"{jan:7.2f}" + f"{m:7.2f}" * 11
+
+            raw = "\n".join(
+                [line(i, 2025, m) for i in range(1, 51)] + [line(1, 2026, missing)]
+            ).encode()
+            rows = list(statewide(directory, lambda k, u: raw, "url", temperature))
+            self.assertEqual(len(rows), 50)
+            self.assertEqual(
+                (rows[44][1]["name"], rows[44][1]["value"]), ("Washington", expected)
+            )
+
+    def test_migration_balances(self):
+        idx = c.read(c.DATA / "move/index.json")["latest"]
+        bucket = c.read(c.DATA / "move" / idx["1961-07"]["file"])
+        for e in bucket:
+            rows = {r["id"]: r["value"] for r in e["rows"]}
+            self.assertEqual(
+                rows["Nova Scotia"], rows["Nova Scotia-in"] - rows["Nova Scotia-out"]
+            )

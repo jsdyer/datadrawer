@@ -1,0 +1,20 @@
+{
+  "id": "air",
+  "name": "Airline passengers",
+  "question": "How many passengers did the airlines registered here carry?",
+  "publisher": "World Bank · World Development Indicators",
+  "url": "https://data.worldbank.org/indicator/IS.AIR.PSGR",
+  "terms": "CC BY 4.0 · adapted for charting",
+  "licence": "https://creativecommons.org/licenses/by/4.0/",
+  "minutes": 10080,
+  "cadence": "Checked weekly",
+  "unit": "passengers",
+  "default": "CAN",
+  "notes": "ICAO figures group airlines by country of registration, regardless of the airports used. One person can take multiple flights. Includes economies and overlapping regional aggregates. See the indicator page for country coverage.",
+  "keywords": "world international global countries aviation flying airlines air traffic travel flights",
+  "period": "year",
+  "feed": "https://api.worldbank.org/v2/en/indicator/IS.AIR.PSGR?downloadformat=csv",
+  "adapter": "historical",
+  "related": "",
+  "indicator": "IS.AIR.PSGR"
+}

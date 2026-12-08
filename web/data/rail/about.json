@@ -1,0 +1,20 @@
+{
+  "id": "rail",
+  "name": "Passenger rail travel",
+  "question": "How far did rail passengers travel in total?",
+  "publisher": "World Bank · World Development Indicators",
+  "url": "https://data.worldbank.org/indicator/IS.RRS.PASG.KM",
+  "terms": "CC BY 4.0 · adapted for charting",
+  "licence": "https://creativecommons.org/licenses/by/4.0/",
+  "minutes": 10080,
+  "cadence": "Checked weekly",
+  "unit": "million passenger-km",
+  "default": "CAN",
+  "notes": "UIC and OECD figures combine passengers and distance travelled. Two people travelling 50 km contribute 100 passenger-km. Reporting coverage varies. Includes economies and overlapping regional aggregates. See the indicator page for country coverage.",
+  "keywords": "world international global countries railway trains transit transportation travel",
+  "period": "year",
+  "feed": "https://api.worldbank.org/v2/en/indicator/IS.RRS.PASG.KM?downloadformat=csv",
+  "adapter": "historical",
+  "related": "",
+  "indicator": "IS.RRS.PASG.KM"
+}

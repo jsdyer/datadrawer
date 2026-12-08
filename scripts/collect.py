@@ -5,23 +5,28 @@ from importlib import import_module
 import argparse, math, re
 
 
-def validate(rows):
+def validate(rows, signed=False):
     if not rows or len({x["id"] for x in rows}) != len(rows):
         raise ValueError("Empty edition or duplicate identifier")
     for r in rows:
         if not r["id"] or not r["name"]:
             raise ValueError("Missing identifier or display name")
-        if r["value"] is not None and (not math.isfinite(r["value"]) or r["value"] < 0):
+        if r["value"] is not None and (
+            not math.isfinite(r["value"]) or (not signed and r["value"] < 0)
+        ):
             raise ValueError("Invalid value")
 
 
-def add(folder, index, period, source, rows, observed, revision=""):
-    validate(rows)
+def add(folder, index, period, source, rows, observed, revision="", *, meta=None):
+    meta = meta or {}
+    validate(rows, meta.get("signed", False))
     if not re.fullmatch(r"\d{4}-\d\d(?:-\d\d(?:T\d\d:\d\d:\d\dZ)?)?", period):
         raise ValueError("Invalid date")
     if not source.startswith("https://"):
         raise ValueError("Missing source")
     bucket = period[:7] + ".json" if "T" in period else period[:4] + ".json"
+    if meta.get("adapter") == "historical":
+        bucket = period[:3] + "0s.json"
     rows.sort(key=lambda r: r["id"])
     h = sha(dump([rows, source]))
     if index["latest"].get(period, {}).get("hash") == h:
@@ -61,9 +66,27 @@ def collect(seed=None, only=None, force=False):
             continue
         errors = []
         try:
-            module = import_module("drawers." + k)
-            for args in module.collect(seed, index, errors):
-                add(f.parent, index, *args)
+            module = import_module("drawers." + meta.get("adapter", k))
+            incoming = (
+                module.collect_source(meta, seed, index, errors)
+                if meta.get("adapter")
+                else module.collect(seed, index, errors)
+            )
+            # Check the entire historical download before writing any revisions.
+            if meta.get("adapter") == "historical":
+                incoming = list(incoming)
+                periods = {a[0] for a in incoming}
+                if not set(index["latest"]).issubset(periods):
+                    raise ValueError(
+                        "A previously published period is missing. Check source coverage."
+                    )
+                for period, url, rows, *_ in incoming:
+                    datetime.strptime(period, "%Y-%m")
+                    if not url.startswith("https://"):
+                        raise ValueError("Missing source")
+                    validate(rows, meta.get("signed", False))
+            for args in incoming:
+                add(f.parent, index, *args, meta=meta)
             if not index["latest"]:
                 raise ValueError("No usable observations")
         except Exception as exc:

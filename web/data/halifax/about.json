@@ -1,0 +1,19 @@
+{
+  "id": "halifax",
+  "name": "Halifax ferry passengers",
+  "question": "How many boardings did Halifax Transit record each month?",
+  "publisher": "Halifax Regional Municipality · Halifax Transit",
+  "url": "https://www.arcgis.com/home/item.html?id=bb19d635f8854b269bac9ec985fdc861",
+  "terms": "Halifax Open Data Licence",
+  "licence": "https://data-hrm.hub.arcgis.com/pages/open-data-licence",
+  "minutes": 10080,
+  "cadence": "Checked weekly",
+  "unit": "recorded boardings",
+  "default": "FerryDH",
+  "notes": "Sums of published boarding counts by direction and Atlantic calendar month. A route can have multiple records in one hour. Missing rows are unknown. The latest month can be partial. Counts include repeat trips and publication can lag service.",
+  "keywords": "Nova Scotia Dartmouth Woodside transit harbour ferry ridership passengers boats Canada",
+  "period": "month",
+  "feed": "https://services2.arcgis.com/11XBiaBYA9Ep0yNJ/arcgis/rest/services/Transit_Ferry_Passenger_Counts/FeatureServer/0/query",
+  "adapter": "historical",
+  "related": ""
+}

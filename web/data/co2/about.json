@@ -1,0 +1,19 @@
+{
+  "id": "co2",
+  "name": "Mauna Loa carbon dioxide",
+  "question": "How much carbon dioxide was in the air each year?",
+  "publisher": "NOAA Global Monitoring Laboratory and Scripps Institution of Oceanography",
+  "url": "https://gml.noaa.gov/ccgg/trends/",
+  "terms": "NOAA data notes and attribution",
+  "licence": "https://gml.noaa.gov/ccgg/trends/data.html",
+  "minutes": 10080,
+  "cadence": "Checked weekly",
+  "unit": "ppm",
+  "default": "mlo",
+  "notes": "Annual dry-air CO₂ mole fraction in parts per million. Early measurements are from C. David Keeling and Scripps. The series uses Maunakea observations during the 2022–23 eruption interruption. Recent means may change.",
+  "keywords": "USA Hawaii climate atmosphere carbon dioxide CO2 greenhouse gas",
+  "period": "year",
+  "feed": "https://gml.noaa.gov/webdata/ccgg/trends/co2/co2_annmean_mlo.txt",
+  "adapter": "historical",
+  "related": ""
+}

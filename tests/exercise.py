@@ -8,7 +8,8 @@ def check(p, w):
     with p.expect_download() as f:
         p.click("#csv")
     assert "British Columbia" in f.value.path().read_text()
-    p.click("[value=provincialland]")
+    p.click("#collections summary")
+    p.click("#drawers [value=provincialland]")
     p.wait_for_function(
         "document.querySelector('#rows').textContent.includes('SQ-M') || document.querySelector('#rows').textContent.includes('HA')"
     )
@@ -16,6 +17,7 @@ def check(p, w):
     assert "cedar" in p.inner_text("#seriesName").lower()
     p.reload()
     p.wait_for_function("document.getElementById('series').value==='B0067295'")
+    p.click("#collections summary")
     for k in ["licences", "webeditions", "checkpointtime", "parkingspaces", "dropday"]:
         p.click("#drawers [value=" + k + "]")
         p.wait_for_function(
@@ -23,3 +25,43 @@ def check(p, w):
             arg=k,
         )
         assert p.locator("#rows tr").count() > 0
+
+    p.fill("#search", "Langley")
+    p.wait_for_selector("#gallery a[href*='bcmun']")
+    assert "Langley, City" in p.inner_text("#gallery")
+    p.locator("#gallery a[href*='15001']").first.click()
+    p.wait_for_function("document.getElementById('series').value==='15001'")
+    p.select_option("#other", "15002")
+    assert "Langley, City" in p.inner_text("#legend")
+    p.reload()
+    p.wait_for_function("document.getElementById('other').value==='15002'")
+    assert p.input_value("#search") == "Langley"
+    p.fill("#search", "sunspots")
+    p.locator("#gallery a[href*='drawer=sun&']").first.click()
+    p.wait_for_function("document.getElementById('a').value==='1700-01'")
+    assert p.locator("#chart circle").count() >= 325
+    p.fill("#search", "climate")
+    p.locator("#gallery a[href*='drawer=temp&']").first.click()
+    p.wait_for_function("document.getElementById('series').value==='global'")
+    assert p.locator("#chart circle").count() > 140
+    p.fill("#search", "Washington climate")
+    p.locator("#gallery a[href*='drawer=ustemp&']").first.click()
+    p.wait_for_selector("#neighbors a[href*='drawer=usrain&']")
+    p.select_option("#a", "2020-01")
+    p.select_option("#b", "2024-01")
+    p.check("#zoom")
+    assert p.locator("#chart circle").count() == 5
+    share = p.get_attribute("#share", "href")
+    assert share.endswith("#explore")
+    p.goto(share)
+    p.wait_for_function("document.getElementById('zoom').checked")
+    assert p.locator("#chart circle").count() == 5
+    p.fill("#search", "Nova Scotia migration")
+    p.locator("#gallery a[href*='drawer=move&']").first.click()
+    p.wait_for_selector("#neighbors a[href*='drawer=pop&']")
+    p.select_option("#other", "Nova Scotia-in")
+    with p.expect_download() as f:
+        p.click("#csv")
+    data = f.value.path().read_text()
+    assert '"Nova Scotia-in"' in data and '"Nova Scotia"' in data
+    assert p.evaluate("document.documentElement.scrollWidth <= innerWidth")

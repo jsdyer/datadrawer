@@ -1,0 +1,20 @@
+{
+  "id": "mobile",
+  "name": "Mobile subscriptions",
+  "question": "How many mobile subscriptions are active per 100 residents?",
+  "publisher": "World Bank · World Development Indicators",
+  "url": "https://data.worldbank.org/indicator/IT.CEL.SETS.P2",
+  "terms": "CC BY 4.0 · adapted for charting",
+  "licence": "https://creativecommons.org/licenses/by/4.0/",
+  "minutes": 10080,
+  "cadence": "Checked weekly",
+  "unit": "subscriptions per 100 people",
+  "default": "CAN",
+  "notes": "ITU counts voice subscriptions including active prepaid accounts. A person can have several subscriptions, so values can exceed 100. Includes economies and overlapping regional aggregates. See the indicator page for country coverage.",
+  "keywords": "world international global countries phones telecom wireless cellular smartphones",
+  "period": "year",
+  "feed": "https://api.worldbank.org/v2/en/indicator/IT.CEL.SETS.P2?downloadformat=csv",
+  "adapter": "historical",
+  "related": "",
+  "indicator": "IT.CEL.SETS.P2"
+}

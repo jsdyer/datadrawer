@@ -1,9 +1,9 @@
 # [Data Drawer](https://coolcode.ca/datadrawer/)
 
-Explore Canadian records that change over time. Pick a collection, compare dates and download the observations behind the chart.
+Search historical charts by subject or place. Open a graph to compare dates and download the source records.
 
 <!-- coolcode:guide -->
-Start with Job Bank postings, then try Victoria parking or BC property records. Each collection keeps its own dates and downloadable evidence.
+Search Langley to distinguish the Township and City, or Canada to see population, Internet use, life expectancy and electricity together. Open any chart to inspect the dates and download the series.
 <!-- /coolcode:guide -->
 
 By Jeffrey Dyer. Free access without an account. The public interface reads saved files. Searches stay in the browser. Shared URLs can contain the selection.
@@ -12,7 +12,19 @@ By Jeffrey Dyer. Free access without an account. The public interface reads save
 
 Data Drawer is a permanent home for independent small archives. A dedicated repository becomes useful when a collection needs a distinct search, interface or schedule. A long history alone does not require a move. Start at web/data/status.json. Each folder in web/data has its own about.json with source, reuse terms, coverage and units, an index.json with check times and errors, and self-contained JSON history files. Code lives in scripts/drawers beside its source-specific fixtures or configuration.
 
+### Finding charts
+
+The offline build creates a search index from the selected edition for each period. Search matches a record, collection, publisher or keyword. Results interleave collections. Preview plots scale independently and show the latest numeric reading. For dense series the preview retains interval minima, maxima and endpoints. Open a result for all points, source links and exact values. Fast feeds preview their newest month. Shared comparison links preserve their original month, including links made before a second month existed. Annual series store January as a sorting key. One-date collections show a ranked comparison in a common unit. When a matching name appears in another collection, its chart appears below the detail plot. Compare two compatible records in the same collection on one axis. Shared links and CSV downloads retain both records. The selected dates mark comparison endpoints on the full chart. Select “Show only the selected dates” to zoom. CSV keeps the complete series for the loaded archive window. Related charts match the same name within a geographic or branch group.
+
 ### Current collections
+
+* Statistics Canada table 17-10-0009-01 supplies quarterly population estimates. Table 17-10-0020-01 supplies moves between provinces and territories from 1961. The archive keeps both directions and calculates net moves. BC Stats supplies municipal estimates, excluding projections. The City of Vancouver supplies monthly permit counts by area. Halifax Regional Municipality supplies hourly ferry counts, summed by direction and Atlantic month. Toronto Public Library publishes branch visits, circulation and registrations separately.
+* Bank of Canada Valet supplies four monthly exchange rates. World Development Indicators supplies Internet use, mobile subscriptions, renewable electricity shares, forest cover, life expectancy, fertility, airline passengers, rail travel and international arrivals for economies and overlapping aggregates. These World Bank indicators are adapted under CC BY 4.0. Each drawer links the original indicator and identifies the underlying provider. Reporting dates vary, especially for transport and tourism.
+* NOAA nClimDiv provides monthly statewide estimates for the United States. Annual temperature averages and precipitation totals require all twelve months. The source link opens the current directory because NOAA rotates its dated filenames. State codes follow state-readme.txt.
+* NASA GISTEMP v4 supplies annual temperature anomalies. NOAA GML and Scripps supply atmospheric CO₂ measurements. SILSO at the Royal Observatory of Belgium supplies annual sunspot numbers from 1700. Each collection links its own terms and methods.
+
+Longer series use the shared historical adapter and decade files. Its feed URL, keywords, display period, signed-value setting and attribution live in each about.json. For a new format add a parser in scripts/drawers/historical.py or a dedicated adapter. Rebuild after collecting to regenerate the chart index. Source downloads happen during collection only.
+
 
 * jobbank counts posting rows by province or territory in monthly English Job Bank exports from January 2023. English files have used UTF-16 tab-separated, UTF-8 CSV and Windows-1252 CSV. Publisher modification markers trigger reimports. Counts include repeated postings and locations.
 * licences groups Vancouver licence records by licence year, local area and published status. January is an internal year key only. City totals overlap neighbourhood rows. Legacy data ends in 2023 here to avoid double counting the overlapping file.

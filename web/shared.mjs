@@ -29,6 +29,7 @@ export function state(obj) {
   for (const [k, v] of Object.entries(obj))
     if (v != null && v !== "") u.searchParams.set(k, v);
   history.replaceState(null, "", u);
+  u.hash = "explore";
   if ($("share")) $("share").href = u.href;
 }
 export function fail(e) {
@@ -50,7 +51,9 @@ export const stamp = (s) =>
     ? s.slice(0, 16).replace("T", " ") + (s.includes("T") ? " UTC" : "")
     : "Date unavailable";
 export const fmt = (x) =>
-  Number(x).toLocaleString("en-CA", { maximumFractionDigits: 2 });
+  Number(x).toLocaleString("en-CA", {
+    maximumFractionDigits: Math.abs(Number(x)) < 2 ? 6 : 2,
+  });
 export const fold = (s) =>
   String(s ?? "")
     .normalize("NFD")
