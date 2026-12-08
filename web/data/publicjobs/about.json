@@ -1,0 +1,18 @@
+{
+  "id": "publicjobs",
+  "name": "Public Jobs Diary",
+  "question": "How has the balance of internal and external federal advertisements changed?",
+  "publisher": "Public Service Commission of Canada",
+  "url": "https://open.canada.ca/data/en/dataset/e61c8587-2cc9-4775-b34e-f1041ad00410",
+  "unit": "advertisement records",
+  "default": "external",
+  "notes": "The 2026–27 file is partial. Compare completed years separately. Each year labels the start of an April–March fiscal year. Counts use the internal and external indicators in the annual advertisements file. A posting may cover multiple positions or remain open across years. These figures cannot tell us salaries, vacancies or how many people were hired.",
+  "keywords": "Canada government jobs hiring employment recruitment civil service careers postings",
+  "adapter": "federal",
+  "minutes": 10080,
+  "cadence": "Checked weekly",
+  "period": "year",
+  "related": "",
+  "terms": "Open Government Licence – Canada",
+  "licence": "https://open.canada.ca/en/open-government-licence-canada"
+}

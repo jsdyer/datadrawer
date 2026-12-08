@@ -1,0 +1,48 @@
+{
+  "id": "rackrates",
+  "name": "Rack Rates · virtual servers",
+  "question": "How did the entry price of an Amazon Lightsail server change?",
+  "publisher": "Amazon Web Services",
+  "url": "https://aws.amazon.com/lightsail/pricing/",
+  "unit": "USD per month",
+  "default": "linux",
+  "notes": "Three dated observations of the entry Linux virtual server with public IPv4. Hardware, transfer allowances and regional availability can change. Launch was in the US. The latest point is the date checked. These are advertised US dollar bundle prices before taxes and extras. Physical rack space is outside this series.",
+  "keywords": "VPS hosting servers cloud costs historical pricing Amazon AWS Lightsail virtual private server",
+  "adapter": "reviewed",
+  "minutes": 10080,
+  "cadence": "Dated documents · manual review",
+  "period": "irregular",
+  "related": "",
+  "terms": "Selected published prices · see original documents",
+  "licence": "https://aws.amazon.com/lightsail/pricing/",
+  "reviewed": "2026-12-08T21:29:44Z",
+  "labels": {
+    "linux": "Lightsail · entry Linux with public IPv4"
+  },
+  "figures": [
+    [
+      "2016-11",
+      "https://aws.amazon.com/about-aws/whats-new/2016/11/introducing-amazon-lightsail/",
+      {
+        "linux": 5
+      },
+      "Launch price"
+    ],
+    [
+      "2018-08",
+      "https://aws.amazon.com/blogs/aws/amazon-lightsail-update-more-instance-sizes-and-price-reductions/",
+      {
+        "linux": 3.5
+      },
+      "Announced reduction"
+    ],
+    [
+      "2026-12",
+      "https://aws.amazon.com/lightsail/pricing/",
+      {
+        "linux": 5
+      },
+      "Published dual-stack price checked December 2026"
+    ]
+  ]
+}

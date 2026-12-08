@@ -1,0 +1,18 @@
+{
+  "id": "standards",
+  "name": "Service Promises",
+  "question": "How often did a department meet the service standards it assessed?",
+  "publisher": "Treasury Board of Canada Secretariat",
+  "url": "https://open.canada.ca/data/en/dataset/3ac0d080-6149-499a-8b06-7ce5f00ec56c",
+  "unit": "%",
+  "default": "all",
+  "notes": "The year starts a fiscal year in April. Each assessed standard row counts once. The percentage is Yes divided by Yes plus No. Unassessed rows are excluded. Open a point for counts. Standards, departments and reporting coverage change. The separate passport pair compares target and reported performance for Global Affairs standard 9061. Read the wording for each year before comparing.",
+  "keywords": "government wait time performance targets processing passports public services Canada departments",
+  "adapter": "federal",
+  "minutes": 10080,
+  "cadence": "Checked weekly",
+  "period": "year",
+  "related": "",
+  "terms": "Open Government Licence – Canada",
+  "licence": "https://open.canada.ca/en/open-government-licence-canada"
+}

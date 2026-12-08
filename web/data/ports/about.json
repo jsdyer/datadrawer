@@ -1,0 +1,18 @@
+{
+  "id": "ports",
+  "name": "Vancouver exchange fees",
+  "question": "What did the same internet exchange port cost in each schedule?",
+  "publisher": "VANIX · prices recorded by IX Ledger",
+  "url": "https://vanix.ca/fee-schedule/",
+  "unit": "CAD per year",
+  "default": "10 Gbps port",
+  "notes": "Points show the start year of the 2022–23, 2024–25 and 2026 schedules. An unlisted service has no value. Setup, colocation, transport and cross-connects are separate. IX Ledger checks for changes and rates are reviewed before inclusion.",
+  "keywords": "Vancouver peering port costs bandwidth network exchange fee history internet infrastructure",
+  "adapter": "ports",
+  "minutes": 10080,
+  "cadence": "Checked weekly",
+  "period": "year",
+  "related": "",
+  "terms": "Published price facts · source schedule",
+  "licence": "https://vanix.ca/fee-schedule/"
+}

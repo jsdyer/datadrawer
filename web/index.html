@@ -3,12 +3,21 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="{{DESCRIPTION}}"><title>Search historical charts by place or subject | Data Drawer · CoolCode</title>
 <link rel="icon" href="./mark.svg"><link rel="stylesheet" href="./style.css">
+<link rel="alternate" type="application/rss+xml" title="Monthly discoveries" href="./changes/feed.xml">
 <script type="module" src="./app.mjs"></script>{{VISIT_COUNTER}}</head>
 <body data-tool-id="{{TOOL_ID}}"><a class="skip" href="#main">Skip to the tool</a>
 <header class="mast"><div class="wrap"><a href="/">CoolCode.ca</a> / <a href="./">{{TITLE}}</a><a class="right" href="{{SOURCE_URL}}">Source code ↗</a></div></header>
 <main id="main" class="wrap"><div class="intro"><div class="eyebrow">Local and global records  /  A growing archive</div><h1>Data Drawer</h1><p class="lead">{{DESCRIPTION}}</p>{{COMMITMENTS}}</div>
 <noscript>Enable JavaScript for the explorer. <a href="./data/status.json">Download the archive index</a>.</noscript>
 <p class="updatesLink"><a href="#updates">When is this updated?</a> Check collection dates, sources and reuse terms.</p>
+<nav class="compareLinks" aria-label="More ways to explore"><a href="#before">Before you move, buy, travel or research a company</a> · <a href="./changes/">Monthly discoveries and RSS</a> · <a href="?drawer=particles&amp;id=E209178#calendar">Langley air calendar</a></nav>
+<details id="before" class="panel"><summary>Before you…</summary>
+<div class="trails">
+<section><h3>Move somewhere</h3><a href="?drawer=bcmun&amp;id=15001&amp;compare=15002#explore">Compare the two Langleys</a><a href="/movebench/">Compare living costs</a><a href="/broadbandatlas/">Check local internet coverage</a><a href="/carecompass/">Find licensed child care</a></section>
+<section><h3>Buy something</h3><a href="/recallradar/changes/">Did a recall grow?</a><a href="/recallradar/vehicle-history/">Check a vehicle model year</a><a href="/buildingreport/">Look up a building</a><a href="?drawer=rackrates&amp;id=linux#explore">Trace a server price</a></section>
+<section><h3>Travel</h3><a href="?drawer=standards&amp;id=passport-actual&amp;compare=passport-target#explore">Compare a passport target with results</a><a href="?drawer=boc&amp;id=FXMUSDCAD#explore">Look back at the US dollar</a><a href="?search=airport#find">Explore airport history</a><a href="/flightweather/">Check flight weather</a></section>
+<section><h3>Research a business</h3><label>Organization name<input id="organization" type="search" placeholder="Try Microsoft" maxlength="120"></label><nav id="orgLinks" aria-label="Search public records"></nav><small>Each link searches separately. Compare legal names, addresses and identifiers before connecting two records. Try former names too.</small></section>
+</div></details>
 <p id="notice" role="status">Opening saved records…</p>
 <section id="find" class="finder" aria-label="Search historical charts"><div class="row"><label>Find charts across the archive<input type="search" id="search" placeholder="Try a place, subject or measurement" autocomplete="off"></label><label>Collection<select id="scope"><option value="">All collections</option></select></label></div>
 <div id="examples" role="group" aria-label="Example searches"><button value="Langley">Langley</button> <button value="Halifax">Halifax</button> <button value="Canada">Canada</button> <button value="Toronto library">Libraries</button> <button value="Nova Scotia">Nova Scotia</button> <button value="Washington">Washington</button> <button value="maple">Maple</button> <button value="Calgary">Calgary</button> <button value="climate">Climate</button> <button value="Internet">Internet</button> <button value="eclipse">Eclipses</button> <button value="radio">Radio</button> <button value="movies">Movies</button> <button value="groundhog">Groundhog Day</button> <button value="">Clear</button></div>
@@ -21,6 +30,10 @@
 <section id="reading" hidden aria-label="Related historical sources"></section>
 <p id="found" aria-live="polite">Loading the chart index…</p><div id="gallery" class="cards"></div><button id="showMore" hidden>More charts</button>
 <nav id="comparisons" class="compareLinks" aria-label="Example comparisons"><strong>Try a comparison</strong>
+<a href="?drawer=courses&amp;id=missing&amp;compare=added#explore">Which UBC course numbers disappeared?</a>
+<a href="?drawer=swim&amp;id=adult&amp;compare=maple#explore">When did the two pool prices meet?</a>
+<a href="?drawer=publicjobs&amp;id=external&amp;compare=internal#explore">Who could apply for federal jobs?</a>
+<a href="?drawer=standards&amp;id=passport-actual&amp;compare=passport-target#explore">Did passport processing meet its target?</a>
 <a href="?kind=cross&amp;year=2016&amp;search=coal#find">What passed coal in 2016?</a>
 <a href="?drawer=bcmun&amp;id=15001&amp;compare=15002&amp;search=Langley#explore">Langley Township and City</a>
 <a href="?drawer=webeditions&amp;id=municipal-langley-township&amp;compare=municipal-langley-city&amp;search=Langley#explore">What did the two Langley websites load?</a>
@@ -35,7 +48,7 @@
 <p role="status" id="message"></p>
 <div id="results"><nav id="measures" class="row" aria-label="Compare another measure for these websites" hidden></nav><section class="dark"><div class="tag" id="seriesName"></div><div class="grid" id="figures"></div><p id="delta"></p>
 <div id="bars"></div><label id="zoomLabel"><input id="zoom" type="checkbox" style="width:auto"> Show only the selected dates</label><div id="plot"><p id="legend"></p><svg id="chart" viewBox="0 0 840 255" role="img" aria-label="Saved values over time"></svg><label>Explore by date<input type="range" id="cursor" min="0" value="0"></label><p id="point"></p></div></section>
-<nav id="deeper" hidden aria-labelledby="moreTools"><h2 id="moreTools">Explore in other CoolCode tools</h2><div id="toolLinks"></div></nav>
+<section class="panel" id="calendar" hidden></section><nav id="deeper" hidden aria-labelledby="moreTools"><h2 id="moreTools">Explore in other CoolCode tools</h2><div id="toolLinks"></div></nav>
 <section id="related" hidden><h2>Related charts</h2><div id="neighbors" class="cards"></div></section><div class="grid space"><section class="panel"><h2>What the numbers mean</h2><p id="notes"></p><p id="credit"></p><p id="health" class="fine"></p></section>
 <section class="panel"><h2>Use these records</h2><div class="row"><button id="csv">Series CSV</button><button id="json">Selected edition JSON</button></div><p id="archive"></p><p>Downloads include source links. Check each publisher’s reuse terms. Dates with a time are in UTC. A blank value means no comparable reading.</p></section></div>
 <section class="panel space"><h2>Compare the records</h2><p id="caption"></p><label><select id="filter" aria-label="Show records"><option value="">All matching records</option><option value="change">Changed or present on only one date</option></select></label><div class="scroll"><table><thead><tr><th>Record</th><th id="left"></th><th id="right"></th><th>Detail at the later date</th></tr></thead><tbody id="rows"></tbody></table></div><button id="more" class="space">Show more</button></section></div>

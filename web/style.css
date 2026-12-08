@@ -762,3 +762,11 @@ summary {
   background: var(--ink);
   color: white;
 }
+
+.trails{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,15rem),1fr));gap:1rem;margin:1rem 0}
+.trails h3{margin:.25rem 0}.trails a,#orgLinks a{display:block;padding:.4rem 0}
+.days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:.24rem;max-width:35rem;text-align:center}
+.days button{padding:.4rem 0;min-width:0;font-size:.94rem;line-height:1.4;border:1px solid #85949a}
+.days small{display:block;font-variant-numeric:tabular-nums;font-size:clamp(.65rem,2.9vw,.89rem)}
+.days button:disabled{background:transparent;color:inherit;opacity:.65}
+#calendar select{width:auto}

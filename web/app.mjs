@@ -1,3 +1,4 @@
+import { calendar, setupTrails } from "./trails.mjs";
 import { destinations, visitMeasures } from "./tools.mjs";
 import { updates, credit, verification } from "./updates.mjs";
 import { discover, monthFor, yearOnly } from "./discover.mjs";
@@ -19,6 +20,7 @@ import {
 } from "./shared.mjs";
 import { latest, match, delta, changed, csv } from "./model.mjs";
 async function start() {
+  setupTrails();
   const s = await get("./data/status.json"),
     p = query();
   status(s);
@@ -123,6 +125,10 @@ async function start() {
     const schedules = el("a", "All schedules and sources");
     schedules.href = "#updates";
     $("health").append(" · ", schedules);
+    $("health").append(
+      " · ",
+      link("Follow this collection (RSS)", "./changes/" + k + ".xml"),
+    );
     const data = await get(base + "index.json");
     if (token !== serial) return;
     index = data.latest;
@@ -313,6 +319,19 @@ async function start() {
       editions.length === 1
         ? "First saved date. Browse the records now. A time comparison will appear after another date is available."
         : "";
+    const box = $("calendar");
+    if (box.dataset.station !== id) {
+      delete box.dataset.date;
+      box.dataset.station = id;
+    }
+    calendar(k === "particles" ? editions : null, id, (t, text) => {
+      box.dataset.date = t;
+      box.dataset.detail = text;
+      $("b").value = t;
+      if ($("a").value > t) $("a").value = t;
+      draw();
+      box.scrollIntoView({ block: "nearest" });
+    });
     const measures = $("measures");
     measures.hidden = !visitMeasures[k];
     measures.replaceChildren();
@@ -836,5 +855,7 @@ async function start() {
       "Chart search is unavailable. Browse all collections below.";
   });
   await open(order.includes(p.get("drawer")) ? p.get("drawer") : order[0], p);
+  if (location.hash === "#calendar" && !$("calendar").hidden)
+    $("calendar").scrollIntoView();
 }
 start().catch(fail);

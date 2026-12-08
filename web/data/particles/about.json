@@ -1,0 +1,20 @@
+{
+  "id": "particles",
+  "name": "BC fine particles",
+  "question": "Which days stand out at your nearest air monitor?",
+  "publisher": "Province of British Columbia · air monitoring network",
+  "url": "https://catalogue.data.gov.bc.ca/dataset/01867404-ba2a-470e-94b7-0604607cfa30",
+  "unit": "µg/m³",
+  "default": "E209178",
+  "notes": "Provisional PM2.5. CoolCode averages reported hourly concentrations for finished days with at least 18 distinct hours, on fixed Pacific standard time. A gap means insufficient observations. The source rolls forward and we retain earlier days. Smoke, traffic and other sources can all contribute. Check fire history and wind separately. Use the provincial site for current advisories.",
+  "keywords": "smoke calendar wildfire fires air quality pollution particulate matter PM2.5 PM25 British Columbia",
+  "adapter": "particles",
+  "minutes": 1440,
+  "cadence": "Checked daily · provisional",
+  "period": "day",
+  "related": "",
+  "terms": "Adapted under Open Government Licence – British Columbia",
+  "licence": "https://www2.gov.bc.ca/gov/content/data/open-data/open-government-licence-bc",
+  "feed": "https://www.env.gov.bc.ca/epd/bcairquality/aqo/csv/Hourly_Raw_Air_Data/Air_Quality/PM25.csv",
+  "signed": true
+}

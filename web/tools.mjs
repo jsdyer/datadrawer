@@ -1,5 +1,14 @@
 // Reviewed public destinations. Only carry identifiers supported by the receiving tool.
 const titles = {
+  tuitiontrail: "Tuition Trail",
+  researchgrants: "Research Grants",
+  processinghistory: "IRCC Processing Time History",
+  recreationatlas: "Recreation Atlas",
+  "ix-ledger": "IX Ledger",
+  maplehosting: "Maple Hosting Index",
+  "rack-recipes": "Rack Recipes",
+  contractpatterns: "Contract Patterns",
+  bidwindow: "Bid Window",
   airpair: "Air Pair",
   atlanticdial: "Atlantic Dial",
   auroratrace: "Aurora Trace",
@@ -70,6 +79,34 @@ const titles = {
   yesterdaysgroceries: "Yesterday’s Groceries",
 };
 const guides = {
+  courses: {
+    tuitiontrail: "Compare the cost of studying over time.",
+    researchgrants: "Explore research funded at the university.",
+  },
+  standards: {
+    processinghistory:
+      "Follow published immigration processing times across dated checks.",
+    govtrackercensus:
+      "Inspect the websites people use to reach public services.",
+  },
+  publicjobs: {
+    wagewindow: "Check pay for a related occupation by region.",
+    bidwindow: "Explore the work departments put out to tender.",
+  },
+  particles: {
+    firefootprints: "Check mapped fire history near the station.",
+    airpair: "Compare conditions across monitoring locations.",
+  },
+  swim: { recreationatlas: "Look for public recreation facilities." },
+  ports: {
+    "ix-ledger": "Follow this port across the Vancouver fee schedules.",
+    maplehosting: "Explore Canadian hosting providers.",
+  },
+  rackrates: {
+    maplehosting: "Explore the Canadian hosting sample.",
+    "rack-recipes": "Plan the services you would run.",
+    "ix-ledger": "Compare a different infrastructure cost, exchange port fees.",
+  },
   checkpointtime: {
     terminalpulse: "See how passenger traffic changed at this airport.",
     flightweather: "Compare visibility, wind and cloud at Canadian airports.",
@@ -579,6 +616,12 @@ export function destinations(k, id, other = "", period = "") {
       path += "?date=" + year + "-07-01";
       description = "Find the Canadian number one around July 1, " + year + ".";
     }
+    if (tool === "ix-ledger")
+      path +=
+        "port-fees/" +
+        (k === "ports" ? "?" + new URLSearchParams({ service: id }) : "") +
+        "#history";
+    if (tool === "bidwindow" && k === "publicjobs") path += "#extensions";
     return { title: titles[tool], path, description };
   });
 }

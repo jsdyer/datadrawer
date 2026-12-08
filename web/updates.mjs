@@ -71,7 +71,8 @@ export function updates(data) {
     const words = fold(q.value).trim().split(/\s+/);
     list.replaceChildren();
     for (const [k, d] of entries) {
-      const cadence = schedule(d.minutes);
+      const cadence =
+        d.adapter === "reviewed" ? "Manual review" : schedule(d.minutes);
       if (
         !words.every((w) =>
           fold(

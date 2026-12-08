@@ -1,0 +1,248 @@
+{
+  "id": "courses",
+  "name": "Course Fossils · UBC computer science",
+  "question": "Which course numbers appeared or disappeared in the next Vancouver calendar?",
+  "publisher": "CoolCode counts from UBC Vancouver academic calendars",
+  "url": "https://archive.calendar.ubc.ca/vancouver/index.html",
+  "unit": "course codes",
+  "default": "missing",
+  "notes": "Each year starts an academic session. We independently counted distinct CPSC codes in course headings. Open a point for code changes and the original calendar. A code may return, be renumbered or change meaning. A listing cannot establish that a class ran, and absence cannot establish permanent cancellation. UBC retains its calendar text.",
+  "keywords": "university British Columbia Vancouver computer science discontinued courses catalog education programs CPSC",
+  "adapter": "reviewed",
+  "minutes": 10080,
+  "cadence": "Dated documents · manual review",
+  "period": "year",
+  "related": "",
+  "terms": "Original counts · consult UBC for calendar text",
+  "licence": "https://archive.calendar.ubc.ca/vancouver/index.html",
+  "reviewed": "2026-12-08T21:37:19Z",
+  "labels": {
+    "all": "UBC CPSC · all listed codes",
+    "lower": "UBC CPSC · 100 and 200 level",
+    "upper": "UBC CPSC · 300 and 400 level",
+    "graduate": "UBC CPSC · level 500 or higher",
+    "added": "UBC CPSC · appeared since previous calendar",
+    "missing": "UBC CPSC · absent since previous calendar"
+  },
+  "figures": [
+    [
+      "2005-01",
+      "https://archive.calendar.ubc.ca/vancouver/0506/coursesd840%EF%B9%96code=CPSC.html",
+      {
+        "all": 103,
+        "lower": 10,
+        "upper": 41,
+        "graduate": 52
+      },
+      "Academic year 2005–06."
+    ],
+    [
+      "2006-01",
+      "https://archive.calendar.ubc.ca/vancouver/0607/coursesd840%EF%B9%96code=CPSC.html",
+      {
+        "all": 104,
+        "lower": 9,
+        "upper": 42,
+        "graduate": 53,
+        "added": 3,
+        "missing": 2
+      },
+      "Academic year 2006–07. Newly listed codes include 260, 406, 550. Previously listed codes now absent include 100, 252."
+    ],
+    [
+      "2007-01",
+      "https://archive.calendar.ubc.ca/vancouver/0708/coursesd840%EF%B9%96code=CPSC.html",
+      {
+        "all": 105,
+        "lower": 9,
+        "upper": 42,
+        "graduate": 54,
+        "added": 1,
+        "missing": 0
+      },
+      "Academic year 2007–08. Newly listed codes include 546. Previously listed codes now absent are absent from this comparison."
+    ],
+    [
+      "2008-01",
+      "https://archive.calendar.ubc.ca/vancouver/0809/coursesd840%EF%B9%96code=CPSC.html",
+      {
+        "all": 105,
+        "lower": 9,
+        "upper": 42,
+        "graduate": 54,
+        "added": 0,
+        "missing": 0
+      },
+      "Academic year 2008–09. Newly listed codes are absent from this comparison. Previously listed codes now absent are absent from this comparison."
+    ],
+    [
+      "2009-01",
+      "https://archive.calendar.ubc.ca/vancouver/0910/coursesd840%EF%B9%96code=CPSC.html",
+      {
+        "all": 108,
+        "lower": 11,
+        "upper": 43,
+        "graduate": 54,
+        "added": 3,
+        "missing": 0
+      },
+      "Academic year 2009–10. Newly listed codes include 110, 210, 301. Previously listed codes now absent are absent from this comparison."
+    ],
+    [
+      "2010-01",
+      "https://archive.calendar.ubc.ca/vancouver/1011/coursesd840%EF%B9%96code=CPSC.html",
+      {
+        "all": 108,
+        "lower": 11,
+        "upper": 43,
+        "graduate": 54,
+        "added": 0,
+        "missing": 0
+      },
+      "Academic year 2010–11. Newly listed codes are absent from this comparison. Previously listed codes now absent are absent from this comparison."
+    ],
+    [
+      "2011-01",
+      "https://archive.calendar.ubc.ca/vancouver/1112/coursesfda5%EF%B9%96page=code&code=CPSC.html",
+      {
+        "all": 111,
+        "lower": 13,
+        "upper": 43,
+        "graduate": 55,
+        "added": 3,
+        "missing": 0
+      },
+      "Academic year 2011–12. Newly listed codes include 189, 259, 547. Previously listed codes now absent are absent from this comparison."
+    ],
+    [
+      "2012-01",
+      "https://archive.calendar.ubc.ca/vancouver/1213/coursesfda5%EF%B9%96page=code&code=CPSC.html",
+      {
+        "all": 111,
+        "lower": 14,
+        "upper": 42,
+        "graduate": 55,
+        "added": 1,
+        "missing": 1
+      },
+      "Academic year 2012–13. Newly listed codes include 261. Previously listed codes now absent include 352."
+    ],
+    [
+      "2013-01",
+      "https://archive.calendar.ubc.ca/vancouver/1314/coursesfda5%EF%B9%96page=code&code=CPSC.html",
+      {
+        "all": 106,
+        "lower": 12,
+        "upper": 40,
+        "graduate": 54,
+        "added": 0,
+        "missing": 5
+      },
+      "Academic year 2013–14. Newly listed codes are absent from this comparison. Previously listed codes now absent include 111, 211, 403, 405, 512."
+    ],
+    [
+      "2014-01",
+      "https://archive.calendar.ubc.ca/vancouver/1415/coursesfda5.html",
+      {
+        "all": 106,
+        "lower": 12,
+        "upper": 40,
+        "graduate": 54,
+        "added": 0,
+        "missing": 0
+      },
+      "Academic year 2014–15. Newly listed codes are absent from this comparison. Previously listed codes now absent are absent from this comparison."
+    ],
+    [
+      "2015-01",
+      "https://archive.calendar.ubc.ca/vancouver/1516/coursesfda5%EF%B9%96page=code&code=CPSC.html",
+      {
+        "all": 106,
+        "lower": 12,
+        "upper": 40,
+        "graduate": 54,
+        "added": 0,
+        "missing": 0
+      },
+      "Academic year 2015–16. Newly listed codes are absent from this comparison. Previously listed codes now absent are absent from this comparison."
+    ],
+    [
+      "2016-01",
+      "https://archive.calendar.ubc.ca/vancouver/1617/coursesfda5%EF%B9%96page=code&code=CPSC.html",
+      {
+        "all": 109,
+        "lower": 14,
+        "upper": 41,
+        "graduate": 54,
+        "added": 3,
+        "missing": 0
+      },
+      "Academic year 2016–17. Newly listed codes include 100, 103, 436. Previously listed codes now absent are absent from this comparison."
+    ],
+    [
+      "2017-01",
+      "https://archive.calendar.ubc.ca/vancouver/1718/coursesfda5%EF%B9%96page=code&code=CPSC.html",
+      {
+        "all": 105,
+        "lower": 14,
+        "upper": 41,
+        "graduate": 50,
+        "added": 0,
+        "missing": 4
+      },
+      "Academic year 2017–18. Newly listed codes are absent from this comparison. Previously listed codes now absent include 510, 523, 528, 541."
+    ],
+    [
+      "2018-01",
+      "https://archive.calendar.ubc.ca/vancouver/1819/coursesfda5%EF%B9%96page=code&code=CPSC.html",
+      {
+        "all": 107,
+        "lower": 15,
+        "upper": 42,
+        "graduate": 50,
+        "added": 2,
+        "missing": 0
+      },
+      "Academic year 2018–19. Newly listed codes include 107, 491. Previously listed codes now absent are absent from this comparison."
+    ],
+    [
+      "2019-01",
+      "https://archive.calendar.ubc.ca/vancouver/1920/coursesfda5%EF%B9%96page=code&code=CPSC.html",
+      {
+        "all": 109,
+        "lower": 15,
+        "upper": 44,
+        "graduate": 50,
+        "added": 3,
+        "missing": 1
+      },
+      "Academic year 2019–20. Newly listed codes include 203, 330, 427. Previously listed codes now absent include 260."
+    ],
+    [
+      "2020-01",
+      "https://archive.calendar.ubc.ca/vancouver/2021/coursesfda5%EF%B9%96page=code&code=CPSC.html",
+      {
+        "all": 109,
+        "lower": 14,
+        "upper": 45,
+        "graduate": 50,
+        "added": 1,
+        "missing": 1
+      },
+      "Academic year 2020–21. Newly listed codes include 440. Previously listed codes now absent include 189."
+    ],
+    [
+      "2021-01",
+      "https://archive.calendar.ubc.ca/vancouver/2122/coursesfda5%EF%B9%96page=code&code=CPSC.html",
+      {
+        "all": 111,
+        "lower": 14,
+        "upper": 47,
+        "graduate": 50,
+        "added": 2,
+        "missing": 0
+      },
+      "Academic year 2021–22. Newly listed codes include 368, 455. Previously listed codes now absent are absent from this comparison."
+    ]
+  ]
+}

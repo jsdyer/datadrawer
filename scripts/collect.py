@@ -67,6 +67,9 @@ def collect(seed=None, only=None, force=False):
             if k in old["drawers"]:
                 old["drawers"][k].update(meta)
             continue
+        # A reviewed document has no automatic upstream check. Keep its real review date.
+        if meta.get("adapter") == "reviewed" and index.get("checked") == meta["reviewed"] and not force:
+            continue
         errors = []
         try:
             module = import_module("drawers." + meta.get("adapter", k))
@@ -113,6 +116,8 @@ def collect(seed=None, only=None, force=False):
                 if run
                 else "Reviewed import" if seed else "Direct collection"
             )
+        if meta.get("adapter") == "reviewed" and not errors:
+            index.update(checked=meta["reviewed"], attempted=meta["reviewed"], checked_run="", checked_method="Manual document review")
         save(path, index)
         periods = sorted(index["latest"])
         old["drawers"][k] = dict(

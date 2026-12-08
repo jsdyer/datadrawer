@@ -4,6 +4,7 @@ Search historical charts by subject or place. Open a graph to compare dates and 
 
 <!-- coolcode:guide -->
 Try a tool name and a place together, such as Gov Tracker Census Langley. Follow the link below a search result or open its chart for more CoolCode tools. Compare both Langleys in Census Lens, check departures from the selected Halifax ferry terminal or move the date slider on a government website chart to inspect that exact visit. Choose Surprise me for a mix of places and subjects, or search for coal, select One overtakes another and enter 2016. Open a card to see both readings, the full history and the original source.
+Try the Langley air calendar, compare Vancouver pool admission or follow federal hiring. Before you links one company name to four public searches. Monthly discoveries has a free RSS feed.
 <!-- /coolcode:guide -->
 
 By Jeffrey Dyer. Free access without an account. The public interface reads saved files. Searches stay in the browser. Shared URLs can contain the selection.
@@ -85,3 +86,13 @@ The GitHub Actions schedule is `13,43 * * * *` in UTC. Manual runs use the same 
 Install Python 3.12, Node 24 and the dependencies in `requirements.txt`. Run `python scripts/collect.py` for an online update. Review changes in `web/data`. Run `python -m unittest discover -s tests`, `node --test tests/*.test.mjs`, then `python scripts/build.py`. Install `tests/browser-requirements.txt` and Playwright Chromium and run `python tests/browser_smoke.py`. Serve `dist/` locally with `python -m http.server -d dist`. GitHub Pages publishes the validated main build. Keep Pages set to GitHub Actions and grant the existing CoolCode watchdog App repository access if its installation is selective.
 
 Source records retain their publishers’ terms. CoolCode is independent of the publishers. Status times describe the checks. The dates shown beside individual records describe the evidence.
+
+### Monthly discoveries and new collections
+
+The build generates `changes/feed.xml` and a feed for each collection. One item per capture month and collection favours a revision to a saved period. Otherwise it compares successive available dates. The item keeps its identifier as the month develops. The raw edition link preserves the evidence.
+
+The scheduled collector checks provisional BC PM2.5 daily and federal hiring, service performance and the reviewed IX Ledger export weekly. A station day needs 18 distinct hours. The newest unfinished day and the rolling edge are excluded. Fire Footprints provides context. Concentration alone cannot identify smoke. Federal years start in April. The open fiscal year may be partial.
+
+Pool and virtual server prices and UBC calendar counts are dated manual reviews. Edit the figures, source links and reviewed timestamp in the relevant about.json, then run `python scripts/collect.py --only NAME --force`. The review date stays fixed between reviews. Course counts use distinct CPSC codes at the start of course headings in each linked Vancouver calendar. A missing code can return. No descriptions are copied.
+
+The Before you company field constructs four independent searches in the browser. Following a link passes the name to the selected tool. Check identities independently.

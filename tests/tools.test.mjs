@@ -44,3 +44,14 @@ test("select the exact visit, airport, currency and departure direction", () => 
     /halifax-ferry-terminal/,
   );
 });
+import { organizationLinks } from "../web/trails.mjs";
+test("encode company names independently for the four receiving tools", () => {
+  const links = organizationLinks("A&B #2").map((x) => x[1]);
+  assert.equal(links.length, 4);
+  assert.ok(links.includes("/lobbytrail/#query=A%26B+%232"));
+  assert.ok(links.includes("/granttrail/#q=A%26B+%232"));
+  assert.match(
+    destinations("ports", "10 Gbps port")[0].path,
+    /service=10\+Gbps\+port#history/,
+  );
+});

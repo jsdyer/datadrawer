@@ -1,0 +1,70 @@
+{
+  "id": "swim",
+  "name": "The Price of a Swim",
+  "question": "When did Maple Grove approach the standard Vancouver pool price?",
+  "publisher": "Vancouver Board of Parks and Recreation",
+  "url": "https://parkboardmeetings.vancouver.ca/2025/20251124S/REPORT-2026FeesCharges-ParksRecreation-20251124.pdf#page=14",
+  "unit": "CAD before tax",
+  "default": "adult",
+  "notes": "Selected adult single admissions in fee reports. The 2023 and 2026 points are recommendations. Other points use the prior rate printed in the following report. No passes, discounts or taxes. Check the facility for today’s price.",
+  "keywords": "Vancouver swimming recreation municipal fees pool admission drop in cost civic prices",
+  "adapter": "reviewed",
+  "minutes": 10080,
+  "cadence": "Dated documents · manual review",
+  "period": "year",
+  "related": "",
+  "terms": "Selected published prices · see original documents",
+  "licence": "https://parkboardmeetings.vancouver.ca/2025/20251124S/REPORT-2026FeesCharges-ParksRecreation-20251124.pdf#page=14",
+  "reviewed": "2026-12-08T21:29:44Z",
+  "labels": {
+    "adult": "Vancouver · standard adult drop-in",
+    "maple": "Maple Grove outdoor pool · adult"
+  },
+  "figures": [
+    [
+      "2022-01",
+      "https://parkboardmeetings.vancouver.ca/2022/20221121/REPORT-2023FeesCharges-ParksRecreation-20221121.pdf#page=19",
+      {
+        "adult": 6.66,
+        "maple": 4.76
+      },
+      "Approved"
+    ],
+    [
+      "2023-01",
+      "https://parkboardmeetings.vancouver.ca/2022/20221121/REPORT-2023FeesCharges-ParksRecreation-20221121.pdf#page=19",
+      {
+        "adult": 6.86,
+        "maple": 5.71
+      },
+      "Recommended"
+    ],
+    [
+      "2024-01",
+      "https://parkboardmeetings.vancouver.ca/2024/20241125S/REPORT-2025FeesCharges-ParksRecreation-APPENDIXA-20241125.pdf#page=3",
+      {
+        "adult": 7.41,
+        "maple": 6.67
+      },
+      "Listed as current"
+    ],
+    [
+      "2025-01",
+      "https://parkboardmeetings.vancouver.ca/2025/20251124S/REPORT-2026FeesCharges-ParksRecreation-20251124.pdf#page=14",
+      {
+        "adult": 7.93,
+        "maple": 7.62
+      },
+      "Listed as current"
+    ],
+    [
+      "2026-01",
+      "https://parkboardmeetings.vancouver.ca/2025/20251124S/REPORT-2026FeesCharges-ParksRecreation-20251124.pdf#page=14",
+      {
+        "adult": 8.08,
+        "maple": 8.08
+      },
+      "Recommended"
+    ]
+  ]
+}

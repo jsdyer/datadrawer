@@ -270,7 +270,7 @@ export async function discover(meta, open) {
   year.value = initialURL.get("year")?.match(/^\d{1,4}$/)?.[0] || "";
   if (year.value && !kind.value) kind.value = "mix";
   let seed = Number(initialURL.get("mix")) >>> 0 || 1,
-    limit = 6,
+    limit = 9,
     requested = 0,
     events;
   function filters(params) {
@@ -448,7 +448,7 @@ export async function discover(meta, open) {
     history.replaceState(null, "", u);
     u.hash = "explore";
     if ($("share").hasAttribute("href")) $("share").href = u.href;
-    limit = 6;
+    limit = 9;
     show();
   };
   kind.onchange = () => {
