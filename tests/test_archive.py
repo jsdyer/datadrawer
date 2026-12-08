@@ -172,7 +172,8 @@ class Archive(unittest.TestCase):
         )
 
     def test_rolling_year_keeps_history_and_last_successful_run(self):
-        import os
+        import io, os
+        from contextlib import redirect_stdout
         from unittest.mock import patch
         import archive
         from drawers import historical
@@ -202,7 +203,10 @@ class Archive(unittest.TestCase):
                 self.assertEqual((status["periods"], status["checked_run"]), (3, "11"))
                 os.environ["GITHUB_RUN_ID"] = "12"
                 fetch.return_value = b"Year,Station,Boardings\n2025,City Hall,19\n"
-                c.collect(force=True)
+                # Exercise a real warning without posting a synthetic incident to Actions.
+                with redirect_stdout(io.StringIO()) as log:
+                    c.collect(force=True)
+                self.assertIn("::warning::Earlier records retained", log.getvalue())
                 failed = c.read(folder / "status.json")["drawers"]["cstation"]
                 self.assertTrue(failed["errors"])
                 self.assertEqual(failed["checked_run"], "11")
