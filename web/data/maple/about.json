@@ -1,0 +1,21 @@
+{
+  "id": "maple",
+  "name": "Canadian maple products",
+  "question": "How much maple syrup and sugar did each province produce?",
+  "default": "v47941",
+  "unit": "gallons equivalent",
+  "keywords": "Canada agriculture food farms syrup taffy butter sugar production value",
+  "notes": "The combined measure converts syrup, butter, taffy and sugar to syrup equivalent. Separate product histories can end earlier. Amounts published in thousands are expanded. Dollar figures use prices of the year. Suppressed or unreliable figures remain blank.",
+  "minutes": 10080,
+  "cadence": "Checked weekly",
+  "period": "year",
+  "feed": "https://www150.statcan.gc.ca/n1/tbl/csv/32100354-eng.zip",
+  "adapter": "historical",
+  "reader": "public_series",
+  "related": "",
+  "publisher": "Statistics Canada · Table 32-10-0354-01",
+  "url": "https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=3210035401",
+  "terms": "Statistics Canada Open Licence",
+  "licence": "https://www.statcan.gc.ca/en/terms-conditions/open-licence",
+  "stat_product": "Production and value of maple products"
+}

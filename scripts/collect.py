@@ -63,6 +63,9 @@ def collect(seed=None, only=None, force=False):
             - datetime.fromisoformat(index.get("checked") or "1970-01-01T00:00:00Z")
         ).total_seconds()
         if not force and not index["errors"] and age < meta["minutes"] * 60:
+            # A source note can change between checks. Keep the true check time.
+            if k in old["drawers"]:
+                old["drawers"][k].update(meta)
             continue
         errors = []
         try:
@@ -76,7 +79,12 @@ def collect(seed=None, only=None, force=False):
             if meta.get("adapter") == "historical":
                 incoming = list(incoming)
                 periods = {a[0] for a in incoming}
-                if not set(index["latest"]).issubset(periods):
+                # Some annual feeds retire older years. Keep archived editions
+                # before the new window, but reject gaps and backward moves.
+                required = set(index["latest"])
+                if meta.get("rolling_history") and periods:
+                    required = {t for t in required if t >= min(periods)}
+                if not required.issubset(periods):
                     raise ValueError(
                         "A previously published period is missing. Check source coverage."
                     )
@@ -94,11 +102,24 @@ def collect(seed=None, only=None, force=False):
         index.update(attempted=now(), errors=errors)
         if not errors:
             index["checked"] = index["attempted"]
+            run = (
+                os.getenv("GITHUB_RUN_ID", "")
+                if os.getenv("GITHUB_REPOSITORY") == "jsdyer/datadrawer" and not seed
+                else ""
+            )
+            index["checked_run"] = run
+            index["checked_method"] = (
+                "GitHub Actions"
+                if run
+                else "Reviewed import" if seed else "Direct collection"
+            )
         save(path, index)
         periods = sorted(index["latest"])
         old["drawers"][k] = dict(
             **meta,
             checked=index.get("checked"),
+            checked_run=index.get("checked_run"),
+            checked_method=index.get("checked_method"),
             attempted=index["attempted"],
             errors=errors,
             first=periods[0] if periods else "",

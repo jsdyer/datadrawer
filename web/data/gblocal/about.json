@@ -1,0 +1,21 @@
+{
+  "id": "gblocal",
+  "name": "British road traffic by local authority",
+  "question": "How far did vehicles travel on roads in each local authority?",
+  "default": "85-all_motor_vehicles",
+  "unit": "vehicle miles",
+  "keywords": "UK United Kingdom England Wales Scotland Great Britain roads driving traffic distance cars taxis transport",
+  "notes": "Annual estimates for roads in Great Britain. One vehicle travelling ten miles contributes ten vehicle miles. The motor vehicle total includes cars and taxis and excludes pedal cycles. Boundaries and estimates can change. Northern Ireland is outside this dataset.",
+  "minutes": 10080,
+  "cadence": "Checked weekly",
+  "period": "year",
+  "feed": "https://storage.googleapis.com/dft-statistics/road-traffic/downloads/data-gov-uk/local_authority_traffic.csv",
+  "adapter": "historical",
+  "reader": "public_series",
+  "related": "",
+  "publisher": "UK Department for Transport · Road traffic statistics",
+  "url": "https://roadtraffic.dft.gov.uk/downloads",
+  "terms": "Open Government Licence v3.0",
+  "licence": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
+  "attribution": "Contains public sector information licensed under the Open Government Licence v3.0."
+}

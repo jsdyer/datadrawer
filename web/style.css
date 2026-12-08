@@ -547,3 +547,37 @@ summary {
   font-weight: 400;
   text-decoration: underline;
 }
+#updates {
+  scroll-margin-top: 1rem;
+}
+#updates summary {
+  font-size: 1.2rem;
+}
+#updateList {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
+  gap: 1rem;
+}
+#updateList article {
+  min-width: 0;
+  padding: 1rem;
+  border: 1px solid #a4c4bd;
+  border-radius: 0.7rem;
+  background: #f3faf6;
+}
+#updateList article div div {
+  display: inline;
+}
+#updateList h3 {
+  margin: 0;
+}
+#updateList p {
+  margin: 0.45rem 0;
+}
+.checkError {
+  color: #9c2816;
+  font-weight: 650;
+}
+.updatesLink {
+  margin: 0.3rem 0 1rem;
+}

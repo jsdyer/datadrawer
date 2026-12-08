@@ -49,6 +49,11 @@ def statewide(directory, fetch, url, temperature):
 def records(meta, fetch):
     k = meta["id"]
     url = meta["feed"]
+    if meta.get("reader") == "public_series":
+        from drawers.public_series import read_series
+
+        yield from read_series(k, fetch(k, url))
+        return
     if k == "halifax":
         totals = defaultdict(lambda: [0, 0, set()])
         offset = 0
@@ -241,7 +246,9 @@ def collect_source(meta, seed, index, errors):
         if meta["period"] == "year":
             t += "-01"
         groups[t].append(r)
-    if len(groups) < 2 or len(groups) < len(index["latest"]) * 0.8:
+    if len(groups) < meta.get("minimum_periods", 2) or (
+        not meta.get("rolling_history") and len(groups) < len(index["latest"]) * 0.8
+    ):
         raise ValueError("Incomplete series")
     observed = now()
     for period, rows in sorted(groups.items()):

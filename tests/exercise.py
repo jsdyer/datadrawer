@@ -67,3 +67,30 @@ def check(p, w):
     data = f.value.path().read_text()
     assert '"Nova Scotia-in"' in data and '"Nova Scotia"' in data
     assert p.evaluate("document.documentElement.scrollWidth <= innerWidth")
+    p.click(".updatesLink a")
+    p.wait_for_selector("#updates[open] #updateFilter")
+    p.fill("#updateFilter", "non-commercial")
+    assert "Airport screening queues" in p.inner_text("#updateList")
+    p.fill("#updateFilter", "weekly")
+    assert "Last successful check" in p.inner_text("#updateList")
+    p.reload()
+    p.wait_for_selector("#updates[open] #updateFilter")
+    assert p.evaluate("document.documentElement.scrollWidth <= innerWidth")
+    p.wait_for_selector("#gallery a")
+    # A new collection enters the gallery only after its first successful import.
+    if p.locator("#scope option[value=maple]").count():
+        p.fill("#search", "maple syrup")
+        p.locator("#gallery a[href*='drawer=maple&']").first.click()
+        p.wait_for_function(
+            "document.querySelector('#credit').textContent.includes('Adapted from Statistics Canada')"
+        )
+        with p.expect_download() as out:
+            p.click("#csv")
+        assert "Statistics Canada Open Licence" in out.value.path().read_text()
+    if p.locator("#scope option[value=cstation]").count():
+        p.fill("#search", "Calgary CTrain stations")
+        p.locator("#gallery a[href*='drawer=cstation&']").first.click()
+        p.wait_for_function(
+            "document.querySelector('#credit').textContent.includes('City of Calgary')"
+        )
+        assert p.locator("#bars button, #chart circle").count() > 0

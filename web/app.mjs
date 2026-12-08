@@ -1,3 +1,4 @@
+import { updates, credit, verification } from "./updates.mjs";
 import { discover, monthFor, yearOnly } from "./discover.mjs";
 import {
   $,
@@ -20,6 +21,7 @@ async function start() {
   const s = await get("./data/status.json"),
     p = query();
   status(s);
+  updates(s);
   const order = [
     ...new Set([
       "jobbank",
@@ -106,14 +108,17 @@ async function start() {
       " · ",
       link(d.terms, d.licence),
     );
+    if (d.attribution || d.stat_product)
+      $("credit").append(el("p", credit(k, d)));
     if (d.related)
       $("credit").append(" · ", link("Related CoolCode tool", d.related));
-    $("health").textContent =
-      (d.errors.length
-        ? "Incomplete check · " + d.errors.join(" · ") + " · "
-        : "") +
-      "Last successful check " +
-      stamp(d.checked);
+    $("health").replaceChildren(
+      "Last successful check ",
+      ...verification(d).childNodes,
+    );
+    const schedules = el("a", "All schedules and sources");
+    schedules.href = "#updates";
+    $("health").append(" · ", schedules);
     const data = await get(base + "index.json");
     if (token !== serial) return;
     index = data.latest;
@@ -348,7 +353,11 @@ async function start() {
       const { map, ...data } = b;
       download(
         k + "-" + b.period.replaceAll(":", "") + ".json",
-        JSON.stringify({ collection: d, edition: data }, null, 2),
+        JSON.stringify(
+          { collection: d, attribution: credit(k, d), edition: data },
+          null,
+          2,
+        ),
         "application/json",
       );
     };
@@ -365,6 +374,10 @@ async function start() {
             "detail",
             "observed_utc",
             "source",
+            "publisher",
+            "attribution",
+            "terms",
+            "licence_url",
           ],
           ...[$("series").value, $("other").value]
             .filter(Boolean)
@@ -380,6 +393,10 @@ async function start() {
                   r?.detail,
                   r?.read_at || e.observed,
                   source(e, r),
+                  d.publisher,
+                  credit(k, d),
+                  d.terms,
+                  d.licence,
                 ];
               }),
             ),

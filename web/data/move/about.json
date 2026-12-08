@@ -16,5 +16,6 @@
   "feed": "https://www150.statcan.gc.ca/n1/tbl/csv/17100020-eng.zip",
   "adapter": "historical",
   "related": "",
-  "signed": true
+  "signed": true,
+  "stat_product": "Estimates of the components of interprovincial migration, quarterly"
 }

@@ -15,5 +15,6 @@
   "period": "quarter",
   "feed": "https://www150.statcan.gc.ca/n1/tbl/csv/17100009-eng.zip",
   "adapter": "historical",
-  "related": ""
+  "related": "",
+  "stat_product": "Population estimates, quarterly"
 }

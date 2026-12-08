@@ -1,0 +1,21 @@
+{
+  "id": "honey",
+  "name": "Honey and beekeeping",
+  "question": "How have honey production and bee colonies changed by province?",
+  "default": "v47879",
+  "unit": "lb",
+  "keywords": "Canada bees honey agriculture farms beekeepers colonies production yield value",
+  "notes": "Canada totals exclude Newfoundland and Labrador. Some colonies are kept for pollination. Amounts published in thousands are expanded. Dollar figures use prices of the year. Production excludes inventory.",
+  "minutes": 10080,
+  "cadence": "Checked weekly",
+  "period": "year",
+  "feed": "https://www150.statcan.gc.ca/n1/tbl/csv/32100353-eng.zip",
+  "adapter": "historical",
+  "reader": "public_series",
+  "related": "",
+  "publisher": "Statistics Canada · Table 32-10-0353-01",
+  "url": "https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=3210035301",
+  "terms": "Statistics Canada Open Licence",
+  "licence": "https://www.statcan.gc.ca/en/terms-conditions/open-licence",
+  "stat_product": "Production and value of honey"
+}

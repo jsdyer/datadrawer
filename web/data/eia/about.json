@@ -1,0 +1,22 @@
+{
+  "id": "eia",
+  "name": "US electricity generation",
+  "question": "When did one source of electricity overtake another in the United States?",
+  "default": "CLETPUS",
+  "unit": "GWh",
+  "keywords": "US USA United States America energy generation power grid coal natural gas nuclear solar wind renewables hydro electricity",
+  "notes": "Annual net generation across all sectors. One million kilowatt-hours equals one gigawatt-hour. Pumped storage can be negative because pumping consumes electricity. The total includes other sources. Only the annual records are used.",
+  "minutes": 10080,
+  "cadence": "Checked weekly",
+  "period": "year",
+  "feed": "https://www.eia.gov/totalenergy/data/browser/csv.php?tbl=T07.02A",
+  "adapter": "historical",
+  "reader": "public_series",
+  "related": "",
+  "signed": true,
+  "publisher": "U.S. Energy Information Administration · Monthly Energy Review, Table 7.2a",
+  "url": "https://www.eia.gov/totalenergy/data/browser/index.php?tbl=T07.02A",
+  "licence": "https://www.eia.gov/about/copyrights_reuse.php",
+  "terms": "EIA public domain data and reuse policy",
+  "attribution": "Source: U.S. Energy Information Administration, Monthly Energy Review, Table 7.2a. Annual series selected and units expressed in GWh."
+}

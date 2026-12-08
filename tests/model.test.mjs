@@ -91,3 +91,25 @@ test("same names connect comparable places while Georgia the state stays separat
     ["forest"],
   );
 });
+import { schedule, coverage, credit } from "../web/updates.mjs";
+test("show actual collection intervals separately from observation dates and attribution", () => {
+  assert.deepEqual([0, 720, 1440, 10080, 40320].map(schedule), [
+    "Every run",
+    "Every 12 hours",
+    "Daily",
+    "Weekly",
+    "Every 28 days",
+  ]);
+  const d = {
+    period: "year",
+    first: "1924-01",
+    last: "2025-01",
+    stat_product: "Production and value of honey",
+  };
+  assert.equal(coverage("honey", d), "1924 – 2025");
+  assert.match(
+    credit("honey", d),
+    /Statistics Canada, Production and value of honey, 1924 – 2025/,
+  );
+  assert.equal(coverage("cstation", { ...d, first: d.last }), "2025");
+});

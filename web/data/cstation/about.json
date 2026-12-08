@@ -1,0 +1,23 @@
+{
+  "id": "cstation",
+  "name": "Calgary CTrain stations",
+  "question": "Which stations recorded the most boardings?",
+  "default": "City Hall",
+  "unit": "boardings",
+  "keywords": "Canada Alberta Calgary transit CTrain train station LRT light rail passenger counts",
+  "notes": "Annual automatic passenger counts by station. A person can board repeatedly. The first year appears as a station ranking. Later years will also support trends.",
+  "minutes": 10080,
+  "cadence": "Checked weekly",
+  "period": "year",
+  "feed": "https://data.calgary.ca/api/views/3u7d-jj5c/rows.csv?accessType=DOWNLOAD",
+  "adapter": "historical",
+  "reader": "public_series",
+  "related": "",
+  "minimum_periods": 1,
+  "rolling_history": true,
+  "publisher": "City of Calgary · Calgary Transit",
+  "url": "https://data.calgary.ca/d/3u7d-jj5c",
+  "terms": "Open Government Licence – City of Calgary",
+  "licence": "https://data.calgary.ca/stories/s/Open-Calgary-Terms-of-Use/u45n-7awa",
+  "attribution": "Contains information licensed under the Open Government Licence – City of Calgary."
+}

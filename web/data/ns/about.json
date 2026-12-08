@@ -1,0 +1,21 @@
+{
+  "id": "ns",
+  "name": "Nova Scotia marriages",
+  "question": "Where did marriages take place in Nova Scotia?",
+  "default": "HALIFAX-marriages",
+  "unit": "marriages",
+  "keywords": "Canada Nova Scotia counties weddings marriage rates couples vital statistics",
+  "notes": "Counts follow the county of the ceremony and can include visitors. Rates are per 1,000 residents. A registration backlog may explain unusually low 2023 figures.",
+  "minutes": 10080,
+  "cadence": "Checked weekly",
+  "period": "year",
+  "feed": "https://data.novascotia.ca/api/views/ip9i-b4c4/rows.csv?accessType=DOWNLOAD",
+  "adapter": "historical",
+  "reader": "public_series",
+  "related": "",
+  "publisher": "Service Nova Scotia · Vital Statistics",
+  "url": "https://data.novascotia.ca/d/ip9i-b4c4",
+  "terms": "Open Government Licence – Nova Scotia",
+  "licence": "https://support.novascotia.ca/services/open-data-portal-licence",
+  "attribution": "Contains information licensed under the Open Government Licence – Nova Scotia."
+}

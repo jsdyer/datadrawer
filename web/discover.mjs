@@ -25,7 +25,7 @@ export function rank(index, meta, query, scope = "") {
       );
     const matches = [];
     for (const [id, name, unit, line, count] of cards) {
-      const narrow = normalize(name + " " + id);
+      const narrow = normalize(name + " " + id + " " + unit);
       const has = (s, w) =>
         w.length < 3 ? (" " + s + " ").includes(" " + w + " ") : s.includes(w);
       if (!words.every((w) => has(narrow, w) || has(broad, w))) continue;
@@ -123,6 +123,18 @@ function mini(c) {
 export function related(index, meta, k, id) {
   const name = index[k]?.cards.find((c) => c[0] === id)?.[1];
   if (!name) return [];
+  if (["ns", "nsbirth", "honey", "maple"].includes(k)) {
+    const other = {
+      ns: "nsbirth",
+      nsbirth: "ns",
+      honey: "maple",
+      maple: "honey",
+    }[k];
+    const place = name.split(" · ")[0];
+    return rank(index, meta, place, other)
+      .filter((c) => c.name.split(" · ")[0] === place && c.count)
+      .slice(0, 6);
+  }
   const family = (key) => {
     if (meta[key].indicator) return "world";
     if (["ustemp", "usrain"].includes(key)) return "usstate";
@@ -148,6 +160,34 @@ export async function discover(meta, open) {
     meta[a].name.localeCompare(meta[b].name),
   ))
     scope.add(new Option(meta[k].name, k));
+  for (const [k, id, compare, label] of [
+    [
+      "nsbirth",
+      "HALIFAX-live births",
+      "HALIFAX-deaths",
+      "Halifax births and deaths",
+    ],
+    [
+      "cal",
+      "Bus Boarding Passengers",
+      "CTrain Boarding Passengers",
+      "Calgary buses and CTrain",
+    ],
+    ["eia", "CLETPUS", "NGETPUS", "US coal and natural gas"],
+  ]) {
+    if (
+      [id, compare].every((key) =>
+        index[k]?.cards.some((c) => c[0] === key && c[4]),
+      )
+    ) {
+      const a = el("a", label);
+      a.href =
+        "?" +
+        new URLSearchParams({ drawer: k, id, compare, scope: k }) +
+        "#explore";
+      $("comparisons").append(a);
+    }
+  }
   const initial = new URLSearchParams(location.search).get("scope");
   if (index[initial]) scope.value = initial;
   let limit = 6;
@@ -266,5 +306,6 @@ export async function discover(meta, open) {
   document.addEventListener("chartchange", nearby);
   show();
   nearby();
+  if (location.hash === "#updates") $("updates").scrollIntoView();
   if (location.hash === "#explore") $("explore").scrollIntoView();
 }

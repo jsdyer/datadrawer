@@ -1,0 +1,22 @@
+{
+  "id": "nsbirth",
+  "name": "Nova Scotia births and deaths",
+  "question": "Where did births outnumber deaths in Nova Scotia?",
+  "default": "HALIFAX-live births",
+  "unit": "people",
+  "keywords": "Canada Nova Scotia counties birth rates deaths population natural increase vital statistics",
+  "notes": "Births follow the mother’s county of residence. Deaths follow the resident’s county. Natural increase excludes migration. Conflicting counts are flagged in the record details. We leave disputed natural increases blank. Cape Breton’s 2020 birth count also disagrees with its published rate, so that count is blank.",
+  "minutes": 10080,
+  "cadence": "Checked weekly",
+  "period": "year",
+  "feed": "https://data.novascotia.ca/api/views/r794-fttm/rows.csv?accessType=DOWNLOAD",
+  "adapter": "historical",
+  "reader": "public_series",
+  "related": "",
+  "signed": true,
+  "publisher": "Service Nova Scotia · Vital Statistics",
+  "url": "https://data.novascotia.ca/d/r794-fttm",
+  "terms": "Open Government Licence – Nova Scotia",
+  "licence": "https://support.novascotia.ca/services/open-data-portal-licence",
+  "attribution": "Contains information licensed under the Open Government Licence – Nova Scotia."
+}

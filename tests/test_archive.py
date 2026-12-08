@@ -113,3 +113,97 @@ class Archive(unittest.TestCase):
             self.assertEqual(
                 rows["Nova Scotia"], rows["Nova Scotia-in"] - rows["Nova Scotia-out"]
             )
+
+    def test_statcan_scaling_suppression_and_units(self):
+        import io, zipfile
+        from drawers.public_series import agriculture
+
+        def load(unit):
+            b = io.BytesIO()
+            with zipfile.ZipFile(b, "w") as z:
+                z.writestr(
+                    "32100354.csv",
+                    "REF_DATE,GEO,Maple products,UOM,SCALAR_FACTOR,VECTOR,VALUE,STATUS\n"
+                    + f"1924,Canada,Production of maple syrup,{unit},thousands,v1,2.5,\n1925,Canada,Production of maple syrup,Gallons,thousands,v1,,x\n",
+                )
+            return list(agriculture(b.getvalue(), True))
+
+        a, b = load("Gallons")
+        self.assertEqual(a[1]["value"], 2500)
+        self.assertIsNone(b[1]["value"])
+        self.assertIn("Suppressed", b[1]["detail"])
+        with self.assertRaises(ValueError):
+            load("Litres")
+
+    def test_vital_inconsistency_does_not_create_a_deceptive_peak(self):
+        from drawers.public_series import vital
+
+        b = b"COUNTIES,YEAR,POPULATION,LIVE BIRTHS,BIRTH RATE,DEATHS,DEATH RATE,EXCESS OF BIRTHS OVER DEATHS,NATURAL INCREASE RATE\nCAPE BRETON,2020,100708,7222,7.2,1319,13.1,-597,-5.9"
+        a = [r for t, r in vital(b, False)]
+        self.assertEqual([x["value"] for x in a[:3]], [None, 1319, None])
+        self.assertIn("7222", a[0]["detail"])
+        self.assertEqual(a[3]["value"], 7.2)
+
+    def test_transport_and_generation_units(self):
+        from drawers.public_series import power, roads, calgary
+
+        a = list(
+            power(
+                b"MSN,YYYYMM,Value,Unit,Description\nx,202512,37,Million Kilowatthours,November\nx,202513,-5,Million Kilowatthours,Pumped storage"
+            )
+        )
+        self.assertEqual([(t, r["value"]) for t, r in a], [("2025", -5)])
+        b = list(
+            roads(
+                b"year,local_authority_id,local_authority_name,all_motor_vehicles,cars_and_taxis\n1993,1,Place,1.4e+06,900000",
+                True,
+            )
+        )
+        self.assertEqual(b[0][1]["value"], 1400000)
+        c = list(
+            calgary(
+                b"Date,Ridership,Bus Boarding Passengers\n2025/06,9,12\n2025/07,,",
+                False,
+            )
+        )
+        self.assertEqual(
+            [(t, r["unit"]) for t, r in c],
+            [("2025-06", "trips"), ("2025-06", "boardings")],
+        )
+
+    def test_rolling_year_keeps_history_and_last_successful_run(self):
+        import os
+        from unittest.mock import patch
+        import archive
+        from drawers import historical
+
+        with tempfile.TemporaryDirectory() as tmp:
+            folder = pathlib.Path(tmp)
+            c.save(
+                folder / "cstation/about.json", c.read(c.DATA / "cstation/about.json")
+            )
+            with (
+                patch.object(c, "DATA", folder),
+                patch.object(archive, "DATA", folder),
+                patch.object(historical, "get") as fetch,
+                patch.dict(
+                    os.environ,
+                    GITHUB_REPOSITORY="jsdyer/datadrawer",
+                    GITHUB_RUN_ID="11",
+                    GITHUB_OUTPUT="",
+                ),
+            ):
+                for year in [2024, 2025, 2026]:
+                    fetch.return_value = (
+                        f"Year,Station,Boardings\n{year},City Hall,10\n".encode()
+                    )
+                    c.collect(force=True)
+                status = c.read(folder / "status.json")["drawers"]["cstation"]
+                self.assertEqual((status["periods"], status["checked_run"]), (3, "11"))
+                os.environ["GITHUB_RUN_ID"] = "12"
+                fetch.return_value = b"Year,Station,Boardings\n2025,City Hall,19\n"
+                c.collect(force=True)
+                failed = c.read(folder / "status.json")["drawers"]["cstation"]
+                self.assertTrue(failed["errors"])
+                self.assertEqual(failed["checked_run"], "11")
+                self.assertEqual(failed["last"], "2026-01")
