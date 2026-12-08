@@ -243,13 +243,34 @@ async function start() {
       edition.period,
     );
     $("deeper").hidden = !tools.length;
-    if (k === "webeditions" && !row(edition, $("series").value))
-      tools[0] = {
-        ...tools[0],
-        path: "/govtrackercensus/",
-        description:
-          "This date has no saved visit for this site. Browse other visits.",
-      };
+    if (k === "webeditions") {
+      const visits = [$("series").value, $("other").value]
+        .filter(Boolean)
+        .map((id) => {
+          const visit = row(edition, id);
+          const tool = destinations(k, id, "", edition.period)[0];
+          if (!visit)
+            return {
+              ...tool,
+              path: "/govtrackercensus/",
+              description:
+                names.get(id).name +
+                " has no visit on this date. Browse the census.",
+            };
+          return {
+            ...tool,
+            description:
+              names.get(id).name +
+              " · " +
+              date(edition.period) +
+              ". " +
+              (visit.value == null
+                ? "See why this visit was incomplete."
+                : "Inspect the requests and cookies from this visit."),
+          };
+        });
+      tools.splice(0, 1, ...visits);
+    }
     $("toolLinks").replaceChildren(
       ...tools.map((t) => {
         const a = link("", t.path);

@@ -575,3 +575,8 @@ export function destinations(k, id, other = "", period = "") {
     return { title: titles[tool], path, description };
   });
 }
+
+// Require a complete tool name so a search for one place stays focused on that place.
+export function linkedNames(k) {
+  return Object.keys(guides[k] || {}).map((id) => titles[id]);
+}

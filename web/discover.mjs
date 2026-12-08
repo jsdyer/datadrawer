@@ -1,4 +1,4 @@
-import { destinations } from "./tools.mjs";
+import { destinations, linkedNames } from "./tools.mjs";
 import { $, el, fold, fmt, get, svg } from "./shared.mjs";
 import { reading, selectEvents, decorate, spread } from "./findings.mjs";
 export const yearOnly = (k, d) => k === "licences" || d.period === "year";
@@ -22,9 +22,20 @@ export function rank(index, meta, query, scope = "") {
   const groups = [];
   for (const [k, { cards, dates }] of Object.entries(index)) {
     if (scope && scope !== k) continue;
+    const linked = linkedNames(k)
+      .map(normalize)
+      .filter((name) => (" " + phrase + " ").includes(" " + name + " "));
     const d = meta[k],
       broad = normalize(
-        [d.name, d.question, d.keywords, d.publisher, d.unit, k].join(" "),
+        [
+          d.name,
+          d.question,
+          d.keywords,
+          d.publisher,
+          d.unit,
+          k,
+          ...linked,
+        ].join(" "),
       );
     const title = normalize(d.name);
     const titleScore = phrase && title.includes(phrase) ? 6 : 0;

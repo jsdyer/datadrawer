@@ -40,6 +40,12 @@ def check(p, w):
     p.reload()
     p.wait_for_function("document.getElementById('other').value==='15002'")
     assert p.input_value("#search") == "Langley"
+    p.fill("#search", "Gov Tracker Census Langley")
+    p.wait_for_selector("#gallery a[href*='municipal-langley-township']")
+    p.locator("#gallery a[href*='municipal-langley-township']").first.click()
+    p.wait_for_function("document.getElementById('series').value==='municipal-langley-township'")
+    p.select_option("#other","municipal-langley-city")
+    assert p.locator("#toolLinks a[href*='#visit=']").count()==2
     p.fill("#search", "sunspots")
     p.locator("#gallery a[href*='drawer=sun&']").first.click()
     p.wait_for_function("document.getElementById('a').value==='1700-01'")
