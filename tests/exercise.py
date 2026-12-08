@@ -80,13 +80,19 @@ def check(p, w):
     # A new collection enters the gallery only after its first successful import.
     if p.locator("#scope option[value=maple]").count():
         p.fill("#search", "maple syrup")
+        assert "Maple syrup production" in p.locator("#gallery a").first.inner_text()
         p.locator("#gallery a[href*='drawer=maple&']").first.click()
+        p.wait_for_selector("#neighbors a[href*='drawer=pop&']")
         p.wait_for_function(
             "document.querySelector('#credit').textContent.includes('Adapted from Statistics Canada')"
         )
         with p.expect_download() as out:
             p.click("#csv")
         assert "Statistics Canada Open Licence" in out.value.path().read_text()
+    if p.locator("#scope option[value=cal]").count():
+        p.fill("#search", "Calgary")
+        assert "Calgary Transit ridership" in p.locator("#gallery a").first.inner_text()
+        assert p.locator("#gallery a strong").first.inner_text() == "Ridership"
     if p.locator("#scope option[value=cstation]").count():
         p.fill("#search", "Calgary CTrain stations")
         p.locator("#gallery a[href*='drawer=cstation&']").first.click()

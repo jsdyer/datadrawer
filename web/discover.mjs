@@ -16,6 +16,7 @@ export function rank(index, meta, query, scope = "") {
       .replace(/[^\p{L}\p{N}]+/gu, " ")
       .trim();
   const words = normalize(query).split(/\s+/).filter(Boolean);
+  const phrase = words.join(" ");
   const groups = [];
   for (const [k, { cards, dates }] of Object.entries(index)) {
     if (scope && scope !== k) continue;
@@ -23,6 +24,8 @@ export function rank(index, meta, query, scope = "") {
       broad = normalize(
         [d.name, d.question, d.keywords, d.publisher, d.unit, k].join(" "),
       );
+    const title = normalize(d.name);
+    const titleScore = phrase && title.includes(phrase) ? 6 : 0;
     const matches = [];
     for (const [id, name, unit, line, count] of cards) {
       const narrow = normalize(name + " " + id + " " + unit);
@@ -30,7 +33,12 @@ export function rank(index, meta, query, scope = "") {
         w.length < 3 ? (" " + s + " ").includes(" " + w + " ") : s.includes(w);
       if (!words.every((w) => has(narrow, w) || has(broad, w))) continue;
       let score = words.reduce((v, w) => v + (has(narrow, w) ? 4 : 0), 0);
-      if (words.length && normalize(name) === words.join(" ")) score += 10;
+      if (phrase) {
+        const label = normalize(name);
+        score += titleScore;
+        if (label === phrase) score += 12;
+        else if (words.length > 1 && label.includes(phrase)) score += 3;
+      }
       matches.push({ k, id, name, unit, line, count, dates, score });
     }
     if (matches.length) groups.push(matches.sort((a, b) => b.score - a.score));
@@ -118,38 +126,41 @@ function mini(c) {
   );
   return plot;
 }
-// Related results use an exact place or branch name across collections.
-// Keep units on separate plots. Do not infer a relationship from a numeric ID.
+// Match a named geography within the publisher's level of reporting.
+// Keep counties, municipalities, provinces and countries distinct.
+function subject(k, name, d) {
+  const place = fold(name.split(" · ")[0]);
+  if (d.indicator) return "country/" + fold(name);
+  if (["ustemp", "usrain"].includes(k)) return "state/" + place;
+  if (["tpl", "loans", "cards"].includes(k)) return "branch/" + fold(name);
+  if (["ns", "nsbirth"].includes(k) && place !== "nova scotia")
+    return "ns-county/" + place;
+  if (k === "bcmun" && place !== "british columbia") return null;
+  if (
+    [
+      "pop",
+      "jobbank",
+      "move",
+      "bcmun",
+      "ns",
+      "nsbirth",
+      "honey",
+      "maple",
+    ].includes(k)
+  )
+    return place === "canada" ? "country/canada" : "province/" + place;
+  return null;
+}
 export function related(index, meta, k, id) {
   const name = index[k]?.cards.find((c) => c[0] === id)?.[1];
   if (!name) return [];
-  if (["ns", "nsbirth", "honey", "maple"].includes(k)) {
-    const other = {
-      ns: "nsbirth",
-      nsbirth: "ns",
-      honey: "maple",
-      maple: "honey",
-    }[k];
-    const place = name.split(" · ")[0];
-    return rank(index, meta, place, other)
-      .filter((c) => c.name.split(" · ")[0] === place && c.count)
-      .slice(0, 6);
-  }
-  const family = (key) => {
-    if (meta[key].indicator) return "world";
-    if (["ustemp", "usrain"].includes(key)) return "usstate";
-    if (["tpl", "loans", "cards"].includes(key)) return "library";
-    if (["pop", "jobbank", "move", "bcmun"].includes(key))
-      return name === "Canada" ? "world" : "canadian";
-    return key;
-  };
-  return rank(index, meta, name).filter(
-    (c) =>
-      c.k !== k &&
-      family(k) === family(c.k) &&
-      fold(c.name) === fold(name) &&
-      c.count,
-  );
+  const key = subject(k, name, meta[k]);
+  if (!key) return [];
+  return rank(index, meta, name.split(" · ")[0])
+    .filter(
+      (c) => c.k !== k && c.count && subject(c.k, c.name, meta[c.k]) === key,
+    )
+    .slice(0, 12);
 }
 export async function discover(meta, open) {
   const index = await get("./data/charts.json");

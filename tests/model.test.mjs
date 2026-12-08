@@ -113,3 +113,47 @@ test("show actual collection intervals separately from observation dates and att
   );
   assert.equal(coverage("cstation", { ...d, first: d.last }), "2025");
 });
+
+test("collection titles and specific phrases rank above incidental matches", () => {
+  const sample = (...names) => ({
+    dates: ["2025-01"],
+    cards: names.map((n) => [n, n, "", [[0, 1]], 1]),
+  });
+  const index = {
+    address: sample("40 Calgary Avenue"),
+    cal: sample("Ridership"),
+    maple: sample(
+      "All maple products in syrup equivalent",
+      "Maple syrup production",
+    ),
+  };
+  const meta = { address: {}, cal: { name: "Calgary Transit" }, maple: {} };
+  assert.equal(rank(index, meta, "Calgary")[0].k, "cal");
+  assert.equal(
+    rank(index, meta, "maple syrup")[0].name,
+    "Maple syrup production",
+  );
+});
+
+test("a province connects jobs, migration and agriculture while county figures stay separate", () => {
+  const sample = (name) => ({
+    dates: ["2025-01"],
+    cards: [["id", name, "", [[0, 1]], 1]],
+  });
+  const index = {
+    jobbank: sample("Québec"),
+    move: sample("Quebec · arrivals"),
+    honey: sample("Quebec · Bee colonies"),
+    nsbirth: sample("Halifax County · live births"),
+    ns: sample("Halifax County · marriages"),
+    pop: sample("Nova Scotia"),
+  };
+  const meta = Object.fromEntries(Object.keys(index).map((k) => [k, {}]));
+  const matches = (k) =>
+    related(index, meta, k, "id")
+      .map((c) => c.k)
+      .sort();
+  assert.deepEqual(matches("honey"), ["jobbank", "move"]);
+  assert.deepEqual(matches("nsbirth"), ["ns"]);
+  assert.deepEqual(matches("pop"), []);
+});

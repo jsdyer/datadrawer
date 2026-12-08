@@ -76,7 +76,8 @@ def generate(stage):
             cards.append([key, r["name"], r.get("unit", d["unit"]), line, len(values)])
         cards.sort(
             key=lambda x: (
-                x[0] != d["default"] and d["default"].lower() not in x[1].lower(),
+                x[0] != d["default"],
+                d["default"].lower() not in x[1].lower(),
                 -x[4],
                 x[1],
             )
