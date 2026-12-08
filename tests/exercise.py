@@ -201,6 +201,24 @@ def check(p, w):
     p.wait_for_function(
         "document.querySelector('#legend').textContent.includes('target')"
     )
+    for drawer, key, route in [
+        ("radar", "weak", "/radarscenes/#"),
+        ("streets", "MAIN+ST", "/licencestreets/#street=MAIN+ST"),
+        ("mergers", "all", "/mergerdiary/#year="),
+        ("petitions", "e-7850", "/petitionpulse/#id=e-7850"),
+        ("outages", "timed", "/powerreturn/"),
+    ]:
+        p.goto(base + "?drawer=" + drawer + "&id=" + key + "#explore")
+        a = p.locator("#toolLinks a").first
+        a.wait_for()
+        assert route in a.get_attribute("href"), a.get_attribute("href")
+        if drawer in ("radar", "streets", "mergers"):
+            p.locator("#cursor").press("Home")
+            assert p.locator("#cursor").input_value() == "0"
+            assert dict(radar="2022-04-03", streets="1997", mergers="2015")[
+                drawer
+            ] in a.get_attribute("href")
+        assert p.evaluate("document.documentElement.scrollWidth <= innerWidth")
     p.goto(base + "changes/")
     assert p.locator("article").count() > 0
     assert p.evaluate("document.documentElement.scrollWidth <= innerWidth")

@@ -1,5 +1,10 @@
 // Reviewed public destinations. Only carry identifiers supported by the receiving tool.
 const titles = {
+  petitionpulse: "Petition Pulse",
+  radarscenes: "Radar Scenes",
+  licencestreets: "Licence Streets",
+  mergerdiary: "Merger Diary",
+  powerreturn: "Power Return",
   bankfamily: "Bank Family",
   tuitiontrail: "Tuition Trail",
   researchgrants: "Research Grants",
@@ -80,6 +85,26 @@ const titles = {
   yesterdaysgroceries: "Yesterday’s Groceries",
 };
 const guides = {
+  radar: {
+    radarscenes:
+      "Put this radar date on the right and slide between two passes.",
+  },
+  streets: {
+    licencestreets: "Walk this street by address in the selected licence year.",
+  },
+  petitions: {
+    petitionpulse:
+      "Open this petition, its deadline, regional counts and any government response.",
+  },
+  mergers: {
+    mergerdiary: "Inspect the parties and outcome in this report year.",
+    contractpatterns: "Look for contracts involving one of the parties.",
+  },
+  outages: {
+    powerreturn:
+      "Follow individual estimates and check one against a known return time.",
+    gridpulse: "Explore the electricity mix by region.",
+  },
   courses: {
     tuitiontrail: "Compare the cost of studying over time.",
     researchgrants: "Explore research funded at the university.",
@@ -123,6 +148,8 @@ const guides = {
       "See which employers received positive foreign worker decisions.",
   },
   licences: {
+    licencestreets:
+      "Look up a Vancouver street and compare two years at each address.",
     mainstreetcensus: "Find places where the same industry stands out.",
     businessbench: "Compare revenue and expenses within an industry.",
   },
@@ -618,6 +645,35 @@ export function destinations(k, id, other = "", period = "") {
       path += "?date=" + year + "-07-01";
       description = "Find the Canadian number one around July 1, " + year + ".";
     }
+    if (tool === "petitionpulse" && id)
+      path += "#" + new URLSearchParams({ id });
+    if (tool === "radarscenes" && period)
+      path +=
+        "#" +
+        new URLSearchParams({
+          a: period === "2022-04-03" ? "2022-05-09" : "2022-04-03",
+          b: period,
+        });
+    if (tool === "licencestreets" && k === "streets" && id)
+      path +=
+        "#" +
+        new URLSearchParams({
+          street: id,
+          ...(period
+            ? {
+                a: period.startsWith("1998") ? "2025" : "1998",
+                b: period.slice(0, 4),
+              }
+            : {}),
+        });
+    if (tool === "mergerdiary" && period)
+      path +=
+        "#" +
+        new URLSearchParams({
+          year: period.slice(0, 4),
+          outcome: id === "all" ? "" : id,
+          closed: "1",
+        });
     if (tool === "ix-ledger")
       path +=
         "port-fees/" +

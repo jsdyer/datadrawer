@@ -1,0 +1,19 @@
+{
+  "id": "petitions",
+  "name": "House petition signatures",
+  "question": "How did the validated total change between checks?",
+  "publisher": "House of Commons of Canada · Petition Pulse",
+  "url": "https://www.ourcommons.ca/petitions/en/Home/Index",
+  "unit": "validated signatures",
+  "default": "e-7850",
+  "notes": "Last saved total on each UTC capture day for a selected e-petition. Coverage grows as public records are discovered. A first observation is a baseline. Gaps mean no count was recorded. Corrections can lower totals. Follow the number for deadlines, regional counts and any tabled government reply.",
+  "keywords": "House of Commons Ottawa parliament petition pulse signatures Canadian public responses",
+  "adapter": "companions",
+  "minutes": 1440,
+  "cadence": "Checked daily · selected petitions",
+  "related": "",
+  "terms": "Independent summary of House of Commons public figures · check House notices",
+  "licence": "https://www.ourcommons.ca/en/important-notices",
+  "feed": "https://coolcode.ca/petitionpulse/data/index.json",
+  "period": "day"
+}

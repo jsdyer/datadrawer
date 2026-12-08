@@ -4,7 +4,7 @@ Search historical charts by subject or place. Open a graph to compare dates and 
 
 <!-- coolcode:guide -->
 Try a tool name and a place together, such as Gov Tracker Census Langley. Follow the link below a search result or open its chart for more CoolCode tools. Compare both Langleys in Census Lens, check departures from the selected Halifax ferry terminal or move the date slider on a government website chart to inspect that exact visit. Choose Surprise me for a mix of places and subjects, or search for coal, select One overtakes another and enter 2016. Open a card to see both readings, the full history and the original source.
-Try the Langley air calendar, compare Vancouver pool admission or follow federal hiring. Before you links one company name to four public searches. Monthly discoveries has a free RSS feed.
+Try the Red River radar chart or compare Main Street with West Broadway, then open the same year in Licence Streets. Before you links one company name to five public searches. Monthly discoveries has a free RSS feed.
 <!-- /coolcode:guide -->
 
 By Jeffrey Dyer. Free access without an account. The public interface reads saved files. Searches stay in the browser. Shared URLs can contain the selection.
@@ -95,6 +95,12 @@ The scheduled collector checks provisional BC PM2.5 daily and federal hiring, se
 
 Pool and virtual server prices and UBC calendar counts are dated manual reviews. Edit the figures, source links and reviewed timestamp in the relevant about.json, then run `python scripts/collect.py --only NAME --force`. The review date stays fixed between reviews. Course counts use distinct CPSC codes at the start of course headings in each linked Vancouver calendar. A missing code can return. No descriptions are copied.
 
-The Before you company field constructs four independent searches in the browser. Following a link passes the name to the selected tool. Check identities independently.
+The Before you company field constructs five independent searches in the browser. Following a link passes the name to the selected tool. Check identities independently.
 
 Selecting an air calendar day also offers a NASA Worldview link. It opens true-colour imagery and VIIRS NOAA-20 thermal anomaly layers for the chosen date around the latest listed station coordinates. Older station positions may differ. Compare adjacent UTC dates and check wind, clouds and other evidence before attributing smoke. No satellite data is copied into the station record.
+
+## Following a chart into a tool
+
+The companions adapter reads published CoolCode exports. Radar Scenes uses eight fixed Sentinel-1 passes. Licence Streets provides counts for a fixed selection of Vancouver streets. Merger Diary counts concluded review rows. Petition Pulse provides the last recorded count per petition per UTC day. Power Return counts matched records in a sampled edition, under Hydro-Québec’s non-commercial licence. Source notes and reuse links travel with the charts. Follow a selected point to compare the radar pass, street year, review outcome or petition. Doctor Compass and Market Weekend are in the practical collections.
+
+To add another export, define its about.json, implement its period grouping in scripts/drawers/companions.py, add a reviewed destination in web/tools.mjs and test the selected record. Run python3 scripts/collect.py --only NAME --force and inspect the saved dates and credits before building.

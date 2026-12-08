@@ -1,0 +1,19 @@
+{
+  "id": "streets",
+  "name": "Vancouver streets over time",
+  "question": "Which streets have more business licence records than they used to?",
+  "publisher": "City of Vancouver · Licence Streets",
+  "url": "https://opendata.vancouver.ca/explore/dataset/business-licences/",
+  "unit": "licence rows",
+  "default": "MAIN ST",
+  "notes": "The 60 street names with the most retained rows across the launch files are a fixed selection. Count all statuses for named businesses at numbered Vancouver addresses by licence year. Keep street spellings separate. Use the 1997–2012 archive, the next file through 2023 and the current file from 2024. Zero means no matching rows in a covered year. Renewals, disclosure changes and the partial latest year complicate comparisons. Open the street to inspect individual addresses.",
+  "keywords": "Vancouver shops retail storefronts business licences streets Main Broadway history",
+  "adapter": "companions",
+  "minutes": 10080,
+  "cadence": "Checked weekly",
+  "related": "",
+  "terms": "Contains information licensed under Open Government Licence – Vancouver",
+  "licence": "https://opendata.vancouver.ca/pages/licence/",
+  "feed": "https://coolcode.ca/licencestreets/data/annual.json",
+  "period": "year"
+}

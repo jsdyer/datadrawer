@@ -45,9 +45,10 @@ test("select the exact visit, airport, currency and departure direction", () => 
   );
 });
 import { organizationLinks } from "../web/trails.mjs";
-test("encode company names independently for the four receiving tools", () => {
+test("encode company names independently for the five receiving tools", () => {
   const links = organizationLinks("A&B #2").map((x) => x[1]);
-  assert.equal(links.length, 4);
+  assert.equal(links.length, 5);
+  assert.ok(links.includes("/mergerdiary/#q=A%26B+%232"));
   assert.ok(links.includes("/lobbytrail/#query=A%26B+%232"));
   assert.ok(links.includes("/granttrail/#q=A%26B+%232"));
   assert.match(
@@ -61,4 +62,20 @@ test("a station day opens the corresponding satellite date and longitude-first e
   assert.equal(u.searchParams.get("t"), "2026-12-01");
   assert.equal(u.searchParams.get("v"), "-126.000,47.000,-120.000,51.000");
   assert.match(u.searchParams.get("l"), /Thermal_Anomalies/);
+});
+
+test("selected dates, outcomes and streets travel into the detailed tools", () => {
+  assert.match(
+    destinations("mergers", "CA", "", "2024-01")[0].path,
+    /year=2024&outcome=CA&closed=1/,
+  );
+  assert.match(
+    destinations("radar", "weak", "", "2022-05-09")[0].path,
+    /b=2022-05-09/,
+  );
+  assert.match(
+    destinations("streets", "MAIN ST", "", "2011-01")[0].path,
+    /street=MAIN\+ST&a=1998&b=2011/,
+  );
+  assert.match(destinations("petitions", "e-7850")[0].path, /id=e-7850/);
 });

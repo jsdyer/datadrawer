@@ -750,7 +750,11 @@ async function start() {
     selected = i;
     $("cursor").value = i;
     const { e, r, other } = displayed[i];
-    if (visitMeasures[k] || k === "tapes") deeper(e);
+    if (
+      visitMeasures[k] ||
+      ["tapes", "radar", "mergers", "streets"].includes(k)
+    )
+      deeper(e);
     $("guide").setAttribute("x1", xs[i]);
     $("guide").setAttribute("x2", xs[i]);
     const use = el("button", "Compare to this date");

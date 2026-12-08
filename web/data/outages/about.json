@@ -1,0 +1,18 @@
+{
+  "id": "outages",
+  "name": "Québec outage forecasts",
+  "question": "How many sampled outages had an estimated return time?",
+  "publisher": "Hydro-Québec · adapted by Power Return",
+  "url": "https://donnees.hydroquebec.com/explore/dataset/pannes-interruptions/",
+  "unit": "outage records",
+  "default": "timed",
+  "notes": "Each observation counts matched outages in one utility edition. Excludes planned work and duplicate keys. Source clock interpreted as Eastern and displayed in UTC. One outage can recur across checks. Do not sum samples. An estimate can change and disappearance cannot establish restoration. The original edition may expire. For current conditions use the utility.",
+  "keywords": "Hydro Quebec power electricity outage forecast restoration blackout return",
+  "adapter": "companions",
+  "minutes": 45,
+  "cadence": "Sampled about hourly",
+  "related": "",
+  "terms": "Adapted from Hydro-Québec · CC BY-NC 4.0 · non-commercial reuse only",
+  "licence": "https://creativecommons.org/licenses/by-nc/4.0/",
+  "feed": "https://coolcode.ca/powerreturn/data/index.json"
+}

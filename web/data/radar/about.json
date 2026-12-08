@@ -1,0 +1,19 @@
+{
+  "id": "radar",
+  "name": "Red River radar returns",
+  "question": "How much of the scene looked dark on each radar pass?",
+  "publisher": "Copernicus Sentinel-1A · processed by Radar Scenes",
+  "url": "https://planetarycomputer.microsoft.com/dataset/sentinel-1-rtc",
+  "unit": "% of valid cells",
+  "default": "weak",
+  "notes": "One fixed Manitoba footprint, descending orbit 12, VV polarization. Divide valid grid cells with display codes 1–111 (roughly −17 dB or less) by all valid cells. Smooth water can look dark. Soil, crops, wind and ice also affect brightness. These percentages cannot establish flooded area. Open the selected date beside another pass.",
+  "keywords": "Manitoba Morris Winnipeg 2022 Red River flood satellite imagery SAR radar scenes",
+  "adapter": "companions",
+  "minutes": 43200,
+  "cadence": "Fixed 2022 imagery · export checked monthly",
+  "related": "",
+  "terms": "Contains modified Copernicus Sentinel data (2022)",
+  "licence": "https://dataspace.copernicus.eu/terms-and-conditions",
+  "feed": "https://coolcode.ca/radarscenes/data/index.json",
+  "period": "day"
+}

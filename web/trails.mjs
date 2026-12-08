@@ -3,6 +3,7 @@ export function organizationLinks(value) {
   const name = value.trim();
   return [
     ["Corporate registrations", "corporateghosts", "q"],
+    ["Merger reviews", "mergerdiary", "q"],
     ["Federal lobbying", "lobbytrail", "query"],
     ["Grants and contributions", "granttrail", "q"],
     ["Contracts", "contractpatterns", "q"],
