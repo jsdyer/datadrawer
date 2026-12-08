@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en-CA"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{{TITLE}} · CoolCode</title><meta name="description" content="{{DESCRIPTION}}">
+<link rel="icon" href="../mark.svg"><link rel="stylesheet" href="../style.css"><link rel="stylesheet" href="../yearbook.css"><link rel="stylesheet" href="../ending.css">
+<script type="module" src="../yearbook.mjs"></script><script type="module" src="../ending.mjs"></script>{{VISIT_COUNTER}}</head>
+<body data-tool-id="{{TOOL_ID}}"><a class="skip" href="#main">Skip to the years</a>
+<header class="mast"><div class="wrap"><a href="/">CoolCode.ca</a> / <a href="../">Data Drawer</a><a class="right" href="{{SOURCE_URL}}">Source code ↗</a></div></header>
+<main id="main" class="wrap">
+<div class="intro"><div class="eyebrow">Data Drawer / Yearbook</div><h1>What changed between two years?</h1>
+<p class="lead">Try your birth year, the year you moved or the year you first went online. Open any pair of numbers to see the years in between.</p>{{COMMITMENTS}}</div>
+<nav class="yb-nav"><a href="#guess">Guess how a chart ends ↓</a><a href="/facts/data-drawer/">Read the findings</a><a href="../#find">Search every chart</a></nav>
+<section aria-label="Compare years" class="panel yb-controls">
+<div class="row"><label>First year<input id="first" type="number" inputmode="numeric" step="1" value="1985"></label><label>Second year<input id="last" type="number" inputmode="numeric" step="1" value="2024"></label>
+<label class="yb-wide">Find a place or subject<input id="words" type="search" placeholder="Try Langley, telephone or Japan"></label>
+<label>Collection<select id="group"><option value="">All annual collections</option></select></label></div>
+<div class="yb-nav" id="presets"><button data-years="1995 2005">Going online · 1995–2005</button><button data-years="2019 2020">One year apart · 2019–20</button><button data-years="2014 2024">A decade · 2014–24</button><button id="shuffle">Surprise me</button></div>
+<div class="yb-nav"><label class="yb-check"><input type="checkbox" id="gaps"> Include records with just one year</label><a id="permalink">Link to this comparison</a></div>
+<small id="coverage"></small></section>
+<p id="summary" role="status">Opening annual records…</p>
+<div id="pairs"></div><button id="morePairs" hidden>Show more records</button>
+<p class="yb-note">Each card has its own scale. The bars start at zero. Values below zero extend left. Dates follow the publisher’s reporting year, which can include a winter or fiscal year. Early and future eclipses come from calculations. Open a chart for definitions, revisions and downloads.</p>
+<section id="guess" tabindex="-1" class="ending" data-ending data-base="../" aria-label="Guess the ending"><h2>Guess the ending</h2><p>Pick a point on a historical chart, then uncover what happened. <a href="/facts/data-drawer/">Read the questions and answers</a>.</p></section>
+<noscript>Turn on JavaScript to compare the years or play. <a href="/facts/data-drawer/">Read the historical findings</a>.</noscript>
+<footer><a href="../">Back to Data Drawer</a> · <a href="#main">Change years</a> · {{ISSUE_LINK}}<p>By Jeffrey Dyer</p></footer>
+</main></body></html>

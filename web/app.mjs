@@ -28,6 +28,75 @@ async function start() {
   window.addEventListener("hashchange", reveal);
   const s = await get("./data/status.json"),
     p = query();
+  // The question archive is optional. A missed download must not block ordinary charts.
+  let games = [];
+  function questions() {
+    const terms = fold($("search").value)
+        .split(/[^a-z0-9]+/)
+        .filter(Boolean),
+      scope = $("scope").value,
+      box = $("askDrawer");
+    box.replaceChildren();
+    if (terms.length || scope) {
+      for (const r of games) {
+        if (scope && scope !== r.k) continue;
+        const text = fold(
+          [
+            r.title,
+            r.question,
+            r.fact,
+            r.publisher,
+            s.drawers[r.k]?.keywords,
+          ].join(" "),
+        );
+        if (!terms.every((t) => text.includes(t))) continue;
+        box.append(link(r.question, "./yearbook/?play=" + r.slug + "#guess"));
+        if (box.children.length === 2) break;
+      }
+    }
+    box.hidden = !box.childElementCount;
+    if (!box.hidden) box.prepend(el("strong", "Try a question"));
+  }
+  document.addEventListener("drawersearch", questions);
+  $("scope").addEventListener("change", questions);
+  document.addEventListener("chartchange", () => {
+    questions();
+    moreYears();
+  });
+  get("./endings.json")
+    .then((rows) => {
+      games = rows;
+      questions();
+      moreYears();
+    })
+    .catch(() => {});
+  function moreYears() {
+    const box = $("moreYears"),
+      u = new URLSearchParams(location.search),
+      key = u.get("drawer"),
+      m = s.drawers[key];
+    box.replaceChildren();
+    box.hidden = true;
+    if (m?.period !== "year" || m.categorical || !u.get("from") || !u.get("to"))
+      return;
+    const dates = new URLSearchParams({
+      first: u.get("from").slice(0, 4),
+      last: u.get("to").slice(0, 4),
+    });
+    box.append(
+      link("What else changed in these years?", "./yearbook/?" + dates),
+    );
+    const r = games.find((r) => r.k === key && r.id === u.get("id"));
+    if (r)
+      box.append(
+        link(
+          "Guess the ending · " + r.title,
+          "./yearbook/?play=" + r.slug + "#guess",
+        ),
+        link("Read the finding", "/facts/data-drawer/#drawer-" + r.slug),
+      );
+    box.hidden = false;
+  }
   status(s);
   updates(s);
   const order = [

@@ -290,6 +290,7 @@ export async function discover(meta, open) {
     year.disabled = random;
     $("surprise").textContent = kind.value ? "↻ Shuffle" : "✦ Surprise me";
     reading(search.value, scope.value);
+    document.dispatchEvent(new Event("drawersearch"));
     let hits = rank(index, meta, search.value, scope.value).filter(
       (h) => h.count,
     );

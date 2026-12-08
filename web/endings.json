@@ -1,0 +1,2302 @@
+[
+  {
+    "slug": "winter",
+    "k": "lakeice",
+    "id": "bas",
+    "title": "Great Lakes ice",
+    "cut": 2014,
+    "end": 2024,
+    "top": 100,
+    "step": 0.1,
+    "scale": 1,
+    "unit": "%",
+    "question": "How much of the Great Lakes was ice-covered at the 2024 winter peak?",
+    "fact": "At the winter peak, ice covered 92.3% of the Great Lakes in 2014 and 16% in 2024.",
+    "note": "The basin peaks on a single day. Each lake can reach its own maximum on a different date.",
+    "answer": "16%",
+    "options": [
+      "16%",
+      "38.4%",
+      "58.3%",
+      "92.3%"
+    ],
+    "record": "/datadrawer/?drawer=lakeice&id=bas&from=2014-01&to=2024-01#explore",
+    "publisher": "NOAA Great Lakes Environmental Research Laboratory",
+    "source": "https://www.glerl.noaa.gov/data/ice/",
+    "licence": "https://www.glerl.noaa.gov/home/notice.html",
+    "terms": "NOAA public information · adapted annual figures",
+    "rawUnit": "% of surface covered",
+    "checked": "2026-12-08T22:54:24Z",
+    "samples": [
+      [
+        2004,
+        51.9,
+        "af89eb4046047180a035022b428f58cee71caa5d4aaa135a014e32060b7083d5"
+      ],
+      [
+        2005,
+        44.2,
+        "5240a7ad4116c38021c4738cee459c55987e91475ef20e4d40f423b4e505e8a4"
+      ],
+      [
+        2006,
+        20.4,
+        "868231774472b4725705763f91b3e2ef0f53d2a7687c596575a948bec9367e8d"
+      ],
+      [
+        2007,
+        55.2,
+        "b666440582662814104265602e80818ad4a70f395bfb8b31e0cc113b3b86b0f7"
+      ],
+      [
+        2008,
+        55.0,
+        "1e56ca3b216f65886a4259e855b203d781f9482900a9619ce407b125ca18e609"
+      ],
+      [
+        2009,
+        74.6,
+        "11036e1bc39e8a2bda52ddade34caaefd917bd08838b50e5ffd7d5d42a0a29b0"
+      ],
+      [
+        2010,
+        29.6,
+        "004239ea0083746c930bab09a63a169cf77826b9d20bca316f24689e295fdc59"
+      ],
+      [
+        2011,
+        40.1,
+        "a675c2b8a05b7792ccd20da34bbc5b9afaba341ccd531522cfff3c7e43bed9ba"
+      ],
+      [
+        2012,
+        12.9,
+        "f9851d16469a6abc03ca1b123d8431dae445f618c60fc15c551bfd79c267e884"
+      ],
+      [
+        2013,
+        38.4,
+        "5fd784bef006540d3e8fe0ac4d5e19b396e6ee0a6d369dc91fc3ee4b61635548"
+      ],
+      [
+        2014,
+        92.3,
+        "a47a75b43a0fb83d36365d64acea3b4fc3c59b9e9f1934d41e193625ba80b218"
+      ],
+      [
+        2015,
+        88.8,
+        "5c8064c3f8c1eb66484d9c378588ff804ff4f4fc32ffe92f94692ec20259edf6"
+      ],
+      [
+        2016,
+        33.8,
+        "9f2a359040cf0513696bf4803f17543176c0082b0874ce8089257b935c5ec90a"
+      ],
+      [
+        2017,
+        19.4,
+        "a79fa81bf480113ebd033c3f0afc2f16b0e2b7cd6ef265771820fedbd73dfd4a"
+      ],
+      [
+        2018,
+        69.0,
+        "8d59eec70a384779493d0111f8bd024078bc86ad1884ed9d8dcaacf1feef25de"
+      ],
+      [
+        2019,
+        80.9,
+        "a1d58329c7b74b05fa135363df3296c8e273897e5fb56f03c497a68d308578ad"
+      ],
+      [
+        2020,
+        19.5,
+        "981be943aa3a9650ec38d5affa5c967ccb98947c201c5de7a0f3e69eaeb1c28a"
+      ],
+      [
+        2021,
+        45.8,
+        "ff77ff636fb5c14fa6ceb0888ce5841d5fb178b223e456c30da91c2f7454d526"
+      ],
+      [
+        2022,
+        56.1,
+        "491ce20b6a2ac4012cda8460dec2246941c35f2b492174998edd728ba56b293b"
+      ],
+      [
+        2023,
+        21.6,
+        "b72cc77d3b056299140b3c09e1b52cb4ea3f754675626aa4738072a1cdd12388"
+      ],
+      [
+        2024,
+        16.0,
+        "4036189490b82f2ff59f1574db34adef848772b47a6292b3f62d7f9242f22282"
+      ]
+    ]
+  },
+  {
+    "slug": "landlines",
+    "k": "phones",
+    "id": "CAN",
+    "title": "Canadian landlines",
+    "cut": 2001,
+    "end": 2024,
+    "top": 100,
+    "step": 0.1,
+    "scale": 1,
+    "unit": "lines per 100 people",
+    "question": "How many fixed telephone subscriptions did Canada have per 100 people in 2024?",
+    "fact": "Canada went from 67.7 fixed phone subscriptions per 100 people in 2001 to 27.6 in 2024.",
+    "note": "Businesses can have many lines. A family can share one. Fixed service can also use newer internet or wireless technology.",
+    "answer": "27.6",
+    "options": [
+      "27.6",
+      "7.9",
+      "48.3",
+      "67.7"
+    ],
+    "record": "/datadrawer/?drawer=phones&id=CAN&from=2001-01&to=2024-01#explore",
+    "publisher": "World Bank · World Development Indicators",
+    "source": "https://data.worldbank.org/indicator/IT.MLT.MAIN.P2",
+    "licence": "https://creativecommons.org/licenses/by/4.0/",
+    "terms": "CC BY 4.0 · adapted for charting",
+    "rawUnit": "subscriptions per 100 people",
+    "checked": "2026-12-08T22:54:28Z",
+    "samples": [
+      [
+        1985,
+        48.29246118,
+        "661358d49a62a19414defabb890ea5aa3029508eaf3cf1386af0d0b476fe5d12"
+      ],
+      [
+        1986,
+        49.57882447,
+        "ae1522a2c7f74f5855cdd989d9fe5c29778156745bb0025e76482ad93fd98f69"
+      ],
+      [
+        1987,
+        50.85438381,
+        "e6d0726db5bd600c8c1a8bc04b554f6be980db2f7d3662b119e4160baa9087b0"
+      ],
+      [
+        1988,
+        52.11931622,
+        "bd1cb1d44abedbce64419acd77e616a4091831480ac8f905a1d8982d03155ac7"
+      ],
+      [
+        1989,
+        53.76439112,
+        "75d78ef598277148d8dc89bd1c822dacda082b66dc23a4bc5be0b02554390df9"
+      ],
+      [
+        1990,
+        55.0,
+        "f7903eeca5cc874ac37bfceff5be0f5bd6cfcb89eb069b186e6b65a8ee888fc1"
+      ],
+      [
+        1991,
+        56.2,
+        "42b2a71fee5e209471624f9964f007ab16b450516be0b36ebb33a03011eb84bb"
+      ],
+      [
+        1992,
+        57.0,
+        "5e628c3f69f00ef371056edcdbdafc53fd8941ee63945170f1711cfd2376c052"
+      ],
+      [
+        1993,
+        58.0,
+        "bff5e8cf6bfdb9836cbe5796e74a4f6e4455d0a719f93b90fb0742dd1a8c24bf"
+      ],
+      [
+        1994,
+        59.2,
+        "cbda8349ff6e242b280c11cd2c203b841291ac8c893655729b8a9f4fa7df09e6"
+      ],
+      [
+        1995,
+        59.6,
+        "b6fec982e5526421dfba656677d0042bc9c99479afc7342921504039aa042306"
+      ],
+      [
+        1996,
+        60.4,
+        "d5ca9f5e46c41860f527ddc937c1ba15de607d437f2d9aa10ea68a12d767f285"
+      ],
+      [
+        1997,
+        62.1,
+        "1b9d251c7168881b3d351677a1cf080ad89505e8e8d8d59e64eb1329193690ee"
+      ],
+      [
+        1998,
+        63.6,
+        "e3fde90ffcb68d92391c9ff0e666f1e9846a3994eb5165177451773e5e30700b"
+      ],
+      [
+        1999,
+        66.6,
+        "fcc71f2d816da67dc3b4d2fc1df2b6cc1851dfbd7e644fff30059e5aba7fe33f"
+      ],
+      [
+        2000,
+        67.461261487392,
+        "f965e4ed8193f943a5efa839fadecd03d683319523ef95a8058e8177f7f9fb84"
+      ],
+      [
+        2001,
+        67.6820859076805,
+        "eccf1f8ebe5205809afbf97367c7a9b014e27d89c0725b1f7f0e80705d097547"
+      ],
+      [
+        2002,
+        65.3928101585076,
+        "8025931b5297c6d58ba4fba78a6189ba68c27f1f2ef4403b83f388d5e3f80cb8"
+      ],
+      [
+        2003,
+        64.7433343922862,
+        "a4fa2a9f619c4a9d2fff9f0913bf8cdc8c52a95f378c44893a816349f8b4b568"
+      ],
+      [
+        2004,
+        63.9940436959534,
+        "4e3cda182b3a5cce303ca89ee0afd6103aa33cf43d10d0494daa524950b9a21f"
+      ],
+      [
+        2005,
+        55.9429815617814,
+        "b3490cd901f7220a61af88fe7051e17a6bbbfa9e49a1fab18273f668d9e8dcc6"
+      ],
+      [
+        2006,
+        55.6668543291282,
+        "d0f8f04e467b718cc7eed283e412f71122af42958f7474e719139aacc691a157"
+      ],
+      [
+        2007,
+        55.2457739928879,
+        "b4aedf70d4dba79b8cbe6425e5f78a205688468b98fa97def3f7fa18f141deb6"
+      ],
+      [
+        2008,
+        54.5605358113682,
+        "aad94037a0a08d22310fef0b298859318867b3322c10459fd6d6691eb022de54"
+      ],
+      [
+        2009,
+        55.3059639565227,
+        "c9a09a113e1c163e6dc4a4d5cedddb67a7ba6714d727ebc0bfe07742f898807b"
+      ],
+      [
+        2010,
+        53.788502869807,
+        "689bf8825886069a3f6b75538a27dbbd56a053fd35bb948a8291bb9c3b77d8f4"
+      ],
+      [
+        2011,
+        52.8831166786648,
+        "07434d625dd7d6948d8a030b7d5591a55e05cd85fdd1f80cd2b0507290dc2a31"
+      ],
+      [
+        2012,
+        50.7580839822652,
+        "08b9c0c766e9e8875712ebd70ba032e528968899881708cfb004964f888f0403"
+      ],
+      [
+        2013,
+        47.9437633624363,
+        "18ee5ee2d0649a1244d1cb8a7e722e8638d37d3f22f05c5b057793cd40b5cdde"
+      ],
+      [
+        2014,
+        46.0332224063895,
+        "98058fea95fe04a4ad1cb87c9a35c191b3c93b6ad34dc50e950408ed34974cf0"
+      ],
+      [
+        2015,
+        43.4129620534698,
+        "7f5f1701eafe43c09abd4343c4d781207d8c6ee13d542e56f37b16e5233d386e"
+      ],
+      [
+        2016,
+        41.6894809371452,
+        "32f1c0fe76cca720ab6842d1c53c25ccfd8c6d58d1b17ad7da459c0d7d4908f4"
+      ],
+      [
+        2017,
+        39.3088584953632,
+        "ce816271ab98544ad8a7d5d53b59df1bfb9b4f81df04dd835b1170f123d98f6f"
+      ],
+      [
+        2018,
+        37.1148897821572,
+        "f2d68925629abd9d62a0d89caefde155b3dc5d481063a5a8d1bd6df148ac3f7e"
+      ],
+      [
+        2019,
+        35.9844993513606,
+        "b03ab934aeef6d7e2351a4ec527f53f049b0c3ff725482c55af4227fd5f6a648"
+      ],
+      [
+        2020,
+        34.9471713513254,
+        "44d47e60854a7f3099e2885bcfc14b71fd11084e8f7f7ad1883fea41ee8844b0"
+      ],
+      [
+        2021,
+        31.7053672646296,
+        "c3a8597a1729401698f474dffb586c5b0e24bef6799346445afa3b599f7c8bba"
+      ],
+      [
+        2022,
+        29.4245995473769,
+        "f45a160749a3bdb24246bd98af1cdf9cb0f75b127d8006d2ca1725ebdfb27ec3"
+      ],
+      [
+        2023,
+        28.7436571392656,
+        "ef18f47e7484ed89f6e711c21f15d8a840101b06a81ee0aa93baf58ede83b6d1"
+      ],
+      [
+        2024,
+        27.5989666459751,
+        "fb93346bd81a33404d18ba58f768c1f84259e5c784a63469034115f6937c16db"
+      ]
+    ]
+  },
+  {
+    "slug": "maple",
+    "k": "maple",
+    "id": "v47941",
+    "title": "Canadian maple production",
+    "cut": 2014,
+    "end": 2024,
+    "top": 25,
+    "step": 0.1,
+    "scale": 1000000,
+    "unit": "million gallons",
+    "question": "How many gallons of maple syrup equivalent did Canada produce in 2024?",
+    "fact": "Canada’s maple production more than doubled between 2014 and 2024, from 9.5 to 19.9 million gallons of syrup equivalent.",
+    "note": "Statistics Canada converts products such as maple butter, sugar and taffy to their syrup equivalents before adding them up.",
+    "answer": "19.9",
+    "options": [
+      "19.9",
+      "4.2",
+      "9.5",
+      "14.3"
+    ],
+    "record": "/datadrawer/?drawer=maple&id=v47941&from=2014-01&to=2024-01#explore",
+    "publisher": "Statistics Canada · Table 32-10-0354-01",
+    "source": "https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=3210035401",
+    "licence": "https://www.statcan.gc.ca/en/terms-conditions/open-licence",
+    "terms": "Statistics Canada Open Licence",
+    "rawUnit": "gallons equivalent",
+    "checked": "2026-12-08T19:22:01Z",
+    "samples": [
+      [
+        2000,
+        7319000.0,
+        "24946386f39638f0d1b3e99e86f3c27c618890a5ae6ef1ff087b55fa882dffb0"
+      ],
+      [
+        2001,
+        5357000.0,
+        "9483d33cd9fea772ac0390e0d738f337a1495fde5242407993ec3960a50cac6a"
+      ],
+      [
+        2002,
+        6010000.0,
+        "1e49352195038c855a29c82af9354793158608b540b83ef8ee4c51c3c92288f8"
+      ],
+      [
+        2003,
+        7050000.0,
+        "5dcff805db3cbc238a0330f88d5527a08d459d1f63bb3a9975e42c93651dbf2e"
+      ],
+      [
+        2004,
+        7284000.0,
+        "21e99bf198dd43a04d40fe24944087988084266b56625993a25bad7b0bc1a55b"
+      ],
+      [
+        2005,
+        6182000.0,
+        "2670270ffd38589b831eb13d2fee125ccc5166ddf225f21d4930d008f1fad557"
+      ],
+      [
+        2006,
+        5933000.0,
+        "a5acdcf016957e82465138b7ad27b8eb0c64f5ddba41f5a2b63b12490f04097a"
+      ],
+      [
+        2007,
+        5384000.0,
+        "7b23f41459a7570c63941dc43d52325991eacadab888ec150aa4155874c5726c"
+      ],
+      [
+        2008,
+        5132000.0,
+        "cb2a2d554fd379c8b8e67c57e93a55a8bb1abce4659877b3a218d46413c034b6"
+      ],
+      [
+        2009,
+        9078000.0,
+        "d679b1bbc3264ed35ad58cd075a50050b72cc0a9bffce64557db966496bc4e3b"
+      ],
+      [
+        2010,
+        7274000.0,
+        "2eca98689363c6b7999daf38f11328a4738fbb320a1ddede8cf0bb88056e11d4"
+      ],
+      [
+        2011,
+        8551000.0,
+        "af82eb169da57acae9a12f2985db387ad66d03e0372655435cecb2bd1f2ccbdc"
+      ],
+      [
+        2012,
+        7855000.0,
+        "e10c14d2d6bf9f43c81d23235c23d9593f1ccd88dd5a6d42fe808e35d4892244"
+      ],
+      [
+        2013,
+        10053000.0,
+        "893eedc69265915e2e51df1008d925064cecdeea4b2086fd3bcb484a65a038ce"
+      ],
+      [
+        2014,
+        9484000.0,
+        "b50e0f855d5277e6f264b55c85f58997e4eab051b4573e895ee523f8aba3d955"
+      ],
+      [
+        2015,
+        8908000.0,
+        "6d331e2637d91f9a7d638ef5a12ae14a3c09b2c0e3be16d7c6d2d851fff9f821"
+      ],
+      [
+        2016,
+        12160000.0,
+        "eff00ca0e61ef4ea85f0e098fc9e030958c7028597f33bf29ca21fef12b4690f"
+      ],
+      [
+        2017,
+        12512000.0,
+        "d8520017a156ee0c022169dd4e5adfb16933932c03f5621e472cd39715709ba0"
+      ],
+      [
+        2018,
+        9796000.0,
+        "a94c1c55858da74353e7a6ee059088b11b0f2681590f1a324f6853840113b3d4"
+      ],
+      [
+        2019,
+        13204000.0,
+        "56d2ec3e7360a31da74ab78721c8068e872518b1f1a6f08767ab924ce9bae7ca"
+      ],
+      [
+        2020,
+        14304000.0,
+        "e97d95347d8c7a9a661f0a456db698a4d2292a8e1a0a7694b653ba4091be8c1b"
+      ],
+      [
+        2021,
+        11311000.0,
+        "32a4b11b9396f8f8a33d62ad944ee3407155b9a1a22023fa0536234dcab07b7e"
+      ],
+      [
+        2022,
+        17406000.0,
+        "2ca24cb30f043a7e67262dd52e9c6f4f363c36152defb78aabbd098b75cfe037"
+      ],
+      [
+        2023,
+        10430000.0,
+        "50d6d0693fbf5a822d1d3e25729efdf461072750aff036cdd4b8f5ad35c7304a"
+      ],
+      [
+        2024,
+        19897000.0,
+        "42b1501a670ccc41a2d7d6a9dc949bdd1729cbd5bdecce9b4d3073f0a6ace69b"
+      ]
+    ]
+  },
+  {
+    "slug": "online",
+    "k": "internet",
+    "id": "CAN",
+    "title": "Canadians online",
+    "cut": 1995,
+    "end": 2000,
+    "top": 100,
+    "step": 0.1,
+    "scale": 1,
+    "unit": "%",
+    "question": "What share of people in Canada used the internet in 2000?",
+    "fact": "In Canada, internet use climbed from 4.2% of the population in 1995 to 51.3% in 2000.",
+    "note": "The ITU measure covers people who used the internet in the previous three months. Several people can use the same subscription.",
+    "answer": "51.3%",
+    "options": [
+      "51.3%",
+      "15.1%",
+      "24.9%",
+      "80.3%"
+    ],
+    "record": "/datadrawer/?drawer=internet&id=CAN&from=1995-01&to=2000-01#explore",
+    "publisher": "World Bank · World Development Indicators",
+    "source": "https://data.worldbank.org/indicator/IT.NET.USER.ZS",
+    "licence": "https://creativecommons.org/licenses/by/4.0/",
+    "terms": "CC BY 4.0 · adapted for charting",
+    "rawUnit": "% of population",
+    "checked": "2026-12-08T18:15:50Z",
+    "samples": [
+      [
+        1990,
+        0.361,
+        "ab167d0706f847c6d8150cc62e67da701e311ebd10d2ab54a3b824c54f5ed1dc"
+      ],
+      [
+        1991,
+        0.57,
+        "3ff63e95098f11bb1d39fc20de5995c3a1b926a2074da5316f6350eb50863cce"
+      ],
+      [
+        1992,
+        0.916,
+        "88f0eb5582f80c4335dbc447ac7ece858a91b2463bb01977664c5ad7bd78979c"
+      ],
+      [
+        1993,
+        1.18,
+        "f9478896da71b52d50f620ce62e9c2b6a7aee7b8f48b8a6784c8292005f17119"
+      ],
+      [
+        1994,
+        2.38,
+        "c2fe6eaf1a61d264a1ae5338493beede81cf5c953537a3d737879a2caf4873d3"
+      ],
+      [
+        1995,
+        4.16,
+        "6a2d87bd3e1b1270e7fdb6f0d604145c217051a2175adf9671060303adb1bcab"
+      ],
+      [
+        1996,
+        6.76,
+        "ab548ecf1d75d15fcf9daaf6c83ac34cce25fe613a73f83105d7aa837278199d"
+      ],
+      [
+        1997,
+        15.1,
+        "a0ad447806996471a6cb490afcdea646c731472319894bf1b4e531092b0d59f5"
+      ],
+      [
+        1998,
+        24.9,
+        "655284a88012e77a2d8c9f87d4c2ae49a8864df93cf01fa174c4c4799d282f17"
+      ],
+      [
+        1999,
+        36.2,
+        "dffaeaa359331ca3645da941df2cb4d4f69d50ce9ded96e52aad8b006af14e5a"
+      ],
+      [
+        2000,
+        51.3,
+        "bea80029fa1051fbbf93174a8af560b6fc369b0424ec959f49ef6a5a04c27203"
+      ]
+    ]
+  },
+  {
+    "slug": "langley",
+    "k": "bcmun",
+    "id": "15001",
+    "title": "Langley Township",
+    "cut": 2010,
+    "end": 2025,
+    "top": 200000,
+    "step": 1000,
+    "scale": 1,
+    "unit": "people",
+    "question": "How many people did BC Stats estimate lived in Langley Township in 2025?",
+    "fact": "BC Stats put Langley Township’s population at 105,033 in 2010 and 163,879 in 2025.",
+    "note": "Choose District Municipality in the BC file. Langley City has a separate entry. Population estimates can change between editions.",
+    "answer": "163,879",
+    "options": [
+      "163,879",
+      "33,450",
+      "119,200",
+      "186,000"
+    ],
+    "record": "/datadrawer/?drawer=bcmun&id=15001&from=2010-01&to=2025-01#explore",
+    "publisher": "BC Stats",
+    "source": "https://catalogue.data.gov.bc.ca/dataset/86839277-986a-4a29-9f70-fa9b1166f6cb",
+    "licence": "https://www2.gov.bc.ca/gov/content/data/open-data/open-government-licence-bc",
+    "terms": "Open Government Licence – BC",
+    "rawUnit": "people",
+    "checked": "2026-12-08T18:15:49Z",
+    "samples": [
+      [
+        2001,
+        90441,
+        "94bfa1a088bdd6d954713a36f97ef25c2f1db3d1efaae6b09f2f1284ce0cd06c"
+      ],
+      [
+        2002,
+        91769,
+        "79b8f7ca9d4c7e121d7acdd4ccd3f20354dc02272be07ac11e27c4baf8c57bef"
+      ],
+      [
+        2003,
+        92829,
+        "ba9bce1a1b9b2065270b95e4afa7a14291042d45242fadd94acd7f693610cace"
+      ],
+      [
+        2004,
+        93881,
+        "b5415cb8f548a2f94c2c3dd94251b74f7a7c3d349d6a0b70f7e0104fdb4111e8"
+      ],
+      [
+        2005,
+        95250,
+        "40b7fd5e1ea84ae8ac8d882b104dee8bc06cf418809babd80c9def0463e2f296"
+      ],
+      [
+        2006,
+        96770,
+        "ff4ace22331f51b2e357593b340ab852ada8dbdc3ed55a97289486bfd3edc2e8"
+      ],
+      [
+        2007,
+        98218,
+        "9f711e9bbd9f0f8fc67807005c6084da58823fee6f0df9051e1b8c70900e5df6"
+      ],
+      [
+        2008,
+        100818,
+        "aba5e05d2d38655d5611ff256dae06baa62436236a8154e2ebe2debc9cb26aec"
+      ],
+      [
+        2009,
+        102987,
+        "9f646914790acc2adc5c23ff380b10430ea873ec7850a9ce1c8ca5d72a56a9b8"
+      ],
+      [
+        2010,
+        105033,
+        "bb9492d2b8f4f5a98185aaa5fe5e1d8a29feaaad94686317546cc6e2171dcf65"
+      ],
+      [
+        2011,
+        106658,
+        "fe625888f311220b4f86f5bca7c901b32b81005959faba1bfc0dba38dcade9c7"
+      ],
+      [
+        2012,
+        109586,
+        "e3dc0c85d44e391544688c79b15f49c58dedae68d224ed9ff3c3fd626d8e780c"
+      ],
+      [
+        2013,
+        112735,
+        "9f50d53c50731e4d3929acd3dd4be51c8d78b152d7f4ea2ccd1cbb781aa1f665"
+      ],
+      [
+        2014,
+        115785,
+        "326946a3ff3bc0ac548af3ed892a42a762223b641287ec67fdf1114acc745ffb"
+      ],
+      [
+        2015,
+        118718,
+        "e903fb9a61bea2a16b0fb259d3a2f3ca1000fa2fcf771b166c5d1e7520a09a3a"
+      ],
+      [
+        2016,
+        122967,
+        "fb37ebf9be941f6331e471b0733d5b4c523ab9738d175afdf0fe9c16b4756ddc"
+      ],
+      [
+        2017,
+        126951,
+        "0f34bcb41fb2ed9713a098260d056992a39a71917fcdc993d63b53a503fdfa8d"
+      ],
+      [
+        2018,
+        130643,
+        "a550dff3dd5df4b3ca60aa35b143da83aa3d7dd4d3746c91766f97bb2086693b"
+      ],
+      [
+        2019,
+        133383,
+        "fab0bf9388e43ecf2ddc81f04951c8539a9e3694c338cf079a01b73537a5cc04"
+      ],
+      [
+        2020,
+        135887,
+        "fe8e988e05ebbbf4fa8eff5d7b4f38438482870b149f9dfead01cd858004716e"
+      ],
+      [
+        2021,
+        138424,
+        "fdb8a5cefa362bfd0a232d69ef853542b67888adc8340234e23c7896e09eea77"
+      ],
+      [
+        2022,
+        146342,
+        "8825bda84cce75ee2ddaa2e4da7e940d5bd8f4c14bf49aac513bf1ef4975d251"
+      ],
+      [
+        2023,
+        153982,
+        "fbd5863f6ba5b2078f031fa65b20f69d7642f79ceeb7121267d869dc4f7e28ad"
+      ],
+      [
+        2024,
+        161837,
+        "2746cc5863715243a47a1026a0ceaace414110b5f1cbde7ff32d9ac7753c8a3c"
+      ],
+      [
+        2025,
+        163879,
+        "c74b82f60f4a296527b2bda673e4d003d899d89859fef8510d3177ea90a9bdb4"
+      ]
+    ]
+  },
+  {
+    "slug": "airlines",
+    "k": "air",
+    "id": "CAN",
+    "title": "Canadian airlines",
+    "cut": 2019,
+    "end": 2021,
+    "top": 120,
+    "step": 0.1,
+    "scale": 1000000,
+    "unit": "million passengers",
+    "question": "How many passengers did Canadian-registered airlines carry in 2021?",
+    "fact": "Canadian-registered airlines carried 93.4 million passengers in 2019 and 25 million in 2021.",
+    "note": "ICAO groups traffic by the airline’s country of registration. One person can make several journeys, including trips abroad.",
+    "answer": "25",
+    "options": [
+      "25",
+      "12.1",
+      "66.9",
+      "88.6"
+    ],
+    "record": "/datadrawer/?drawer=air&id=CAN&from=2019-01&to=2021-01#explore",
+    "publisher": "World Bank · World Development Indicators",
+    "source": "https://data.worldbank.org/indicator/IS.AIR.PSGR",
+    "licence": "https://creativecommons.org/licenses/by/4.0/",
+    "terms": "CC BY 4.0 · adapted for charting",
+    "rawUnit": "passengers",
+    "checked": "2026-12-08T18:31:03Z",
+    "samples": [
+      [
+        2008,
+        53718757.0,
+        "a8146f1fea5cdcf4287abbf04aadcef61c0bbdac68aa7cbb9e9db8869d07f8b0"
+      ],
+      [
+        2009,
+        52583516.0,
+        "0e2d3a4e145f7da306308f9cab3ae855345652718ea5d7ca0289ad4b7024df06"
+      ],
+      [
+        2010,
+        63277409.3753385,
+        "910193ce7e0da3ad1303e35f8592b4bba372186ebea107f40c850ac1c8dbbf36"
+      ],
+      [
+        2011,
+        66078011.9547392,
+        "b95b042d7cb6f4a19bdb06ec68bd17c1123a3cd6734ac1632f1a8bd2a41c91f0"
+      ],
+      [
+        2012,
+        70467400.7928687,
+        "e0b3164708fb81b786bc29d9e3e32260945325201db31e38c5e4b885ed53f86e"
+      ],
+      [
+        2013,
+        71526725.918431,
+        "33c988f567b4587071726ea4d8b2a32192552c3542b470f86446a76bf80a2f22"
+      ],
+      [
+        2014,
+        75528607.0,
+        "d2a181144fa507cc9f41a636cedaf67371700ee74e10dc8e1a1c3614e22e9543"
+      ],
+      [
+        2015,
+        80228302.0,
+        "9c29d9c5bab4ba607a92ddb9eab3443161793dab7f1c793cd923f3b98249a567"
+      ],
+      [
+        2016,
+        85406425.0,
+        "34a2af2f1a063620b6f6726320f348dbdde5a2a890e1749467a01a6869a2c7a4"
+      ],
+      [
+        2017,
+        91404001.0,
+        "3413762a9b16c1ec6dc2ff6f392414ac6ca4c0414b77f31822f7668811d9dcbd"
+      ],
+      [
+        2018,
+        91504000.0,
+        "7f6cd85cd23524f07be96c0e12746b6d88b7eaa9cd7b14ec620b4afa65384ee5"
+      ],
+      [
+        2019,
+        93352000.0,
+        "54db77b570e4950c87cff44759ac4c1b9f850086b703b0e28622def3f588e870"
+      ],
+      [
+        2020,
+        27620000.0,
+        "01a1f0e3d918364cdf23196e12bca3ca7459177e26b73a2d48059cab9fbde4b1"
+      ],
+      [
+        2021,
+        24951000.0,
+        "e1e37125e7c1047cb9c15f499c0041aecd7b4f6905bde2912948455f2020daa6"
+      ]
+    ]
+  },
+  {
+    "slug": "cinema",
+    "k": "movies",
+    "id": "v105964800",
+    "title": "Canadian movie tickets",
+    "cut": 2018,
+    "end": 2024,
+    "top": 140,
+    "step": 0.1,
+    "scale": 1000000,
+    "unit": "million admissions",
+    "question": "How many paid admissions did surveyed Canadian cinemas report in 2024?",
+    "fact": "Surveyed Canadian cinemas reported 96 million paid admissions in 2018 and 63.9 million in 2024.",
+    "note": "The survey runs every two years. Repeat visits count each time, and some small operators may be outside the survey.",
+    "answer": "63.9",
+    "options": [
+      "63.9",
+      "32.4",
+      "99.4",
+      "120.1"
+    ],
+    "record": "/datadrawer/?drawer=movies&id=v105964800&from=2018-01&to=2024-01#explore",
+    "publisher": "Statistics Canada · Table 21-10-0180-01",
+    "source": "https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=2110018001",
+    "licence": "https://www.statcan.gc.ca/en/terms-conditions/open-licence",
+    "terms": "Statistics Canada Open Licence",
+    "rawUnit": "admissions",
+    "checked": "2026-12-08T19:52:12Z",
+    "samples": [
+      [
+        2014,
+        99393310.0,
+        "f162098b014f74edf5d528fd7abc624947fb7565a42d57fade13e7b85e1280ff"
+      ],
+      [
+        2016,
+        100287943.0,
+        "166fc6b938fbc1b8f25270e3e5a7d3d478667f6f4ec06de0b41ccbd0d52252c0"
+      ],
+      [
+        2018,
+        96010598.0,
+        "50f90f0ede505ae5622abc639196767355ab9d8ca9eb3431dc67b02c2a12fd97"
+      ],
+      [
+        2020,
+        21919474.0,
+        "036543077f1c846fa60d5ffac9027f920c723d81565faaa44478cf74e9b3dda4"
+      ],
+      [
+        2022,
+        55998627.0,
+        "b41794023f6a0e7791423144eb324e5d3d11487e9dc0a32933a9ccb2b40cf4d7"
+      ],
+      [
+        2024,
+        63929889.0,
+        "302f5dc1d8f745b7b9265ca3fa4018b554b1f6e057648d80fa4dab90f332ee2c"
+      ]
+    ]
+  },
+  {
+    "slug": "sun",
+    "k": "sun",
+    "id": "sun",
+    "title": "The solar cycle",
+    "cut": 2019,
+    "end": 2024,
+    "top": 250,
+    "step": 0.1,
+    "scale": 1,
+    "unit": "sunspot number",
+    "question": "What was the annual mean International Sunspot Number in 2024?",
+    "fact": "The annual mean International Sunspot Number rose from 3.6 in 2019 to 154.7 in 2024.",
+    "note": "SILSO’s version 2 index combines groups and individual spots. A decimal annual average is possible even when observers count whole spots.",
+    "answer": "154.7",
+    "options": [
+      "154.7",
+      "8.8",
+      "69.8",
+      "220.1"
+    ],
+    "record": "/datadrawer/?drawer=sun&id=sun&from=2019-01&to=2024-01#explore",
+    "publisher": "SILSO, Royal Observatory of Belgium, Brussels",
+    "source": "https://www.sidc.be/SILSO/datafiles",
+    "licence": "https://www.sidc.be/SILSO/infosnytot",
+    "terms": "SILSO data credit and conditions",
+    "rawUnit": "sunspot number",
+    "checked": "2026-12-08T18:15:51Z",
+    "samples": [
+      [
+        2008,
+        4.2,
+        "6abd7d2b789a4f254ce47b5cd0a0735f1cabc1269c3fa4637993920bc35bfb5b"
+      ],
+      [
+        2009,
+        4.8,
+        "db618d52513a0719f8f9faae6b8aa03274d7769d7644b05d1d6e036aeacc039c"
+      ],
+      [
+        2010,
+        24.9,
+        "783717b4dcae88c78c6d16877296f846c673dfc7aed47e6ad42019168b97e9ab"
+      ],
+      [
+        2011,
+        80.8,
+        "a368906791b5094e61603accd8f826d3fd8d87a82f8d38215f60e2a73d62f377"
+      ],
+      [
+        2012,
+        84.5,
+        "d16053c717585b7debfd833aa4b0f5bedb9602da96595eaf1e767a0d05918a2c"
+      ],
+      [
+        2013,
+        94.0,
+        "bc390187b18b2406ed83b546f95e4a4893e64813e60bd772d497a8c8d6cfe542"
+      ],
+      [
+        2014,
+        113.3,
+        "28c1903647fe58099c34f6658bad0262ac38c49542837059fd1acc9ac13434a4"
+      ],
+      [
+        2015,
+        69.8,
+        "2d7749689f1008bfe5f77641637f1ebf2a8eecf11f58ff7d955e101546d7a098"
+      ],
+      [
+        2016,
+        39.8,
+        "aa2803e688ac803001534ed221f5db29057c1c4a9a6a7b0aa4bab3c8dd401295"
+      ],
+      [
+        2017,
+        21.7,
+        "d08092990df87a6aff2acfcafceb85b834e942c34cd60e8cfad34a1b013f3913"
+      ],
+      [
+        2018,
+        7.0,
+        "2e560c0f1ecec788ef40f6a64e537e7e3a30c7404e0f200489b9808e711c774e"
+      ],
+      [
+        2019,
+        3.6,
+        "f62dfe6bea40a0e25d3e7b6ffb458d349dc74cd8545859663a1c3ab6a19a31d8"
+      ],
+      [
+        2020,
+        8.8,
+        "3925eb1950cfdd31b313de00783a76985490d70d4b1796248f91ecaac972684a"
+      ],
+      [
+        2021,
+        29.6,
+        "be1ef103f901d4639eac351932a2d9c7e8c42bd276bb3753bb9ea30eae93ca2f"
+      ],
+      [
+        2022,
+        83.2,
+        "a5b3207d3f1bca9000e4c2e33c7a56ee79eb981624abfd68f0bd9762e5cd34b1"
+      ],
+      [
+        2023,
+        125.5,
+        "6f3e29c2a973142175ded1b4d745ffde5cb9e48674125039be7563d0a5caa1fa"
+      ],
+      [
+        2024,
+        154.7,
+        "8ed52155f900072e36f772b9cd14c53c76a897b466d99d08a22cd0e117b8577d"
+      ]
+    ]
+  },
+  {
+    "slug": "main-street",
+    "k": "streets",
+    "id": "MAIN ST",
+    "title": "Vancouver’s Main Street",
+    "cut": 2010,
+    "end": 2025,
+    "top": 1800,
+    "step": 10,
+    "scale": 1,
+    "unit": "licence rows",
+    "question": "How many 2025 Vancouver licence rows did Licence Streets retain for Main Street?",
+    "fact": "Vancouver’s Main Street had 1,130 licence rows in 2010 and 1,216 in 2025 in the Licence Streets archive.",
+    "note": "The archive includes all statuses for named businesses at numbered addresses. A renewal can appear again. One address can have several licences.",
+    "answer": "1,216",
+    "options": [
+      "1,216",
+      "620",
+      "950",
+      "1,550"
+    ],
+    "record": "/datadrawer/?drawer=streets&id=MAIN+ST&from=2010-01&to=2025-01#explore",
+    "publisher": "City of Vancouver · Licence Streets",
+    "source": "https://opendata.vancouver.ca/explore/dataset/business-licences/",
+    "licence": "https://opendata.vancouver.ca/pages/licence/",
+    "terms": "Contains information licensed under Open Government Licence – Vancouver",
+    "rawUnit": "licence rows",
+    "checked": "2026-12-08T22:34:51Z",
+    "samples": [
+      [
+        1997,
+        1044,
+        "b30a69a33ed7ce651be7cb9058cc636ce9789740f139989c6b93318007578d5e"
+      ],
+      [
+        1998,
+        1053,
+        "8b97af0af9ce6979194bddb6b96e6e6dd4505c922d4e4375e879e04324a5fe55"
+      ],
+      [
+        1999,
+        1127,
+        "9e8cb5f3d332addcaf26b09d010c4efa839aeb1b289ebc4a7f59c3188f618d20"
+      ],
+      [
+        2000,
+        1130,
+        "8e702fb4874a79d4800c4d4457f5881dc9ca537b6810193b22316c30cfddec8a"
+      ],
+      [
+        2001,
+        1153,
+        "ff02b5aaf184941e8776b6843335a57981f69987660732c29254bf9cfd62593a"
+      ],
+      [
+        2002,
+        1125,
+        "0f15c61ec5b381393b387ef37a23d1615b5eec3bd449d5ecfffe775f620a24c7"
+      ],
+      [
+        2003,
+        1162,
+        "800864fddc3e42962052f93222a75c531d73a76187927ca75a2d8af33018c63d"
+      ],
+      [
+        2004,
+        1205,
+        "76137d75febc01b55830140029d1f6f84f66cab23e80d920942c146e3dc3f9b6"
+      ],
+      [
+        2005,
+        1236,
+        "76a869c7beb28470ff7dd0710f88affe4460f99e64ecd69fe069a52b9d039549"
+      ],
+      [
+        2006,
+        1189,
+        "ae2428d5e8db59a12629891f5506f8c9daacd471978a152dc950a851ca749855"
+      ],
+      [
+        2007,
+        1147,
+        "b6bc38528b6ed4d7beebf76938fae2159d9a9ffcc95488099d5f031c1b798206"
+      ],
+      [
+        2008,
+        1179,
+        "43b956df39bf2d4960e3fe6ff4eb081edb92a8596044ccac7ce4f9e9dc694deb"
+      ],
+      [
+        2009,
+        1182,
+        "6607a0a8eb1c6c67f5d6a7c442d934e0e2bb1afbb790c9c27f5b153ccb132625"
+      ],
+      [
+        2010,
+        1130,
+        "44067b3e287d6e69b413bf74337ad869fa5aafdf2b97bed81d8f67d110943fb4"
+      ],
+      [
+        2011,
+        1148,
+        "53799993c91d8764c9fbd3346446547961a388f3b9b12b2e8a2908df133b552b"
+      ],
+      [
+        2012,
+        1141,
+        "bf623f6fb43206acf5ca24385dc18b85575302ae9c7fa4388026b2d4551f42e5"
+      ],
+      [
+        2013,
+        1123,
+        "44f692d63c7911820cdeea6de6ca6628cc0e9706945525e5d69c4c23770075fe"
+      ],
+      [
+        2014,
+        1122,
+        "ff9a1c481e7cf9d235c8c8c72316cd47c3aee0b6e8ce0d85b24015c54a97d7a3"
+      ],
+      [
+        2015,
+        1106,
+        "354ed895bbb2dc27a93f1361f14bf0daec8c2c0a164eb0a3d5c6c2c54cc5668d"
+      ],
+      [
+        2016,
+        1109,
+        "16a906ff2041a13037a36dad3e23a33f0504aac3dedd8d4c324dc68aedb2cd47"
+      ],
+      [
+        2017,
+        1126,
+        "1323bb80e929e634395d365bf32979633e4a294f6e2ae53103c4601fddc2f81c"
+      ],
+      [
+        2018,
+        1127,
+        "d831a6def9a31bf45005d308ba30c12cb80e8b320cf7799960771b0ea413ba21"
+      ],
+      [
+        2019,
+        1137,
+        "301aaaa54df5ec7ae84147c933f9cff676722cd6f9fdee67e709170f751e4d96"
+      ],
+      [
+        2020,
+        1090,
+        "d3d095f7254ee4614e309b03a37d247ca50f6a2c22978ff5faeba9d0547d40e5"
+      ],
+      [
+        2021,
+        1142,
+        "7eca80aa1cd3174477bc72daa9a491e45d8be8f95b942e2e694b67f255d028f8"
+      ],
+      [
+        2022,
+        1201,
+        "2cf3a9e0bd9bdf596ed6b0e2d49ee2206e3f567039091261e4f3b3421df8f21f"
+      ],
+      [
+        2023,
+        1193,
+        "b89aa3dd7b68651a75774a6e93f2a6ef7e0f78665a875e0a783bb62cec99dc1e"
+      ],
+      [
+        2024,
+        1073,
+        "d5c850dc4b5562a8563034279a4e77e3b0e51f8bcccfc46973e27d7231c77cad"
+      ],
+      [
+        2025,
+        1216,
+        "6a77f7d739d003ab990f61d61f03ff12a164833a23fb040a7b8a331ec963feb6"
+      ]
+    ]
+  },
+  {
+    "slug": "births",
+    "k": "nsbirth",
+    "id": "HALIFAX-live births",
+    "title": "Births in Halifax County",
+    "cut": 2019,
+    "end": 2025,
+    "top": 6000,
+    "step": 10,
+    "scale": 1,
+    "unit": "live births",
+    "question": "How many live births did Nova Scotia record for Halifax County residents in 2025?",
+    "fact": "Halifax County residents accounted for 3,997 live births in 2019 and 3,843 in 2025.",
+    "note": "Nova Scotia assigns births by the mother’s county of residence. A baby born in a Halifax hospital may count in another county.",
+    "answer": "3,843",
+    "options": [
+      "3,843",
+      "2,250",
+      "4,875",
+      "5,500"
+    ],
+    "record": "/datadrawer/?drawer=nsbirth&id=HALIFAX-live+births&from=2019-01&to=2025-01#explore",
+    "publisher": "Service Nova Scotia · Vital Statistics",
+    "source": "https://data.novascotia.ca/d/r794-fttm",
+    "licence": "https://support.novascotia.ca/services/open-data-portal-licence",
+    "terms": "Open Government Licence – Nova Scotia",
+    "rawUnit": "people",
+    "checked": "2026-12-08T19:22:04Z",
+    "samples": [
+      [
+        2014,
+        4144.0,
+        "c0a08166a3c8c2984d8c150f974bcd933028e1b4f4ab4b5ea928af4a00bb3206"
+      ],
+      [
+        2015,
+        3927.0,
+        "51b88e1269f4b9c2924aa83b9272b8242e2d725cf89840262fbcc91ccda1dc02"
+      ],
+      [
+        2016,
+        3849.0,
+        "efd62dcfcf6e9c86bec7a674a5910a6fbba4569b10b159fa96fdeb21addf461d"
+      ],
+      [
+        2017,
+        3969.0,
+        "9a60974e6a28def19cceaa1a2845851c9107716f5f6fc0bfb815b23c7326a8dc"
+      ],
+      [
+        2018,
+        3883.0,
+        "0ac4d163c4aba35157001c9784b1060b2011b9ffe6ea4a42e38585395cf28e47"
+      ],
+      [
+        2019,
+        3997.0,
+        "50e1e126dc23e4fe9200a8023d8f1efb37661e23099c32298ed15a839b58e2ac"
+      ],
+      [
+        2020,
+        3712.0,
+        "63e8168ea93f8a4173abb479e3fc77c16e15dade8ba4a017892fe41b36adbd0f"
+      ],
+      [
+        2021,
+        3706.0,
+        "665be900112197ab3310fc7bbcbd7d92be2f94a1678f8648e6cb631310fdbec4"
+      ],
+      [
+        2022,
+        3708.0,
+        "d8b24276d4c2219127832bbb4c76daab23884cbba2e5d7d36def6fc957565993"
+      ],
+      [
+        2023,
+        3464.0,
+        "d740069fedd4f050854914aaf54d239805c3472ef392d27fe494e837d934b534"
+      ],
+      [
+        2024,
+        4059.0,
+        "ffa15d132416b644defd14c93f8eccbdbfb0b90d9ee792d9112518e2a3f59e0a"
+      ],
+      [
+        2025,
+        3843.0,
+        "06a325def20b967623a5d290e08fb3e4c342ca284b27b2aa830a823000934b93"
+      ]
+    ]
+  },
+  {
+    "slug": "broadband",
+    "k": "broadband",
+    "id": "CAN",
+    "title": "Fixed broadband in Canada",
+    "cut": 2005,
+    "end": 2024,
+    "top": 60,
+    "step": 0.1,
+    "scale": 1,
+    "unit": "subscriptions per 100 people",
+    "question": "How many fixed broadband subscriptions per 100 people did Canada have in 2024?",
+    "fact": "Canada went from 21.6 fixed broadband subscriptions per 100 people in 2005 to 42.5 in 2024.",
+    "note": "A single connection can serve a household or a business. The ITU series includes connections much slower than many current plans.",
+    "answer": "42.5",
+    "options": [
+      "42.5",
+      "12.4",
+      "21.6",
+      "56.2"
+    ],
+    "record": "/datadrawer/?drawer=broadband&id=CAN&from=2005-01&to=2024-01#explore",
+    "publisher": "World Bank · World Development Indicators",
+    "source": "https://data.worldbank.org/indicator/IT.NET.BBND.P2",
+    "licence": "https://creativecommons.org/licenses/by/4.0/",
+    "terms": "CC BY 4.0 · adapted for charting",
+    "rawUnit": "subscriptions per 100 people",
+    "checked": "2026-12-08T22:55:16Z",
+    "samples": [
+      [
+        2000,
+        4.56733457739582,
+        "c9586ebffa247b84c4a66c378fe6875ebac79ce09d6f92b06c9968b8b30fda3c"
+      ],
+      [
+        2001,
+        9.08578981511795,
+        "76309d165463b7a19d9791f926b5761e9888e69b930e4bb2974873f5f7cb8d2e"
+      ],
+      [
+        2002,
+        11.1461413881852,
+        "ac23f7a32fcdae3a631c0f2f10a6ee9fc4ff7764b33b2fce866017185a1c6641"
+      ],
+      [
+        2003,
+        14.1755612319225,
+        "334108b6c6867b8058d3436cbcb49273a4d73541a4108fcb00c6f0632ba4729b"
+      ],
+      [
+        2004,
+        16.8551155306757,
+        "fcb465d5ff47654345e68f011c91129d7c5b9e6e93a6882227aca216a5a392a7"
+      ],
+      [
+        2005,
+        21.5905137127351,
+        "2e76ad30647bbc2ec8c60ae298047fe4c6c1ccd87d5cc5e134661b00487d8ba8"
+      ],
+      [
+        2006,
+        24.5549559236404,
+        "21a76f6ce11b184666979eb4374ff461fc93f672310b641bf255225f76a556f2"
+      ],
+      [
+        2007,
+        27.4243778082737,
+        "bef9118a12f4bef35a562efb89fbce16bb366f606fb1bdddbf2c69d36f61ceff"
+      ],
+      [
+        2008,
+        29.4247301533061,
+        "f142ad53f1e9dc989d0f806ec36e5ed15ea54d771dd984185f45823cabd53e46"
+      ],
+      [
+        2009,
+        30.4200539401656,
+        "8b0fae944b57691741a7c72e6b93a7adeaff9fbfee83c853bd738523447ee2fc"
+      ],
+      [
+        2010,
+        31.6318242774001,
+        "c1b6a5c7bb0ee9a9cea58556981639790784365cb91102801edb7de19cd60dc3"
+      ],
+      [
+        2011,
+        32.6506480077297,
+        "db3ed5af23e00ebbb7b8bad74e776781148bd5b5699f38f01a1276b88ea8bec7"
+      ],
+      [
+        2012,
+        33.4738596726536,
+        "0dccb3356d96bc8323ebde8a2e313ec35a8fcb22439bcd66fb849cddd16603a6"
+      ],
+      [
+        2013,
+        34.2683042479886,
+        "3bd8b5617e1b8fd0c95df4ad73645f0fefecf0dd5077cc705033e33b2ec778d1"
+      ],
+      [
+        2014,
+        35.2694249557112,
+        "8f14d1cfc123901c6ff5868a2628aef683939a0249eb31e47df9f9fa80dba707"
+      ],
+      [
+        2015,
+        36.4698589080979,
+        "a14908ef899edb3a61ae993de3ccba15340f3ec8c82a8ec32b4a3331154b124d"
+      ],
+      [
+        2016,
+        36.8232874759276,
+        "f41c863fd3a8622ccdd9acc93e62f3d13f60599ceea1060114df24407ee2e6a5"
+      ],
+      [
+        2017,
+        37.8276923396247,
+        "6c8ae54be773ea86176c01549f3caab59d50016e9f7fc0698850ba2c8e7943bd"
+      ],
+      [
+        2018,
+        38.7333531661948,
+        "190409bc32d3ff637c26e9dd672ff3606bdc096f7c2312f17b293c1e8e29c396"
+      ],
+      [
+        2019,
+        40.076756874499,
+        "85ae115ebb26b53ec2bbbfee23f0145c58431d359c30ac44c56cf7aab1b49972"
+      ],
+      [
+        2020,
+        40.7949805592606,
+        "e358ac97ad929ddd0023f75aca85925fbfcf8c8fb08305211f12cbf36e8dafa7"
+      ],
+      [
+        2021,
+        41.6930962576979,
+        "54af3f058b3b27a87c471ea3562d8ba1c3111bc32b5f1e97036ce6aa3ec3b20e"
+      ],
+      [
+        2022,
+        42.1792116530791,
+        "d0b3ec070275a1c56d8914f8f4a438ad0624741c1fd9415246085ccdee899ecc"
+      ],
+      [
+        2023,
+        42.5241770773151,
+        "2e84af8a26038d8a3eb91256f1bfa64884973ac4cc1293044c1cd3e97abca22e"
+      ],
+      [
+        2024,
+        42.5238215177079,
+        "c332dc638e4b7da75e32c0512dff61e11354ed55af3f8f07538f8d88ef110f58"
+      ]
+    ]
+  },
+  {
+    "slug": "library",
+    "k": "tpl",
+    "id": "AB",
+    "title": "Toronto’s Albion library",
+    "cut": 2019,
+    "end": 2020,
+    "top": 600000,
+    "step": 1000,
+    "scale": 1,
+    "unit": "visits",
+    "question": "How many visits did Toronto’s Albion library record in 2020?",
+    "fact": "Toronto Public Library recorded 337,559 visits to its Albion branch in 2019 and 83,718 in 2020.",
+    "note": "A visitor can enter many times. Branch closures and changes in service affect annual traffic.",
+    "answer": "83,718",
+    "options": [
+      "83,718",
+      "165,000",
+      "257,000",
+      "337,559"
+    ],
+    "record": "/datadrawer/?drawer=tpl&id=AB&from=2019-01&to=2020-01#explore",
+    "publisher": "Toronto Public Library",
+    "source": "https://open.toronto.ca/dataset/library-visits/",
+    "licence": "https://open.toronto.ca/open-data-licence/",
+    "terms": "Open Government Licence – Toronto",
+    "rawUnit": "visits",
+    "checked": "2026-12-08T18:17:26Z",
+    "samples": [
+      [
+        2012,
+        522309.0,
+        "d38fc32e52aeefdb54ba0239ca6206b8d7baefddd713a58cc52c43b7ba33a6f0"
+      ],
+      [
+        2013,
+        432525.0,
+        "1ed065ac639bf7e105cdd011fabbad827c4475c02a80afb90d2e6b710c0332ff"
+      ],
+      [
+        2014,
+        401819.0,
+        "f027df4c5322e5e7902df50ac3bf9baabe1f4afd4a86d4da63ef72e8328653dc"
+      ],
+      [
+        2015,
+        194587.0,
+        "e43b6d4db3ac0bb02ffeda30146e7b891b7b76c30e771142d7c43054f1a26bc6"
+      ],
+      [
+        2016,
+        208251.0,
+        "fb55545405697a5d9277019415e9f28a671a37eeaf5cd784e7c3dad12ac2b005"
+      ],
+      [
+        2017,
+        260950.0,
+        "b74e393ffe460e600512f73664ef301ff857d092a22a351b4686791bb8f1acf4"
+      ],
+      [
+        2018,
+        327977.0,
+        "233ddda2dc80ddb10e09a7045cf58cb19e815a03e172fcfdfa6677f1f24e45ee"
+      ],
+      [
+        2019,
+        337559.0,
+        "526a5cee82555b710d2700f10dc06d41839a8100350b229570e74a97bf152dec"
+      ],
+      [
+        2020,
+        83718.0,
+        "25b3fdf4176edee13a5754be343029c91c0fbb1cdd239f79fc17049873ac1b05"
+      ]
+    ]
+  },
+  {
+    "slug": "rail",
+    "k": "rail",
+    "id": "CAN",
+    "title": "Passenger rail in Canada",
+    "cut": 2019,
+    "end": 2020,
+    "top": 2200,
+    "step": 1,
+    "scale": 1,
+    "unit": "million passenger-km",
+    "question": "How far did rail passengers travel in Canada in 2020, measured in passenger-kilometres?",
+    "fact": "Canadian rail travel went from 1,731 million passenger-kilometres in 2019 to 229 million in 2020.",
+    "note": "Distance matters. Ten passengers travelling 100 kilometres each add 1,000 passenger-kilometres.",
+    "answer": "229",
+    "options": [
+      "229",
+      "536",
+      "970",
+      "1,731"
+    ],
+    "record": "/datadrawer/?drawer=rail&id=CAN&from=2019-01&to=2020-01#explore",
+    "publisher": "World Bank · World Development Indicators",
+    "source": "https://data.worldbank.org/indicator/IS.RRS.PASG.KM",
+    "licence": "https://creativecommons.org/licenses/by/4.0/",
+    "terms": "CC BY 4.0 · adapted for charting",
+    "rawUnit": "million passenger-km",
+    "checked": "2026-12-08T18:31:03Z",
+    "samples": [
+      [
+        2005,
+        1478.0,
+        "d1e9dca1e753d84e429e593396325db08c55968c0542f51a8f41db804ff1dcff"
+      ],
+      [
+        2006,
+        1450.0,
+        "42f477a0ede71051f6767823f46d5fdd0e49e31cfcb4fc41c251445407ff3697"
+      ],
+      [
+        2007,
+        1453.0,
+        "6c12b2bdfde5da506d260b5702bb5807f5904d0a92cc29aeb42aca43960fb201"
+      ],
+      [
+        2008,
+        1574.0,
+        "732a3ebf699034e305cdb7b4b8aeff9f5a20bed1210ccfbcd122ea2f26f15ba5"
+      ],
+      [
+        2009,
+        1413.0,
+        "0dfb369fa2402b806f453b39d2bedb017e2758dcba615223c8db0e2b0e9c4591"
+      ],
+      [
+        2010,
+        1404.0,
+        "ebd3951239c6d514567f8e98b0af8c761aa90ce08ad6f7560a757c616de9f791"
+      ],
+      [
+        2011,
+        1404.0,
+        "5058c4225700785227caf0abc1f71e722d1fa996bea32fb0fd4244115678d594"
+      ],
+      [
+        2012,
+        1376.0,
+        "a04b7b2a58ceecc95453997ab457b1e431b04ea40580920c62b845dc5fb6c9a3"
+      ],
+      [
+        2013,
+        1365.0,
+        "d6406b47f614d12c522c439d8ac54619fc980fa597614d8c3d33e1bea843ace4"
+      ],
+      [
+        2014,
+        1327.0,
+        "b0a27239664d92b7021c83b07f6e7edd182314777b753401de67a75c123e8d69"
+      ],
+      [
+        2015,
+        1349.0,
+        "31c03c45b8c436684c704ce356f7db5b5edda41bd5c29d315c52d0f7388cc300"
+      ],
+      [
+        2016,
+        1408.0,
+        "7156e032a696b2daf6acd25fa910d0658891adf7e71fa7b3a4480cf7a99a810b"
+      ],
+      [
+        2017,
+        1534.0,
+        "b05a020caa55d44820a30ca13dcdd73dd879e77f5861b739fb70728e33d23383"
+      ],
+      [
+        2018,
+        1530.0,
+        "e87beadd4f60e3f36c5877edd8f657ec95d1355b71c8e3106d3aa39a078bbdb2"
+      ],
+      [
+        2019,
+        1731.0,
+        "e13f28183228803e8625aa00c567f585a4b11b6268150702f31ba817ab442728"
+      ],
+      [
+        2020,
+        229.0,
+        "b82e2ddf750dbe0a89c922b0031edd3641d82ab1e83ecfc44bc45f649ff98329"
+      ]
+    ]
+  },
+  {
+    "slug": "mobile",
+    "k": "mobile",
+    "id": "CAN",
+    "title": "Early Canadian mobile phones",
+    "cut": 1995,
+    "end": 2005,
+    "top": 80,
+    "step": 0.1,
+    "scale": 1,
+    "unit": "subscriptions per 100 people",
+    "question": "How many mobile subscriptions per 100 people did Canada have in 2005?",
+    "fact": "Canada went from 8.8 mobile subscriptions per 100 people in 1995 to 52.5 in 2005.",
+    "note": "The ITU series counts voice subscriptions, including active prepaid accounts. A single person can have several.",
+    "answer": "52.5",
+    "options": [
+      "52.5",
+      "15.4",
+      "28.3",
+      "75.5"
+    ],
+    "record": "/datadrawer/?drawer=mobile&id=CAN&from=1995-01&to=2005-01#explore",
+    "publisher": "World Bank · World Development Indicators",
+    "source": "https://data.worldbank.org/indicator/IT.CEL.SETS.P2",
+    "licence": "https://creativecommons.org/licenses/by/4.0/",
+    "terms": "CC BY 4.0 · adapted for charting",
+    "rawUnit": "subscriptions per 100 people",
+    "checked": "2026-12-08T18:31:02Z",
+    "samples": [
+      [
+        1990,
+        2.110719507,
+        "3c144bfce1c05427125b3fc2fd36a171933f1a00615f71c4b8f067ea5d882862"
+      ],
+      [
+        1991,
+        2.7692662,
+        "4749fbf35e262817938ea383718ed0a08976137e1742fb5790d47c6cb791f43a"
+      ],
+      [
+        1992,
+        3.621504167,
+        "3e1fa4f4799f62f3b5e170a737b9b5d323d8278bebf6dd9e14dfe63d80c505be"
+      ],
+      [
+        1993,
+        4.649694019,
+        "0c182de7c0f90a81be12a859dfedc0a2c81ce8959148e11a5fd40fa05498e30e"
+      ],
+      [
+        1994,
+        6.437896665,
+        "2bddd1fbc1f66cb3e8aa39b9c04f49dd2c71ccbd98c0446e33087ad88ed82f58"
+      ],
+      [
+        1995,
+        8.842031473,
+        "c7fd9f727b0a1fcc2ba64225c3fa929871e3052bc4b5f7aca6f8849138f36378"
+      ],
+      [
+        1996,
+        11.81927704,
+        "b4d946d519c9c84932822cf5063390004bf6ebd784bdc65ce1d3578f450e953e"
+      ],
+      [
+        1997,
+        14.03819836,
+        "c5156f8c28a1f1c5187903141492a283662c691636df51af4035b243dbc819fa"
+      ],
+      [
+        1998,
+        17.73439489,
+        "8c077b186cb3846ac618abe5258d5b17b5071ca3b0521790ee0e62f906cbf9d9"
+      ],
+      [
+        1999,
+        22.73384365,
+        "58b6805ce1ee7e935b8f305cc4aac9a560f7a6097757b54899a543f10ea38150"
+      ],
+      [
+        2000,
+        28.2502125240149,
+        "d3f37f2ca31346debf3b983d2514b736cbadfd8056c5a7ed372785417a8294d9"
+      ],
+      [
+        2001,
+        34.1165640836358,
+        "36589d203e200e1ed4c63314182ffbbcd3aadaa89cc5f19954e48904dd08e844"
+      ],
+      [
+        2002,
+        37.6463700029969,
+        "bf77a4b32f4ce0f2a6a7352450e4cf6a9e59fa541c7584952e00e73b65df93a8"
+      ],
+      [
+        2003,
+        41.7477031538849,
+        "dff068dfa4daf7ba872f272ee3f8ae765ce3e2b41fa36f372e5c0f5cdecd0f37"
+      ],
+      [
+        2004,
+        46.743691888986,
+        "88632dc023b86eed462f0acbf359ad99e7623abeb90f4b4a409800bf7448fd40"
+      ],
+      [
+        2005,
+        52.4553306173799,
+        "c8ca7e6a1eca0f91fcecc9558c035387861317899fd581250d0b6c2f7c1b6c44"
+      ]
+    ]
+  },
+  {
+    "slug": "honey",
+    "k": "honey",
+    "id": "v47879",
+    "title": "A century of Canadian honey",
+    "cut": 1934,
+    "end": 2024,
+    "top": 150,
+    "step": 0.1,
+    "scale": 1000000,
+    "unit": "million pounds",
+    "question": "How many pounds of honey did Canada produce in 2024?",
+    "fact": "Canada produced 34.2 million pounds of honey in 1934 and 74.2 million in 2024. The series goes back to 1924.",
+    "note": "The production column measures weight. Prices, colony counts and the number of beekeepers have separate series.",
+    "answer": "74.2",
+    "options": [
+      "74.2",
+      "16.8",
+      "45.2",
+      "101.6"
+    ],
+    "record": "/datadrawer/?drawer=honey&id=v47879&from=1934-01&to=2024-01#explore",
+    "publisher": "Statistics Canada · Table 32-10-0353-01",
+    "source": "https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=3210035301",
+    "licence": "https://www.statcan.gc.ca/en/terms-conditions/open-licence",
+    "terms": "Statistics Canada Open Licence",
+    "rawUnit": "lb",
+    "checked": "2026-12-08T19:22:01Z",
+    "samples": [
+      [
+        1924,
+        16840000.0,
+        "d68906e6ad9fad41241ea2ced84075af3511107091f7981ad219c341cc762bcb"
+      ],
+      [
+        1925,
+        19977000.0,
+        "9e60bcac5edecad9b6770902d911b144d741eaa24cfa9c9fb6a67251261b7810"
+      ],
+      [
+        1926,
+        19526000.0,
+        "c515033c29b325e1cae2d99b5522ed9a2381866cd487800fdb9bd432985d6fce"
+      ],
+      [
+        1927,
+        23231000.0,
+        "1f11974387fd38efb5c1b49873242c63a19d1d44c38c39ca6d0bef52629efac7"
+      ],
+      [
+        1928,
+        22225000.0,
+        "4ce9b2195f29007e19932f139fb326cec76f3cb1ac112b113e60dcba309c75fd"
+      ],
+      [
+        1929,
+        23164000.0,
+        "1ab432d92bf2e4fe45390ad56e1b1316cb0f61c1d8ed094da940b6e392a884b7"
+      ],
+      [
+        1930,
+        30260000.0,
+        "449f87f5b2cb7b1e380f9570eb6518b1c904c4854669df007259d68cb26e4e62"
+      ],
+      [
+        1931,
+        31324000.0,
+        "318a783e081fc794c08ddb7e8922d9605dd3cdb4d706815123ebb76b6a1a0b82"
+      ],
+      [
+        1932,
+        26213000.0,
+        "085d6891105bdf90bddced637d6bfa76ef96de73ceca1d97733cdb70c8c4d72e"
+      ],
+      [
+        1933,
+        32094000.0,
+        "181e4fc05fb194a227e3a7541d18e4fa0241736b3d6b76216c921c4e29a83129"
+      ],
+      [
+        1934,
+        34216000.0,
+        "ae01ee00a6aaf21850a537543c0bf168f2acc329f400b773a9abde6e27eab50d"
+      ],
+      [
+        1935,
+        33646000.0,
+        "4271d84d9723382c3f8874dde5ceda3204f502618d9c8ed5d10f30a1908878d0"
+      ],
+      [
+        1936,
+        37995000.0,
+        "639eb666f9e9637449d4849f26e357f839706415b448b8cd442c50ab2deaefed"
+      ],
+      [
+        1937,
+        27012000.0,
+        "1fb1c5b7918be5953859897ad803f91b877ef6178178524170550ea0e71ad1e5"
+      ],
+      [
+        1938,
+        45702000.0,
+        "bf278bf8feca3d28c16efe5dc9cd819edf7f365fccbffc8b7cfc4a6e0d91a136"
+      ],
+      [
+        1939,
+        34376000.0,
+        "686f806c909d25b703ad75d90803cf9ce45b0bcd21db9f9f2849dc53ade7245b"
+      ],
+      [
+        1940,
+        28215000.0,
+        "25a732f2ddc16e979c99de5b224f3740ab5fca80bef098df049616983d3d32a0"
+      ],
+      [
+        1941,
+        33221000.0,
+        "a49c0fb754c6752687c375e986413ee8f5d0f4b8bc30c2ba26a2d985fdcff3db"
+      ],
+      [
+        1942,
+        28049000.0,
+        "4098ff9ad969b4076adbadc67933cefc594ccad25dc69b236b512811ade5d1b3"
+      ],
+      [
+        1943,
+        39492000.0,
+        "0b2bf15eac5d8df760fa5d36a4dcb75a43932752edaae0aea66667ca6a352ee6"
+      ],
+      [
+        1944,
+        36264000.0,
+        "b180ab2c05384f6bf177ff0c271840d1bc746144988f17de02aace9346ed46bd"
+      ],
+      [
+        1945,
+        33020000.0,
+        "c6355b4cc98494f059a4ef639791c61f7dd25b005f5bfc46424cb51da938c7ef"
+      ],
+      [
+        1946,
+        23185000.0,
+        "debcef89265237aa81051dd3477d295055caecbb6e7a135cdcdae752f7c51b18"
+      ],
+      [
+        1947,
+        37078000.0,
+        "0600248911b586d27b48671c882673ba81b9132cbdaded840f5ca9c74ac8cc49"
+      ],
+      [
+        1948,
+        45145000.0,
+        "88478aefdffe809b151434f37c95f4415fe81dcab7b5a8a1be99e4286c7642a9"
+      ],
+      [
+        1949,
+        31481000.0,
+        "d3589acee18f3dc303496aad25cd12e1fe8e51e0f7d0080ba4fd62d8b434f82e"
+      ],
+      [
+        1950,
+        28351000.0,
+        "88a551499e58e6e4b85d4eeb082c7da7c9140e5ca813b8a0dd36df8266b3f932"
+      ],
+      [
+        1951,
+        40909000.0,
+        "70666c0581418021bf2bf8a901e5050d982609a4a95c800b911d2162712e4251"
+      ],
+      [
+        1952,
+        31230000.0,
+        "7c20623761de6d753bf1b5fd3be77b5f03e233facd10c1be2097d8aa88ebdf1a"
+      ],
+      [
+        1953,
+        26384000.0,
+        "b755fcb3f91343143863c7602d826e7d7fdc959517fcbbb161fee79b0076c85f"
+      ],
+      [
+        1954,
+        19850000.0,
+        "6b36a7d84968f771a79bcbebcc69a72fd4ca21b34e76c9e56216b230739e3b1d"
+      ],
+      [
+        1955,
+        25031000.0,
+        "358c96dd47e96288694460609013c01019a04aa32f7f4ae80bcb5ba494205a68"
+      ],
+      [
+        1956,
+        24272000.0,
+        "f4395e4beb27f405ef7d1b68e58cc463f09a88166c641b0972d11853f1d5031b"
+      ],
+      [
+        1957,
+        32051000.0,
+        "30fa8a45cac6a8be5d112843336c8fb3363ca989e71b1c30ffe55f970d1794ec"
+      ],
+      [
+        1958,
+        27509000.0,
+        "e0a65aae7484feda87c7b895befd6eb30d05f16c19138cb14bac43551891936b"
+      ],
+      [
+        1959,
+        31527000.0,
+        "065592f1fbd7a37c93568d51aa73e2099745649a3f1e04642c01b1dad62c2ff7"
+      ],
+      [
+        1960,
+        32224000.0,
+        "3609713aa6f2f7995c50f5998240be4c092d39565d02fddc8004b34a8a9d5c8f"
+      ],
+      [
+        1961,
+        35058000.0,
+        "5d4000b919d670a4fea58e9881dea887a9c6cb8803507a5bb16e1cd627c6b1d4"
+      ],
+      [
+        1962,
+        30713000.0,
+        "ef8a1972dd7ece8c7fae17a9381e119a46b225709734182c3fef6e4c2c888e5f"
+      ],
+      [
+        1963,
+        42142000.0,
+        "4c8bfc322ae3a6a93f2ee3fff4b83c424fa3dfd8172fcc6567ff10ed25e9d28c"
+      ],
+      [
+        1964,
+        36662000.0,
+        "f6fca4bda97c82e2d871384368c47210511b67ebe88cb2d752ff541245b4f2c9"
+      ],
+      [
+        1965,
+        49157000.0,
+        "f344163c7faa1402ea493c664c42633a62a4607cb734d4b9423b1baaad79a9fc"
+      ],
+      [
+        1966,
+        44502000.0,
+        "91469aa954f777d4e57d808d3d71cf120d8204b6c6990b801df344adcff1b584"
+      ],
+      [
+        1967,
+        45682000.0,
+        "811eb4bfb26956a589a8c8a4dbbdc26c38f71ab5110bc2fdefb16bf37f113db6"
+      ],
+      [
+        1968,
+        33372000.0,
+        "72c9ad74fed8166cd5b96e76cf40f58471b625ae5c028bdd526c5ceeeed4bf29"
+      ],
+      [
+        1969,
+        53312000.0,
+        "9617813a625374be22e230353997f64641c7def3ab1d886b966c43560654ad6c"
+      ],
+      [
+        1970,
+        51041000.0,
+        "00a72680f9ad379010f933b0df757a875b00353d02ec8b285e300e90c1080311"
+      ],
+      [
+        1971,
+        52016000.0,
+        "129b51201a64e9c0cc889b25296435f9b947c0047ef21f989d4872a03301060c"
+      ],
+      [
+        1972,
+        50599000.0,
+        "b5bbe73a60980de99d2539a58a4b4ee9a652643828ec2d10bcea044f97a2e163"
+      ],
+      [
+        1973,
+        54629000.0,
+        "a820083562294079e7854922d19644d135dc5437400c4af6344b31b3ee82678d"
+      ],
+      [
+        1974,
+        45786000.0,
+        "f55fc37a1730928c2aeaed59c3700e722f87386689275467c308bf73d71d1dda"
+      ],
+      [
+        1975,
+        46419000.0,
+        "1b9198ef6963a8b292a230fb8d65e7ce93a22d67fe4741d2f53335f62709f94f"
+      ],
+      [
+        1976,
+        56095000.0,
+        "ff88073cf323969d7348e5ef4cd9bae90a715c0fccdd6d13490200c7f2b283a7"
+      ],
+      [
+        1977,
+        61844000.0,
+        "db8ad2e640dd4ef011f61b1b61c328cea3eff32017f09ed96d74a1964d84346e"
+      ],
+      [
+        1978,
+        67426000.0,
+        "57cd17356ed3a2fa2f461bf5eb0ee82581e7e15cfeb6ee6236c5ccd63fd90fe7"
+      ],
+      [
+        1979,
+        72545000.0,
+        "72d1c50320c57bdf3de2c3703fa9ad9137fbe655fe8d821adb4cb4ce356a98dc"
+      ],
+      [
+        1980,
+        64450000.0,
+        "1a04527bf018d171c49a0994642df97e6395f41f49f0d2120edfc5b06219c965"
+      ],
+      [
+        1981,
+        76655000.0,
+        "531d4d4a24ef4c93c8bf468841b4d4522704013cd130cd8dc783e864d1fb97d7"
+      ],
+      [
+        1982,
+        67302000.0,
+        "86874664b7c25dfd5488905025bf6753f2a0e2bcdf61582bf0eb47d18e00cc9b"
+      ],
+      [
+        1983,
+        85461000.0,
+        "a277467e176b473b2b354197a5fa2585d23c7692812f71abee839a6bafc22981"
+      ],
+      [
+        1984,
+        95454000.0,
+        "c262842f18bed9523ad435053f68fad49656115871b3f0ae8070884d38394d86"
+      ],
+      [
+        1985,
+        79630000.0,
+        "ea37ae5b9a89185e8c17643e33fae7759e9c5a03035137814e1d69a60b38023d"
+      ],
+      [
+        1986,
+        75044000.0,
+        "c8fed452ea46329a393a131ed061638625e46c36d9b905066eacc06aa85df992"
+      ],
+      [
+        1987,
+        86799000.0,
+        "4966201a9880a92bb41417d429f07fddadbdf8fe7545266b109893bc6c4c8c69"
+      ],
+      [
+        1988,
+        81798000.0,
+        "b492fc34e79441a648c6de0cba3e3165b1e7ed45ab1fa40b76e071b7171562f7"
+      ],
+      [
+        1989,
+        60950000.0,
+        "516e5973608286993734a3973f8242929d083112ee37ec9e88b232794b6ff8d8"
+      ],
+      [
+        1990,
+        70764000.0,
+        "10ebe94160dc0f3469694448f0a2bc64826500467f98d349c740b5b62c1f655b"
+      ],
+      [
+        1991,
+        69680000.0,
+        "6ac7edf52900d05f37e9368e9f8bbfb9f31dd9ec1ae06bf44c57607a148414a1"
+      ],
+      [
+        1992,
+        66867000.0,
+        "fea2fdb8fbc4631baa444a0c91752e717522fdaf974197c50a49b2b8fe65e438"
+      ],
+      [
+        1993,
+        67588000.0,
+        "26613f55e02623820976298f418f21a455cdb3146b9c3d31472c738333b1e1fe"
+      ],
+      [
+        1994,
+        75498000.0,
+        "c84d837519f94467c51608ebb2ee0d906157dba9e64bc2cb4dd9051810913998"
+      ],
+      [
+        1995,
+        66916000.0,
+        "14d94f854bf7ff0e4abc37a496b84716694fe902e216d01beb4319f69925b44e"
+      ],
+      [
+        1996,
+        59475000.0,
+        "7ad16d5f41f5c03063b284093d0690163b4f4af646c8c54971d9bdd007d93c1a"
+      ],
+      [
+        1997,
+        68366000.0,
+        "6efe1543204c513434e4cddb31665d72eb1d1a666c42462ad540e360d9c667d7"
+      ],
+      [
+        1998,
+        101595000.0,
+        "62e849f22ae46460256178e5d6a82e2a1f5c136b4de0cccaff2d489269ff6c89"
+      ],
+      [
+        1999,
+        81789000.0,
+        "11467f0257a2a9cf9ad0e2207b3babc1e32281df6ef60b523a6ec5c2b1094f22"
+      ],
+      [
+        2000,
+        70232000.0,
+        "64a7e1e23d188c90f60cb76487801f051aaedee5b776301099dc96232d703cb5"
+      ],
+      [
+        2001,
+        78016000.0,
+        "ec166800e7f35cc771c3b46f9656ddb424758dfeb2d54d6d01771970c21de473"
+      ],
+      [
+        2002,
+        81730000.0,
+        "abf1098640471b211d2dcc7eca053da81a418ae3511c7325d02285090da04447"
+      ],
+      [
+        2003,
+        76285000.0,
+        "99ec6c278e57d2a1a5279b3975745a1b63f288e2deea245030f2445343281138"
+      ],
+      [
+        2004,
+        75490000.0,
+        "a1f6a33766c4e6fe995dc1998dd7c0d7354a974ee30940e3404e7a40201990ba"
+      ],
+      [
+        2005,
+        79607000.0,
+        "42c407483903fdeffd1ccd844d401afa4ad3aa154b1454593b4d76bec8baa449"
+      ],
+      [
+        2006,
+        106599000.0,
+        "ba9305336270a2caa6a5944d22c9b02646acb5338f94a0ecef23c899047e8703"
+      ],
+      [
+        2007,
+        69402000.0,
+        "abf4c418ddf378f931a96d5e23dfb9e23677231835248d9bf3cf87511261ce6a"
+      ],
+      [
+        2008,
+        64895000.0,
+        "7d4493088300f2e43fdd84f7227a502dd1c71ce70240a656c93b12020d7643e4"
+      ],
+      [
+        2009,
+        70362000.0,
+        "719541dd31fcf4c087bd5e73fd1a6fca446a0826d1779379242c519eff47e40b"
+      ],
+      [
+        2010,
+        81672000.0,
+        "88961a7bbf825efb65c73b1442abf6d262a0095860f8a1b770c65400ed672acc"
+      ],
+      [
+        2011,
+        79824000.0,
+        "6b3d17bd8bcaeb6314923bce45368193a82cd008a85787b15d324dba45f8968b"
+      ],
+      [
+        2012,
+        90759000.0,
+        "60c797ac1660d851f7e4decc1a4a09284871032c6e2e8a537df88dffa7e9e45c"
+      ],
+      [
+        2013,
+        76468000.0,
+        "ef826f2811844d28cf070aeceffee8338c2ea6706ec2d0e360d73e820f3a5447"
+      ],
+      [
+        2014,
+        85644000.0,
+        "38c42bc7619e95433102ec7bcb2ce2e5c9a590b1a75936d9ce2e9e742709a629"
+      ],
+      [
+        2015,
+        92011000.0,
+        "d5b27f5b18fda8111cb8dc5c8304780f8a6874186526cdda823016201e947425"
+      ],
+      [
+        2016,
+        94578000.0,
+        "19de728dc1a265261030acdeccbeebc8adf2b75d7057588085c1b250964a0615"
+      ],
+      [
+        2017,
+        96012000.0,
+        "de45e8334d7f1abd4a578a596cd7d296c52c92d86f8ee674baf0c4aaa5adfd78"
+      ],
+      [
+        2018,
+        94996000.0,
+        "b910be7b3e529b094c2db1d0bc1b5e6377caa311cd04e47ba119c5d60ca80a9e"
+      ],
+      [
+        2019,
+        86630000.0,
+        "cd0230929d5c9c7662ade695049fc7b868371d8ab66108da42033ec2de3dfc76"
+      ],
+      [
+        2020,
+        83165000.0,
+        "232dbf380a29afa568f1d6af6aa548d930c8eb7acd3bcb4385ff10697a36b9b5"
+      ],
+      [
+        2021,
+        88132000.0,
+        "e7021928494f68a744a017cc33a34e498cc471935dbe76cabbc91734d7578a3c"
+      ],
+      [
+        2022,
+        74413000.0,
+        "4d9fa6f6cdf3d2e38b4e37020e4915e3f9148bdff0d4f931d3e69e7a94474770"
+      ],
+      [
+        2023,
+        95647000.0,
+        "99a3e34add3dd70cbd52f3c34d31dd565c97f885721c2185c6f601c2fccc46de"
+      ],
+      [
+        2024,
+        74249000.0,
+        "78bab55178cf1f3c87f8428b70c828231f48f286d6b3de2849686931e6130b37"
+      ]
+    ]
+  }
+]

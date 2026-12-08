@@ -64,6 +64,42 @@ with sync_playwright() as p:
             "document.documentElement.scrollWidth <= innerWidth"
         ), width
         check(page, width)
+        page.goto(
+            url + "yearbook/?first=2014&last=2024&group=lakeice&play=winter",
+            timeout=90000,
+        )
+        card = page.locator("#pairs article").first
+        card.wait_for(timeout=45000)
+        assert (
+            "92.3" in card.inner_text()
+            and "76.3 percentage points" in card.inner_text()
+        )
+        assert "from=2014-01&to=2024-01" in card.locator("h2 a").get_attribute("href")
+        page.fill("#words", "Ontario")
+        page.wait_for_function(
+            "document.querySelector('#pairs h2')?.textContent === 'Lake Ontario'"
+        )
+        assert "words=Ontario" in page.locator("#permalink").get_attribute("href")
+        game = page.locator("[data-ending]")
+        slider = game.locator("input")
+        slider.press("Home")
+        assert "2024" not in game.locator("table").text_content()
+        game.locator(".end-reveal").click()
+        assert "16%" in game.locator('[role="status"]').inner_text()
+        assert "2024" in game.locator("table").text_content()
+        game.locator(".end-head button").click()
+        assert slider.is_enabled()
+        assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+        page.goto(
+            url
+            + "?drawer=phones&id=CAN&from=2001-01&to=2024-01&search=landlines#explore",
+            timeout=90000,
+        )
+        page.locator("#moreYears a[href*=landlines]").first.wait_for(timeout=45000)
+        assert "first=2001&last=2024" in page.locator(
+            "#moreYears a"
+        ).first.get_attribute("href")
+        assert page.locator("#askDrawer a[href*=landlines]").count() == 1
         assert not errors, errors
         c.close()
     b.close()

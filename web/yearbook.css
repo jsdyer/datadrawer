@@ -1,0 +1,126 @@
+.yb-nav {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.6rem 1.2rem;
+  margin: 0.9rem 0;
+}
+.yb-controls .row label {
+  flex: 1 1 8rem;
+  min-width: 0;
+}
+.yb-controls .row .yb-wide,
+.yb-controls .row label:last-child {
+  flex: 2 1 14rem;
+}
+.yb-controls input,
+.yb-controls select {
+  width: 100%;
+  max-width: 100%;
+}
+.yb-controls .yb-check {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+}
+.yb-controls #gaps {
+  width: 1.2rem;
+  height: 1.2rem;
+  min-height: auto;
+  margin: 0;
+}
+#pairs {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+#pairs article {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+  min-width: 0;
+  background: #fff;
+  border: 1px solid #b5ccc9;
+  border-radius: 0.65rem;
+  padding: 1rem;
+}
+#pairs h2 {
+  font-size: 1.25rem;
+  line-height: 1.22;
+  margin: 0;
+}
+#pairs small {
+  color: #3b5559;
+}
+#pairs .yb-value {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.5rem;
+  font-variant-numeric: tabular-nums;
+}
+.yb-track {
+  height: 0.65rem;
+  position: relative;
+  background: #f0f3f2;
+  border-radius: 2px;
+}
+.yb-track i,
+.yb-track b {
+  position: absolute;
+  height: 100%;
+  background: #226b87;
+}
+.yb-track b {
+  width: 1px;
+  background: #344955;
+}
+.yb-track .later {
+  background: #bb5d14;
+}
+#pairs .yb-links {
+  margin-top: auto;
+  padding-top: 0.5rem;
+  font-size: 0.91rem;
+  border-top: 1px solid #dae4e1;
+}
+.yb-note {
+  max-width: 77ch;
+}
+#guess {
+  scroll-margin-top: 1rem;
+  margin: 2rem 0;
+}
+@media (max-width: 600px) {
+  .intro {
+    padding-top: 1rem;
+  }
+  .intro h1 {
+    font-size: 1.85rem;
+  }
+  .intro .lead {
+    font-size: 1rem;
+    line-height: 1.4;
+  }
+  #presets {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    padding: 0.2rem;
+    gap: 0.5rem;
+  }
+  #presets button {
+    font-size: 0.87rem;
+    flex: 0 0 auto;
+    padding: 0.45rem 0.6rem;
+  }
+  .yb-nav {
+    gap: 0.55rem;
+    margin: 0.6rem 0;
+  }
+  .yb-controls .row {
+    gap: 0.6rem;
+  }
+  .yb-controls {
+    padding: 0.8rem;
+  }
+}

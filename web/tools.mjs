@@ -1,5 +1,8 @@
 // Reviewed public destinations. Only carry identifiers supported by the receiving tool.
 const titles = {
+  iceweeks: "Ice Weeks",
+  lakeprofiles: "Lake Profiles",
+  prefixdiary: "Canadian Phone Prefix Lookup",
   petitionpulse: "Petition Pulse",
   radarscenes: "Radar Scenes",
   licencestreets: "Licence Streets",
@@ -200,6 +203,18 @@ const guides = {
     bankrates: "Switch from monthly averages to daily exchange rates.",
     bankfamily: "Check the legal institution behind a Canadian banking brand.",
     fxreceipt: "Reconstruct a foreign purchase and compare card charges.",
+  },
+  lakeice: {
+    iceweeks: "Compare East Coast sea ice by winter week.",
+    lakeprofiles: "Explore oxygen measurements in Halifax lakes.",
+  },
+  phones: {
+    prefixdiary: "Look up the area and exchange behind a Canadian phone prefix.",
+    "ccts-ledger": "Explore Canadian telephone service complaints.",
+  },
+  broadband: {
+    broadbandatlas: "Check local coverage in Canada.",
+    internetbills: "Compare your bill with Canadian price studies.",
   },
   internet: {
     broadbandatlas: "Zoom in on reported Canadian broadband coverage.",

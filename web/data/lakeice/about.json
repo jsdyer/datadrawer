@@ -1,0 +1,20 @@
+{
+  "id": "lakeice",
+  "name": "Great Lakes winter ice",
+  "question": "How much of each Great Lake froze at the winter peak?",
+  "publisher": "NOAA Great Lakes Environmental Research Laboratory",
+  "url": "https://www.glerl.noaa.gov/data/ice/",
+  "terms": "NOAA public information · adapted annual figures",
+  "licence": "https://www.glerl.noaa.gov/home/notice.html",
+  "minutes": 10080,
+  "cadence": "Checked weekly",
+  "unit": "% of surface covered",
+  "default": "bas",
+  "notes": "NOAA GLERL annual maximum ice cover, using US National Ice Center and Canadian Ice Service products. Each lake can peak on a different day. The basin figure is the maximum combined cover on one day. Read the year as the winter ending that year. Differences are percentage points. Adapted independently by CoolCode.",
+  "keywords": "Canada Ontario United States Michigan Superior Huron Erie winter freeze ice cover weather climate water lakes",
+  "period": "year",
+  "feed": "https://www.glerl.noaa.gov/data/ice/glicd/AMIC.txt",
+  "adapter": "historical",
+  "related": "",
+  "minimum_periods": 50
+}

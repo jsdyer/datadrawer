@@ -770,3 +770,10 @@ summary {
 .days small{display:block;font-variant-numeric:tabular-nums;font-size:clamp(.65rem,2.9vw,.89rem)}
 .days button:disabled{background:transparent;color:inherit;opacity:.65}
 #calendar select{width:auto}
+
+.playLinks {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,15rem),1fr));gap:.6rem;margin:.5rem 0 1rem}
+.playLinks a {display:grid;align-content:start;gap:.12rem;background:white;padding:.7rem 1rem;border-left:5px solid #15776f;border-radius:.25rem;text-decoration:none}
+.playLinks a:nth-child(2){border-color:#cf7920}
+.playLinks a:nth-child(3){border-color:#63629d}
+.playLinks a:hover strong,.playLinks a:focus-visible strong{text-decoration:underline}
+.playLinks span {font-size:.91rem;color:#344955}

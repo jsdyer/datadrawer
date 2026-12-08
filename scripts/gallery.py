@@ -16,6 +16,7 @@ def generate(stage):
         return
     result = {}
     discoveries = {}
+    annual = defaultdict(dict)
     for k, d in read(root / "status.json")["drawers"].items():
         if not d["periods"]:
             continue
@@ -50,6 +51,17 @@ def generate(stage):
                 if r["value"] is not None:
                     rows[r["id"]][i] = r["value"]
         units = {key: r.get("unit", d["unit"]) for key, r in names.items()}
+        # Keep the exact readings here. Long chart previews deliberately skip points.
+        if d.get("period") == "year" and not d.get("categorical"):
+            for t, edition in versions.items():
+                year = t[:4]
+                if k in annual[year]:
+                    raise ValueError("Multiple annual periods in " + k)
+                annual[year][k] = [
+                    [r["id"], r["name"], r.get("unit", d["unit"]), r["value"]]
+                    for r in edition["rows"]
+                    if r["value"] is not None
+                ]
         discoveries[k] = find(
             k, periods, rows, units, step, d.get("categorical", False)
         )
@@ -91,6 +103,15 @@ def generate(stage):
             )
         )
         result[k] = {"dates": periods, "cards": cards}
+    years = root / "years"
+    years.mkdir(exist_ok=True)
+    for year, readings in annual.items():
+        (years / (year + ".json")).write_text(
+            json.dumps(
+                readings, ensure_ascii=False, separators=(",", ":"), allow_nan=False
+            )
+        )
+    (years / "index.json").write_text(json.dumps(sorted(annual)))
     (root / "discoveries.json").write_text(
         json.dumps(discoveries, separators=(",", ":"), allow_nan=False)
     )

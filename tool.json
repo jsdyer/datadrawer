@@ -1,7 +1,7 @@
 {
   "id": "datadrawer",
   "title": "Data Drawer",
-  "description": "Search historical charts by place or subject. Compare dates, download the records and follow each graph into related CoolCode tools.",
+  "description": "Search historical charts by place or subject. Compare two years across the archive, guess how a graph ends and follow the figures into related tools.",
   "category": "explorers",
   "tags": [
     "historical",
@@ -61,7 +61,17 @@
     "mergers",
     "electricity",
     "outages",
-    "storefronts"
+    "storefronts",
+    "yearbook",
+    "trivia",
+    "quiz",
+    "questions",
+    "facts",
+    "Great Lakes",
+    "ice cover",
+    "landlines",
+    "fixed broadband",
+    "birth year"
   ],
   "icon": "database",
   "url": "/datadrawer/",

@@ -3,6 +3,7 @@
 Search historical charts by subject or place. Open a graph to compare dates and download the source records.
 
 <!-- coolcode:guide -->
+Put two years into the Yearbook to see what changed across collections. Try 2014 and 2024 for Great Lakes ice. Guess how the chart ends, then check the numbers or open the original NOAA table.
 Try a tool name and a place together, such as Gov Tracker Census Langley. Follow the link below a search result or open its chart for more CoolCode tools. Compare both Langleys in Census Lens, check departures from the selected Halifax ferry terminal or move the date slider on a government website chart to inspect that exact visit. Choose Surprise me for a mix of places and subjects, or search for coal, select One overtakes another and enter 2016. Open a card to see both readings, the full history and the original source.
 Try the Red River radar chart or compare Main Street with West Broadway, then open the same year in Licence Streets. Before you links one company name to five public searches. Monthly discoveries has a free RSS feed.
 <!-- /coolcode:guide -->
@@ -12,6 +13,14 @@ By Jeffrey Dyer. Free access without an account. The public interface reads save
 ## Expand or customize
 
 Data Drawer is a permanent home for independent small archives. A dedicated repository becomes useful when a collection needs a distinct search, interface or schedule. A long history alone does not require a move. Start at web/data/status.json. Each folder in web/data has its own about.json with source, reuse terms, coverage and units, an index.json with check times and errors, and self-contained JSON history files. Code lives in scripts/drawers beside its source-specific fixtures or configuration.
+
+### Yearbook and questions
+
+[Compare two years](https://coolcode.ca/datadrawer/yearbook/). Each build writes one small file per reporting year from the selected archive editions. A new numeric collection with `period: year` enters automatically. Annual dates use YYYY-01 as the year key. Both endpoints must match on collection, identifier and unit. One-sided results are optional. There is no interpolation. Search terms and selections go in the URL. Guesses stay in memory.
+
+[Guess the ending](https://coolcode.ca/datadrawer/yearbook/#guess) uses a fixed reviewed edition so published questions remain reproducible after revisions. In scripts/questions.json append an array in this order: stable slug, collection, row ID, title, first year shown, last visible year, answer year, scale maximum, slider step, divisor, displayed unit, question, finding with {a} and {b}, context and three plausible alternative numbers. Run `python scripts/rounds.py --write` in the checkout with the intended archive, review every statement, rounding, licence and chart, then commit web/endings.json. The same command without --write checks that checkout. Keep earlier published editions available and use a new slug if the answer changes. The saved samples contain the reporting year, original value and archive edition hash. Each question links to the current chart, which can change. The hub imports this reviewed edition separately for its homepage, questions, facts and quiz. Follow the Data Drawer instructions in its facts README.
+
+NOAA GLERL supplies annual maximum Great Lakes ice coverage since 1973. The importer checks the six named columns, percentages and complete years. Fixed telephone and broadband subscriptions come from ITU via World Development Indicators. Each of these three collections reuses the weekly historical checks inside the existing scheduled workflow. Source links and adaptation terms are in each about.json and on the chart.
 
 ### Links from charts
 

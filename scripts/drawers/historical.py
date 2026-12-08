@@ -59,6 +59,34 @@ def records(meta, fetch):
 
         yield from read_series(k, fetch(k, url))
         return
+    if k == "lakeice":
+        # NOAA's undated table identifies Ontario explicitly in the header.
+        lakes = dict(
+            sup="Lake Superior",
+            mic="Lake Michigan",
+            hur="Lake Huron",
+            eri="Lake Erie",
+            ont="Lake Ontario",
+            bas="Great Lakes combined",
+        )
+        lines = [
+            line.split()
+            for line in fetch(k, url).decode("ascii").splitlines()
+            if line.strip()
+        ]
+        if not lines or lines[0] != ["year", *lakes]:
+            raise ValueError("Unexpected NOAA ice columns")
+        for expected, fields in enumerate(lines[1:], 1973):
+            if len(fields) != len(lines[0]) or fields[0] != str(expected):
+                raise ValueError("Missing or incomplete NOAA ice year")
+            for (key, name), raw in zip(lakes.items(), fields[1:]):
+                v = float(raw)
+                if not 0 <= v <= 100:
+                    raise ValueError("Invalid ice percentage")
+                yield fields[0], row(
+                    key, name, v, "NOAA annual maximum ice cover · " + key
+                )
+        return
     if k == "halifax":
         totals = defaultdict(lambda: [0, 0, set()])
         offset = 0
