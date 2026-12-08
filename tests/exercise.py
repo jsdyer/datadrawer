@@ -34,7 +34,11 @@ def check(p, w):
     p.wait_for_function("document.getElementById('series').value==='15001'")
     p.select_option("#other", "15002")
     assert "Langley, City" in p.inner_text("#legend")
-    assert p.locator("#toolLinks a").first.get_attribute("href").endswith("/census-lens/?left=2021A00055915001&right=2021A00055915002")
+    assert (
+        p.locator("#toolLinks a")
+        .first.get_attribute("href")
+        .endswith("/census-lens/?left=2021A00055915001&right=2021A00055915002")
+    )
     assert p.locator("#figures .paired strong").count() == 2
     assert "Langley, City" in p.inner_text("#figures")
     p.reload()
@@ -43,9 +47,24 @@ def check(p, w):
     p.fill("#search", "Gov Tracker Census Langley")
     p.wait_for_selector("#gallery a[href*='municipal-langley-township']")
     p.locator("#gallery a[href*='municipal-langley-township']").first.click()
-    p.wait_for_function("document.getElementById('series').value==='municipal-langley-township'")
-    p.select_option("#other","municipal-langley-city")
-    assert p.locator("#toolLinks a[href*='#visit=']").count()==2
+    p.wait_for_function(
+        "document.getElementById('series').value==='municipal-langley-township'"
+    )
+    p.select_option("#other", "municipal-langley-city")
+    assert p.locator("#toolLinks a[href*='#visit=']").count() == 2
+    for label, key in [
+        ("Cookies", "webcookies"),
+        ("Outside domains", "webdomains"),
+        ("Requests", "webeditions"),
+    ]:
+        p.get_by_role("button", name=label, exact=True).click()
+        p.wait_for_function(
+            "key=>new URL(location).searchParams.get('drawer')===key && !document.getElementById('results').hidden",
+            arg=key,
+        )
+        assert p.input_value("#other") == "municipal-langley-city"
+        assert p.locator("#toolLinks a[href*='#visit=']").count() == 2
+        assert p.locator("#neighbors a[href*='drawer=web']").count() == 2
     p.fill("#search", "sunspots")
     p.locator("#gallery a[href*='drawer=sun&']").first.click()
     p.wait_for_function("document.getElementById('a').value==='1700-01'")

@@ -1,4 +1,4 @@
-import { destinations } from "./tools.mjs";
+import { destinations, visitMeasures } from "./tools.mjs";
 import { updates, credit, verification } from "./updates.mjs";
 import { discover, monthFor, yearOnly } from "./discover.mjs";
 import {
@@ -243,7 +243,7 @@ async function start() {
       edition.period,
     );
     $("deeper").hidden = !tools.length;
-    if (k === "webeditions") {
+    if (visitMeasures[k]) {
       const visits = [$("series").value, $("other").value]
         .filter(Boolean)
         .map((id) => {
@@ -313,6 +313,23 @@ async function start() {
       editions.length === 1
         ? "First saved date. Browse the records now. A time comparison will appear after another date is available."
         : "";
+    const measures = $("measures");
+    measures.hidden = !visitMeasures[k];
+    measures.replaceChildren();
+    if (visitMeasures[k]) {
+      measures.append(el("strong", "Same websites"));
+      for (const [key, title] of Object.entries(visitMeasures)) {
+        if (!s.drawers[key]?.periods) continue;
+        const button = el("button", title);
+        button.setAttribute("aria-pressed", String(key === k));
+        button.onclick = () => {
+          const params = new URLSearchParams(location.search);
+          params.set("drawer", key);
+          open(key, params).catch(fail);
+        };
+        measures.append(button);
+      }
+    }
     deeper(b);
     const other = $("other").value;
     const label = (key) =>
@@ -710,7 +727,7 @@ async function start() {
     selected = i;
     $("cursor").value = i;
     const { e, r, other } = displayed[i];
-    if (k === "webeditions" || k === "tapes") deeper(e);
+    if (visitMeasures[k] || k === "tapes") deeper(e);
     $("guide").setAttribute("x1", xs[i]);
     $("guide").setAttribute("x2", xs[i]);
     const use = el("button", "Compare to this date");

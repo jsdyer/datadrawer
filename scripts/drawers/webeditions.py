@@ -1,10 +1,32 @@
 from drawers import *
 import gzip
+from functools import lru_cache
 
 base = "https://raw.githubusercontent.com/jsdyer/govtrackercensus/main/"
 
 
+@lru_cache(maxsize=3)
+def capture(path, seed, expected):
+    # The three measures share an archive digest and the same visit time.
+    raw = (
+        (seed.parent / "govtrackercensus" / path).read_bytes()
+        if seed
+        else get(base + path)
+    )
+    data = gzip.decompress(raw)
+    if sha(data) != expected:
+        raise ValueError("Source digest mismatch")
+    return json.loads(data)["records"]
+
+
 def collect(seed, index, errors):
+    yield from collect_source({}, seed, index, errors)
+
+
+def collect_source(meta, seed, index, errors):
+    metric = meta.get("metric", "request_count")
+    if metric not in ("request_count", "cookie_count", "third_party_count"):
+        raise ValueError("Unknown visit measure")
     fetch = lambda f: (
         (seed.parent / "govtrackercensus" / f).read_bytes() if seed else get(base + f)
     )
@@ -15,11 +37,8 @@ def collect(seed, index, errors):
         t = item["captured_at"]
         if index["latest"].get(t, {}).get("revision") == item["sha256"]:
             continue
-        b = gzip.decompress(fetch(item["file"]))
-        if sha(b) != item["sha256"]:
-            raise ValueError("Source digest mismatch")
         rows = []
-        for x in json.loads(b)["records"]:
+        for x in capture(item["file"], seed, item["sha256"]):
             ok = x["status"] == "ok"
             detail = (
                 (
@@ -32,11 +51,17 @@ def collect(seed, index, errors):
                 if ok
                 else "Incomplete visit"
             )
+            if metric != "request_count":
+                detail = (
+                    (str(x["request_count"]) + " requests · " + detail)
+                    if ok
+                    else "Incomplete visit · " + x["status"]
+                )
             rows.append(
                 row(
                     x["id"],
                     x["title"] + " · " + x["jurisdiction"],
-                    x["request_count"] if ok else None,
+                    x[metric] if ok else None,
                     detail,
                     homepage=x["url"],
                     read_at=x["checked_at"],

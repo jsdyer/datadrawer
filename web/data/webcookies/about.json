@@ -1,0 +1,18 @@
+{
+  "id": "webcookies",
+  "name": "Cookies on government websites",
+  "question": "How many cookies were left in the browser after a visit?",
+  "publisher": "CoolCode · Government Tracker Census",
+  "url": "https://github.com/jsdyer/govtrackercensus",
+  "terms": "Derived measurements and source methodology",
+  "licence": "https://github.com/jsdyer/govtrackercensus#readme",
+  "minutes": 720,
+  "cadence": "Check twice daily for new captures",
+  "unit": "cookies",
+  "notes": "This counts cookies present at the end of the visit, including functional cookies. The archive omits cookie values. Each visit starts with a fresh browser and makes no consent choice. A blocked or incomplete visit has no value. Counts alone cannot establish tracking or a privacy violation.",
+  "default": "canada",
+  "related": "/govtrackercensus/",
+  "metric": "cookie_count",
+  "adapter": "webeditions",
+  "keywords": "government homepages websites browser privacy web tracking cookies"
+}

@@ -487,6 +487,13 @@ const municipalities = [
   "9052",
   "9056",
 ];
+export const visitMeasures = {
+  webeditions: "Requests",
+  webdomains: "Outside domains",
+  webcookies: "Cookies",
+};
+guides.webdomains = guides.webcookies = guides.webeditions;
+
 function geography(k, id) {
   if (!id) return;
   if (k === "ns" || k === "nsbirth") return provinces["Nova Scotia"];

@@ -1,0 +1,18 @@
+{
+  "id": "webdomains",
+  "name": "Outside domains on government websites",
+  "question": "How many other domains did the page try to contact?",
+  "publisher": "CoolCode · Government Tracker Census",
+  "url": "https://github.com/jsdyer/govtrackercensus",
+  "terms": "Derived measurements and source methodology",
+  "licence": "https://github.com/jsdyer/govtrackercensus#readme",
+  "minutes": 720,
+  "cadence": "Check twice daily for new captures",
+  "unit": "other domains",
+  "notes": "This counts distinct registrable domains different from the final page’s domain, including failed requests. Several hosts may share a domain. Ownership can overlap. Each visit starts with a fresh browser and makes no consent choice. A blocked or incomplete visit has no value. Counts alone cannot establish tracking or a privacy violation.",
+  "default": "canada",
+  "related": "/govtrackercensus/",
+  "metric": "third_party_count",
+  "adapter": "webeditions",
+  "keywords": "government homepages websites browser privacy web tracking third party external requests"
+}

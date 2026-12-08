@@ -750,3 +750,15 @@ summary {
 #toolLinks a:focus-visible {
   outline: 3px solid #166659;
 }
+
+#measures[hidden] {
+  display: none;
+}
+#measures {
+  align-items: center;
+  margin: 1rem 0;
+}
+#measures button[aria-pressed="true"] {
+  background: var(--ink);
+  color: white;
+}

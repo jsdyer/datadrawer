@@ -1,4 +1,4 @@
-import { destinations, linkedNames } from "./tools.mjs";
+import { destinations, linkedNames, visitMeasures } from "./tools.mjs";
 import { $, el, fold, fmt, get, svg } from "./shared.mjs";
 import { reading, selectEvents, decorate, spread } from "./findings.mjs";
 export const yearOnly = (k, d) => k === "licences" || d.period === "year";
@@ -195,6 +195,24 @@ function subject(k, name, d) {
 export function related(index, meta, k, id) {
   const name = index[k]?.cards.find((c) => c[0] === id)?.[1];
   if (!name) return [];
+  if (visitMeasures[k]) {
+    return Object.keys(visitMeasures).flatMap((key) => {
+      const card = index[key]?.cards.find((c) => c[0] === id);
+      if (key === k || !card || !card[4]) return [];
+      const [idValue, nameValue, unit, line, count] = card;
+      return [
+        {
+          k: key,
+          id: idValue,
+          name: nameValue,
+          unit,
+          line,
+          count,
+          dates: index[key].dates,
+        },
+      ];
+    });
+  }
   const key = subject(k, name, meta[k]);
   if (!key) return [];
   return rank(index, meta, name.split(" · ")[0])
