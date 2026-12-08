@@ -21,6 +21,100 @@ const references = [
     source:
       "https://www.canada.ca/en/shared-services/corporate/about-us/transparency/audits-evaluations/2024-25/evaluation-ssc-cloud-services.html#toc2",
   },
+  {
+    title: "What changed in a contract?",
+    keywords:
+      "contractgrowth contract patterns disclosure revisions original award procurement amendments growth Canada",
+    text: "Trace an award and possible amendments. Separate edits to an existing filing appear in the revisions view.",
+    label: "Trace an award",
+    url: "/contractpatterns/#contract-path",
+    route: true,
+  },
+  {
+    title: "Tender extensions",
+    keywords: "bid window deadline changes procurement federal contracts",
+    text: "Compare buyers by how often a closing date moved later between saved CanadaBuys files.",
+    label: "Explore deadline changes",
+    url: "/bidwindow/#extensions",
+    route: true,
+  },
+  {
+    title: "First estimates and revisions",
+    keywords:
+      "release receipt economic GDP statistics Canada vintage revisions inflation CPI earnings",
+    text: "Choose a cutoff date to see which releases had appeared by then.",
+    label: "Compare releases",
+    url: "/releasereceipt/#cutoff",
+    route: true,
+  },
+  {
+    title: "Broadband map revisions",
+    keywords: "coverage internet 50/10 ISED history broadband atlas",
+    text: "Choose a grid cell to see the coverage band in each saved map.",
+    label: "Open the coverage map",
+    url: "/broadbandatlas/#editions",
+    route: true,
+  },
+  {
+    title: "Expanded recalls",
+    keywords: "recall radar product expansion food safety history Canada",
+    text: "Look for expansion wording or compare saved edits to the same notice.",
+    label: "Read recall changes",
+    url: "/recallradar/changes/",
+    route: true,
+  },
+  {
+    title: "Notice Garage",
+    keywords: "car vehicle recall garage Transport Canada Honda model year",
+    text: "Compare two model years and see which recall numbers they share.",
+    label: "Compare vehicles",
+    url: "/noticegarage/",
+    route: true,
+  },
+  {
+    title: "Food Licence",
+    keywords:
+      "CFIA federal Canadian food permit restaurant establishment Nova Scotia Halifax",
+    text: "Open the federal register or look up a provincial permit by premises.",
+    label: "Check food businesses",
+    url: "/foodlicence/",
+    route: true,
+  },
+  {
+    title: "Device Ledger",
+    keywords:
+      "Health Canada medical device licence MDALL product manufacturer identifier",
+    text: "Check the licence file and identifier file separately. An archived code can belong to a current licence.",
+    label: "Look up a device",
+    url: "/deviceledger/",
+    route: true,
+  },
+  {
+    title: "Bank Family",
+    keywords:
+      "Canada banks OSFI CDIC Oaken Simplii brand trust company deposits",
+    text: "See which legal names a banking brand can lead to.",
+    label: "Look up a banking name",
+    url: "/bankfamily/",
+    route: true,
+  },
+  {
+    title: "Organization File",
+    keywords:
+      "organizationfile company business corporate registration grants lobbying contracts beforeyou",
+    text: "Enter a name once, then check four public sources independently.",
+    label: "Start a company search",
+    url: "./#before",
+    route: true,
+  },
+  {
+    title: "Monthly discoveries",
+    keywords: "recordchanges RSS subscribe revisions updates monthly changes",
+    text: "Follow changes across collections or subscribe to a single subject.",
+    label: "Read the monthly picks",
+    url: "./changes/",
+    route: true,
+  },
 ];
 export function reading(query, scope) {
   const box = $("reading"),
@@ -52,7 +146,12 @@ export function reading(query, scope) {
     if (!words.length || !words.every((w) => terms.includes(w))) continue;
     const article = el("article");
     article.append(
-      el("small", "Historical source · linked separately"),
+      el(
+        "small",
+        r.route
+          ? "Explore this subject"
+          : "Historical source · linked separately",
+      ),
       el("h3", r.title),
       el("p", r.text),
       link(r.label, r.url),

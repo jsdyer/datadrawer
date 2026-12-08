@@ -1,5 +1,6 @@
 // Reviewed public destinations. Only carry identifiers supported by the receiving tool.
 const titles = {
+  bankfamily: "Bank Family",
   tuitiontrail: "Tuition Trail",
   researchgrants: "Research Grants",
   processinghistory: "IRCC Processing Time History",
@@ -170,6 +171,7 @@ const guides = {
   },
   boc: {
     bankrates: "Switch from monthly averages to daily exchange rates.",
+    bankfamily: "Check the legal institution behind a Canadian banking brand.",
     fxreceipt: "Reconstruct a foreign purchase and compare card charges.",
   },
   internet: {

@@ -21,6 +21,11 @@ import {
 import { latest, match, delta, changed, csv } from "./model.mjs";
 async function start() {
   setupTrails();
+  const reveal = () => {
+    if (location.hash === "#before") $("before").open = true;
+  };
+  reveal();
+  window.addEventListener("hashchange", reveal);
   const s = await get("./data/status.json"),
     p = query();
   status(s);
