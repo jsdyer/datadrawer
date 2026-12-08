@@ -39,11 +39,29 @@ def daily(raw):
     return dates
 
 
+def locations(raw, path):
+    # Approximate centres for optional outbound map links, apart from the measurements.
+    saved = read(path, {})
+    for r in csv.DictReader(io.StringIO(raw.decode("utf-8-sig"))):
+        k = r["EMS_ID"]
+        day = r["DATE_PST"][:10]
+        if not k or (k in saved and saved[k][0] >= day):
+            continue
+        try:
+            lat, lon = round(float(r["LATITUDE"]), 3), round(float(r["LONGITUDE"]), 3)
+        except (TypeError, ValueError):
+            continue
+        if 47 <= lat <= 61 and -141 <= lon <= -113:
+            saved[k] = [day, lat, lon]
+    save(path, dict(sorted(saved.items())))
+
+
 def collect_source(meta, seed, index, errors):
     url = meta["feed"]
     raw = (seed / "pm").read_bytes() if seed else get(url)
     stamp = mtime(seed / "pm") if seed else now()
     dates = daily(raw)
+    locations(raw, DATA / "particles" / "locations.json")
     # The oldest day of a rolling file can be truncated. Never replace it.
     for day in sorted(dates)[1:]:
         yield day, url, dates[day], stamp, sha(

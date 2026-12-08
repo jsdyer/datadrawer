@@ -21,11 +21,27 @@ export function setupTrails() {
   $("organization").oninput = update;
   update();
 }
-export function calendar(entries, id, onPick) {
+export function satellite(day, centre) {
+  const [, lat, lon] = centre || [];
+  const v = centre
+    ? [lon - 3, lat - 2, lon + 3, lat + 2].map((n) => n.toFixed(3)).join(",")
+    : "-140,47,-113,61";
+  const layers =
+    "Reference_Labels_15m,Reference_Features_15m,Coastlines_15m,VIIRS_NOAA20_Thermal_Anomalies_375m_Day,VIIRS_NOAA20_Thermal_Anomalies_375m_Night,VIIRS_NOAA20_CorrectedReflectance_TrueColor";
+  return (
+    "https://worldview.earthdata.nasa.gov/?" +
+    new URLSearchParams({ v, t: day, l: layers })
+  );
+}
+let stations;
+export function calendar(entries, id, onPick, end) {
   const box = $("calendar");
   box.replaceChildren();
   box.hidden = !entries;
   if (!entries) return;
+  stations ??= fetch("./data/particles/locations.json")
+    .then((r) => (r.ok ? r.json() : {}))
+    .catch(() => ({}));
   const dates = new Map(entries.map((e) => [e.period, e.map.get(id)]));
   const months = [
     ...new Set([...dates.keys()].map((t) => t.slice(0, 7))),
@@ -90,19 +106,43 @@ export function calendar(entries, id, onPick) {
       if (!b.disabled) {
         const f = max ? Math.max(0, r.value) / max : 0;
         b.style.background = "hsl(184 55% " + (95 - 72 * f) + "%)";
-        b.style.color = f > 0.58 ? "white" : "#071a20";
-        b.onclick = () =>
-          onPick(t, t + " · " + r.value + " µg/m³ · " + r.detail);
+        b.style.color = f > 0.72 ? "white" : "#071a20";
+        if (f > 0.6 && f <= 0.72) b.style.background = "hsl(184 55% 57%)";
+        b.onclick = () => onPick(t);
       }
       grid.append(b);
     });
   }
   picker.onchange = draw;
   draw();
-  const selected = box.dataset.date;
-  if (selected && dates.has(selected)) {
+  const selected = end;
+  const reading = dates.get(selected);
+  if (reading) {
     picker.value = selected.slice(0, 7);
     draw();
-    detail.textContent = box.dataset.detail;
+    detail.textContent =
+      selected + " · " + reading.value + " µg/m³ · " + reading.detail;
+    const context = el("span");
+    detail.append(context);
+    stations.then((map) => {
+      const centre = map[id];
+      context.append(
+        el("br"),
+        link(
+          "Inspect satellite imagery and heat detections " +
+            (centre ? "near this station" : "over BC") +
+            " on " +
+            selected +
+            " ↗",
+          satellite(selected, centre),
+        ),
+        el("br"),
+        "NASA Worldview opens on the same calendar date" +
+          (centre
+            ? ", centred near the latest listed station coordinates"
+            : "") +
+          ". Check adjacent UTC dates too. Cloud cover and satellite timing can hide fires. A heat detection alone cannot explain the station reading.",
+      );
+    });
   }
 }

@@ -325,18 +325,17 @@ async function start() {
         ? "First saved date. Browse the records now. A time comparison will appear after another date is available."
         : "";
     const box = $("calendar");
-    if (box.dataset.station !== id) {
-      delete box.dataset.date;
-      box.dataset.station = id;
-    }
-    calendar(k === "particles" ? editions : null, id, (t, text) => {
-      box.dataset.date = t;
-      box.dataset.detail = text;
-      $("b").value = t;
-      if ($("a").value > t) $("a").value = t;
-      draw();
-      box.scrollIntoView({ block: "nearest" });
-    });
+    calendar(
+      k === "particles" ? editions : null,
+      id,
+      (t) => {
+        $("b").value = t;
+        if ($("a").value > t) $("a").value = t;
+        draw();
+        box.scrollIntoView({ block: "nearest" });
+      },
+      b.period,
+    );
     const measures = $("measures");
     measures.hidden = !visitMeasures[k];
     measures.replaceChildren();

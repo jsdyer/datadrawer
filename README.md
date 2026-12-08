@@ -96,3 +96,5 @@ The scheduled collector checks provisional BC PM2.5 daily and federal hiring, se
 Pool and virtual server prices and UBC calendar counts are dated manual reviews. Edit the figures, source links and reviewed timestamp in the relevant about.json, then run `python scripts/collect.py --only NAME --force`. The review date stays fixed between reviews. Course counts use distinct CPSC codes at the start of course headings in each linked Vancouver calendar. A missing code can return. No descriptions are copied.
 
 The Before you company field constructs four independent searches in the browser. Following a link passes the name to the selected tool. Check identities independently.
+
+Selecting an air calendar day also offers a NASA Worldview link. It opens true-colour imagery and VIIRS NOAA-20 thermal anomaly layers for the chosen date around the latest listed station coordinates. Older station positions may differ. Compare adjacent UTC dates and check wind, clouds and other evidence before attributing smoke. No satellite data is copied into the station record.

@@ -55,3 +55,10 @@ test("encode company names independently for the four receiving tools", () => {
     /service=10\+Gbps\+port#history/,
   );
 });
+import { satellite } from "../web/trails.mjs";
+test("a station day opens the corresponding satellite date and longitude-first extent", () => {
+  const u = new URL(satellite("2026-12-01", ["2026-12-08", 49, -123]));
+  assert.equal(u.searchParams.get("t"), "2026-12-01");
+  assert.equal(u.searchParams.get("v"), "-126.000,47.000,-120.000,51.000");
+  assert.match(u.searchParams.get("l"), /Thermal_Anomalies/);
+});

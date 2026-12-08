@@ -187,12 +187,20 @@ def check(p, w):
     p.goto(base + "?drawer=particles&id=E209178#calendar")
     p.locator("#calendar button:enabled").first.click()
     assert "reported hours" in p.inner_text("#calendar")
+    url = p.locator('#calendar a[href*="worldview.earthdata.nasa.gov"]').get_attribute(
+        "href"
+    )
+    assert p.input_value("#b") in url and "Thermal_Anomalies" in url
     assert p.evaluate("document.documentElement.scrollWidth <= innerWidth")
     p.locator("#before summary").click()
     p.fill("#organization", "A&B")
     assert p.locator("#orgLinks a").first.get_attribute("href").endswith("#q=A%26B")
-    p.goto(base + "?drawer=standards&id=passport-actual&compare=passport-target#explore")
-    p.wait_for_function("document.querySelector('#legend').textContent.includes('target')")
+    p.goto(
+        base + "?drawer=standards&id=passport-actual&compare=passport-target#explore"
+    )
+    p.wait_for_function(
+        "document.querySelector('#legend').textContent.includes('target')"
+    )
     p.goto(base + "changes/")
     assert p.locator("article").count() > 0
     assert p.evaluate("document.documentElement.scrollWidth <= innerWidth")
