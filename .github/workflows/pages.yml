@@ -74,7 +74,7 @@ jobs:
           git add web/data
           if ! git diff --cached --quiet; then
             git commit -m "Retain dated public observations"
-            git push origin HEAD:main
+            bash scripts/publish-capture.sh
           fi
       - name: Save collection for recovery
         if: failure() && steps.refresh.outcome != 'skipped'
