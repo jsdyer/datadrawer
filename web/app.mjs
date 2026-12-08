@@ -260,37 +260,73 @@ async function start() {
       editions.length === 1
         ? "First saved date. Browse the records now. A time comparison will appear after another date is available."
         : "";
-    $("seriesName").textContent = d.name + " · " + names.get(id).name;
+    const other = $("other").value;
+    const label = (key) =>
+      names.get(key).name +
+      (k === "move" && !key.endsWith("-in") && !key.endsWith("-out")
+        ? " · net moves"
+        : "");
+    $("seriesName").textContent = other ? d.name : d.name + " · " + label(id);
     $("figures").replaceChildren();
-    for (const e of a === b ? [b] : [a, b]) {
-      const r = row(e, id),
+    function change(key) {
+      if (a === b) return "";
+      const diff = delta(row(a, key), row(b, key));
+      if (diff == null)
+        return "Change unavailable because an endpoint is missing or the units differ.";
+      const unit = d.unit.startsWith("%")
+        ? "percentage points"
+        : row(b, key).unit || d.unit;
+      return (
+        (k === "checkpointtime" ? "Change in upper bound" : "Change") +
+        " · " +
+        (diff > 0 ? "+" : "") +
+        fmt(diff) +
+        " " +
+        unit
+      );
+    }
+    function reading(e, key, compact) {
+      const r = row(e, key),
         box = el("div");
-      box.append(el("div", date(e.period)), el("div", value(r), "big"));
-      if (r && k !== "checkpointtime") box.append(el("p", r.detail));
       box.append(
+        el("div", date(e.period)),
+        el("div", value(r), compact ? "pairedValue" : "big"),
+      );
+      if (r && k !== "checkpointtime" && !compact)
+        box.append(el("p", r.detail));
+      const links = el(compact ? "details" : "div");
+      if (compact) {
+        links.append(el("summary", "Source and details"));
+        if (r) links.append(el("p", r.detail));
+      }
+      links.append(
         link("Source ↗", source(e, r)),
         " · ",
         link("Saved file", "./data/" + k + "/" + index[e.period].file),
         el("p", "Read " + stamp(r?.read_at || e.observed), "fine"),
       );
-      $("figures").append(box);
+      box.append(links);
+      return box;
     }
-    const diff = delta(row(a, id), row(b, id));
-    $("delta").textContent =
-      a === b
-        ? ""
-        : diff == null
-          ? "No comparable pair. A missing value is left blank."
-          : (k === "checkpointtime" ? "Change in upper bound" : "Change") +
-            " · " +
-            (diff > 0 ? "+" : "") +
-            fmt(diff) +
-            " " +
-            (d.unit.startsWith("%")
-              ? "percentage points"
-              : row(b, id).unit || d.unit) +
-            " (later minus earlier)";
-    const other = $("other").value;
+    const endpoints = a === b ? [b] : [a, b];
+    if (other) {
+      for (const key of [id, other]) {
+        const box = el("section", null, "paired");
+        box.append(
+          el("h3", label(key)),
+          ...endpoints.map((e) => reading(e, key, true)),
+        );
+        if (a !== b) box.append(el("strong", change(key)));
+        $("figures").append(box);
+      }
+      $("delta").textContent =
+        a === b
+          ? ""
+          : "Each change is the later value minus the earlier value for that record.";
+    } else {
+      $("figures").append(...endpoints.map((e) => reading(e, id, false)));
+      $("delta").textContent = change(id);
+    }
     points = editions.map((e) => ({
       e,
       r: row(e, id),
@@ -299,12 +335,11 @@ async function start() {
     $("legend").replaceChildren(
       el(
         "span",
-        names.get(id).name + " · " + (names.get(id).unit || d.unit),
+        label(id) + " · " + (names.get(id).unit || d.unit),
         "primaryLine",
       ),
     );
-    if (other)
-      $("legend").append(el("span", names.get(other).name, "otherLine"));
+    if (other) $("legend").append(el("span", label(other), "otherLine"));
     bars(b, id);
     chart(b);
     limit = 35;

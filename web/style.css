@@ -522,3 +522,28 @@ summary {
 #chart text {
   font-variant-numeric: tabular-nums;
 }
+
+.paired {
+  border-top: 3px solid #ffc370;
+  padding-top: 0.4rem;
+}
+.paired + .paired {
+  border-color: #88e6ed;
+  border-top-style: dashed;
+}
+.paired h3 {
+  margin: 0.3rem 0 0.7rem;
+}
+.pairedValue {
+  font-size: clamp(1.1rem, 2vw, 1.6rem);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+.paired details {
+  margin-bottom: 0.9rem;
+  font-size: 0.88rem;
+}
+.paired summary {
+  font-weight: 400;
+  text-decoration: underline;
+}

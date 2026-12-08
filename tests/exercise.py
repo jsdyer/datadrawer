@@ -33,6 +33,8 @@ def check(p, w):
     p.wait_for_function("document.getElementById('series').value==='15001'")
     p.select_option("#other", "15002")
     assert "Langley, City" in p.inner_text("#legend")
+    assert p.locator("#figures .paired strong").count() == 2
+    assert "Langley, City" in p.inner_text("#figures")
     p.reload()
     p.wait_for_function("document.getElementById('other').value==='15002'")
     assert p.input_value("#search") == "Langley"
