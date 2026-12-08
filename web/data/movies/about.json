@@ -1,0 +1,23 @@
+{
+  "id": "movies",
+  "name": "Cinema attendance and screens",
+  "question": "Did cinema admissions and screen counts recover together?",
+  "default": "v105964800",
+  "unit": "admissions",
+  "keywords": "Canada movies film box office tickets cinema theatres theaters screens attendance",
+  "notes": "Surveyed cinemas report paid admissions and screens every two years. One person can buy multiple tickets. Small firms may be excluded and recent figures can be revised.",
+  "minutes": 10080,
+  "cadence": "Checked weekly",
+  "period": "year",
+  "adapter": "historical",
+  "reader": "culture",
+  "related": "",
+  "table": "21100180",
+  "stat_product": "Motion picture theatres, theatre operations (Table 21-10-0180-01)",
+  "publisher": "Statistics Canada · Table 21-10-0180-01",
+  "url": "https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=2110018001",
+  "feed": "https://www150.statcan.gc.ca/n1/tbl/csv/21100180-eng.zip",
+  "terms": "Statistics Canada Open Licence",
+  "licence": "https://www.statcan.gc.ca/en/terms-conditions/open-licence",
+  "interval_months": 24
+}

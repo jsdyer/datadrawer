@@ -1,0 +1,28 @@
+{
+  "id": "eclipse",
+  "name": "Five centuries of solar eclipses",
+  "question": "How many solar eclipses occur worldwide each year?",
+  "default": "*",
+  "unit": "eclipses",
+  "keywords": "world astronomy sun moon space totality eclipse annular hybrid partial NASA sky predictions future",
+  "notes": "Counts from NASA’s calculated catalogue for 1601–2100, including future predictions. One event counts once globally. Local visibility varies. P means partial, A annular, T total and H hybrid. Each year links to the relevant century. A zero means no events of that type.",
+  "minutes": 10080,
+  "cadence": "Checked weekly",
+  "period": "year",
+  "adapter": "historical",
+  "reader": "culture",
+  "related": "",
+  "publisher": "NASA Goddard Space Flight Center · Fred Espenak",
+  "url": "https://eclipse.gsfc.nasa.gov/SEcat5/SEcatalog.html",
+  "feed": "https://eclipse.gsfc.nasa.gov/SEcat5/",
+  "centuries": [
+    1601,
+    1701,
+    1801,
+    1901,
+    2001
+  ],
+  "terms": "NASA eclipse catalogue · reuse with acknowledgment",
+  "licence": "https://eclipse.gsfc.nasa.gov/SEcat5/SE2001-2100.html",
+  "attribution": "Eclipse Predictions by Fred Espenak (NASA's GSFC)"
+}

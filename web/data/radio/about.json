@@ -1,0 +1,23 @@
+{
+  "id": "radio",
+  "name": "Canadian radio broadcasting",
+  "question": "How did radio stations, advertising and employment change?",
+  "default": "v41617286",
+  "unit": "stations",
+  "keywords": "Canada media AM FM radio broadcasting stations employees profit advertising air time",
+  "notes": "Industry accounts and station counts. Regional figures cover private radio. Dollars are nominal. Accounting changed in 2009. Some metro station and staff counts carry a conflicting thousands multiplier and are left blank. See the separate historical link for Halifax audience shares.",
+  "minutes": 10080,
+  "cadence": "Checked weekly",
+  "period": "year",
+  "adapter": "historical",
+  "reader": "culture",
+  "related": "",
+  "table": "22100005",
+  "stat_product": "Radio broadcasting industry by operating and financial detail (Table 22-10-0005-01)",
+  "publisher": "Statistics Canada · Table 22-10-0005-01",
+  "url": "https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=2210000501",
+  "feed": "https://www150.statcan.gc.ca/n1/tbl/csv/22100005-eng.zip",
+  "terms": "Statistics Canada Open Licence",
+  "licence": "https://www.statcan.gc.ca/en/terms-conditions/open-licence",
+  "signed": true
+}

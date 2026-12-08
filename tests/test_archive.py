@@ -211,3 +211,38 @@ class Archive(unittest.TestCase):
                 self.assertTrue(failed["errors"])
                 self.assertEqual(failed["checked_run"], "11")
                 self.assertEqual(failed["last"], "2026-01")
+
+    def test_culture_scale_and_suspect_station_multiplier(self):
+        from drawers.culture import culture
+        import io, zipfile
+
+        data = io.BytesIO()
+        with zipfile.ZipFile(data, "w") as z:
+            z.writestr(
+                "x.csv",
+                "REF_DATE,GEO,Operating and financial detail,North American Industry Classification System (NAICS),UOM,SCALAR_FACTOR,VECTOR,VALUE,STATUS,SYMBOL\n1999,Canada,Sales,Private,Dollars,thousands,v1,1.2,,\n1999,City,Number of stations,Private,Number,thousands,v2,22,,\n",
+            )
+        a, b = list(culture("radio", "x", data.getvalue()))
+        self.assertEqual(a[1]["value"], 1200)
+        self.assertIsNone(b[1]["value"])
+        self.assertIn("22", b[1]["detail"])
+
+    def test_prediction_and_incomplete_eclipse_catalogue(self):
+        from drawers.culture import groundhog, eclipses
+
+        self.assertEqual(
+            next(groundhog(b"Year,Prediction\n2001,No Shadow (Early Spring)"))[1][
+                "value"
+            ],
+            0,
+        )
+        with self.assertRaises(KeyError):
+            list(groundhog(b"Year,Prediction\n2001,Unknown"))
+        with self.assertRaises(ValueError):
+            list(
+                eclipses(
+                    b"<table><tr><td>Partial P 0 Annular A 0 Total T 0 Hybrid H 0</td></tr></table>",
+                    2001,
+                    "https://example.org",
+                )
+            )

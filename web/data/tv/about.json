@@ -1,0 +1,23 @@
+{
+  "id": "tv",
+  "name": "Canadian television broadcasting",
+  "question": "How did conventional television revenue change?",
+  "default": "v80997",
+  "unit": "CAD",
+  "keywords": "Canada TV media broadcasting cable public private television ads employment",
+  "notes": "Nominal dollars. National totals can include services outside the provincial breakdowns. Western provinces are grouped from 2001. Accounting and industry categories change over time.",
+  "minutes": 10080,
+  "cadence": "Checked weekly",
+  "period": "year",
+  "adapter": "historical",
+  "reader": "culture",
+  "related": "",
+  "table": "22100004",
+  "stat_product": "Television broadcasting industry (Table 22-10-0004-01)",
+  "publisher": "Statistics Canada · Table 22-10-0004-01",
+  "url": "https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=2210000401",
+  "feed": "https://www150.statcan.gc.ca/n1/tbl/csv/22100004-eng.zip",
+  "terms": "Statistics Canada Open Licence",
+  "licence": "https://www.statcan.gc.ca/en/terms-conditions/open-licence",
+  "signed": true
+}

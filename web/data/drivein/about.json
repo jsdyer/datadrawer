@@ -1,0 +1,23 @@
+{
+  "id": "drivein",
+  "name": "Movie theatres and drive-ins",
+  "question": "What did a ticket cost at a drive-in?",
+  "default": "v26563433",
+  "unit": "theatres",
+  "keywords": "Canada cinema drive-in movies film tickets seats cars concessions theatres theaters",
+  "notes": "Historical survey. The chart labels each reporting period by its first year. For example, 1996 means 1996/97. Dollars are nominal. Statistics Canada combines venues under movie theatres in some years in PEI, Nova Scotia, Alberta and BC. A missing drive-in count does not imply closure. See table note 2.",
+  "minutes": 10080,
+  "cadence": "Checked weekly",
+  "period": "year",
+  "adapter": "historical",
+  "reader": "culture",
+  "related": "",
+  "table": "21100142",
+  "stat_product": "Movie theatres and drive-ins, by summary characteristics, inactive (Table 21-10-0142-01)",
+  "publisher": "Statistics Canada · Table 21-10-0142-01",
+  "url": "https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=2110014201",
+  "feed": "https://www150.statcan.gc.ca/n1/tbl/csv/21100142-eng.zip",
+  "terms": "Statistics Canada Open Licence",
+  "licence": "https://www.statcan.gc.ca/en/terms-conditions/open-licence",
+  "signed": true
+}

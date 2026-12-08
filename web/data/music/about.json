@@ -1,0 +1,23 @@
+{
+  "id": "music",
+  "name": "Recorded music sales by format",
+  "question": "How far apart were streaming and CD sales in each survey?",
+  "default": "v1045572999",
+  "unit": "CAD",
+  "keywords": "Canada songs music albums streaming downloads CD compact disc vinyl recordings",
+  "notes": "Sales reported by surveyed record producers and distributors, in nominal dollars. Smaller firms are excluded. Other formats include vinyl and DVD audio. Survey methods differ from the older cassette series. Recent estimates may be revised.",
+  "minutes": 10080,
+  "cadence": "Checked weekly",
+  "period": "year",
+  "adapter": "historical",
+  "reader": "culture",
+  "related": "",
+  "table": "21100084",
+  "stat_product": "Sound recording and music publishing, sales based on format of musical recordings (Table 21-10-0084-01)",
+  "publisher": "Statistics Canada · Table 21-10-0084-01",
+  "url": "https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=2110008401",
+  "feed": "https://www150.statcan.gc.ca/n1/tbl/csv/21100084-eng.zip",
+  "terms": "Statistics Canada Open Licence",
+  "licence": "https://www.statcan.gc.ca/en/terms-conditions/open-licence",
+  "interval_months": 24
+}

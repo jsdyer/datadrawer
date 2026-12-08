@@ -1,0 +1,22 @@
+{
+  "id": "tapes",
+  "name": "Cassettes, vinyl and compact discs",
+  "question": "How did CD, vinyl and cassette sales compare?",
+  "default": "v31245738",
+  "unit": "CAD",
+  "keywords": "Canada music songs albums tape cassette vinyl CD recordings",
+  "notes": "Three survey years, 1998, 2000 and 2003. Nominal dollars. Gaps between observations have no estimates. Methods differ from the later recorded music survey. Suppressed values stay blank.",
+  "minutes": 10080,
+  "cadence": "Checked weekly",
+  "period": "year",
+  "adapter": "historical",
+  "reader": "culture",
+  "related": "",
+  "table": "21100155",
+  "stat_product": "Sound recording industry, revenue from sales of recordings by format, inactive (Table 21-10-0155-01)",
+  "publisher": "Statistics Canada · Table 21-10-0155-01",
+  "url": "https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=2110015501",
+  "feed": "https://www150.statcan.gc.ca/n1/tbl/csv/21100155-eng.zip",
+  "terms": "Statistics Canada Open Licence",
+  "licence": "https://www.statcan.gc.ca/en/terms-conditions/open-licence"
+}

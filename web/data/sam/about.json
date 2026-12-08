@@ -1,0 +1,22 @@
+{
+  "id": "sam",
+  "name": "Shubenacadie Sam’s predictions",
+  "question": "How often did Sam predict a longer winter?",
+  "default": "sam",
+  "unit": "shadow indicator",
+  "keywords": "Nova Scotia Canada weather animals groundhog day folklore spring shadow Shubenacadie Sam winter",
+  "notes": "Each February prediction is coded 1 for a shadow (long winter) and 0 for no shadow (early spring). These are the park’s predictions. No weather outcomes or accuracy scores are inferred. Coverage ends with the last entry in the provincial file.",
+  "minutes": 10080,
+  "cadence": "Checked weekly",
+  "period": "year",
+  "adapter": "historical",
+  "reader": "culture",
+  "related": "",
+  "publisher": "Province of Nova Scotia · Shubenacadie Wildlife Park",
+  "url": "https://data.novascotia.ca/d/4y37-h2yu",
+  "feed": "https://data.novascotia.ca/api/views/4y37-h2yu/rows.csv?accessType=DOWNLOAD",
+  "terms": "Open Government Licence – Nova Scotia",
+  "licence": "https://support.novascotia.ca/services/open-data-portal-licence",
+  "attribution": "Contains information licensed under the Open Government Licence – Nova Scotia.",
+  "categorical": true
+}
