@@ -124,3 +124,77 @@
     padding: 0.8rem;
   }
 }
+#phones {
+  margin: 2rem 0;
+  scroll-margin-top: 1rem;
+}
+#phones h2 {
+  font-size: clamp(1.5rem, 3vw, 2.2rem);
+  line-height: 1.16;
+}
+#phones .row label {
+  min-width: 0;
+  max-width: 100%;
+}
+#economy {
+  max-width: 100%;
+  width: 100%;
+}
+#lead {
+  max-width: 76ch;
+  font-weight: 600;
+}
+.signals {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.7rem;
+}
+.signals div {
+  border-top: 4px solid;
+  padding: 0.5rem 0.2rem;
+  display: grid;
+  align-content: start;
+  grid-template-rows: 1fr auto auto;
+}
+.signals span {
+  font-weight: 700;
+}
+.signals a,
+.signals strong {
+  color: inherit;
+  font-weight: 700;
+  font-size: clamp(1rem, 2vw, 1.55rem);
+}
+#line-plot {
+  width: 100%;
+  height: auto;
+  max-height: 24rem;
+  cursor: crosshair;
+  background: #f8fbfa;
+}
+#line-plot text {
+  font: 18px system-ui;
+  fill: #193841;
+}
+#line-year {
+  font-weight: 800;
+}
+.line-scroll {
+  overflow: auto;
+  max-height: 25rem;
+}
+#line-table th,
+#line-table td {
+  text-align: right;
+}
+@media (max-width: 600px) {
+  #line-plot text {
+    font-size: 26px;
+  }
+  .signals {
+    gap: 0.3rem;
+  }
+  .signals span {
+    font-size: 0.87rem;
+  }
+}

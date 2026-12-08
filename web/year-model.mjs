@@ -88,3 +88,27 @@ export function record(r, years) {
     "#explore"
   );
 }
+
+// A lead in the first joint observation alone says nothing about a switch.
+export function mobileLead(rows) {
+  const both = (y) =>
+    Number.isFinite(rows[y]?.mobile) && Number.isFinite(rows[y]?.phones);
+  const year = Object.keys(rows)
+    .map(Number)
+    .sort((a, b) => a - b)
+    .find((y) => both(y) && rows[y].mobile > rows[y].phones);
+  return year === undefined ? null : { year, adjacent: both(year - 1) };
+}
+export function segments(rows, key) {
+  const pieces = [];
+  let previous;
+  for (const y of Object.keys(rows)
+    .map(Number)
+    .sort((a, b) => a - b)) {
+    if (!Number.isFinite(rows[y][key])) continue;
+    if (previous !== y - 1) pieces.push([]);
+    pieces.at(-1).push([y, rows[y][key]]);
+    previous = y;
+  }
+  return pieces;
+}

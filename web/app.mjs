@@ -86,6 +86,18 @@ async function start() {
     box.append(
       link("What else changed in these years?", "./yearbook/?" + dates),
     );
+    if (["mobile", "phones", "broadband"].includes(key))
+      box.append(
+        link(
+          "Compare mobile, landlines and broadband",
+          "./yearbook/?" +
+            new URLSearchParams({
+              place: u.get("id"),
+              at: u.get("to").slice(0, 4),
+            }) +
+            "#phones",
+        ),
+      );
     const r = games.find((r) => r.k === key && r.id === u.get("id"));
     if (r)
       box.append(

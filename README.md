@@ -22,6 +22,10 @@ Data Drawer is a permanent home for independent small archives. A dedicated repo
 
 NOAA GLERL supplies annual maximum Great Lakes ice coverage since 1973. The importer checks the six named columns, percentages and complete years. Fixed telephone and broadband subscriptions come from ITU via World Development Indicators. Each of these three collections reuses the weekly historical checks inside the existing scheduled workflow. Source links and adaptation terms are in each about.json and on the chart.
 
+### Mobile, fixed telephone and broadband
+
+[Open Canada in 2006](https://coolcode.ca/datadrawer/yearbook/?place=CAN&at=2006#phones) or choose any economy in the World Bank files. The build joins the three annual ITU indicators by economy code and year, checks units and preserves gaps. Additional codes enter the selector on the next successful build. A mobile lead requires both observations. A switch between consecutive years also needs both observations in the prior year. The table, slider and links use the same values. The phone chart follows new archive editions independently of the reviewed quiz. No new schedule is needed.
+
 ### Links from charts
 
 `web/tools.mjs` maps each collection to reviewed destinations. The first appears beneath each preview. The open graph explains what each tool adds. Pass only supported public identifiers. The BC crosswalk uses reviewed 2021 census subdivision codes, with leading zeroes restored. Unincorporated aggregates have no direct match. Check the destination and its filters when adding a collection. Free-text searches stay in Data Drawer.

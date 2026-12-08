@@ -3,13 +3,13 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{{TITLE}} · CoolCode</title><meta name="description" content="{{DESCRIPTION}}">
 <link rel="icon" href="../mark.svg"><link rel="stylesheet" href="../style.css"><link rel="stylesheet" href="../yearbook.css"><link rel="stylesheet" href="../ending.css">
-<script type="module" src="../yearbook.mjs"></script><script type="module" src="../ending.mjs"></script>{{VISIT_COUNTER}}</head>
+<script type="module" src="../telecom.mjs"></script><script type="module" src="../yearbook.mjs"></script><script type="module" src="../ending.mjs"></script>{{VISIT_COUNTER}}</head>
 <body data-tool-id="{{TOOL_ID}}"><a class="skip" href="#main">Skip to the years</a>
 <header class="mast"><div class="wrap"><a href="/">CoolCode.ca</a> / <a href="../">Data Drawer</a><a class="right" href="{{SOURCE_URL}}">Source code ↗</a></div></header>
 <main id="main" class="wrap">
 <div class="intro"><div class="eyebrow">Data Drawer / Yearbook</div><h1>What changed between two years?</h1>
 <p class="lead">Try your birth year, the year you moved or the year you first went online. Open any pair of numbers to see the years in between.</p>{{COMMITMENTS}}</div>
-<nav class="yb-nav"><a href="#guess">Guess how a chart ends ↓</a><a href="/facts/data-drawer/">Read the findings</a><a href="../#find">Search every chart</a></nav>
+<nav class="yb-nav"><a href="#guess">Guess how a chart ends ↓</a><a href="#phones">When did mobile phones pass landlines? ↓</a><a href="/facts/data-drawer/">Read the findings</a><a href="../#find">Search every chart</a></nav>
 <section aria-label="Compare years" class="panel yb-controls">
 <div class="row"><label>First year<input id="first" type="number" inputmode="numeric" step="1" value="1985"></label><label>Second year<input id="last" type="number" inputmode="numeric" step="1" value="2024"></label>
 <label class="yb-wide">Find a place or subject<input id="words" type="search" placeholder="Try Langley, telephone or Japan"></label>
@@ -21,6 +21,22 @@
 <div id="pairs"></div><button id="morePairs" hidden>Show more records</button>
 <p class="yb-note">Each card has its own scale. The bars start at zero. Values below zero extend left. Dates follow the publisher’s reporting year, which can include a winter or fiscal year. Early and future eclipses come from calculations. Open a chart for definitions, revisions and downloads.</p>
 <section id="guess" tabindex="-1" class="ending" data-ending data-base="../" aria-label="Guess the ending"><h2>Guess the ending</h2><p>Pick a point on a historical chart, then uncover what happened. <a href="/facts/data-drawer/">Read the questions and answers</a>.</p></section>
+<section id="phones" class="panel" tabindex="-1" aria-labelledby="line-title">
+<div class="eyebrow">Three histories on one chart</div><h2 id="line-title">When did mobile phones pass landlines?</h2>
+<p>Follow mobile voice, fixed telephone and fixed broadband subscriptions per 100 people. A household may share one connection. A person may have several subscriptions, so the lines can rise above 100.</p>
+<div class="row"><label>Economy or regional total<select id="economy"></select></label><button id="jump" hidden>Jump to the first mobile lead</button><a id="line-share">Link to this year</a></div>
+<p id="lead" role="status">Looking for years with both phone counts…</p>
+<div id="line-results" hidden>
+<div class="signals" id="line-values" aria-live="polite"></div>
+<svg id="line-plot" role="img" viewBox="0 0 720 283" aria-label="Subscriptions per 100 people"></svg>
+<label>Explore a year · <output id="line-year" for="line-slider"></output><input id="line-slider" type="range" step="1"></label>
+<p>Tap the graph or move the slider. Each value above opens its own dated chart. A gap means the source has no reading here.</p>
+<details><summary>See all years and how the comparison works</summary>
+<p>The first lead is the earliest reported year with both figures and a higher mobile value. Earlier years may be missing. Only two consecutive readings can establish a switch between adjacent years. The comparison uses unrounded values. Regional totals can overlap countries.</p>
+<div class="line-scroll"><table id="line-table"></table></div></details>
+<p id="line-sources"></p>
+<small>International Telecommunication Union, via World Bank World Development Indicators. Adapted under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Fixed broadband includes older low-speed services. The series can overlap, so adding the lines would double-count some customers.</small>
+</div></section>
 <noscript>Turn on JavaScript to compare the years or play. <a href="/facts/data-drawer/">Read the historical findings</a>.</noscript>
 <footer><a href="../">Back to Data Drawer</a> · <a href="#main">Change years</a> · {{ISSUE_LINK}}<p>By Jeffrey Dyer</p></footer>
 </main></body></html>

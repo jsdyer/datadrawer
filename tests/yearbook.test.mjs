@@ -49,3 +49,16 @@ test("a matching lake outranks a shared regional keyword", () => {
   };
   assert.equal(pairs(v, v, m, { words: "Ontario" })[0].id, "ont");
 });
+import { mobileLead, segments } from "../web/year-model.mjs";
+test("a first lead after a gap cannot date the switch, ties are not leads", () => {
+  const rows = {
+    2000: { mobile: 1, phones: 1 },
+    2001: { phones: 2 },
+    2002: { mobile: 3, phones: 2 },
+  };
+  assert.deepEqual(mobileLead(rows), { year: 2002, adjacent: false });
+  assert.equal(segments(rows, "mobile").length, 2);
+  rows[2001].mobile = 2;
+  assert.deepEqual(mobileLead(rows), { year: 2002, adjacent: true });
+  assert.equal(mobileLead({ 2001: { mobile: 3 } }), null);
+});

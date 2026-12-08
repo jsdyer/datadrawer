@@ -103,6 +103,28 @@ def generate(stage):
             )
         )
         result[k] = {"dates": periods, "cards": cards}
+    # Match World Bank economy codes only. Keep missing years distinct from zero.
+    lines = {}
+    for year, readings in sorted(annual.items()):
+        for k in ("phones", "mobile", "broadband"):
+            for code, name, unit, value in readings.get(k, []):
+                if unit != "subscriptions per 100 people":
+                    raise ValueError("Review telecom units in " + k)
+                entry = lines.setdefault(code, {"name": name, "years": {}})
+                entry["name"] = name
+                entry["years"].setdefault(year, {})[k] = value
+    if lines:
+        folder = root / "telecom"
+        folder.mkdir(exist_ok=True)
+        names = {}
+        for code, item in lines.items():
+            if not code.isascii() or not code.isalnum():
+                raise ValueError("Unexpected World Bank code")
+            names[code] = item["name"]
+            (folder / (code + ".json")).write_text(
+                json.dumps(item["years"], separators=(",", ":"), allow_nan=False)
+            )
+        (folder / "index.json").write_text(json.dumps(names, ensure_ascii=False))
     years = root / "years"
     years.mkdir(exist_ok=True)
     for year, readings in annual.items():

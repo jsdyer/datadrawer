@@ -100,6 +100,23 @@ with sync_playwright() as p:
             "#moreYears a"
         ).first.get_attribute("href")
         assert page.locator("#askDrawer a[href*=landlines]").count() == 1
+        page.goto(url + "yearbook/?place=CAN&at=2006#phones", timeout=90000)
+        page.locator("#line-values a").first.wait_for(timeout=45000)
+        page.locator("#pairs article").first.wait_for()
+        page.wait_for_function(
+            "Math.abs(document.querySelector('#phones').getBoundingClientRect().top)<150"
+        )
+        assert "2005 and 2006" in page.inner_text("#lead")
+        page.locator("#line-slider").press("ArrowLeft")
+        assert "at=2005" in page.locator("#line-share").get_attribute("href")
+        page.click("#jump")
+        assert page.input_value("#line-slider") == "2006"
+        page.select_option("#economy", "JPN")
+        page.wait_for_function(
+            "document.querySelector('#lead').textContent.includes('1999 and 2000')"
+        )
+        assert "id=JPN" in page.locator("#line-values a").first.get_attribute("href")
+        assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
         assert not errors, errors
         c.close()
     b.close()

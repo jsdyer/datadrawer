@@ -79,6 +79,14 @@ function card(r) {
     " · ",
     link(d.terms, d.licence),
   );
+  if (["mobile", "phones", "broadband"].includes(r.k))
+    links.append(
+      " · ",
+      link(
+        "Compare all three services",
+        "?" + new URLSearchParams({ place: r.id, at: years[1] }) + "#phones",
+      ),
+    );
   const game = rounds[JSON.stringify([r.k, r.id])];
   if (game)
     links.append(
@@ -227,9 +235,35 @@ async function start() {
     append();
   };
   await update();
-  if (location.hash === "#guess" && document.activeElement === document.body)
-    $("guess").scrollIntoView();
 }
+
+// Year cards and the game arrive separately above shared fragments. Keep the
+// chosen panel in view while they settle, until the visitor takes control.
+function followOpeningLink() {
+  const hash = location.hash;
+  if (!["#guess", "#phones"].includes(hash)) return;
+  const target = $(hash.slice(1)),
+    events = [
+      "pointerdown",
+      "wheel",
+      "touchstart",
+      "keydown",
+      "hashchange",
+      "pagehide",
+    ];
+  const observer = new ResizeObserver(() => {
+    if (location.hash !== hash) return stop();
+    target.scrollIntoView({ block: "start", behavior: "instant" });
+  });
+  function stop() {
+    observer.disconnect();
+    for (const event of events) window.removeEventListener(event, stop, true);
+  }
+  for (const event of events)
+    window.addEventListener(event, stop, { capture: true, passive: true });
+  observer.observe($("main"));
+}
+followOpeningLink();
 start().catch(() => {
   $("summary").textContent =
     "The year index could not load. Reload to try again.";
