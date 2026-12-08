@@ -104,6 +104,12 @@ def check(p, w):
 
     p.select_option("#scope", "")
     p.fill("#search", "")
+    if w <= 620:
+        assert p.locator("#examples").bounding_box()["height"] < 85
+    p.select_option("#kind", "random")
+    assert p.is_disabled("#eventYear")
+    p.wait_for_selector("#gallery a")
+    p.click("#allCharts")
     p.click("#surprise")
     p.wait_for_selector("#gallery .eventBadge")
     initial = p.locator("#gallery a").first.get_attribute("href")

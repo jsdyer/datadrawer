@@ -668,26 +668,39 @@ summary {
   }
   .wander {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    grid-template-columns: repeat(6, minmax(0, 1fr));
     gap: 0.55rem;
   }
   .wander button {
     width: 100%;
     grid-row: 1;
+    grid-column: span 3;
     padding: 0.6rem 0.2rem;
   }
   .wander label {
     grid-row: 2;
+    grid-column: span 4;
     min-width: 0;
+  }
+  .wander label:last-of-type {
+    grid-column: span 2;
   }
   .wander :is(select, input) {
     width: 100%;
     font-size: 1rem;
   }
-  #surprise:has(+ label) {
+  #surprise {
     min-height: 2.8rem;
   }
   .wander:has(#allCharts[hidden]) #surprise {
+    grid-column: 1/-1;
+  }
+}
+
+@media (max-width: 370px) {
+  .wander label,
+  .wander label:last-of-type {
+    grid-row: auto;
     grid-column: 1/-1;
   }
 }

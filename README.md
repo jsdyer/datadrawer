@@ -18,7 +18,7 @@ The offline build creates a search index from the selected edition for each peri
 
 ### Exploring by change
 
-Choose **Surprise me** for six discoveries, then **Shuffle** for another selection. Choose **Shuffle all matching charts** to include short series, categorical predictions and single observations. Clear the search to explore everything. The URL saves the filter and shuffle seed. The order is reproducible for the same archive. Results alternate collections before repeating one.
+Choose **Surprise me** for six discoveries, then **Shuffle** for another selection. Choose **Shuffle charts** to include short series, categorical predictions and single observations. Clear the search to explore everything. The URL saves the filter and shuffle seed. The order is reproducible for the same archive. Results alternate collections before repeating one.
 
 The offline build writes data/discoveries.json from full observations before simplifying chart previews. The browser requests it when someone uses a discovery filter. A high or low uses all available numeric observations in that series. A rise or drop is measured in the original units over one expected reporting interval. These four modes require five readings and some variation. Ties use the latest occurrence. Gold dots mark the selected dates. Each card opens those dates in the full record. The year filter matches the later date.
 
