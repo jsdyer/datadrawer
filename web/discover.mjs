@@ -206,11 +206,12 @@ export async function discover(meta, open) {
     const hits = rank(index, meta, search.value, scope.value).filter(
       (h) => h.count,
     );
+    const collections = new Set(hits.map((h) => h.k)).size;
     $("found").textContent =
       fmt(hits.length) +
-      " charts across " +
-      new Set(hits.map((h) => h.k)).size +
-      " collections. " +
+      (hits.length === 1 ? " chart in " : " charts in ") +
+      fmt(collections) +
+      (collections === 1 ? " collection. " : " collections. ") +
       (hits.length
         ? "Open a chart for exact values, dates and sources."
         : "Try a shorter search or choose all collections.");

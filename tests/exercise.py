@@ -80,6 +80,7 @@ def check(p, w):
     # A new collection enters the gallery only after its first successful import.
     if p.locator("#scope option[value=maple]").count():
         p.fill("#search", "maple syrup")
+        assert "in 1 collection." in p.inner_text("#found")
         assert "Maple syrup production" in p.locator("#gallery a").first.inner_text()
         p.locator("#gallery a[href*='drawer=maple&']").first.click()
         p.wait_for_selector("#neighbors a[href*='drawer=pop&']")
