@@ -618,6 +618,8 @@ export function destinations(k, id, other = "", period = "") {
       "Follow development applications and Township permits around Langley.";
   return Object.entries(guide).map(([tool, description]) => {
     let path = "/" + tool + "/";
+    if (tool === "eclipseatlas" && /^\d{4}/.test(period))
+      path += "#year=" + period.slice(0, 4);
     if (tool === "slowweb") path += "#transfer";
     if (k === "christmassnow" && tool === "weatherarchive") {
       const [station, m] = id.split(":");

@@ -58,3 +58,9 @@ test("Christmas calendar receives the selected station, metric and year", () => 
     "/weatherarchive/christmas/?station=8202250&year=1991&metric=MAX_TEMPERATURE",
   );
 });
+test("an eclipse chart year opens that year in the atlas", () => {
+  assert.equal(
+    destinations("eclipse", "*", "", "1979-01")[0].path,
+    "/eclipseatlas/#year=1979",
+  );
+});
