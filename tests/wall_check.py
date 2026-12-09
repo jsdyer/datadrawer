@@ -199,3 +199,39 @@ def check_stream(page, url):
         page.unroute("**/radarscenes/data/*.png", image)
         page.unroute("**/cityglow/maps/*.webp", image)
         page.unroute("**/cityglow/maps/index.json", maps)
+
+    # The site feed displays the same chart on another route. Its evidence
+    # must still resolve inside this archive and follow the selected date.
+    page.route(
+        "**/feed/example/",
+        lambda route: route.fulfill(
+            content_type="text/html",
+            body='<div id="before"></div><div id="after"></div>',
+        ),
+    )
+    from urllib.parse import urljoin
+
+    try:
+        page.goto(urljoin(url, "/feed/example/"))
+        page.evaluate(
+            """async root=>{
+          const {attach}=await import(root+'feed-card.mjs');
+          const index=await (await fetch(root+'feed/index.json')).json();
+          const card=index.cards.find(c=>c.slug==='bread-price');
+          card.group=index.groups[card.k];
+          const data=await (await fetch(root+'feed/bread-price.json')).json();
+          const update=attach({card,data,before:document.querySelector('#before'),after:document.querySelector('#after'),select:()=>{}});
+          update(0);
+        }""",
+            url,
+        )
+        expect(page.locator(".priceSlip")).to_contain_text("1914")
+        page.locator(".evidence summary").click()
+        expect(page.locator(".receipt")).to_contain_text("4.3")
+        assert (
+            page.locator(".receipt small a")
+            .last.get_attribute("href")
+            .startswith(url + "data/grocer/")
+        )
+    finally:
+        page.unroute("**/feed/example/")

@@ -5,7 +5,10 @@ import { dateText } from "./mix.mjs";
 // before showing its sources in case a deployment changed during a visit.
 async function reading(c, d, i, load) {
   const [t, ...values] = d.points[i];
-  const base = "./data/" + encodeURIComponent(c.k) + "/";
+  const base = new URL(
+    "./data/" + encodeURIComponent(c.k) + "/",
+    import.meta.url,
+  ).href;
   const ref = (await load(base + "index.json")).latest[t];
   const path = base + encodeURIComponent(ref.file);
   const edition = (await load(path)).find(
