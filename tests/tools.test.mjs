@@ -79,3 +79,7 @@ test("selected dates, outcomes and streets travel into the detailed tools", () =
   );
   assert.match(destinations("petitions", "e-7850")[0].path, /id=e-7850/);
 });
+test("science connections open the matching experiment", () => {
+ for (const [k,id,slug] of [["ozone","minimum","absorption"],["planets","microlensing","lens"],["planets","transit","transit"],["co2","","warming"]])
+   assert.ok(destinations(k,id).some(t=>t.path==="/sciencearcade/"+slug+"/"));
+});

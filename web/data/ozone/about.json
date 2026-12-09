@@ -1,0 +1,23 @@
+{
+  "id": "ozone",
+  "name": "Antarctic ozone hole",
+  "question": "How much does the Antarctic ozone hole change from one spring to the next?",
+  "default": "area",
+  "unit": "million km²",
+  "publisher": "NASA Ozone Watch",
+  "url": "https://ozonewatch.gsfc.nasa.gov/statistics/annual_data.html",
+  "feed": "https://ozonewatch.gsfc.nasa.gov/statistics/annual_data.txt",
+  "terms": "Annual numerical observations credited to NASA Ozone Watch. Original charts by CoolCode.",
+  "licence": "https://ozonewatch.gsfc.nasa.gov/statistics/annual_data.html",
+  "notes": "Southern Hemisphere spring. Area is the mean from September 7 to October 13. The ozone series averages the daily minimum column from September 21 to October 16 in Dobson units. NASA combines satellite records and fills missing measurements with atmospheric analyses. Years missing from the annual table, including 1995 in the first capture, are gaps. A single unusually small hole cannot establish a recovery trend.",
+  "keywords": "Antarctica stratosphere atmospheric chemistry Earth satellite UV ozone hole Dobson TOMS OMI OMPS NASA",
+  "minimum_periods": 45,
+  "adapter": "historical",
+  "reader": "discovery",
+  "related": "",
+  "period": "year",
+  "minutes": 10080,
+  "cadence": "Checked weekly",
+  "signed": false,
+  "attribution": "NASA Ozone Watch. TOMS, OMI and OMPS observations with NASA atmospheric analyses. Chart by CoolCode."
+}

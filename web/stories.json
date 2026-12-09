@@ -16,7 +16,8 @@
       "forest",
       "radar",
       "hadcet",
-      "christmassnow"
+      "christmassnow",
+      "ozone"
     ],
     "Everyday life": [
       "maple",
@@ -133,7 +134,8 @@
     "clocks": "Each point samples the local offset at noon UTC on January 1 or July 1.",
     "islands": "Totals cover reported intervals only. Sales and redemptions can happen in different months. The latest month in the file is held back.",
     "christmassnow": "December 25 at one station. Traces and missing values stay blank. Open the calendar for the complete set of flags.",
-    "planets": "The archive assigns one discovery method to each confirmed planet. Large batches can appear in a single publication year. Only completed years are shown."
+    "planets": "The archive assigns one discovery method to each confirmed planet. Large batches can appear in a single publication year. Only completed years are shown.",
+    "ozone": "NASA Ozone Watch reports two spring averages over different date windows. The 1995 gap is missing data."
   },
   "stories": [
     {
@@ -146,6 +148,28 @@
       "label": "Confirmed planets by discovery year · transit",
       "style": "line",
       "palette": "night"
+    },
+    {
+      "slug": "ozone-hole",
+      "k": "ozone",
+      "id": "area",
+      "title": "Can you spot the unusually small Antarctic ozone hole in 2019?",
+      "label": "Mean area · million km² · September 7 to October 13",
+      "note": "Compare that dip with the years on either side. This is the average area during part of the Antarctic spring. NASA Ozone Watch has no annual entry for 1995.",
+      "next": "ozone-column",
+      "style": "line",
+      "palette": "night"
+    },
+    {
+      "slug": "ozone-column",
+      "k": "ozone",
+      "id": "minimum",
+      "title": "What happened to the ozone above Antarctica in that same spring?",
+      "label": "Mean daily minimum · Dobson units · September 21 to October 16",
+      "note": "Look at 2019 again. Higher values mean more ozone in the column at the daily minimum. The area chart measures how far the hole spreads. The two seasonal windows differ. Source credit goes to NASA Ozone Watch.",
+      "next": "ozone-hole",
+      "style": "line",
+      "palette": "paper"
     },
     {
       "slug": "planet-wobble",

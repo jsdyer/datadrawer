@@ -15,6 +15,10 @@ By Jeffrey Dyer. Free access without an account. The public interface reads save
 
 ## Expand or customize
 
+### Antarctic ozone
+
+NASA Ozone Watch supplies two spring averages. The weekly reader checks date windows and units and emits null values for missing years. Visit the 2019 dip in the area chart, then compare the column minimum. Configure web/data/ozone/about.json and run `python3 scripts/collect.py --only ozone --force`. Keep NASA Ozone Watch attribution on each chart.
+
 ### Planet discoveries
 
 The weekly collector reads two factual columns from the NASA Exoplanet Archive Planetary Systems table, restricted to default rows. It publishes original counts by discovery year and method through the last completed UTC year. A zero means no matching catalogue entries. Later revisions can move counts. NASA Exoplanet Archive is operated by Caltech under contract with NASA through the Exoplanet Exploration Program. See [archive citations](https://exoplanetarchive.ipac.caltech.edu/docs/acknowledge.html). Configure web/data/planets/about.json, run `python3 scripts/collect.py --only planets --force`, test and build as below. The regular Actions collection picks it up automatically.

@@ -8,7 +8,9 @@ import calendar, csv, io, json, zipfile
 def read(meta, fetch):
     k = meta["id"]
     data = fetch(k, meta["feed"])
-    if k == "planets":
+    if k == "ozone":
+        yield from ozone_years(data)
+    elif k == "planets":
         yield from planet_counts(data, datetime.now(timezone.utc).year, meta.get("minimum_rows", 5000))
     elif k == "islands":
         from collections import defaultdict
@@ -180,3 +182,27 @@ def planet_counts(data, current_year, minimum_rows):
         for method in sorted(methods):
             key = re.sub(r"[^a-z0-9]+", "-", method.lower()).strip("-")
             yield str(year), row(key, method, counts[method], note)
+
+def ozone_years(data):
+    import math
+    text = data.decode("ascii")
+    if not all(label in text for label in ("Southern Hemisphere", "07 September -- 13 October", "21 September -- 16 October", "(mil km2)", "(DU)")):
+        raise ValueError("Review ozone units or seasonal windows")
+    obs = {}
+    for line in text.splitlines():
+        parts = line.split()
+        if not parts or not parts[0].isdigit():
+            continue
+        year, area, minimum = parts
+        year = int(year)
+        values = float(area), float(minimum)
+        if year in obs or not 1979 <= year <= datetime.now(timezone.utc).year or not all(math.isfinite(x) for x in values) or not (0 <= values[0] < 100 and 0 < values[1] < 1000):
+            raise ValueError("Unexpected ozone annual record")
+        obs[year] = values
+    if not obs or min(obs) != 1979:
+        raise ValueError("Incomplete ozone series")
+    for y in range(min(obs),max(obs)+1):
+        area, minimum = obs.get(y,(None,None))
+        missing = "No annual entry in this table" if y not in obs else ""
+        yield str(y), row("area","Antarctic ozone hole · mean area",area,missing or "September 7 to October 13",unit="million km²")
+        yield str(y), row("minimum","Mean daily minimum ozone column",minimum,missing or "September 21 to October 16",unit="DU")

@@ -95,6 +95,7 @@ const titles = {
   yesterdaysgroceries: "Yesterday’s Groceries",
 };
 const guides = {
+  ozone: { sciencearcade: "Change an ozone column and see how an idealized beam fades through it." },
   planets: {
     sciencearcade: "Try a simulated transit or bend light with gravity.",
     planetpapers: "Inspect real observations of exoplanets.",
@@ -627,7 +628,7 @@ export function destinations(k, id, other = "", period = "") {
   return Object.entries(guide).map(([tool, description]) => {
     let path = "/" + tool + "/";
     if (tool === "sciencearcade")
-      path += k === "planets" ? (id === "microlensing" ? "lens/" : id === "radial-velocity" ? "orbit/" : "transit/") : "warming/";
+      path += k === "ozone" ? "absorption/" : k === "planets" ? (id === "microlensing" ? "lens/" : id === "radial-velocity" ? "orbit/" : "transit/") : "warming/";
     if (tool === "eclipseatlas" && /^\d{4}/.test(period))
       path += "#year=" + period.slice(0, 4);
     if (tool === "slowweb") path += "#transfer";

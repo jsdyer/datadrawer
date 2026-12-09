@@ -82,3 +82,13 @@ class PlanetDiscovery(unittest.TestCase):
         self.assertNotIn(("2023","all"),values)
         with self.assertRaises(ValueError):
             list(planet_counts(data,2023,5000))
+
+class Ozone(unittest.TestCase):
+    def test_missing_year_is_not_zero(self):
+        from drawers.discovery import ozone_years
+        data=b"Southern Hemisphere 07 September -- 13 October 21 September -- 16 October (mil km2) (DU)\n1979 0.1 225\n1981 0.6 209.5"
+        rows=list(ozone_years(data))
+        self.assertEqual(rows[1][1]["unit"],"DU")
+        self.assertIsNone(rows[2][1]["value"])
+        with self.assertRaises(ValueError):
+            list(ozone_years(data.replace(b"(DU)",b"(kg)")))
