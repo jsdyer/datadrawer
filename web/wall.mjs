@@ -1,5 +1,5 @@
 import { $, el, link, get, fmt, stamp } from "./shared.mjs";
-import { prepare, match, mix, dateText } from "./mix.mjs";
+import { prepare, match, mix, dateText, neighbour } from "./mix.mjs";
 import { destinations } from "./tools.mjs";
 import { puzzle } from "./guess.mjs";
 import { poster } from "./poster.mjs";
@@ -232,6 +232,18 @@ function buildCard(host, c, d) {
   body.append(read, slider);
   if (d.note) body.append(el("p", d.note));
   body.append(el("p", d.fact, "fact"), paths, pub, actions, msg, detail, table);
+  const next = neighbour(c, cards);
+  if (next) {
+    const follow = el("div", null, "follow");
+    follow.append(
+      el("span", "Next chart"),
+      link(
+        (next.featured ? "" : next.group.name + " · ") + next.title + " →",
+        target(next.slug),
+      ),
+    );
+    body.append(follow);
+  }
   const requested = c.slug === p.card ? p.at : null;
   let i = d.points.findIndex((r) => r[0] === requested);
   if (i < 0)

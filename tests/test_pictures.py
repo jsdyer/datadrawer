@@ -81,5 +81,8 @@ class Feed(unittest.TestCase):
         s = json.loads((root / "web/stories.json").read_text())
         self.assertEqual(len({r["slug"] for r in s["stories"]}), len(s["stories"]))
         for r in s["stories"]:
+            self.assertIn(
+                r["next"], {v["slug"] for v in s["stories"] if v["slug"] != r["slug"]}
+            )
             self.assertRegex(r["slug"], r"^[a-z][a-z0-9-]*$")
             self.assertTrue(r["note"] and r["label"])

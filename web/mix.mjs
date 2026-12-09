@@ -5,46 +5,105 @@ const clean = (s) =>
     .replaceAll("₂", "2")
     .replace(/[^\p{L}\p{N}]+/gu, " ")
     .trim();
+// Match whole words and their beginnings, so rain finds rainfall without
+// finding trains. Only a complete related tool name broadens the search.
+const forms = (w) =>
+  w.endsWith("ies") && w.length > 4
+    ? [w, w.slice(0, -3) + "y"]
+    : w.endsWith("s") && w.length > 3 && !w.endsWith("ss")
+      ? [w, w.slice(0, -1)]
+      : [w];
 export function prepare(index) {
-  const terms = new Map();
+  const groups = new Map();
   for (const [k, d] of Object.entries(index.groups))
-    terms.set(
-      k,
-      clean(
-        [
-          k,
-          d.name,
-          d.topic,
-          d.keywords,
-          d.publisher,
-          d.unit,
-          ...linkedNames(k),
-        ].join(" "),
-      ),
-    );
+    groups.set(k, {
+      ...d,
+      terms:
+        " " +
+        clean([k, d.name, d.keywords, d.unit, d.publisher].join(" ")) +
+        " ",
+      tools: linkedNames(k).map(clean),
+      subject: clean(d.topic),
+    });
   return index.cards.map((c) => ({
     ...c,
-    group: index.groups[c.k],
-    text: clean(
-      [c.title, c.words, c.id, c.slug, c.style, terms.get(c.k)].join(" "),
-    ),
+    group: groups.get(c.k),
+    text:
+      " " + clean([c.title, c.words, c.id, c.slug, c.style].join(" ")) + " ",
   }));
 }
 export function match(cards, p, saved) {
-  const words = clean(p.q).split(" ").filter(Boolean);
-  return cards.filter(
-    (c) =>
-      (!p.group || c.k === p.group) &&
-      (!p.topic || c.group.topic === p.topic) &&
-      (!p.guess || c.game) &&
-      (!p.period ||
+  const query = clean(p.q),
+    phrase = " " + query + " ",
+    words = query.split(" ").filter(Boolean).map(forms);
+  const exactTopic = query && cards.some((c) => c.group.subject === query);
+  const broad = new Map();
+  const found = (text, variants) =>
+    variants.some((w) => text.includes(" " + w + (w.length <= 3 ? " " : "")));
+  return cards.filter((c) => {
+    if (
+      (p.group && c.k !== p.group) ||
+      (p.topic && c.group.topic !== p.topic) ||
+      (p.guess && !c.game) ||
+      (p.period &&
         (p.period === "century"
-          ? Number(c.end.slice(0, 4)) - Number(c.start.slice(0, 4)) >= 100
-          : c.group.rate === p.period)) &&
+          ? Number(c.end.slice(0, 4)) - Number(c.start.slice(0, 4)) < 100
+          : c.group.rate !== p.period)) ||
       (p.shelf === "saved"
-        ? saved.has(c.slug)
-        : p.shelf !== "stories" || c.featured) &&
-      words.every((w) => c.text.includes(w)),
+        ? !saved.has(c.slug)
+        : p.shelf === "stories" && !c.featured)
+    )
+      return false;
+    if (exactTopic) return c.group.subject === query;
+    if (!broad.has(c.k)) {
+      const tools = c.group.tools
+        .filter((t) => phrase.includes(" " + t + " "))
+        .join(" ");
+      const terms = c.group.terms + tools + " ";
+      broad.set(
+        c.k,
+        words.filter((v) => !found(terms, v)),
+      );
+    }
+    return broad.get(c.k).every((v) => found(c.text, v));
+  });
+}
+
+// Prefer the editor's connection, then the same place in a different collection.
+// Only join common identifiers within known families, never arbitrary row numbers.
+export function neighbour(c, cards) {
+  const pick = c.next && cards.find((x) => x.slug === c.next);
+  if (pick) return pick;
+  const world = [
+    "phones",
+    "mobile",
+    "broadband",
+    "internet",
+    "air",
+    "rail",
+    "renew",
+    "forest",
+    "lifecsv",
+    "fertility",
+    "visitors",
+  ];
+  const family = [
+    world,
+    ["tpl", "cards", "loans"],
+    ["webeditions", "webcookies", "webdomains"],
+    ["ustemp", "usrain"],
+  ].find((f) => f.includes(c.k));
+  if (family) {
+    const peer = cards.find(
+      (x) => x.k !== c.k && family.includes(x.k) && x.id === c.id,
+    );
+    if (peer) return peer;
+  }
+  return (
+    cards.find((x) => x.featured && x.k === c.k && x.slug !== c.slug) ||
+    cards.find(
+      (x) => x.featured && x.group.topic === c.group.topic && x.slug !== c.slug,
+    )
   );
 }
 // Seeded order keeps Back and shared shuffles useful. Deal once from each

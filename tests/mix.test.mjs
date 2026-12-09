@@ -43,3 +43,21 @@ test("combine search, century, topic, saved and playable filters", () => {
   assert.equal(match(cards, { q: "Montreal", guess: "1" }).length, 0);
   assert.equal(dateText("2020-04", "quarter"), "2020 Q2");
 });
+test("rain excludes trains, ferries finds ferry, and a place in a linked tool does not match every row", () => {
+  const a = prepare({
+    groups: {
+      halifax: { name: "Halifax ferry passengers", topic: "Travel" },
+      rain: { name: "Rainfall" },
+      rail: { name: "Passenger trains" },
+    },
+    cards: ["halifax", "rain", "rail"].map((k) => ({ k, title: k })),
+  });
+  assert.deepEqual(
+    match(a, { q: "ferries" }).map((c) => c.k),
+    ["halifax"],
+  );
+  assert.deepEqual(
+    match(a, { q: "rain" }).map((c) => c.k),
+    ["rain"],
+  );
+});

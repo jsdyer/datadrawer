@@ -382,3 +382,26 @@
     font-size: 0.91rem;
   }
 }
+.follow {
+  margin: 1rem -1.35rem -1.15rem;
+  padding: 0.8rem 1.35rem;
+  background: #edf6f2;
+  display: grid;
+  gap: 0.15rem;
+}
+.follow span {
+  font-size: 0.76rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  color: #36595a;
+}
+.follow a {
+  font-weight: 650;
+}
+@media (max-width: 740px) {
+  .follow {
+    margin: 0.8rem -1rem -0.9rem;
+    padding: 0.7rem 1rem;
+  }
+}

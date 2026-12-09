@@ -255,6 +255,7 @@ class Pictures:
                     end=dates[-1],
                     style=style,
                     featured=bool(story),
+                    **({"next": story["next"]} if story.get("next") else {}),
                     game=rate in ("year", "quarter", "month", "day")
                     and len(points) >= 8
                     and not breaks

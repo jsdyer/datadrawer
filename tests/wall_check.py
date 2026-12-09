@@ -32,12 +32,15 @@ def check_wall(page, url):
         card.get_by_text("Save image").click()
     assert dl.value.path().read_bytes()[:4] == b"\x89PNG"
     page.goto(url + "?guess=1&card=sunspots")
+    before_guess = page.url
     card.locator("input[type=number]").fill("42")
     assert not card.locator(".picture").count()
-    assert "42" not in page.url
+    assert page.url == before_guess
+    assert page.url == url + "?guess=1&card=sunspots"
     card.get_by_text("Reveal the ending").click()
     expect(card.locator(".answer")).to_contain_text("You guessed 42")
     expect(card.locator(".picture img")).to_be_visible()
+    expect(card.locator(".follow a")).to_have_attribute("href", url + "?card=eclipses")
     card.get_by_text("Try again").click()
     assert not card.locator(".answer").count()
     page.goto(url + "#find")
