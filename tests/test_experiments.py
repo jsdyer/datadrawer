@@ -90,6 +90,8 @@ class Experiments(unittest.TestCase):
                 return list(e.collect_source(meta, None, index, []))[0][0]
 
         self.assertEqual(capture(profile), t)
+        with patch.dict(meta, {"url": "https://example.org/new-catalogue"}):
+            self.assertEqual(capture(profile), "2030-01-02")
         self.assertEqual(capture(dict(profile, extra={})), "2030-01-02")
         with self.assertRaisesRegex(ValueError, "Missing previous coverage"):
             capture({})

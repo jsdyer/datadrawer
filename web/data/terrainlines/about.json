@@ -4,13 +4,13 @@
   "name": "Cross sections of Canada",
   "question": "What shape is the land between two points?",
   "publisher": "Natural Resources Canada · Canadian Digital Elevation Model",
-  "url": "https://natural-resources.canada.ca/science-data/data-analysis/geospatial-data-tools-services/elevation-api",
+  "url": "https://open.canada.ca/data/en/dataset/7f245e4d-76c2-4caa-951a-45d1d2051333",
   "feed": "https://geogratis.gc.ca/services/elevation/cdem/profile",
-  "terms": "Government of Canada · non-commercial reproduction with credit",
-  "licence": "https://www.canada.ca/en/transparency/terms.html",
-  "attribution": "Adapted by CoolCode from Natural Resources Canada · Canadian Digital Elevation Model, Cross sections of Canada. This independent presentation has no government endorsement.",
+  "terms": "Open Government Licence – Canada",
+  "licence": "https://open.canada.ca/en/open-government-licence-canada",
+  "attribution": "Adapted by CoolCode from Natural Resources Canada, Canadian Digital Elevation Model, 1945–2011. This independent presentation has no government endorsement.",
   "keywords": "elevation mountains relief hills profile geography west coast Halifax",
-  "notes": "Each line joins two sample coordinates. We query 61 evenly spaced coordinate pairs from the Canadian Digital Elevation Model. Spacing and distance are approximate. Samples can miss peaks or include surface features. The vertical scale is exaggerated. These cuts through terrain are unsuitable for navigation.",
+  "notes": "Natural Resources Canada describes this as a legacy elevation model. The years refer to its source material. Recent terrain changes may be missing. Each line joins two sample coordinates. We query 61 evenly spaced coordinate pairs from the Canadian Digital Elevation Model. Spacing and distance are approximate. Samples can miss peaks or include surface features. The vertical scale is exaggerated. These cuts through terrain are unsuitable for navigation.",
   "unit": "lines",
   "default": "coverage",
   "period": "day",
@@ -58,6 +58,6 @@
     ]
   },
   "exhibit": "land-slices",
-  "span": "Canadian elevation samples",
+  "span": "Canadian elevation model · 1945–2011",
   "measure": "Cross sections included"
 }

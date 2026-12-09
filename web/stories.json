@@ -1663,7 +1663,7 @@
     "solarplaces": "https://open.canada.ca/data/en/dataset/8b434ac7-aedb-4698-90df-ba77424a551f",
     "solarradio": "https://www.spaceweather.gc.ca/forecast-prevision/solar-solaire/solarflux/sx-5-en.php",
     "telescopeweek": "https://open.canada.ca/data/en/dataset/c5b69291-40b9-47bb-926b-46f7434b6088",
-    "terrainlines": "https://natural-resources.canada.ca/science-data/data-analysis/geospatial-data-tools-services/elevation-api",
+    "terrainlines": "https://open.canada.ca/data/en/dataset/7f245e4d-76c2-4caa-951a-45d1d2051333",
     "freezing": "https://api.weather.gc.ca/collections/climate-daily"
   },
   "independentSources": {
