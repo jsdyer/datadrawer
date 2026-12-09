@@ -1,0 +1,23 @@
+{
+  "id": "planets",
+  "name": "How we found other worlds",
+  "question": "Which discovery methods brought the most planets into the catalogue?",
+  "default": "transit",
+  "unit": "planets",
+  "publisher": "NASA Exoplanet Archive · Planetary Systems",
+  "url": "https://exoplanetarchive.ipac.caltech.edu/",
+  "feed": "https://exoplanetarchive.ipac.caltech.edu/TAP/sync?query=select+disc_year%2Cdiscoverymethod+from+ps+where+default_flag%3D1&format=csv",
+  "terms": "CoolCode annual counts from NASA Exoplanet Archive catalogue facts. See the archive acknowledgement and citations.",
+  "licence": "https://exoplanetarchive.ipac.caltech.edu/docs/acknowledge.html",
+  "notes": "One default Planetary Systems entry per confirmed planet. Counts use the discovery year and discovery method assigned in the current catalogue. Earlier years can change. Years without matches count as zero. The current calendar year is omitted. Discovery totals reflect surveys, publication batches and selection effects. They cannot tell us how many planets exist.",
+  "keywords": "space astronomy stars exoplanets planetary systems Kepler TESS transit Doppler radial velocity microlensing imaging Einstein gravity",
+  "minimum_periods": 30,
+  "adapter": "historical",
+  "reader": "discovery",
+  "related": "",
+  "period": "year",
+  "minutes": 10080,
+  "cadence": "Checked weekly",
+  "signed": false,
+  "attribution": "NASA Exoplanet Archive, operated by Caltech under contract with NASA through the Exoplanet Exploration Program. Planetary Systems table, doi:10.26133/NEA12. See Christiansen et al. (2025). Annual counts calculated by CoolCode."
+}

@@ -3,6 +3,7 @@
 Shuffle illustrated histories by subject or place. Inspect a date, guess the ending or open the full record to compare dates and download the source data.
 
 <!-- coolcode:guide -->
+Explore planets by discovery year. Compare transits with microlensing, then change the geometry in Science Arcade or inspect observations in Planet Papers.
 Play five charts a day. Name a mystery line, guess which of two records peaked first and draw the missing end of a real series. Follow Similar shapes to see what else rose and fell in the same pattern.
 Start with Shuffle, or search for Halifax to read a year of ferry traffic across each row. Choose 100+ years for longer stories. Guess first hides the last stretch of eligible charts until you make a prediction. Tap a chart or move its slider to inspect a date. Save keeps a favourite in this browser. Save image includes the source and a link back. Full archive opens the original search and comparisons.
 Put two years into the Yearbook to see what changed across collections. Try 2014 and 2024 for Great Lakes ice. Guess how the chart ends, then check the numbers or open the original NOAA table.
@@ -13,6 +14,10 @@ Try the Red River radar chart or compare Main Street with West Broadway, then op
 By Jeffrey Dyer. Free access without an account. The public interface reads saved files. Searches stay in the browser. Shared URLs can contain the selection.
 
 ## Expand or customize
+
+### Planet discoveries
+
+The weekly collector reads two factual columns from the NASA Exoplanet Archive Planetary Systems table, restricted to default rows. It publishes original counts by discovery year and method through the last completed UTC year. A zero means no matching catalogue entries. Later revisions can move counts. NASA Exoplanet Archive is operated by Caltech under contract with NASA through the Exoplanet Exploration Program. See [archive citations](https://exoplanetarchive.ipac.caltech.edu/docs/acknowledge.html). Configure web/data/planets/about.json, run `python3 scripts/collect.py --only planets --force`, test and build as below. The regular Actions collection picks it up automatically.
 
 ### Five charts a day and new collections
 

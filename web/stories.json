@@ -2,7 +2,8 @@
   "topics": {
     "Space": [
       "sun",
-      "eclipse"
+      "eclipse",
+      "planets"
     ],
     "Weather & nature": [
       "lakeice",
@@ -131,9 +132,65 @@
     "glow": "Satellite radiance averaged over the whole reporting area can change with lamps, clouds, snow and processing.",
     "clocks": "Each point samples the local offset at noon UTC on January 1 or July 1.",
     "islands": "Totals cover reported intervals only. Sales and redemptions can happen in different months. The latest month in the file is held back.",
-    "christmassnow": "December 25 at one station. Traces and missing values stay blank. Open the calendar for the complete set of flags."
+    "christmassnow": "December 25 at one station. Traces and missing values stay blank. Open the calendar for the complete set of flags.",
+    "planets": "The archive assigns one discovery method to each confirmed planet. Large batches can appear in a single publication year. Only completed years are shown."
   },
   "stories": [
+    {
+      "slug": "planet-transits",
+      "k": "planets",
+      "id": "transit",
+      "title": "Why did so many new worlds appear in one year?",
+      "note": "A planet passing in front of its star can dim the light just enough to spot it. Find the tallest spike, then try hiding a planet yourself in Science Arcade. The spike counts discoveries assigned to that year.",
+      "next": "planet-wobble",
+      "label": "Confirmed planets by discovery year · transit",
+      "style": "line",
+      "palette": "night"
+    },
+    {
+      "slug": "planet-wobble",
+      "k": "planets",
+      "id": "radial-velocity",
+      "title": "How many planets gave themselves away by tugging on a star?",
+      "note": "An orbiting planet can shift the wavelengths of its star’s light as the star moves towards us and away again. Look at the early years, before transit discoveries took off.",
+      "next": "planet-lenses",
+      "label": "Confirmed planets by discovery year · radial velocity",
+      "style": "line",
+      "palette": "night"
+    },
+    {
+      "slug": "planet-lenses",
+      "k": "planets",
+      "id": "microlensing",
+      "title": "Can gravity give away a hidden planet?",
+      "note": "A foreground system can briefly magnify light from a more distant star. A planet can leave an extra feature in that brightening. Try lining up an ideal lens in Science Arcade.",
+      "next": "planet-images",
+      "label": "Confirmed planets by discovery year · microlensing",
+      "style": "line",
+      "palette": "night"
+    },
+    {
+      "slug": "planet-images",
+      "k": "planets",
+      "id": "imaging",
+      "title": "How many planets did astronomers find by imaging them?",
+      "note": "Separating a faint companion from a bright star is difficult. Compare this line with the transit discoveries, then explore the actual HR 8799 observations in Planet Papers.",
+      "next": "planet-total",
+      "label": "Confirmed planets by discovery year · imaging",
+      "style": "line",
+      "palette": "night"
+    },
+    {
+      "slug": "planet-total",
+      "k": "planets",
+      "id": "all",
+      "title": "How uneven is the hunt for other worlds?",
+      "note": "Surveys find different kinds of planets, and many results can arrive together. These are planets grouped by discovery year in the current archive.",
+      "next": "planet-transits",
+      "label": "Confirmed planets by discovery year · all",
+      "style": "line",
+      "palette": "night"
+    },
     {
       "slug": "ice-cream",
       "k": "pantry",

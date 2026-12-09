@@ -1,5 +1,7 @@
 // Reviewed public destinations. Only carry identifiers supported by the receiving tool.
 const titles = {
+  sciencearcade: "Science Arcade",
+  planetpapers: "Planet Papers",
   slowweb: "Slow Web",
   ferrycountss: "Ferry Counts",
   cityglow: "City Glow",
@@ -93,6 +95,10 @@ const titles = {
   yesterdaysgroceries: "Yesterday’s Groceries",
 };
 const guides = {
+  planets: {
+    sciencearcade: "Try a simulated transit or bend light with gravity.",
+    planetpapers: "Inspect real observations of exoplanets.",
+  },
   islands: {
     ferrycountss:
       "Explore Halifax and Vancouver passenger counts. Toronto measures tickets separately.",
@@ -255,6 +261,7 @@ const guides = {
     gridreceipt: "Compare Ontario hourly demand with its forecast.",
   },
   temp: {
+    sciencearcade: "Try a simplified warming model and change the response time.",
     weatherarchive: "Explore individual Canadian weather stations by date.",
     winterroadcalendar:
       "See how long northern winter roads stayed open each season.",
@@ -269,6 +276,7 @@ const guides = {
     stormtracks: "Replay Atlantic storms and compare coastal water levels.",
   },
   co2: {
+    sciencearcade: "Hold CO₂ steady after a jump and watch the temperature respond.",
     pollutantledger:
       "Switch from atmospheric concentration to releases reported by Canadian facilities.",
     airpair: "Compare local air quality readings with model estimates.",
@@ -618,6 +626,8 @@ export function destinations(k, id, other = "", period = "") {
       "Follow development applications and Township permits around Langley.";
   return Object.entries(guide).map(([tool, description]) => {
     let path = "/" + tool + "/";
+    if (tool === "sciencearcade")
+      path += k === "planets" ? (id === "microlensing" ? "lens/" : id === "radial-velocity" ? "orbit/" : "transit/") : "warming/";
     if (tool === "eclipseatlas" && /^\d{4}/.test(period))
       path += "#year=" + period.slice(0, 4);
     if (tool === "slowweb") path += "#transfer";

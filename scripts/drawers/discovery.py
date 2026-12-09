@@ -8,7 +8,9 @@ import calendar, csv, io, json, zipfile
 def read(meta, fetch):
     k = meta["id"]
     data = fetch(k, meta["feed"])
-    if k == "islands":
+    if k == "planets":
+        yield from planet_counts(data, datetime.now(timezone.utc).year, meta.get("minimum_rows", 5000))
+    elif k == "islands":
         from collections import defaultdict
 
         totals = defaultdict(lambda: defaultdict(lambda: [0, 0, 0]))
@@ -151,3 +153,30 @@ def read(meta, fetch):
                     )
     else:
         raise ValueError(k)
+
+def planet_counts(data, current_year, minimum_rows):
+    from collections import Counter
+    import re
+
+    methods = set()
+    years = {}
+    total = 0
+    for item in csv.DictReader(io.StringIO(data.decode("utf-8-sig"))):
+        year = int(item["disc_year"])
+        method = item["discoverymethod"].strip()
+        if not method or not 1900 <= year <= current_year + 1:
+            raise ValueError("Unexpected discovery year or method")
+        if year >= current_year:
+            continue
+        methods.add(method)
+        years.setdefault(year, Counter())[method] += 1
+        total += 1
+    if total < minimum_rows or not years or max(years) != current_year - 1:
+        raise ValueError("Incomplete Planetary Systems export")
+    for year in range(min(years), current_year):
+        counts = years.get(year, Counter())
+        note = "NASA Exoplanet Archive · assigned discovery year"
+        yield str(year), row("all", "All discovery methods", sum(counts.values()), note)
+        for method in sorted(methods):
+            key = re.sub(r"[^a-z0-9]+", "-", method.lower()).strip("-")
+            yield str(year), row(key, method, counts[method], note)

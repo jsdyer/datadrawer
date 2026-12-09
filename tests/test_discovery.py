@@ -70,3 +70,15 @@ class MoreSources(unittest.TestCase):
 
         x = list(read(dict(id="christmassnow", feed="x"), fetch))
         self.assertEqual([r["value"] for t, r in x], [0, None, None, -4])
+
+class PlanetDiscovery(unittest.TestCase):
+    def test_gaps_new_methods_and_partial_year(self):
+        from drawers.discovery import planet_counts
+        data=b"disc_year,discoverymethod\n2020,Transit\n2022,New Method\n2022,Transit\n2023,Transit\n"
+        values={(year,r["id"]):r["value"] for year,r in planet_counts(data,2023,1)}
+        self.assertEqual(values["2021","transit"],0)
+        self.assertEqual(values["2022","new-method"],1)
+        self.assertEqual(values["2022","all"],2)
+        self.assertNotIn(("2023","all"),values)
+        with self.assertRaises(ValueError):
+            list(planet_counts(data,2023,5000))
