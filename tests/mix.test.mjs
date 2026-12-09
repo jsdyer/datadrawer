@@ -65,3 +65,17 @@ test("search keywords never replace the public licence caption", () => {
   const deck = prepare({groups:{a:{terms:"Original counts", keywords:"campus"}}, cards:[{k:"a"}]});
   assert.equal(match(deck, {q:"campus"}, new Set())[0].group.terms, "Original counts");
 });
+test("FRED means the data source while full names and places remain searchable", () => {
+  const deck = prepare({
+    groups: {
+      eggs: {url:"https://fred.stlouisfed.org/series/APU0000708111",publisher:"BLS via FRED"},
+      sky: {publisher:"Fred Espenak"}, snow: {name:"Fredericton"}
+    },
+    cards: ["eggs","sky","snow"].map(k=>({k})),
+  });
+  const find = q => match(deck,{q},new Set()).map(c=>c.k);
+  assert.deepEqual(find("FRED"),["eggs"]);
+  assert.deepEqual(find("Federal Reserve Economic Data"),["eggs"]);
+  assert.deepEqual(find("Fred Espenak"),["sky"]);
+  assert.deepEqual(find("Fredericton"),["snow"]);
+});

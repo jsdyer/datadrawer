@@ -54,6 +54,10 @@ export function match(cards, p, saved) {
         : p.shelf === "stories" && !c.featured)
     )
       return false;
+    // A source search should not match Fred Espenak or Fredericton.
+    // Longer searches such as "Fred Espenak" still use ordinary word matching.
+    if (query === "fred" || query === "federal reserve economic data")
+      return c.group.url?.startsWith("https://fred.stlouisfed.org/series/") === true;
     if (exactTopic) return c.group.subject === query;
     if (!broad.has(c.k)) {
       const tools = c.group.tools
