@@ -281,6 +281,9 @@ def check_stream(page, url):
 
 
 def check_experiments(page, url):
+    page.goto(url + "?stream=1&shelf=interactive&card=canada-day", timeout=90000)
+    expect(page.locator("#shelf")).to_have_value("interactive")
+    expect(page.locator("#prints article").first.locator(".exPanel")).to_be_visible(timeout=45000)
     card = page.locator("#prints article").first
     for slug in (
         "canada-day",
@@ -319,6 +322,7 @@ def check_experiments(page, url):
             panel.locator(".pfHistory button").first.click()
             expect(panel.locator("strong").first).to_contain_text("2019")
         elif slug == "halifax-freezing":
+            assert panel.locator(".pfFrost b").nth(4).evaluate("b => b.scrollWidth <= b.clientWidth")
             panel.locator("input").fill("45")
             expect(panel.locator(".pfFrost .chosen")).to_have_attribute(
                 "title", re.compile("-02-14")

@@ -519,7 +519,8 @@ async function fill(node, c, options = {}) {
         h = el("h2"),
         body = el("div", null, "ink"),
         open = link("Link to this view", target(c.slug)),
-        feed = link("Open in The Feed", "/feed/?item=chart-" + c.slug);
+        feed = link("Open in The Feed", "/feed/?item=chart-" + c.slug),
+        scroll = link("Keep scrolling →", "?stream=1&card=" + c.slug);
       h.append(link(c.title, target(c.slug)));
       head.append(el("small", c.group.name + " · " + d.range), h);
       const save = button(saved.has(c.slug) ? "★ Saved" : "☆ Save", () => {
@@ -531,6 +532,7 @@ async function fill(node, c, options = {}) {
           save.title = "Saved only until you leave this page";
         }
         save.textContent = saved.has(c.slug) ? "★ Saved" : "☆ Save";
+        if (p.shelf === "saved") render();
       });
       await exhibit(
         body,
@@ -542,6 +544,7 @@ async function fill(node, c, options = {}) {
           open.href = target(c.slug) + "&at=" + encodeURIComponent(value);
           feed.href =
             "/feed/?item=chart-" + c.slug + "&at=" + encodeURIComponent(value);
+          scroll.href = open.href + "&stream=1";
           options.select?.(value);
         },
       );
@@ -552,7 +555,7 @@ async function fill(node, c, options = {}) {
         actions.append(
           button("Next chart →", () => options.next(+node.dataset.index + 1)),
         );
-      else actions.append(link("Keep scrolling →", "?stream=1&card=" + c.slug));
+      else actions.append(scroll);
       body.append(actions);
       node.replaceChildren(head, body);
       return;
@@ -733,7 +736,13 @@ function render(restore = batch) {
     grid.append(empty);
   }
   if (stream) {
-    const label = [p.topic, p.q, p.group && group, p.period, p.shelf]
+    const label = [
+      p.topic,
+      p.q,
+      p.group && group,
+      p.period,
+      p.shelf === "interactive" ? "Hands-on charts" : p.shelf,
+    ]
       .filter(Boolean)
       .join(" · ");
     if (label) $("tally").prepend(el("strong", label + " · "));

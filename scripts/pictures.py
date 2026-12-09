@@ -172,7 +172,7 @@ class Pictures:
                  publicSource=self.cfg["publicSources"].get(k) == d["url"])
         self.groups[k] = g
         self.cards.append(dict(k=k, id=d["default"], slug=slug, style="interactive",
-            title=d["question"], start=t, end=t, game=False, featured=True, words=d["span"]))
+            title=d["question"], start=t, end=t, game=False, featured=True, interactive=True, words=d["span"]))
         dump(self.folder / (slug + ".json"), dict(
             slug=slug, exhibit=k, range=d["span"], title=d["question"],
             archive=ref["file"], period=t, hash=ref["hash"],
@@ -329,6 +329,7 @@ class Pictures:
                     end=dates[-1],
                     style=style,
                     featured=bool(story),
+                    **({"interactive": True} if profiles else {}),
                     **({"next": story["next"]} if story.get("next") else {}),
                     game=rate in ("year", "quarter", "month", "day")
                     and len(points) >= 8

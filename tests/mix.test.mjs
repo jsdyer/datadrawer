@@ -79,3 +79,23 @@ test("FRED means the data source while full names and places remain searchable",
   assert.deepEqual(find("Fred Espenak"),["sky"]);
   assert.deepEqual(find("Fredericton"),["snow"]);
 });
+
+test("hands-on filters combine with public sources and guessing", () => {
+  const set = prepare({
+    groups: { a: { publicSource: true }, b: { publicSource: false } },
+    cards: [
+      { interactive: true, k: "a", game: false },
+      { interactive: true, k: "b", game: true },
+      { k: "a", game: true },
+    ],
+  });
+  const opts = { stream: 1, shelf: "interactive", q: "" };
+  assert.deepEqual(match(set, opts, new Set()), [set[0]]);
+  assert.deepEqual(
+    match(set, { ...opts, sources: "all" }, new Set()),
+    set.slice(0, 2),
+  );
+  assert.deepEqual(match(set, { ...opts, stream: 0, guess: true }, new Set()), [
+    set[1],
+  ]);
+});

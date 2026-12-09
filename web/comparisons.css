@@ -105,10 +105,13 @@
 }
 .pfFrost div {
   display: grid;
-  grid-template-columns: 2em repeat(31, minmax(0, 1fr));
+  grid-template-columns: 2.6em repeat(31, minmax(0, 1fr));
   gap: 1px;
   margin-bottom: 2px;
   font-size: 0.8rem;
+}
+.pfFrost b {
+  white-space: nowrap;
 }
 .pfFrost i {
   cursor: crosshair;
