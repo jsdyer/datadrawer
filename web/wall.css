@@ -431,6 +431,10 @@
   background: #235971;
   text-decoration: underline;
 }
+/* Keep the standalone navigation when the shared site search is unavailable. */
+body:has(cc-finder:not([hidden])):has(main.wall) > .mast {
+  display: none;
+}
 .stream {
   max-width: 46rem;
   --sea: #07575c;
@@ -443,7 +447,8 @@
   font-size: clamp(1.8rem, 5vw, 2.55rem);
 }
 .stream .wallIntro h1::after {
-  content: "  /  Endless scroll";
+  content: "Endless scroll";
+  margin-left: 0.55rem;
   font: 600 0.95rem system-ui;
   letter-spacing: 0;
   color: var(--sea);
@@ -515,16 +520,26 @@
   gap: 0.55rem;
   margin: 0;
 }
+.sourceOptions {
+  display: none;
+}
+.stream .sourceOptions {
+  display: block;
+  grid-column: 1 / -1;
+}
+.sourceOptions details {
+  margin-top: 0.4rem;
+}
 #sources {
   width: auto;
   margin: 0;
   font-weight: 650;
   padding: 0.4rem;
 }
-#streamIntro details {
+.sourceOptions details {
   font-size: 0.85rem;
 }
-#streamIntro summary {
+.sourceOptions summary {
   cursor: pointer;
   text-decoration: underline;
   text-underline-offset: 0.2em;
@@ -649,6 +664,10 @@
 .moreWays > summary {
   color: #385963;
 }
+/* Anchoring to the footer can scroll past an entire newly inserted batch. */
+body:has(main.stream) :is(#streamEnd, .nextPage, footer, cc-links) {
+  overflow-anchor: none;
+}
 #streamEnd {
   text-align: center;
   margin: 1.4rem auto;
@@ -690,8 +709,14 @@
   #streamIntro label {
     font-size: 0.9rem;
   }
-  #streamIntro details {
-    width: 100%;
+  #subjectPicker {
+    flex: 1;
+  }
+  #subjectPicker select {
+    flex: 1;
+  }
+  #streamIntro .siteFeed {
+    flex-basis: 100%;
   }
   #position {
     font-size: 0.8rem;
@@ -743,49 +768,20 @@
     padding: 0.3rem 0.12rem;
   }
 }
-.deeper {
-  margin: 0.6rem 0;
-  font-size: 0.88rem;
-  color: #34515c;
-}
-.deeper a {
-  font-weight: 700;
-}
-
-/* The selected record travels with the visitor into the supplying tool. */
-#via {
-  width: auto;
-  max-width: 100%;
-  padding: 0.4rem;
-  margin: 0;
-  font-weight: 650;
+#subjectPicker {
   min-width: 0;
-}
-#streamIntro label {
   max-width: 100%;
 }
-.fromTool {
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 0.45rem 1rem;
-  margin-top: 0.6rem;
-  font-size: 0.88rem;
+#subjectPicker select {
+  width: auto;
+  min-width: 0;
+  margin: 0;
+  padding: 0.4rem;
+  font-weight: 650;
 }
-.fromTool a:first-child {
-  background: #07545b;
-  color: white;
-  text-decoration: none;
-  padding: 0.5rem 0.75rem;
-  border-radius: 0.48rem;
-  font-weight: 700;
+#streamIntro .siteFeed {
+  font-size: 0.87rem;
 }
-.fromTool a:first-child:hover {
-  background: #07383e;
-  text-decoration: underline;
-}
-#tryTools {
-  font-size: 0.9rem;
-  line-height: 1.9;
-  flex-basis: 100%;
+.chartLinks:empty {
+  display: none;
 }

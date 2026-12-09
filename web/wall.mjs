@@ -7,7 +7,6 @@ import { poster } from "./poster.mjs";
 import { explore, landmarks, difference } from "./stream.mjs";
 import { mountStream } from "./scroll.mjs";
 import { evidence } from "./trace.mjs";
-import { companionView } from "./companion-views.mjs";
 
 let stopStream;
 const storage = "coolcode:datadrawer:prints",
@@ -66,13 +65,12 @@ function buildCard(host, c, d, options = {}) {
     );
     if (!c.featured) label.textContent = g.name + " · " + d.label;
   }
-  const cardURL =
-    stream && g.origin
-      ? target(c.slug) +
-        "&stream=1" +
-        (p.via ? "&via=" + encodeURIComponent(p.via) : "") +
-        (p.sources === "all" ? "&sources=all" : "")
-      : target(c.slug);
+  const cardURL = stream
+    ? target(c.slug) +
+      "&stream=1" +
+      (p.via ? "&via=" + encodeURIComponent(p.via) : "") +
+      (p.sources === "all" ? "&sources=all" : "")
+    : target(c.slug);
   title.append(link(c.title, cardURL));
   heading.append(sub, title, label);
   const plot = el("div", null, "picture"),
@@ -168,55 +166,16 @@ function buildCard(host, c, d, options = {}) {
     baseline = baseline === null ? selected : null;
     compare();
   });
-  const deeper = el("div", null, "deeper");
-  const originLink = link("", "./");
-  const originBar = el("div", null, "fromTool");
-  let view, companion;
-  if (g.origin) {
-    const supplying = destinations(c.k, c.id, d.other || "", d.focus).find(
-      (x) => x.supplies,
-    );
-    if (supplying) {
-      originLink.textContent = "Open in " + g.origin.title + " →";
-      originLink.title = supplying.description;
-      originBar.append(originLink);
-      if (
-        cards.some(
-          (other) =>
-            other !== c &&
-            other.group.origin?.id === g.origin.id &&
-            (!g.publicSource || other.group.publicSource),
-        )
-      )
-        originBar.append(
-          link(
-            "More from this tool",
-            "?" +
-              new URLSearchParams({
-                stream: "1",
-                via: g.origin.id,
-                ...(g.publicSource ? {} : { sources: "all" }),
-              }),
-          ),
-        );
-      // Keep ordinary scrolling chart-first. Explicit tool mixes and linked
-      // charts can also show the matching map, receipt or ranking.
-      if (stream && (p.via || c.slug === p.card))
-        view = companionView(c, d, inspect, supplying, proof.editionFor);
-      else if (stream) {
-        const extra = {
-          radar: "See satellite images",
-          glow: glowPlace(c.id) && "Compare night maps",
-          petlicences: "See name rankings",
-          grocer: "See a grocery receipt",
-        }[c.k];
-        if (extra) {
-          companion = link(extra, cardURL);
-          originBar.append(companion);
-        }
-      }
-    }
-  }
+  // The chart stays here. Optional views in The Feed follow the same date.
+  const relatedLinks = el("div", null, "related chartLinks");
+  const visual =
+    g.publicSource &&
+    {
+      radar: "Satellite images",
+      glow: glowPlace(c.id) && "Night maps",
+      petlicences: "Name rankings",
+      grocer: "Grocery receipt",
+    }[c.k];
   let selected = -1,
     baseline = null;
   function compare() {
@@ -296,20 +255,15 @@ function buildCard(host, c, d, options = {}) {
             "#phones",
         ),
       );
-    const destinationsAtDate = destinations(c.k, c.id, d.other || "", t);
-    const supplying = destinationsAtDate.find((x) => x.supplies);
-    if (supplying) originLink.href = supplying.path;
-    view?.update?.(i);
-    const tools = destinationsAtDate.filter((x) => !x.supplies);
-    if (stream && tools.length) {
-      const a = link(tools[0].title + " →", tools[0].path);
-      a.title = tools[0].description;
-      deeper.replaceChildren("Explore further  ", a);
+    relatedLinks.replaceChildren();
+    if (visual) {
+      const params = new URLSearchParams({ item: "chart-" + c.slug, at: t });
+      relatedLinks.append(link(visual + " in The Feed →", "/feed/?" + params));
     }
-    for (const x of tools.slice(stream ? 1 : 0, 2)) {
-      const a = link(x.title, x.path);
+    for (const x of destinations(c.k, c.id, d.other || "", t)) {
+      const a = link((x.supplies ? "Records via " : "") + x.title, x.path);
       a.title = x.description;
-      paths.append(a);
+      relatedLinks.append(a);
     }
     const one = link(
       "Inspect " + dateText(t, g.rate) + " in the archive",
@@ -331,12 +285,8 @@ function buildCard(host, c, d, options = {}) {
           "https://catalog.data.gov/dataset/noaa-monthly-u-s-climate-divisional-database-nclimdiv",
         ),
       );
-    for (const x of tools.slice(2)) further.append(link(x.title, x.path));
     permalink.href = cardURL + "&at=" + encodeURIComponent(t);
-    if (stream && g.origin) {
-      title.firstChild.href = permalink.href;
-      if (companion) companion.href = permalink.href;
-    }
+    if (stream) title.firstChild.href = permalink.href;
   }
   slider.oninput = () => inspect(+slider.value);
   function point(e) {
@@ -481,7 +431,8 @@ function buildCard(host, c, d, options = {}) {
     if (g.incomplete) creditLine.append(" · Latest check incomplete");
     const more = el("details", null, "moreWays");
     more.append(
-      el("summary", "Full data, games & related tools"),
+      el("summary", "Chart details, links & downloads"),
+      relatedLinks,
       paths,
       actions,
       pub,
@@ -509,7 +460,7 @@ function buildCard(host, c, d, options = {}) {
       el("small", g.credit),
       link(g.terms, g.licence),
     );
-    body.append(proof.panel, fast, msg, deeper, more);
+    body.append(proof.panel, fast, msg, more);
     if (c.slug === "groundhog")
       proof.panel.querySelector("summary").textContent =
         "Check this observation";
@@ -547,14 +498,8 @@ function buildCard(host, c, d, options = {}) {
       d.points.findIndex((r) => r[0] === d.focus),
     );
   inspect(i);
-  if (originBar.childElementCount) heading.append(originBar);
-  if (view?.below) proof.panel.before(view.panel);
-  host.replaceChildren(
-    heading,
-    ...(view && !view.below ? [view.panel] : []),
-    plot,
-    body,
-  );
+  if (!stream) detail.append(relatedLinks);
+  host.replaceChildren(heading, plot, body);
 }
 async function fill(node, c, options = {}) {
   try {
@@ -635,25 +580,12 @@ function render(restore = batch) {
   $("main").classList.toggle("stream", stream);
   $("streamBar").hidden = $("streamIntro").hidden = !stream;
   $("sources").value = p.sources || "";
-  const allowed = cards.filter(
-    (c) => c.group.origin && (p.sources === "all" || c.group.publicSource),
-  );
-  const origins = new Map(
-    allowed.map((c) => [c.group.origin.id, c.group.origin.title]),
-  );
-  $("via").replaceChildren(
-    new Option("All charts", ""),
-    new Option("From other tools", "tools"),
-  );
-  for (const [id, title] of [...origins].sort((a, b) =>
-    a[1].localeCompare(b[1]),
-  ))
-    $("via").add(new Option(title, id));
-  $("via").value = p.via || "";
-  $("tryTools").hidden =
-    !stream ||
-    p.via !== "tools" ||
-    !!(p.q || p.topic || p.group || p.shelf || p.period);
+  // Reuse the grid's subject selector so history and keyboard selection agree.
+  const topic = $("topic");
+  if (stream && topic.parentElement !== $("subjectPicker"))
+    $("subjectPicker").append(topic);
+  else if (!stream && topic.parentElement !== $("wallFilters"))
+    $("extra").before(topic);
   $("position").textContent = "";
   $("blind").hidden = stream;
   $("openStream").href =
@@ -689,6 +621,18 @@ function render(restore = batch) {
       : " · " +
         collections +
         (collections === 1 ? " collection" : " collections"));
+  // Older shared links may still restrict the charts to one supplying archive.
+  if (stream)
+    $("tally").append(
+      p.sources === "all" ? " · All sources" : " · Public sources",
+    );
+  if (p.via) {
+    const label =
+      p.via === "tools"
+        ? "Linked collections"
+        : order[0]?.group.origin?.title || "Saved collection filter";
+    $("tally").prepend(el("strong", label + " · "));
+  }
   $("tally").append(
     el(
       "span",
@@ -822,12 +766,6 @@ async function start() {
     if (open) $("q").focus({ preventScroll: true });
   };
   $("remix").onclick = restart;
-  $("via").onchange = () => {
-    p.via = $("via").value;
-    p.card = p.at = p.group = "";
-    offset = 0;
-    change();
-  };
   $("sources").onchange = () => {
     p.sources = $("sources").value;
     if (

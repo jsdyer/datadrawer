@@ -29,7 +29,11 @@ def check_wall(page, url):
     assert (
         card.get_by_text("Source for 2012").get_attribute("href").endswith("#page=38")
     )
-    assert card.locator('a[href*="/sciencearcade/quantum-computer/"]').count()
+    related = card.locator('a[href*="/sciencearcade/quantum-computer/"]')
+    expect(related).to_have_count(1)
+    expect(related).to_be_hidden()
+    card.get_by_text("Source, context & more links").click()
+    expect(related).to_be_visible()
     page.goto(url + "?q=FRED")
     expect(page.locator("[data-slug=eggs-dozen]")).to_be_visible(timeout=20000)
     expect(page.locator("[data-slug=eclipses]")).to_have_count(0)
@@ -128,33 +132,52 @@ def check_stream(page, url):
     expect(first.locator(".receipt p")).to_have_count(1)
     expect(first.locator(".receipt")).to_contain_text("v114995671")
 
+    # Old collection bookmarks still resolve, without adding tool panels.
     page.goto(url + "?stream=1&via=tools&card=bread-price")
-    expect(page.locator("#via")).to_have_value("tools")
-    expect(first.locator(".priceSlip a")).to_have_count(5)
-    expect(first.locator(".priceSlip")).to_contain_text("4.3¢")
-    expect(first.locator(".priceSlip a").first).to_have_attribute(
-        "href", re.compile(r"https://publications.gc.ca/.*#page=\d+")
-    )
+    expect(page.locator("#via, #tryTools, .priceSlip")).to_have_count(0)
+    expect(page.locator("#subjectPicker #topic")).to_be_visible()
+    expect(first.locator(".creditLine a")).to_be_visible()
+    origin = first.get_by_text("Records via Yesterday’s Groceries", exact=True)
+    receipt = first.get_by_text("Grocery receipt in The Feed →")
+    expect(receipt).to_have_count(1)
+    expect(receipt).to_be_hidden()
     first.get_by_text("Latest", exact=True).click()
-    expect(first.locator(".priceSlip")).to_contain_text("1970")
-    origin = first.locator(".fromTool a").first
+    first.locator(".moreWays > summary").click()
+    expect(receipt).to_have_attribute(
+        "href", re.compile("/feed/\\?item=chart-bread-price&at=1970-01$")
+    )
     expect(origin).to_have_attribute(
         "href", re.compile(r"/yesterdaysgroceries/#s=urban&p=1970&q=bread.1$")
     )
-    page.select_option("#via", "tuitiontrail")
-    expect(origin).to_have_text("Open in Tuition Trail →")
-    assert "via=tuitiontrail" in page.url
-    page.goto(url + "?stream=1&card=luna&at=2012-01")
-    expect(first.locator(".sameYear")).to_contain_text("2012")
-    expect(first.locator(".nameBar").first).to_contain_text("Charlie")
-    expect(first.locator(".rankLists > div").last).to_contain_text("Max")
-    expect(origin).to_have_attribute(
-        "href", re.compile("/petnamewaves/#name=LUNA&year=2012$")
-    )
-    first.locator("input[type=range]").press("ArrowRight")
-    expect(first.locator(".sameYear")).to_contain_text("2013")
-    expect(origin).to_have_attribute("href", re.compile("year=2013$"))
+    page.goto(url + "?stream=1&via=tuitiontrail")
+    expect(first.get_by_text("Records via Tuition Trail")).to_have_count(1)
+    page.click("#clearWall")
+    page.select_option("#topic", "Space")
+    expect(first.locator(".caption a")).to_have_text("Space")
+    assert "topic=Space" in page.url and "via=" not in page.url
     assert page.evaluate("document.documentElement.scrollWidth<=innerWidth")
+    # With the shared footer below the button, a fast jump can anchor the
+    # viewport to that button and skip all the newly appended charts.
+    page.add_style_tag(content=".stream footer {min-height: 110vh}")
+    page.locator("#loadMore").evaluate("e=>e.scrollIntoView()")
+    page.wait_for_function("document.querySelectorAll('#prints article').length >= 12")
+    assert (
+        page.locator("#prints article")
+        .nth(6)
+        .evaluate("e=>e.getBoundingClientRect().bottom > 0")
+    )
+    page.goto(url + "?stream=1&card=radar")
+    expect(first.locator(".readout")).to_be_visible()
+    expect(first.locator(".passView, .fromTool, .deeper")).to_have_count(0)
+    dates = first.locator("input[type=range]")
+    dates.press("Home")
+    for _ in range(3):
+        dates.press("ArrowRight")
+    first.locator(".moreWays > summary").click()
+    images = first.get_by_role("link", name="Satellite images in The Feed")
+    expect(images).to_have_attribute(
+        "href", re.compile(r"/feed/\?item=chart-radar&at=2022-05-09$")
+    )
 
     # The local server hosts only this repository. Substitute small image fixtures
     # to exercise selection, alignment and the divider without a network dependency.
@@ -182,41 +205,10 @@ def check_stream(page, url):
     page.route("**/radarscenes/data/*.png", image)
     page.route("**/cityglow/maps/*.webp", image)
     page.route("**/cityglow/maps/index.json", maps)
-    try:
-        # Ordinary scrolling stays on charts. Opening the optional image
-        # must carry the selected day into the detailed view.
-        page.goto(url + "?stream=1&group=radar")
-        images = first.get_by_role("link", name="See satellite images")
-        expect(images).to_be_visible()
-        expect(first.locator(".passView")).to_have_count(0)
-        dates = first.locator("input[type=range]")
-        dates.press("Home")
-        for _ in range(3):
-            dates.press("ArrowRight")
-        expect(images).to_have_attribute("href", re.compile("at=2022-05-09"))
-        images.click()
-        expect(first.locator(".passView img")).to_have_attribute(
-            "src", "/radarscenes/data/2022-05-09.png"
-        )
-        page.goto(url + "?stream=1&card=radar")
-        first.get_by_text("Later", exact=True).click()
-        expect(first.locator(".passView img")).to_have_attribute(
-            "src", "/radarscenes/data/2022-05-09.png"
-        )
-        expect(origin).to_have_attribute("href", re.compile("2022-05-09"))
-        expect(first.locator(".readout")).to_contain_text("2022-05-09")
-        page.goto(url + "?stream=1&card=langley-glow")
-        slider = first.locator(".nightView input")
-        slider.press("End")
-        expect(slider).to_have_attribute("aria-valuetext", re.compile("^100%"))
-        expect(first.locator(".nightPair img")).to_have_count(2)
-    finally:
-        page.unroute("**/radarscenes/data/*.png", image)
-        page.unroute("**/cityglow/maps/*.webp", image)
-        page.unroute("**/cityglow/maps/index.json", maps)
+    # Exercise the real helper used by the site feed. Its extra views live
+    # outside the chart scroll, but the evidence must resolve in Data Drawer.
+    from urllib.parse import urljoin
 
-    # The site feed displays the same chart on another route. Its evidence
-    # must still resolve inside this archive and follow the selected date.
     page.route(
         "**/feed/example/",
         lambda route: route.fulfill(
@@ -224,23 +216,51 @@ def check_stream(page, url):
             body='<div id="before"></div><div id="after"></div>',
         ),
     )
-    from urllib.parse import urljoin
 
-    try:
+    def show(slug, at):
         page.goto(urljoin(url, "/feed/example/"))
         page.evaluate(
-            """async root=>{
+            """async ([root,slug,at])=>{
           const {attach}=await import(root+'feed-card.mjs');
           const index=await (await fetch(root+'feed/index.json')).json();
-          const card=index.cards.find(c=>c.slug==='bread-price');
+          const card=index.cards.find(c=>c.slug===slug);
           card.group=index.groups[card.k];
-          const data=await (await fetch(root+'feed/bread-price.json')).json();
-          const update=attach({card,data,before:document.querySelector('#before'),after:document.querySelector('#after'),select:()=>{}});
-          update(0);
+          const data=await (await fetch(root+'feed/'+slug+'.json')).json();
+          const update=attach({card,data,before:document.querySelector('#before'),after:document.querySelector('#after'),select:i=>update(i)});
+          window.pick=date=>update(data.points.findIndex(p=>p[0]===date));
+          window.pick(at || data.focus);
         }""",
-            url,
+            [url, slug, at],
         )
-        expect(page.locator(".priceSlip")).to_contain_text("1914")
+
+    try:
+        show("radar", "2022-04-27")
+        page.get_by_text("Later", exact=True).click()
+        expect(page.locator(".passView img")).to_have_attribute(
+            "src", "/radarscenes/data/2022-05-09.png"
+        )
+        origin = page.locator("#after > a")
+        expect(origin).to_have_attribute("href", re.compile("2022-05-09"))
+        show("langley-glow", None)
+        slider = page.locator(".nightView input")
+        slider.press("End")
+        expect(slider).to_have_attribute("aria-valuetext", re.compile("^100%"))
+        expect(page.locator(".nightPair img")).to_have_count(2)
+        show("luna", "2012-01")
+        expect(page.locator(".nameBar").first).to_contain_text("Charlie")
+        expect(page.locator(".rankLists > div").last).to_contain_text("Max")
+        expect(origin).to_have_attribute(
+            "href", re.compile("/petnamewaves/#name=LUNA&year=2012$")
+        )
+        page.evaluate("pick('2013-01')")
+        expect(page.locator(".sameYear")).to_contain_text("2013")
+        expect(origin).to_have_attribute("href", re.compile("year=2013$"))
+        show("bread-price", "1914-01")
+        expect(page.locator(".priceSlip a")).to_have_count(5)
+        expect(page.locator(".priceSlip")).to_contain_text("4.3¢")
+        expect(page.locator(".priceSlip a").first).to_have_attribute(
+            "href", re.compile(r"https://publications.gc.ca/.*#page=\d+")
+        )
         page.locator(".evidence summary").click()
         expect(page.locator(".receipt")).to_contain_text("4.3")
         assert (
@@ -248,5 +268,10 @@ def check_stream(page, url):
             .last.get_attribute("href")
             .startswith(url + "data/grocer/")
         )
+        page.evaluate("pick('1970-01')")
+        expect(page.locator(".priceSlip")).to_contain_text("1970")
     finally:
+        page.unroute("**/radarscenes/data/*.png", image)
+        page.unroute("**/cityglow/maps/*.webp", image)
+        page.unroute("**/cityglow/maps/index.json", maps)
         page.unroute("**/feed/example/")
