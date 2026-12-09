@@ -3,6 +3,7 @@
 Shuffle illustrated histories by subject or place. Inspect a date, guess the ending or open the full record to compare dates and download the source data.
 
 <!-- coolcode:guide -->
+Data Drawer stays focused on charts. For a mix of experiments, photos, quizzes, news and tools, open The Feed from the top of the page.
 Choose Endless scroll for a different subject with each swipe while the mix allows. Public sources is the default. Open Filters to stay with one topic, or choose All sources to include independent collections. Try Dune. Pin October 2021, jump to High and open Check this number to see the Seattle library rows behind the count. Compare the land Canadian farmers planted with wheat and canola back to the first overlapping year.
 In Endless scroll, change Show to From other tools or pick one by name. Step through satellite passes over the Red River, slide between two night maps of Langley, or move the year on a bread chart to see a whole grocery receipt. Open in takes you into the tool that supplied the records. Check this number shows how to trace a reading.
 Search for FRED to find coffee and electricity prices, factory hours, the share of people with jobs, egg and gasoline prices, home construction, women’s participation in the labour force, the Canadian dollar, US unemployment, industrial production and Treasury yields. On the UBC charts, pick a school year to see exactly which computer science numbers changed in that range. Look below zero on the yield chart to find months when two-year yields were higher. Explore 15 Perimeter Institute annual reports. Pick a year to open its source, then try building a quantum circuit in Science Arcade. The report ending in 2025 covers eight months.
@@ -44,6 +45,10 @@ The usual Actions collector checks pantry (Statistics Canada food availability b
 
 
 Data Drawer is a permanent home for independent small archives. A dedicated repository becomes useful when a collection needs a distinct search, interface or schedule. A long history alone does not require a move. Start at web/data/status.json. Each folder in web/data has its own about.json with source, reuse terms, coverage and units, an index.json with check times and errors, and self-contained JSON history files. Code lives in scripts/drawers beside its source-specific fixtures or configuration.
+
+### Data Drawer and the site feed
+
+The ordinary scroll shows Data Drawer charts. A chart can link to a directly related map, ranking or receipt. Opening the chart or selecting a supplying tool shows that extra view inline. Existing chart and tool links still work. The broader [CoolCode Feed](https://coolcode.ca/feed/) lives in the homepage repository. It reads publicSource entries from feed/index.json, opens individual chart files on demand and optionally imports web/feed-card.mjs and companion-views.css for the same source checks and date controls. Keep that small interface compatible when updating chart fields. The feed never writes into this archive.
 
 ### Charts from other CoolCode tools
 

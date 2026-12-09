@@ -183,6 +183,21 @@ def check_stream(page, url):
     page.route("**/cityglow/maps/*.webp", image)
     page.route("**/cityglow/maps/index.json", maps)
     try:
+        # Ordinary scrolling stays on charts. Opening the optional image
+        # must carry the selected day into the detailed view.
+        page.goto(url + "?stream=1&group=radar")
+        images = first.get_by_role("link", name="See satellite images")
+        expect(images).to_be_visible()
+        expect(first.locator(".passView")).to_have_count(0)
+        dates = first.locator("input[type=range]")
+        dates.press("Home")
+        for _ in range(3):
+            dates.press("ArrowRight")
+        expect(images).to_have_attribute("href", re.compile("at=2022-05-09"))
+        images.click()
+        expect(first.locator(".passView img")).to_have_attribute(
+            "src", "/radarscenes/data/2022-05-09.png"
+        )
         page.goto(url + "?stream=1&card=radar")
         first.get_by_text("Later", exact=True).click()
         expect(first.locator(".passView img")).to_have_attribute(

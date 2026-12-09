@@ -1,6 +1,6 @@
 import { $, el, link, get, fmt, stamp } from "./shared.mjs";
 import { prepare, match, mix, dateText, neighbour } from "./mix.mjs";
-import { destinations } from "./tools.mjs";
+import { destinations, glowPlace } from "./tools.mjs";
 import { puzzle } from "./guess.mjs";
 import { poster } from "./poster.mjs";
 
@@ -171,7 +171,7 @@ function buildCard(host, c, d, options = {}) {
   const deeper = el("div", null, "deeper");
   const originLink = link("", "./");
   const originBar = el("div", null, "fromTool");
-  let view;
+  let view, companion;
   if (g.origin) {
     const supplying = destinations(c.k, c.id, d.other || "", d.focus).find(
       (x) => x.supplies,
@@ -199,8 +199,22 @@ function buildCard(host, c, d, options = {}) {
               }),
           ),
         );
-      if (stream)
+      // Keep ordinary scrolling chart-first. Explicit tool mixes and linked
+      // charts can also show the matching map, receipt or ranking.
+      if (stream && (p.via || c.slug === p.card))
         view = companionView(c, d, inspect, supplying, proof.editionFor);
+      else if (stream) {
+        const extra = {
+          radar: "See satellite images",
+          glow: glowPlace(c.id) && "Compare night maps",
+          petlicences: "See name rankings",
+          grocer: "See a grocery receipt",
+        }[c.k];
+        if (extra) {
+          companion = link(extra, cardURL);
+          originBar.append(companion);
+        }
+      }
     }
   }
   let selected = -1,
@@ -319,7 +333,10 @@ function buildCard(host, c, d, options = {}) {
       );
     for (const x of tools.slice(2)) further.append(link(x.title, x.path));
     permalink.href = cardURL + "&at=" + encodeURIComponent(t);
-    if (stream && g.origin) title.firstChild.href = permalink.href;
+    if (stream && g.origin) {
+      title.firstChild.href = permalink.href;
+      if (companion) companion.href = permalink.href;
+    }
   }
   slider.oninput = () => inspect(+slider.value);
   function point(e) {
