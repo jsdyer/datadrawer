@@ -22,6 +22,12 @@ async function reading(c, d, i, load) {
     )
       throw Error("Edition changed");
   }
+  if (
+    d.profiles &&
+    JSON.stringify(edition.rows.find((x) => x.id === c.id)?.profile) !==
+      JSON.stringify(d.profiles[i])
+  )
+    throw Error("Breakdown changed");
   return { edition, path, ref };
 }
 
@@ -51,6 +57,16 @@ async function trace(c, d, i, load) {
         ? [" · ", link(c.group.publisher, c.group.url)]
         : []),
     );
+    if (r.second && j === 0 && ["moonlight", "usnotes"].includes(c.k))
+      p.append(
+        " · ",
+        link(
+          c.k === "moonlight"
+            ? "NASA’s illustrated year"
+            : "Federal Reserve face values",
+          r.second,
+        ),
+      );
     result.append(p);
   }
   if (c.k === "yieldgap")

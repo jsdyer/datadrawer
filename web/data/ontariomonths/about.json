@@ -1,0 +1,23 @@
+{
+  "id": "ontariomonths",
+  "adapter": "profiles",
+  "minutes": 10080,
+  "cadence": "Checked weekly",
+  "related": "",
+  "name": "Ontario births and marriages",
+  "question": "Which months stand out once you allow for their length?",
+  "default": "births",
+  "unit": "registrations",
+  "period": "year",
+  "first_year": 1994,
+  "minimum_periods": 32,
+  "publisher": "Ontario Registrar General · ServiceOntario",
+  "url": "https://data.ontario.ca/en/dataset/vital-events-data-by-month",
+  "feed": "https://data.ontario.ca/api/3/action/package_show?id=vital-events-data-by-month",
+  "resource": "97622ce6-c06a-4970-afe5-be540c748f24",
+  "terms": "Open Government Licence – Ontario",
+  "licence": "https://www.ontario.ca/page/open-government-licence-ontario",
+  "attribution": "Contains information licensed under the Open Government Licence – Ontario. Adapted from Vital Events Data by Month, Office of the Registrar General.",
+  "keywords": "Ontario Canada weddings birthday season February leap year birth registrations marriage summer",
+  "notes": "These are Ontario’s published registration counts by reference month. A year appears once all twelve months are available. Recent figures are preliminary and registrations can arrive late. Check the catalogue for the latest revision notice. The daily average divides a month’s count by its calendar days, including leap days. Individual days can differ. These counts alone cannot tell you the most common birthday or wedding date."
+}

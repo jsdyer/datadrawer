@@ -157,7 +157,7 @@ class Pictures:
         self.groups = {}
         self.used = set()
 
-    def add(self, k, d, periods, rows, names, units, step, changed, documents=None):
+    def add(self, k, d, periods, rows, names, units, step, changed, documents=None, profiles=None):
         if not self.cfg:
             return
         topic = next(
@@ -345,6 +345,24 @@ class Pictures:
                 focus=focus,
                 unit=unit,
             )
+            if profiles:
+                data["profiles"] = [profiles[key][t] for t in dates]
+                if k == "moonlight":
+                    data["pages"] = profiles["pages"]
+                    # The two almost-full disks make a fair size comparison.
+                    near_full = [i for i, p in enumerate(data["profiles"]) if p[1] >= 99.9]
+                    if len(near_full) < 2:
+                        raise ValueError("Need two nearly full Moon samples")
+                    by_distance = sorted(near_full, key=lambda i: data["profiles"][i][0])
+                    data["near"], data["far"] = by_distance[0], by_distance[-1]
+                    if key == "distance":
+                        data["focus"] = dates[data["near"]]
+                if k == "usnotes" and key == "100":
+                    first = next(t for t, a, b in points if a > b)
+                    info["fact"] = data["fact"] = (
+                        f"{first[:4]} was the first year shown with more US $100 bills than $1 bills in circulation at year end."
+                    )
+                    data["focus"] = first
             if k == "courses" and key in ("all", "lower", "upper", "graduate"):
                 by_year = json.loads(
                     Path(__file__).with_name("course_numbers.json").read_text()

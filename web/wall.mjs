@@ -6,6 +6,7 @@ import { poster } from "./poster.mjs";
 
 import { explore, landmarks, difference } from "./stream.mjs";
 import { mountStream } from "./scroll.mjs";
+import { profileView } from "./profiles.mjs";
 import { evidence } from "./trace.mjs";
 
 let stopStream;
@@ -100,7 +101,7 @@ function buildCard(host, c, d, options = {}) {
   function describe(row) {
     const [t, ...vs] = row;
     const suffix =
-      (!c.featured || g.origin) && !d.legend.length && d.unit
+      (!c.featured || g.origin || d.profiles) && !d.legend.length && d.unit
         ? c.k === "grocer"
           ? "¢ per " + d.unit.split(" per ")[1]
           : c.k === "radar"
@@ -206,6 +207,7 @@ function buildCard(host, c, d, options = {}) {
     if (i === selected) return;
     selected = i;
     proof.update(i);
+    profile?.update(i);
     if (stream) compare();
     options.select?.(d.points[i][0]);
     for (const b of jumps.querySelectorAll("[data-point]"))
@@ -406,6 +408,8 @@ function buildCard(host, c, d, options = {}) {
   if (c.k === "courses")
     body.append(el("small", "Pick a school year to see what changed."));
   body.append(read, slider);
+  const profile = profileView(c, d, inspect);
+  if (profile) body.append(profile.panel);
   if (numbers) body.append(numbers);
   if (d.note) body.append(el("p", d.note));
   if (g.incomplete)

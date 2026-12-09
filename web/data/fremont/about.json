@@ -1,0 +1,22 @@
+{
+  "id": "fremont",
+  "adapter": "profiles",
+  "minutes": 10080,
+  "cadence": "Checked weekly",
+  "related": "",
+  "name": "A day on Seattle’s Fremont Bridge",
+  "question": "What happens to the morning rush on weekends?",
+  "default": "weekday",
+  "unit": "crossings per day",
+  "period": "month",
+  "first_month": "2012-11",
+  "minimum_periods": 160,
+  "publisher": "Seattle Department of Transportation",
+  "url": "https://data.seattle.gov/d/65db-xm6k",
+  "feed": "https://data.seattle.gov/api/views/65db-xm6k/rows.csv?accessType=DOWNLOAD",
+  "terms": "City of Seattle · Public Domain",
+  "licence": "https://data.seattle.gov/api/views/65db-xm6k.json",
+  "attribution": "Computed from the City of Seattle’s Fremont Bridge combined bicycle and scooter counter, both sidewalk sensors.",
+  "keywords": "Seattle Washington bicycle scooters cycling bike commuting traffic rush hour weekends weekdays bridge",
+  "notes": "One person can trigger the counter on multiple trips. Both sidewalks count in either direction. Sensors can miss crossings. Recorded zeros stay in the average. We use months through their last day, keeping days with 24 complete local hourly records and excluding clock changes. Weekdays include holidays. For each group we divide the sum by its included days. A peak describes the recorded pattern. It cannot tell us why anyone crossed."
+}

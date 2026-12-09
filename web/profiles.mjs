@@ -1,0 +1,319 @@
+// Data Drawer and The Feed both draw from the selected archive edition.
+import { el, link } from "./shared.mjs";
+
+const num = (v, d = 2) =>
+  v.toLocaleString("en-CA", { maximumFractionDigits: d });
+const months = "Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split(" ");
+const hour = (h) => (h % 12 || 12) + (h < 12 ? " am" : " pm");
+function button(text, fn) {
+  const b = el("button", text);
+  b.type = "button";
+  b.onclick = fn;
+  return b;
+}
+function toggle(parent, names, change) {
+  const group = el("div", null, "pfOptions");
+  function set(i) {
+    [...group.children].forEach((b, j) =>
+      b.setAttribute("aria-pressed", String(i === j)),
+    );
+    change(i);
+  }
+  names.forEach((label, i) => group.append(button(label, () => set(i))));
+  group.firstChild.setAttribute("aria-pressed", "true");
+  group.lastChild.setAttribute("aria-pressed", "false");
+  parent.append(group);
+}
+function bars(host, labels, values, format, highlight = -1) {
+  const max = Math.max(1, ...values);
+  host.replaceChildren(
+    ...labels.map((label, i) => {
+      const row = el("div", null, "pfRow"),
+        track = el("span"),
+        fill = el("i");
+      fill.style.width = (100 * values[i]) / max + "%";
+      track.append(fill);
+      if (i === highlight) row.classList.add("pfPick");
+      row.append(el("span", label), track, el("b", format(values[i], i)));
+      return row;
+    }),
+  );
+}
+export function monthValues(counts, year, daily) {
+  return counts.map((v, j) =>
+    daily ? v / new Date(Date.UTC(year, j + 1, 0)).getUTCDate() : v,
+  );
+}
+function monthly(parent, d) {
+  const title = el("strong"),
+    rows = el("div"),
+    note = el("p"),
+    units = el("small");
+  parent.append(title);
+  let daily = false,
+    index = 0;
+  note.setAttribute("aria-live", "polite");
+  toggle(parent, ["Month totals", "Per calendar day"], (v) => {
+    daily = !!v;
+    update(index);
+  });
+  parent.append(note, rows, units);
+  function update(i) {
+    index = i;
+    const y = +d.points[i][0].slice(0, 4),
+      counts = d.profiles[i];
+    const values = monthValues(counts, y, daily);
+    const top = Math.max(...values),
+      winners = months.filter((_, j) => values[j] === top);
+    title.textContent =
+      "Ontario · " +
+      y +
+      " · " +
+      (d.unit === "marriages" ? "Marriages" : "Live births");
+    note.textContent =
+      winners.join(" and ") +
+      " had the highest " +
+      (daily ? "daily average" : "monthly total") +
+      ". " +
+      (daily
+        ? "Each month’s count is divided by its number of days."
+        : "Switch to daily averages to give shorter months equal weight.");
+    bars(rows, months, values, (v) => num(v, 1), values.indexOf(top));
+    units.textContent =
+      (daily
+        ? "Average " + d.unit + " per day"
+        : "Registered " + d.unit + " by month") + ". Recent counts can change.";
+  }
+  return update;
+}
+function money(parent, d) {
+  const title = el("strong"),
+    rows = el("div"),
+    note = el("p"),
+    units = el("small");
+  const labels = ["$1", "$2", "$5", "$10", "$20", "$50", "$100", "Higher"];
+  parent.append(title);
+  let mode = 0,
+    index = 0;
+  note.setAttribute("aria-live", "polite");
+  toggle(parent, ["Count bills", "Count dollars"], (v) => {
+    mode = v;
+    update(index);
+  });
+  parent.append(note, rows, units);
+  function update(i) {
+    index = i;
+    const [counts, values] = d.profiles[i],
+      series = mode ? values : counts;
+    title.textContent =
+      "US currency · December 31, " + d.points[i][0].slice(0, 4);
+    note.textContent =
+      "The $100 bill made up about " +
+      num((100 * counts[6]) / counts[8], 1) +
+      "% of notes and " +
+      num((100 * values[6]) / values[8], 1) +
+      "% of their face value.";
+    bars(rows, labels, series.slice(0, 8), (v) => num(v, 4), 6);
+    units.textContent =
+      (mode ? "Billions of US dollars" : "Billions of notes") +
+      ". Higher includes $500 to $10,000 notes. Each bar starts at zero. The Board rounds each figure separately.";
+  }
+  return update;
+}
+function bridge(parent, d) {
+  const title = el("strong"),
+    note = el("p"),
+    picker = el("select"),
+    label = el("label", "Inspect an hour "),
+    read = el("strong"),
+    key = el("small");
+  for (let h = 0; h < 24; h++) picker.add(new Option(hour(h), String(h)));
+  picker.value = "8";
+  label.append(picker);
+  parent.append(title, note);
+  const plots = ["Mon–Fri", "Sat–Sun"].map((name, j) => {
+    const caption = el("b"),
+      plot = el("div", null, "pfHours");
+    plot.setAttribute("aria-hidden", "true");
+    for (let h = 0; h < 24; h++) {
+      const bar = el("i");
+      bar.onclick = () => {
+        picker.value = String(h);
+        inspect();
+      };
+      plot.append(bar);
+    }
+    const axis = el("div", null, "pfAxis");
+    for (const t of ["12 am", "6 am", "Noon", "6 pm"])
+      axis.append(el("span", t));
+    parent.append(caption, plot, axis);
+    return { caption, plot, name };
+  });
+  parent.append(label, read, key);
+  let averages = [];
+  function inspect() {
+    const h = +picker.value;
+    plots.forEach(({ plot }) =>
+      [...plot.children].forEach((b, j) =>
+        b.classList.toggle("pfHour", h === j),
+      ),
+    );
+    read.textContent =
+      hour(h) +
+      " to " +
+      hour((h + 1) % 24) +
+      " · " +
+      num(averages[0][h], 1) +
+      " on weekdays, " +
+      num(averages[1][h], 1) +
+      " on weekends";
+  }
+  read.setAttribute("aria-live", "polite");
+  picker.onchange = inspect;
+  return (i) => {
+    const [days, totals] = d.profiles[i];
+    averages = totals.map((hours, j) => hours.map((n) => n / days[j]));
+    const max = Math.max(1, ...averages.flat());
+    title.textContent = "A day on Fremont Bridge · " + d.points[i][0];
+    note.textContent =
+      "Average crossings per hour, Seattle time. Both strips use the same scale. Tap a bar or pick an hour below.";
+    plots.forEach(({ caption, plot, name }, j) => {
+      const peak = Math.max(...averages[j]),
+        times = averages[j].flatMap((v, h) => (v === peak ? [hour(h)] : []));
+      caption.textContent =
+        name + " · peak " + times.join(", ") + " · " + num(peak, 1);
+      [...plot.children].forEach((bar, h) => {
+        bar.style.setProperty("--height", (100 * averages[j][h]) / max + "%");
+        bar.title = hour(h) + " · " + num(averages[j][h], 1);
+      });
+    });
+    key.textContent =
+      "Both paths combined. Includes " +
+      days[0] +
+      " weekdays and " +
+      days[1] +
+      " weekend days with complete readings. A return trip can count twice.";
+    inspect();
+  };
+}
+
+// An orthographic sphere has a semicircular limb and an elliptical terminator.
+// Size uses one fixed angular scale across every date. No photograph is implied.
+export function sunlitPath(f) {
+  if (f <= 0) return "";
+  const edge = Math.abs(2 * f - 1);
+  return (
+    "M0 -1 A1 1 0 0 1 0 1 A" + edge + " 1 0 0 " + (f > 0.5 ? 1 : 0) + " 0 -1Z"
+  );
+}
+function svg(tag, attrs) {
+  const node = document.createElementNS("http://www.w3.org/2000/svg", tag);
+  for (const [k, v] of Object.entries(attrs)) node.setAttribute(k, v);
+  return node;
+}
+function disk(parent, label) {
+  const col = el("div"),
+    pic = svg("svg", { viewBox: "-62 -62 124 124", "aria-hidden": "true" }),
+    group = svg("g", {}),
+    lit = svg("path", { fill: "#fff2c6" }),
+    day = el("b"),
+    caption = el("span");
+  group.append(
+    svg("circle", {
+      r: 1,
+      fill: "#283854",
+      stroke: "#889db9",
+      "stroke-width": 0.012,
+    }),
+    lit,
+  );
+  pic.append(group);
+  col.append(el("strong", label), pic, day, caption);
+  parent.append(col);
+  return (d, i) => {
+    const [km, light, size, change] = d.profiles[i];
+    const radius = size * 0.027;
+    group.setAttribute(
+      "transform",
+      "scale(" + (change < 0 ? -radius : radius) + " " + radius + ")",
+    );
+    lit.setAttribute("d", sunlitPath(light / 100));
+    day.textContent = d.points[i][0];
+    caption.textContent = num(light) + "% lit · " + num(km) + " km";
+  };
+}
+function moon(parent, d, select) {
+  const pair = el("div", null, "pfPair"),
+    active = disk(pair, "Selected day"),
+    reference = disk(pair, "Far comparison"),
+    source = el("p"),
+    note = el("p"),
+    date = el("input"),
+    label = el("label", "Pick a date "),
+    controls = el("div", null, "pfOptions");
+  date.type = "date";
+  date.min = d.points[0][0];
+  date.max = d.points.at(-1)[0];
+  date.onchange = () => {
+    const i = d.points.findIndex(([t]) => t === date.value);
+    if (i >= 0) select(i);
+  };
+  label.append(date);
+  controls.append(
+    button("Near and bright", () => select(d.near)),
+    button("Far and bright", () => select(d.far)),
+  );
+  parent.append(
+    el("strong", "The Moon on the same scale"),
+    pair,
+    note,
+    label,
+    controls,
+    source,
+    el(
+      "small",
+      "NASA calculations at 12:00 UTC from Earth’s centre. The shortcuts pick the closest and farthest samples at least 99.9% lit. These simplified disks show size and light. The tilt in your sky can differ.",
+    ),
+  );
+  reference(d, d.far);
+  return (i) => {
+    const [, lit, size, change] = d.profiles[i],
+      pct = 100 * (size / d.profiles[d.far][2] - 1);
+    date.value = d.points[i][0];
+    active(d, i);
+    const year = date.value.slice(0, 4);
+    if (d.pages?.[year])
+      source.replaceChildren(
+        link("NASA’s " + year + " Moon calculations", d.pages[year]),
+      );
+    const trend =
+      change > 0
+        ? "The lit fraction is increasing around noon UTC"
+        : change < 0
+          ? "The lit fraction is decreasing around noon UTC"
+          : "Little change in the lit fraction around noon UTC";
+    note.textContent =
+      (lit === 0 ? "Dark disk" : lit === 100 ? "Full disk" : trend) +
+      ". " +
+      (Math.abs(pct) < 0.05
+        ? "The two disks look equally wide."
+        : "The selected disk looks " +
+          num(Math.abs(pct), 1) +
+          "% " +
+          (pct > 0 ? "wider" : "narrower") +
+          " than the comparison.");
+  };
+}
+export function profileView(card, data, select) {
+  if (!data.profiles) return null;
+  const create = {
+    moonlight: moon,
+    ontariomonths: monthly,
+    usnotes: money,
+    fremont: bridge,
+  }[card.k];
+  if (!create) return null;
+  const panel = el("section", null, "dateProfile pf-" + card.k);
+  panel.setAttribute("aria-label", "Explore this reading");
+  return { panel, update: create(panel, data, select) };
+}

@@ -75,7 +75,17 @@ def generate(stage):
                     if any(" · preliminary" in r["detail"] for r in edition["rows"])
                 ),
             )
-        pictures.add(k, d, periods, rows, names, units, step, changed, documents)
+        # Attach the breakdown from exactly the same revision as each point.
+        profiles = {}
+        if d.get("adapter") == "profiles":
+            for t, edition in versions.items():
+                for r in edition["rows"]:
+                    profiles.setdefault(r["id"], {})[t] = r["profile"]
+            if k == "moonlight":
+                profiles["pages"] = {
+                    t[:4]: edition["rows"][0]["second"] for t, edition in versions.items()
+                }
+        pictures.add(k, d, periods, rows, names, units, step, changed, documents, profiles)
         # Keep the exact readings here. Long chart previews deliberately skip points.
         if d.get("period") == "year" and not d.get("categorical"):
             for t, edition in versions.items():

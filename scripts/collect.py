@@ -25,8 +25,8 @@ def add(folder, index, period, source, rows, observed, revision="", *, meta=None
     if not source.startswith("https://"):
         raise ValueError("Missing source")
     bucket = period[:7] + ".json" if "T" in period else period[:4] + ".json"
-    if meta.get("adapter") == "historical":
-        bucket = period[:3] + "0s.json"
+    if meta.get("adapter") in ("historical", "profiles"):
+        bucket = (period[:7] if meta.get("period") == "day" else period[:3] + "0s") + ".json"
     rows.sort(key=lambda r: r["id"])
     h = sha(dump([rows, source]))
     if index["latest"].get(period, {}).get("hash") == h:
@@ -79,7 +79,7 @@ def collect(seed=None, only=None, force=False):
                 else module.collect(seed, index, errors)
             )
             # Check the entire historical download before writing any revisions.
-            if meta.get("adapter") == "historical":
+            if meta.get("adapter") in ("historical", "profiles"):
                 incoming = list(incoming)
                 periods = {a[0] for a in incoming}
                 # Some annual feeds retire older years. Keep archived editions
@@ -92,7 +92,7 @@ def collect(seed=None, only=None, force=False):
                         "A previously published period is missing. Check source coverage."
                     )
                 for period, url, rows, *_ in incoming:
-                    datetime.strptime(period, "%Y-%m")
+                    datetime.strptime(period, "%Y-%m-%d" if meta.get("period") == "day" else "%Y-%m")
                     if not url.startswith("https://"):
                         raise ValueError("Missing source")
                     validate(rows, meta.get("signed", False))

@@ -3,7 +3,8 @@
     "Space": [
       "sun",
       "eclipse",
-      "planets"
+      "planets",
+      "moonlight"
     ],
     "Weather & nature": [
       "lakeice",
@@ -55,7 +56,8 @@
       "parkingspaces",
       "clocks",
       "islands",
-      "parkcounts"
+      "parkcounts",
+      "fremont"
     ],
     "People & places": [
       "bcmun",
@@ -69,7 +71,8 @@
       "vanpermits",
       "licences",
       "provincialland",
-      "glow"
+      "glow",
+      "ontariomonths"
     ],
     "Technology": [
       "internet",
@@ -104,7 +107,8 @@
       "uspower",
       "ushours",
       "usemployed",
-      "fees"
+      "fees",
+      "usnotes"
     ],
     "Science & research": [
       "perimeter"
@@ -188,9 +192,137 @@
     "parkcounts": "The year starts in April and ends the next March. Repeat visits count. A gap means the site has no numeric attendance figure here.",
     "petlicences": "Toronto licence records. A name can fall outside the published list, so gaps stay blank. The list method changed in 2020. The latest year can be partial.",
     "fees": "Average annual tuition for full-time domestic undergraduates, in dollars of the day. The year is when classes start. The newest figures can be preliminary.",
-    "grocer": "Canadian urban averages in cents of the day. The source changes in 1960. Pick a year to check the scanned table."
+    "grocer": "Canadian urban averages in cents of the day. The source changes in 1960. Pick a year to check the scanned table.",
+    "moonlight": "We use NASA’s calculated view at 12:00 UTC each day. Future dates are predictions.",
+    "ontariomonths": "Ontario registrations for years with twelve published months. Recent counts can change.",
+    "fremont": "Both sidewalk sensors count crossings. One rider can cross more than once.",
+    "usnotes": "The Federal Reserve counts bills outstanding at year end, including notes held outside the US."
   },
   "stories": [
+    {
+      "k": "moonlight",
+      "id": "distance",
+      "slug": "moon-size",
+      "title": "Can two nearly full Moons look different in size?",
+      "label": "Earth to Moon · kilometres between centres",
+      "style": "line",
+      "palette": "night",
+      "takeaway": "The Moon follows an oval orbit. The two shortcuts pick dates when at least 99.9% of the disk is lit. Compare how wide it looks.",
+      "note": "We use NASA’s calculated view at 12:00 UTC each day. Future dates are predictions.",
+      "next": "ontario-births"
+    },
+    {
+      "k": "ontariomonths",
+      "id": "births",
+      "slug": "ontario-births",
+      "title": "Which month has the most births in Ontario?",
+      "label": "Registered live births each year",
+      "style": "line",
+      "palette": "lagoon",
+      "takeaway": "Pick a year, then switch from monthly totals to births per day. A month with fewer days can move into first place.",
+      "note": "Ontario registrations for years with twelve published months. Recent counts can change.",
+      "focus": "2023-01",
+      "next": "dollar-bills"
+    },
+    {
+      "k": "usnotes",
+      "id": "100",
+      "slug": "dollar-bills",
+      "title": "When did $100 bills outnumber $1 bills?",
+      "label": "US bills in circulation · billions of notes",
+      "style": "line",
+      "palette": "mint",
+      "takeaway": "Compare two denominations at year end.",
+      "note": "The Federal Reserve counts bills outstanding at year end, including notes held outside the US.",
+      "other": "1",
+      "names": [
+        "$100 bills",
+        "$1 bills"
+      ],
+      "next": "fremont-hours"
+    },
+    {
+      "k": "fremont",
+      "id": "weekday",
+      "slug": "fremont-hours",
+      "title": "What happens to rush hour on the weekend?",
+      "label": "Seattle’s Fremont Bridge · average bike and scooter crossings per day",
+      "style": "line",
+      "palette": "orchid",
+      "takeaway": "Move through the months to see when the bridge gets busy. The strips below split each day into 24 hours.",
+      "note": "Both sidewalk sensors count crossings. One rider can cross more than once.",
+      "other": "weekend",
+      "names": [
+        "Weekdays",
+        "Weekends"
+      ],
+      "focus": "2025-07",
+      "next": "wedding-season"
+    },
+    {
+      "k": "ontariomonths",
+      "id": "marriages",
+      "slug": "wedding-season",
+      "title": "When is wedding season in Ontario?",
+      "label": "Registered marriages each year",
+      "style": "bars",
+      "palette": "maple",
+      "takeaway": "Move from one year to another and watch the busiest months shift. Try 2019, 2020 and 2021.",
+      "note": "Ontario registrations for years with twelve published months. Recent counts can change.",
+      "focus": "2020-01",
+      "next": "moon-phase"
+    },
+    {
+      "k": "moonlight",
+      "id": "light",
+      "slug": "moon-phase",
+      "title": "How much of the Moon is lit on your birthday?",
+      "label": "Sunlit share of the visible disk · percent",
+      "style": "line",
+      "palette": "night",
+      "takeaway": "Half of the Moon usually faces the Sun. As the Moon orbits Earth, we see different fractions of that bright half. Pick a date below.",
+      "note": "We use NASA’s calculated view at 12:00 UTC each day. Future dates are predictions.",
+      "focus": "2026-12-15",
+      "next": "moon-width"
+    },
+    {
+      "k": "moonlight",
+      "id": "diameter",
+      "slug": "moon-width",
+      "title": "How wide does the Moon look from Earth?",
+      "label": "Apparent width · arcseconds",
+      "style": "line",
+      "palette": "orchid",
+      "takeaway": "About 1,800 arcseconds is half a degree. Compare the two bright dates to see how much the apparent width changes.",
+      "note": "We use NASA’s calculated view at 12:00 UTC each day. Future dates are predictions.",
+      "next": "two-dollar-bills"
+    },
+    {
+      "k": "usnotes",
+      "id": "2",
+      "slug": "two-dollar-bills",
+      "title": "How many US two-dollar bills are still out there?",
+      "label": "US $2 bills in circulation · billions of notes",
+      "style": "bars",
+      "palette": "paper",
+      "takeaway": "A bill can spend years in a collection or a drawer and still count. Pick a year to see how the $2 compares with other bills.",
+      "note": "The Federal Reserve counts bills outstanding at year end, including notes held outside the US.",
+      "focus": "2025-01",
+      "next": "weekend-rides"
+    },
+    {
+      "k": "fremont",
+      "id": "weekend",
+      "slug": "weekend-rides",
+      "title": "How seasonal is weekend traffic on a Seattle bike crossing?",
+      "label": "Fremont Bridge · average crossings per weekend day",
+      "style": "line",
+      "palette": "lagoon",
+      "takeaway": "Pick a summer month and a winter month. Compare the hourly peaks and their heights using the printed counts.",
+      "note": "Both sidewalk sensors count crossings. One rider can cross more than once.",
+      "focus": "2026-01",
+      "next": "moon-size"
+    },
     {
       "slug": "coffee-pound",
       "k": "uscoffee",
@@ -1269,6 +1401,10 @@
     "petlicences": "https://open.toronto.ca/dataset/licensed-dog-and-cat-names/",
     "fees": "https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=3710000301",
     "grocer": "https://publications.gc.ca/site/eng/9.843684/publication.html",
-    "radar": "https://planetarycomputer.microsoft.com/dataset/sentinel-1-rtc"
+    "radar": "https://planetarycomputer.microsoft.com/dataset/sentinel-1-rtc",
+    "moonlight": "https://svs.gsfc.nasa.gov/5587/",
+    "ontariomonths": "https://data.ontario.ca/en/dataset/vital-events-data-by-month",
+    "fremont": "https://data.seattle.gov/d/65db-xm6k",
+    "usnotes": "https://www.federalreserve.gov/paymentsystems/coin_currcircvolume.htm"
   }
 }

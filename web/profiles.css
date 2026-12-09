@@ -1,0 +1,165 @@
+.dateProfile {
+  --accent: #175a76;
+  --track: #d5e5eb;
+  background: #edf6fa;
+  color: #153044;
+  border-radius: 1rem;
+  padding: clamp(0.72rem, 3vw, 1.15rem);
+  margin: 1rem 0;
+  text-align: left;
+  font:
+    1rem/1.45 system-ui,
+    sans-serif;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+.dateProfile strong {
+  display: block;
+  font-size: 1.08rem;
+  color: inherit;
+}
+.dateProfile p {
+  font-size: 0.96rem;
+  color: inherit;
+  margin: 0.65rem 0;
+}
+section.dateProfile small {
+  display: block;
+  font-size: 0.85rem;
+  line-height: 1.45;
+  color: inherit;
+  margin-top: 0.6rem;
+}
+.dateProfile .pfOptions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.38rem;
+  margin: 0.7rem 0;
+}
+.dateProfile button,
+.dateProfile input,
+.dateProfile select {
+  background: white;
+  color: #122946;
+  border: 1px solid #58718a;
+  border-radius: 0.55rem;
+  padding: 0.45rem 0.55rem;
+  min-height: 42px;
+  font:
+    600 0.92rem system-ui,
+    sans-serif;
+  max-width: 100%;
+}
+.dateProfile button[aria-pressed="true"] {
+  background: var(--accent);
+  color: white;
+  border-color: var(--accent);
+}
+.dateProfile button[aria-pressed="true"]::before {
+  content: "✓ ";
+}
+.dateProfile label {
+  color: inherit;
+  display: block;
+  margin: 0.65rem 0;
+}
+.dateProfile .pfRow {
+  display: grid;
+  grid-template-columns: 3.3rem minmax(0, 1fr) 4.5rem;
+  gap: 0.25rem;
+  align-items: center;
+  font-size: 0.89rem;
+  min-height: 1.54rem;
+}
+.pfRow b {
+  text-align: right;
+}
+.pfRow span + span {
+  display: block;
+  background: var(--track);
+  border-radius: 0.18rem;
+}
+.pfRow i {
+  display: block;
+  background: var(--accent);
+  height: 0.72rem;
+  border-radius: 0.18rem;
+}
+.pfPick span:first-child {
+  font-weight: bold;
+  text-decoration: underline;
+}
+.pfPick i {
+  background: #aa431e;
+}
+.pf-usnotes {
+  --accent: #16574f;
+  --track: #cce3d5;
+  background: #e9f4e9;
+  color: #143838;
+}
+.pf-fremont {
+  background: #172e41;
+  color: #f6fbff;
+}
+.pfHours {
+  display: grid;
+  grid-template-columns: repeat(24, minmax(0, 1fr));
+  height: 4.4rem;
+  border-bottom: 1px solid #a6b5be;
+  margin-top: 0.4rem;
+}
+.pfHours i {
+  cursor: pointer;
+  background: linear-gradient(
+    to top,
+    #74d9d2 var(--height),
+    transparent var(--height)
+  );
+  border-right: 2px solid #172e41;
+}
+.pfHours .pfHour {
+  background: linear-gradient(
+    to top,
+    #ffd469 var(--height),
+    #4b4851 var(--height)
+  );
+  outline: 1px solid #ffd469;
+}
+.pfAxis {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  font-size: 0.76rem;
+  margin: 0.15rem 0 0.75rem;
+}
+.pf-moonlight {
+  color: #f7f4ed;
+  background: radial-gradient(ellipse at 40% 20%, #213251, #10182e 74%);
+}
+.dateProfile.pf-moonlight a {
+  color: #ade3ff;
+  text-decoration: underline;
+}
+.pfPair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.5rem;
+  text-align: center;
+  margin-top: 0.7rem;
+}
+.pfPair svg {
+  display: block;
+  width: 100%;
+  max-width: 12rem;
+  height: auto;
+  margin: auto;
+}
+.dateProfile .pfPair strong,
+.pfPair b {
+  font-size: 0.88rem;
+}
+.pfPair span {
+  display: block;
+  color: #d6e3f5;
+  font-size: 0.85rem;
+}

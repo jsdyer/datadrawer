@@ -7,7 +7,7 @@ from functools import partial
 import os, shutil
 from playwright.sync_api import sync_playwright
 from exercise import check, ready
-from wall_check import check_wall, check_stream
+from wall_check import check_wall, check_stream, check_profiles
 
 root = Path(__file__).resolve().parents[1]
 
@@ -62,6 +62,7 @@ with sync_playwright() as p:
         check_play(page,url,out,width)
         check_wall(page,url)
         check_stream(page,url)
+        check_profiles(page,url)
         page.goto(url+"?view=archive", timeout=90000)
         page.locator(ready).first.wait_for(timeout=60000)
         page.screenshot(path=out / f"{width}.png", full_page=True)

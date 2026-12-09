@@ -1,3 +1,4 @@
+@import url("./profiles.css");
 .wall {
   max-width: 75rem;
   --line: #b8ccc8;

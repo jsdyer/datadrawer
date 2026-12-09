@@ -275,3 +275,35 @@ def check_stream(page, url):
         page.unroute("**/cityglow/maps/*.webp", image)
         page.unroute("**/cityglow/maps/index.json", maps)
         page.unroute("**/feed/example/")
+
+
+def check_profiles(page, url):
+    from playwright.sync_api import expect
+
+    for slug in ("moon-size", "ontario-births", "fremont-hours", "dollar-bills"):
+        page.goto(url + "?stream=1&card=" + slug, timeout=90000)
+        card = page.locator("#prints article").first
+        panel = card.locator(".dateProfile")
+        panel.wait_for(timeout=45000)
+        assert panel.evaluate(
+            "p => getComputedStyle(p.querySelector('small')).color === getComputedStyle(p).color"
+        )
+        if slug == "moon-size":
+            panel.locator("input").fill("2026-12-15")
+            expect(card.locator(".readout")).to_contain_text("2026-12-15")
+            expect(panel.locator("a")).to_contain_text("2026")
+            panel.get_by_text("Far and bright").click()
+            expect(panel).to_contain_text("equally wide")
+        elif slug == "ontario-births":
+            expect(panel).to_contain_text("Oct had")
+            panel.get_by_text("Per calendar day").click()
+            expect(panel).to_contain_text("Sep had")
+        elif slug == "fremont-hours":
+            panel.locator("select").select_option("15")
+            expect(panel).to_contain_text("3 pm to 4 pm")
+        else:
+            panel.get_by_text("Count dollars").click()
+            expect(panel).to_contain_text("Billions of US dollars")
+        card.locator(".evidence summary").click()
+        expect(card.locator(".receipt a").first).to_be_visible(timeout=30000)
+        assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")

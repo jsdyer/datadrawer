@@ -1,0 +1,23 @@
+{
+  "id": "usnotes",
+  "adapter": "profiles",
+  "minutes": 10080,
+  "cadence": "Checked weekly",
+  "related": "",
+  "name": "US bills in circulation",
+  "question": "Are there more $100 bills than $1 bills?",
+  "default": "100",
+  "unit": "billion notes",
+  "period": "year",
+  "minimum_periods": 21,
+  "rolling_history": true,
+  "publisher": "Board of Governors of the Federal Reserve System",
+  "url": "https://www.federalreserve.gov/paymentsystems/coin_currcircvolume.htm",
+  "feed": "https://www.federalreserve.gov/paymentsystems/coin_currcircvolume.htm",
+  "values": "https://www.federalreserve.gov/paymentsystems/coin_currcircvalue.htm",
+  "terms": "Federal Reserve data tables",
+  "licence": "https://www.federalreserve.gov/paymentsystems/coin_data.htm",
+  "attribution": "Figures from the Federal Reserve Board’s Currency in Circulation tables for volume and value. CoolCode compares the numerical totals.",
+  "keywords": "money USA dollars hundred dollar bill banknotes cash denomination face value two dollar bills currency",
+  "notes": "Each point counts US notes outstanding on December 31. Bills can be held abroad or kept in storage. This tells us little about which notes people spend most often. The Board rounds each figure separately. The value view uses its second table in billions of US dollars. Shares use the published total, which includes older high denominations."
+}

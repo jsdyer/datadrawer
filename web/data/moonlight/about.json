@@ -1,0 +1,21 @@
+{
+  "id": "moonlight",
+  "adapter": "profiles",
+  "minutes": 10080,
+  "cadence": "Checked weekly",
+  "related": "",
+  "name": "The Moon at noon UTC",
+  "question": "Does a full Moon always look the same size?",
+  "default": "distance",
+  "unit": "km",
+  "period": "day",
+  "first_year": 2026,
+  "minimum_periods": 730,
+  "publisher": "NASA’s Scientific Visualization Studio",
+  "url": "https://svs.gsfc.nasa.gov/5587/",
+  "terms": "NASA SVS usage information",
+  "licence": "https://svs.gsfc.nasa.gov/help/",
+  "attribution": "Calculations from Moon Phase and Libration by NASA’s Scientific Visualization Studio, Ernie Wright. CoolCode draws the disk.",
+  "keywords": "moon lunar orbit phases full crescent supermoon astronomy earth perigee apogee size distance",
+  "notes": "NASA calculates the view from Earth’s centre. We take one sample per day at 12:00 UTC, including future dates. Distance joins the two centres. One degree spans 3,600 arcseconds. The disk shows the sunlit fraction and apparent size on a fixed scale. Its bright side follows waxing or waning in a simplified northern view. Local orientation, terrain and weather vary. A daily sample can miss the exact full phase or closest approach. Open the year’s NASA page for hourly values."
+}

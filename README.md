@@ -4,6 +4,7 @@ Shuffle illustrated histories by subject or place. Inspect a date, guess the end
 
 <!-- coolcode:guide -->
 Data Drawer shows charts. Choose a subject above the first chart or leave All subjects selected for a surprise. The Feed is a separate page for tools, news, experiments and pictures.
+Try Ontario births in 2023. Switch to Per calendar day and watch September overtake October. On the Moon chart, compare two almost full Moons on the same scale or pick your birthday. On Seattle’s Fremont Bridge, compare a weekday with a weekend hour by hour. On US bills, switch between counting notes and counting dollars.
 Choose Endless scroll and move the slider to read a date. Public sources is the default. Open Filters to search, pick a time scale, see saved charts or include independent collections with All sources. Try Dune. Pin October 2021, jump to High and open Check this number to see the Seattle library records.
 Each chart names the publisher. Expand Chart details, links & downloads for related tools. On the Red River chart, select a day and follow Satellite images in The Feed to see that pass. The same idea works for historical grocery receipts, night maps and Toronto pet names.
 Search for FRED to find coffee and electricity prices, factory hours, the share of people with jobs, egg and gasoline prices, home construction, women’s participation in the labour force, the Canadian dollar, US unemployment, industrial production and Treasury yields. On the UBC charts, pick a school year to see exactly which computer science numbers changed in that range. Look below zero on the yield chart to find months when two-year yields were higher. Explore 15 Perimeter Institute annual reports. Pick a year to open its source, then try building a quantum circuit in Science Arcade. The report ending in 2025 covers eight months.
@@ -18,6 +19,17 @@ Try the Red River radar chart or compare Main Street with West Broadway, then op
 By Jeffrey Dyer. Free access without an account. The public interface reads saved files. Searches stay in the browser. Shared URLs can contain the selection.
 
 ## Expand or customize
+
+### Explore a date inside a chart
+
+Four weekly source checks supply the same interactive views here and in The Feed. Each saved edition keeps its breakdown with the plotted number. Move the slider to change both. Open Check this number to inspect the underlying records. The weekly check does not imply a new observation every week.
+
+- [Ontario births](https://coolcode.ca/datadrawer/?card=ontario-births) and [marriages](https://coolcode.ca/datadrawer/?card=wedding-season) use the Registrar General’s monthly counts. Only complete years appear. Daily averages allow for leap days. Recent registrations can change.
+- [Seattle crossings](https://coolcode.ca/datadrawer/?card=fremont-hours) use both Fremont Bridge paths. We skip clock changes and incomplete days, and require at least 70% of each day type in a finished month. Counters can record the same rider several times.
+- [US bills](https://coolcode.ca/datadrawer/?card=dollar-bills) use the Federal Reserve Board’s separately rounded December 31 counts, face values and totals. A note in circulation can sit in storage.
+- [Moon size](https://coolcode.ca/datadrawer/?card=moon-size) draws simplified disks from NASA calculations at noon UTC, as seen from Earth’s centre. The shortcuts compare the nearest and farthest daily samples at least 99.9% illuminated. The collector follows the next annual NASA link when available and reports a missing current year.
+
+The collector validates each full source before adding editions. Missing previously published periods or series require review. Test the readers with `python -m unittest discover -s tests`, the calculations with `node --test tests/*.test.mjs` and the controls with `python tests/browser_smoke.py` after building.
 
 ### Perimeter Institute
 

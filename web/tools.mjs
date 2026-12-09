@@ -1,5 +1,6 @@
 // Reviewed public destinations. Only carry identifiers supported by the receiving tool.
 const titles = {
+  mintmarks: "Mint Marks",
   petnamewaves: "Pet Name Waves",
   sciencearcade: "Science Arcade",
   planetpapers: "Planet Papers",
@@ -120,6 +121,19 @@ export function origin(k) {
   return typeof id === "string" ? { id, title: titles[id] } : null;
 }
 const guides = {
+  moonlight: {
+    eclipseatlas: "Watch the Moon move across the Sun in a local eclipse.",
+    skygeometry: "Explore the sky from a Canadian city.",
+  },
+  fremont: { bikecounts: "Compare cycling counts in Canadian cities." },
+  ontariomonths: {
+    namewaves: "Find popular baby names by year.",
+    "census-lens": "Explore the age distribution where you live.",
+  },
+  usnotes: {
+    mintmarks:
+      "Explore Canadian coin production by year. Mintage counts newly made coins.",
+  },
   petlicences: {
     petnamewaves:
       "Compare this name for cats and dogs, then browse the rankings for the selected year.",
