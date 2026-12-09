@@ -61,3 +61,7 @@ test("rain excludes trains, ferries finds ferry, and a place in a linked tool do
     ["rain"],
   );
 });
+test("search keywords never replace the public licence caption", () => {
+  const deck = prepare({groups:{a:{terms:"Original counts", keywords:"campus"}}, cards:[{k:"a"}]});
+  assert.equal(match(deck, {q:"campus"}, new Set())[0].group.terms, "Original counts");
+});

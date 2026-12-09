@@ -18,7 +18,7 @@ export function prepare(index) {
   for (const [k, d] of Object.entries(index.groups))
     groups.set(k, {
       ...d,
-      terms:
+      searchText:
         " " +
         clean([k, d.name, d.keywords, d.unit, d.publisher].join(" ")) +
         " ",
@@ -59,7 +59,7 @@ export function match(cards, p, saved) {
       const tools = c.group.tools
         .filter((t) => phrase.includes(" " + t + " "))
         .join(" ");
-      const terms = c.group.terms + tools + " ";
+      const terms = c.group.searchText + tools + " ";
       broad.set(
         c.k,
         words.filter((v) => !found(terms, v)),

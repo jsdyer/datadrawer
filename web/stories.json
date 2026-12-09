@@ -90,7 +90,11 @@
       "factory",
       "usjobs",
       "loonie",
-      "yieldgap"
+      "yieldgap",
+      "useggs",
+      "usgas",
+      "usstarts",
+      "uswomen"
     ],
     "Science & research": [
       "perimeter"
@@ -130,7 +134,7 @@
     "honey": "Canadian totals exclude Newfoundland and Labrador.",
     "maple": "Maple products are converted to syrup equivalents for the combined production series.",
     "nsbirth": "Births follow the mother’s county of residence.",
-    "courses": "A course code can disappear because of a renaming or renumbering.",
+    "courses": "A number can disappear if a course is renamed or renumbered.",
     "jobbank": "A posting can advertise multiple openings. Listings may repeat.",
     "ports": "Selected published fees. Check the terms and connection speeds before comparing.",
     "outages": "Counts cover the sampled Hydro-Québec records.",
@@ -146,9 +150,58 @@
     "factory": "Seasonally adjusted. Earlier figures can be revised.",
     "usjobs": "Seasonally adjusted. Earlier figures can be revised.",
     "loonie": "Monthly averages use available days. The newest month can be partial.",
-    "yieldgap": "Monthly averages use available days. The newest month can be partial. Only matching dates are used. The two-year source is https://fred.stlouisfed.org/series/DGS2."
+    "yieldgap": "Monthly averages use available days. The newest month can be partial. Only matching dates are used. The two-year source is https://fred.stlouisfed.org/series/DGS2.",
+    "useggs": "Monthly US city average, before inflation or seasonal adjustments.",
+    "usgas": "Monthly US city average, before inflation or seasonal adjustments.",
+    "usstarts": "Monthly, seasonally adjusted. Earlier figures can be revised.",
+    "uswomen": "Monthly, seasonally adjusted. Earlier figures can be revised."
   },
   "stories": [
+    {
+      "slug": "eggs-dozen",
+      "k": "useggs",
+      "id": "useggs",
+      "title": "When did a dozen eggs cost more than US$5?",
+      "style": "line",
+      "palette": "night",
+      "note": "Follow the peaks, then see how quickly prices came back down. This is the average price in US cities, in dollars of the time. Your local store could be very different.",
+      "label": "US price of a dozen large Grade A eggs · US dollars per dozen",
+      "next": "pump-price"
+    },
+    {
+      "slug": "pump-price",
+      "k": "usgas",
+      "id": "usgas",
+      "title": "Can you spot the 2008 price crash at the pump?",
+      "style": "line",
+      "palette": "night",
+      "note": "Find the summer peak in 2008, then slide to December. This is the average pump price in US cities, in dollars of the time. Divide by 3.785 for US dollars per litre.",
+      "label": "US regular unleaded gasoline · US dollars per US gallon",
+      "next": "home-building",
+      "focus": "2008-07"
+    },
+    {
+      "slug": "home-building",
+      "k": "usstarts",
+      "id": "usstarts",
+      "title": "How hard did US homebuilding fall around 2008?",
+      "style": "line",
+      "palette": "night",
+      "note": "Try sliding from 2006 to 2009. A reading of 1,500 means builders would start 1.5 million homes in a year if that month’s pace held. Each apartment counts as one home. The pace accounts for usual seasonal changes.",
+      "label": "Pace of US home construction · thousand homes per year at that month’s pace",
+      "next": "us-unemployment"
+    },
+    {
+      "slug": "women-at-work",
+      "k": "uswomen",
+      "id": "uswomen",
+      "title": "How did women’s participation in paid work change after 1948?",
+      "style": "line",
+      "palette": "night",
+      "note": "Imagine 100 women. A reading of 60 means about 60 had a job or counted as unemployed, usually because they were looking for work. The survey covers civilians outside institutions. The figures account for seasonal changes.",
+      "label": "US women in the labour force · % of US women aged 16 and over in the survey population",
+      "next": "us-unemployment"
+    },
     {
       "slug": "factory-floor",
       "k": "factory",
@@ -755,6 +808,84 @@
       "note": "These passengers flew with carriers registered in Canada, wherever the flights went. One person can make many trips.",
       "label": "Passengers carried",
       "next": "cinema"
+    },
+    {
+      "slug": "p-4f1342f7af5b5841",
+      "k": "courses",
+      "id": "all",
+      "title": "How many computer science courses did UBC Vancouver list?",
+      "style": "line",
+      "palette": "night",
+      "note": "Each point counts different course numbers in the yearly catalogue. CPSC 107 counts once, even if three classes use that number. The catalogue alone can’t tell us which classes ran.",
+      "label": "UBC Vancouver · Computer science · all levels per school year",
+      "focus": "2012-01",
+      "takeaway": "2012–13 and 2021–22 both had 111 numbers. Move between those years to see how the mix changed.",
+      "next": "p-2fd66fd7254d9a94"
+    },
+    {
+      "slug": "p-2fd66fd7254d9a94",
+      "k": "courses",
+      "id": "graduate",
+      "title": "Which advanced computer science courses vanished from UBC’s list?",
+      "style": "line",
+      "palette": "night",
+      "note": "Each point counts different course numbers in this range in the yearly catalogue. Several classes with the same number count once. The catalogue alone can’t tell us which classes ran.",
+      "label": "UBC Vancouver · Computer science · 500 and above per school year",
+      "focus": "2017-01",
+      "takeaway": "The list shrank from 54 to 50 in 2017–18. Select that year to see the four missing numbers.",
+      "next": "p-a433d9bc758ce505"
+    },
+    {
+      "slug": "p-a433d9bc758ce505",
+      "k": "courses",
+      "id": "upper",
+      "title": "Did UBC list more upper-level computer science courses over time?",
+      "style": "line",
+      "palette": "night",
+      "note": "Each point counts different course numbers in this range in the yearly catalogue. Several classes with the same number count once. The catalogue alone can’t tell us which classes ran.",
+      "label": "UBC Vancouver · Computer science · 300 and 400 levels per school year",
+      "focus": "2021-01",
+      "takeaway": "The list grew from 40 numbers in 2015–16 to 47 in 2021–22. Pick a year to see which numbers changed.",
+      "next": "p-e371a2a6aea87413"
+    },
+    {
+      "slug": "p-e371a2a6aea87413",
+      "k": "courses",
+      "id": "lower",
+      "title": "How many lower-level computer science courses could you find in UBC’s calendar?",
+      "style": "line",
+      "palette": "night",
+      "note": "Each point counts different course numbers in the yearly catalogue. CPSC 107 counts once, even if three classes use that number. The catalogue alone can’t tell us which classes ran.",
+      "label": "UBC Vancouver · Computer science · 100 and 200 levels per school year",
+      "focus": "2018-01",
+      "takeaway": "The list grew from 9 in 2006–07 to 15 in 2018–19. CPSC 107 joined the list in 2018–19.",
+      "next": "p-63940459a5c03968"
+    },
+    {
+      "slug": "p-63940459a5c03968",
+      "k": "courses",
+      "id": "added",
+      "title": "Which computer science course numbers appeared at UBC?",
+      "style": "bars",
+      "palette": "night",
+      "note": "Count the numbers listed this year that were missing a year earlier. A returning number counts too. The catalogue alone can’t tell us which classes ran.",
+      "label": "UBC Vancouver · Computer science · numbers added per school year",
+      "focus": "2006-01",
+      "takeaway": "In 2006–07, three numbers appeared and two dropped out. The total grew by just one.",
+      "next": "p-2af9417bda6d1300"
+    },
+    {
+      "slug": "p-2af9417bda6d1300",
+      "k": "courses",
+      "id": "missing",
+      "title": "Which computer science course numbers dropped out of UBC’s calendar?",
+      "style": "bars",
+      "palette": "night",
+      "note": "Count the numbers in last year’s list that are missing this year. Courses can return or get a new number. The catalogue alone can’t tell us which classes ran.",
+      "label": "UBC Vancouver · Computer science · numbers missing per school year",
+      "focus": "2013-01",
+      "takeaway": "Five numbers disappeared from the 2013–14 list. Pick a year to see which ones were missing.",
+      "next": "p-4f1342f7af5b5841"
     }
   ]
 }

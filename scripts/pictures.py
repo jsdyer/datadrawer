@@ -97,18 +97,18 @@ def insight(points, labels, unit, slug, legend, breaks=(), variant=0):
         if by_date.get("2019-04") and "2020-04" in by_date:
             return f"April boardings fell from {number(by_date['2019-04'])} in 2019 to {number(by_date['2020-04'])} a year later."
     if variant == 1 and first != last:
-        return f"First and last readings in {unit}  ·  {number(first)} in {labels[0]} and {number(last)} in {labels[-1]}."
+        return f"From {number(first)} {unit} in {labels[0]} to {number(last)} in {labels[-1]}."
     if variant == 2:
         steps = [i for i in range(1, len(points)) if i not in breaks]
         if steps:
             i = max(steps, key=lambda j: abs(points[j][1] - points[j - 1][1]))
             a, b = points[i - 1][1], points[i][1]
             if a != b and number(a) != number(b):
-                return f"The largest change between neighbouring readings went from {number(a)} in {labels[i-1]} to {number(b)} in {labels[i]} ({unit})."
+                return f"The biggest step was {'up' if b > a else 'down'}, from {number(a)} {unit} in {labels[i-1]} to {number(b)} in {labels[i]}."
     if variant == 3:
         i = min(range(len(points)), key=lambda j: points[j][1])
         j = max(range(len(points)), key=lambda j: points[j][1])
-        return f"Lowest and highest readings in {unit}  ·  {number(points[i][1])} ({labels[i]}) and {number(points[j][1])} ({labels[j]})."
+        return f"The low was {number(points[i][1])} {unit} in {labels[i]}. The high was {number(points[j][1])} in {labels[j]}."
     if slug == "groundhog":
         return f"Sam saw a shadow in {sum(p[1] for p in points)} of the {len(points)} years shown."
     if legend:
@@ -133,7 +133,7 @@ def static_card(r):
     e = escape
     return f"""<article class="printCard"><div class="ink"><div class="caption">{e(r['topic'])} · {e(r['range'])}</div>
     <h2><a href="?card={r['slug']}">{e(r['title'])}</a></h2><div>{e(r['label'])}</div></div>
-    <img width="540" height="260" src="./feed/{r['slug']}.svg" alt="{e(r['fact'])}">
+    <img width="540" height="260" src="./feed/{r['slug']}.svg" alt="Chart for {e(r['range'])}. Open the full record for individual values.">
     <div class="ink"><strong>{e(r['fact'])}</strong><p>{e(r['note'])}</p>
     <a href="{e(r['record'])}">Open full record</a> · <a href="{e(r['source'])}">{e(r['publisher'])}</a>
     <small>{e(r['credit'])} · <a href="{e(r['licence'])}">{e(r['terms'])}</a></small></div></article>"""
@@ -226,6 +226,7 @@ class Pictures:
                 breaks,
                 0 if story or rate in ("check", "irregular") else seed // 37 % 4,
             )
+            fact = story.get("takeaway", fact)
             peak = max(values, key=values.get)
             focus = story.get("focus", periods[peak])
             if focus not in dates:

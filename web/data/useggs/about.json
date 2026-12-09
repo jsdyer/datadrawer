@@ -1,0 +1,22 @@
+{
+  "id": "useggs",
+  "name": "US price of a dozen large Grade A eggs",
+  "question": "When did a dozen eggs cost more than US$5?",
+  "publisher": "U.S. Bureau of Labor Statistics via FRED, Federal Reserve Bank of St. Louis · APU0000708111",
+  "url": "https://fred.stlouisfed.org/series/APU0000708111",
+  "terms": "Public domain, citation requested · FRED terms",
+  "licence": "https://fred.stlouisfed.org/legal/",
+  "minutes": 1440,
+  "cadence": "Checked daily",
+  "unit": "US dollars per dozen",
+  "default": "useggs",
+  "notes": "Follow the peaks, then see how quickly prices came back down. This is the average price in US cities, in dollars of the time. Your local store could be very different. Monthly US city average, before inflation or seasonal adjustments. This product uses the FRED® API but is not endorsed or certified by the Federal Reserve Bank of St. Louis.",
+  "keywords": "food groceries grocery inflation chicken breakfast prices FRED United States APU0000708111",
+  "period": "month",
+  "feed": "https://fred.stlouisfed.org/series/APU0000708111",
+  "adapter": "historical",
+  "reader": "fred",
+  "related": "",
+  "minimum_periods": 450,
+  "signed": false
+}

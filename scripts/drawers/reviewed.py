@@ -3,7 +3,10 @@ from drawers import *
 
 def collect_source(meta, seed, index, errors):
     for period, url, values, note in meta["figures"]:
-        rows = [row(k, meta["labels"][k], v, note) for k, v in values.items()]
+        rows = [
+            row(k, meta["labels"][k], v, note[k] if isinstance(note, dict) else note)
+            for k, v in values.items()
+        ]
         for r in rows:
             key = r["id"]
             if key in meta.get("units", {}):

@@ -1,12 +1,12 @@
 {
   "id": "courses",
   "name": "Course Fossils · UBC computer science",
-  "question": "Which course numbers appeared or disappeared in the next Vancouver calendar?",
+  "question": "How did the list of computer science courses at UBC Vancouver change?",
   "publisher": "CoolCode counts from UBC Vancouver academic calendars",
   "url": "https://archive.calendar.ubc.ca/vancouver/index.html",
-  "unit": "course codes",
+  "unit": "distinct course numbers",
   "default": "missing",
-  "notes": "Each year starts an academic session. We independently counted distinct CPSC codes in course headings. Open a point for code changes and the original calendar. A code may return, be renumbered or change meaning. A listing cannot establish that a class ran, and absence cannot establish permanent cancellation. UBC retains its calendar text.",
+  "notes": "Each point uses one UBC Vancouver academic calendar. The year on the axis is the start of the school year. We count each number under Computer Science (CPSC) once, even if several classes share it. A listing alone cannot tell us whether anyone took the course or whether it ran. Numbers can change, disappear and return. UBC retains its calendar text.",
   "keywords": "university British Columbia Vancouver computer science discontinued courses catalog education programs CPSC",
   "adapter": "reviewed",
   "minutes": 10080,
@@ -15,14 +15,14 @@
   "related": "",
   "terms": "Original counts · consult UBC for calendar text",
   "licence": "https://archive.calendar.ubc.ca/vancouver/index.html",
-  "reviewed": "2026-12-08T21:37:19Z",
+  "reviewed": "2026-12-09T09:50:52Z",
   "labels": {
-    "all": "UBC CPSC · all listed codes",
-    "lower": "UBC CPSC · 100 and 200 level",
-    "upper": "UBC CPSC · 300 and 400 level",
-    "graduate": "UBC CPSC · level 500 or higher",
-    "added": "UBC CPSC · appeared since previous calendar",
-    "missing": "UBC CPSC · absent since previous calendar"
+    "all": "UBC Vancouver · Computer science · all levels",
+    "lower": "UBC Vancouver · Computer science · 100 and 200 levels",
+    "upper": "UBC Vancouver · Computer science · 300 and 400 levels",
+    "graduate": "UBC Vancouver · Computer science · 500 and above",
+    "added": "UBC Vancouver · Computer science · numbers added",
+    "missing": "UBC Vancouver · Computer science · numbers missing"
   },
   "figures": [
     [
@@ -34,7 +34,12 @@
         "upper": 41,
         "graduate": 52
       },
-      "Academic year 2005–06."
+      {
+        "all": "2005–06. First calendar in this series.",
+        "lower": "2005–06. First calendar in this series.",
+        "upper": "2005–06. First calendar in this series.",
+        "graduate": "2005–06. First calendar in this series."
+      }
     ],
     [
       "2006-01",
@@ -47,7 +52,14 @@
         "added": 3,
         "missing": 2
       },
-      "Academic year 2006–07. Newly listed codes include 260, 406, 550. Previously listed codes now absent include 100, 252."
+      {
+        "all": "2006–07. The previous calendar listed 103. Added CPSC 260, CPSC 406, CPSC 550. No longer listed here — CPSC 100, CPSC 252.",
+        "lower": "2006–07. The previous calendar listed 10. Added CPSC 260. No longer listed here — CPSC 100, CPSC 252.",
+        "upper": "2006–07. The previous calendar listed 41. Added CPSC 406.",
+        "graduate": "2006–07. The previous calendar listed 52. Added CPSC 550.",
+        "added": "2006–07. CPSC 260, CPSC 406, CPSC 550 appeared compared with 2005–06.",
+        "missing": "2006–07. CPSC 100, CPSC 252 dropped out compared with 2005–06."
+      }
     ],
     [
       "2007-01",
@@ -60,7 +72,14 @@
         "added": 1,
         "missing": 0
       },
-      "Academic year 2007–08. Newly listed codes include 546. Previously listed codes now absent are absent from this comparison."
+      {
+        "all": "2007–08. The previous calendar listed 104. Added CPSC 546.",
+        "lower": "2007–08. The same numbers appeared the year before.",
+        "upper": "2007–08. The same numbers appeared the year before.",
+        "graduate": "2007–08. The previous calendar listed 53. Added CPSC 546.",
+        "added": "2007–08. CPSC 546 appeared compared with 2006–07.",
+        "missing": "2007–08. No course numbers dropped out compared with 2006–07."
+      }
     ],
     [
       "2008-01",
@@ -73,7 +92,14 @@
         "added": 0,
         "missing": 0
       },
-      "Academic year 2008–09. Newly listed codes are absent from this comparison. Previously listed codes now absent are absent from this comparison."
+      {
+        "all": "2008–09. The same numbers appeared the year before.",
+        "lower": "2008–09. The same numbers appeared the year before.",
+        "upper": "2008–09. The same numbers appeared the year before.",
+        "graduate": "2008–09. The same numbers appeared the year before.",
+        "added": "2008–09. No course numbers appeared compared with 2007–08.",
+        "missing": "2008–09. No course numbers dropped out compared with 2007–08."
+      }
     ],
     [
       "2009-01",
@@ -86,7 +112,14 @@
         "added": 3,
         "missing": 0
       },
-      "Academic year 2009–10. Newly listed codes include 110, 210, 301. Previously listed codes now absent are absent from this comparison."
+      {
+        "all": "2009–10. The previous calendar listed 105. Added CPSC 110, CPSC 210, CPSC 301.",
+        "lower": "2009–10. The previous calendar listed 9. Added CPSC 110, CPSC 210.",
+        "upper": "2009–10. The previous calendar listed 42. Added CPSC 301.",
+        "graduate": "2009–10. The same numbers appeared the year before.",
+        "added": "2009–10. CPSC 110, CPSC 210, CPSC 301 appeared compared with 2008–09.",
+        "missing": "2009–10. No course numbers dropped out compared with 2008–09."
+      }
     ],
     [
       "2010-01",
@@ -99,7 +132,14 @@
         "added": 0,
         "missing": 0
       },
-      "Academic year 2010–11. Newly listed codes are absent from this comparison. Previously listed codes now absent are absent from this comparison."
+      {
+        "all": "2010–11. The same numbers appeared the year before.",
+        "lower": "2010–11. The same numbers appeared the year before.",
+        "upper": "2010–11. The same numbers appeared the year before.",
+        "graduate": "2010–11. The same numbers appeared the year before.",
+        "added": "2010–11. No course numbers appeared compared with 2009–10.",
+        "missing": "2010–11. No course numbers dropped out compared with 2009–10."
+      }
     ],
     [
       "2011-01",
@@ -112,7 +152,14 @@
         "added": 3,
         "missing": 0
       },
-      "Academic year 2011–12. Newly listed codes include 189, 259, 547. Previously listed codes now absent are absent from this comparison."
+      {
+        "all": "2011–12. The previous calendar listed 108. Added CPSC 189, CPSC 259, CPSC 547.",
+        "lower": "2011–12. The previous calendar listed 11. Added CPSC 189, CPSC 259.",
+        "upper": "2011–12. The same numbers appeared the year before.",
+        "graduate": "2011–12. The previous calendar listed 54. Added CPSC 547.",
+        "added": "2011–12. CPSC 189, CPSC 259, CPSC 547 appeared compared with 2010–11.",
+        "missing": "2011–12. No course numbers dropped out compared with 2010–11."
+      }
     ],
     [
       "2012-01",
@@ -125,7 +172,14 @@
         "added": 1,
         "missing": 1
       },
-      "Academic year 2012–13. Newly listed codes include 261. Previously listed codes now absent include 352."
+      {
+        "all": "2012–13. The previous calendar listed 111. Added CPSC 261. No longer listed here — CPSC 352.",
+        "lower": "2012–13. The previous calendar listed 13. Added CPSC 261.",
+        "upper": "2012–13. The previous calendar listed 43. No longer listed here — CPSC 352.",
+        "graduate": "2012–13. The same numbers appeared the year before.",
+        "added": "2012–13. CPSC 261 appeared compared with 2011–12.",
+        "missing": "2012–13. CPSC 352 dropped out compared with 2011–12."
+      }
     ],
     [
       "2013-01",
@@ -138,7 +192,14 @@
         "added": 0,
         "missing": 5
       },
-      "Academic year 2013–14. Newly listed codes are absent from this comparison. Previously listed codes now absent include 111, 211, 403, 405, 512."
+      {
+        "all": "2013–14. The previous calendar listed 111. No longer listed here — CPSC 111, CPSC 211, CPSC 403, CPSC 405, CPSC 512.",
+        "lower": "2013–14. The previous calendar listed 14. No longer listed here — CPSC 111, CPSC 211.",
+        "upper": "2013–14. The previous calendar listed 42. No longer listed here — CPSC 403, CPSC 405.",
+        "graduate": "2013–14. The previous calendar listed 55. No longer listed here — CPSC 512.",
+        "added": "2013–14. No course numbers appeared compared with 2012–13.",
+        "missing": "2013–14. CPSC 111, CPSC 211, CPSC 403, CPSC 405, CPSC 512 dropped out compared with 2012–13."
+      }
     ],
     [
       "2014-01",
@@ -151,7 +212,14 @@
         "added": 0,
         "missing": 0
       },
-      "Academic year 2014–15. Newly listed codes are absent from this comparison. Previously listed codes now absent are absent from this comparison."
+      {
+        "all": "2014–15. The same numbers appeared the year before.",
+        "lower": "2014–15. The same numbers appeared the year before.",
+        "upper": "2014–15. The same numbers appeared the year before.",
+        "graduate": "2014–15. The same numbers appeared the year before.",
+        "added": "2014–15. No course numbers appeared compared with 2013–14.",
+        "missing": "2014–15. No course numbers dropped out compared with 2013–14."
+      }
     ],
     [
       "2015-01",
@@ -164,7 +232,14 @@
         "added": 0,
         "missing": 0
       },
-      "Academic year 2015–16. Newly listed codes are absent from this comparison. Previously listed codes now absent are absent from this comparison."
+      {
+        "all": "2015–16. The same numbers appeared the year before.",
+        "lower": "2015–16. The same numbers appeared the year before.",
+        "upper": "2015–16. The same numbers appeared the year before.",
+        "graduate": "2015–16. The same numbers appeared the year before.",
+        "added": "2015–16. No course numbers appeared compared with 2014–15.",
+        "missing": "2015–16. No course numbers dropped out compared with 2014–15."
+      }
     ],
     [
       "2016-01",
@@ -177,7 +252,14 @@
         "added": 3,
         "missing": 0
       },
-      "Academic year 2016–17. Newly listed codes include 100, 103, 436. Previously listed codes now absent are absent from this comparison."
+      {
+        "all": "2016–17. The previous calendar listed 106. Added CPSC 100, CPSC 103, CPSC 436.",
+        "lower": "2016–17. The previous calendar listed 12. Added CPSC 100, CPSC 103.",
+        "upper": "2016–17. The previous calendar listed 40. Added CPSC 436.",
+        "graduate": "2016–17. The same numbers appeared the year before.",
+        "added": "2016–17. CPSC 100, CPSC 103, CPSC 436 appeared compared with 2015–16.",
+        "missing": "2016–17. No course numbers dropped out compared with 2015–16."
+      }
     ],
     [
       "2017-01",
@@ -190,7 +272,14 @@
         "added": 0,
         "missing": 4
       },
-      "Academic year 2017–18. Newly listed codes are absent from this comparison. Previously listed codes now absent include 510, 523, 528, 541."
+      {
+        "all": "2017–18. The previous calendar listed 109. No longer listed here — CPSC 510, CPSC 523, CPSC 528, CPSC 541.",
+        "lower": "2017–18. The same numbers appeared the year before.",
+        "upper": "2017–18. The same numbers appeared the year before.",
+        "graduate": "2017–18. The previous calendar listed 54. No longer listed here — CPSC 510, CPSC 523, CPSC 528, CPSC 541.",
+        "added": "2017–18. No course numbers appeared compared with 2016–17.",
+        "missing": "2017–18. CPSC 510, CPSC 523, CPSC 528, CPSC 541 dropped out compared with 2016–17."
+      }
     ],
     [
       "2018-01",
@@ -203,7 +292,14 @@
         "added": 2,
         "missing": 0
       },
-      "Academic year 2018–19. Newly listed codes include 107, 491. Previously listed codes now absent are absent from this comparison."
+      {
+        "all": "2018–19. The previous calendar listed 105. Added CPSC 107, CPSC 491.",
+        "lower": "2018–19. The previous calendar listed 14. Added CPSC 107.",
+        "upper": "2018–19. The previous calendar listed 41. Added CPSC 491.",
+        "graduate": "2018–19. The same numbers appeared the year before.",
+        "added": "2018–19. CPSC 107, CPSC 491 appeared compared with 2017–18.",
+        "missing": "2018–19. No course numbers dropped out compared with 2017–18."
+      }
     ],
     [
       "2019-01",
@@ -216,7 +312,14 @@
         "added": 3,
         "missing": 1
       },
-      "Academic year 2019–20. Newly listed codes include 203, 330, 427. Previously listed codes now absent include 260."
+      {
+        "all": "2019–20. The previous calendar listed 107. Added CPSC 203, CPSC 330, CPSC 427. No longer listed here — CPSC 260.",
+        "lower": "2019–20. The previous calendar listed 15. Added CPSC 203. No longer listed here — CPSC 260.",
+        "upper": "2019–20. The previous calendar listed 42. Added CPSC 330, CPSC 427.",
+        "graduate": "2019–20. The same numbers appeared the year before.",
+        "added": "2019–20. CPSC 203, CPSC 330, CPSC 427 appeared compared with 2018–19.",
+        "missing": "2019–20. CPSC 260 dropped out compared with 2018–19."
+      }
     ],
     [
       "2020-01",
@@ -229,7 +332,14 @@
         "added": 1,
         "missing": 1
       },
-      "Academic year 2020–21. Newly listed codes include 440. Previously listed codes now absent include 189."
+      {
+        "all": "2020–21. The previous calendar listed 109. Added CPSC 440. No longer listed here — CPSC 189.",
+        "lower": "2020–21. The previous calendar listed 15. No longer listed here — CPSC 189.",
+        "upper": "2020–21. The previous calendar listed 44. Added CPSC 440.",
+        "graduate": "2020–21. The same numbers appeared the year before.",
+        "added": "2020–21. CPSC 440 appeared compared with 2019–20.",
+        "missing": "2020–21. CPSC 189 dropped out compared with 2019–20."
+      }
     ],
     [
       "2021-01",
@@ -242,7 +352,14 @@
         "added": 2,
         "missing": 0
       },
-      "Academic year 2021–22. Newly listed codes include 368, 455. Previously listed codes now absent are absent from this comparison."
+      {
+        "all": "2021–22. The previous calendar listed 109. Added CPSC 368, CPSC 455.",
+        "lower": "2021–22. The same numbers appeared the year before.",
+        "upper": "2021–22. The previous calendar listed 45. Added CPSC 368, CPSC 455.",
+        "graduate": "2021–22. The same numbers appeared the year before.",
+        "added": "2021–22. CPSC 368, CPSC 455 appeared compared with 2020–21.",
+        "missing": "2021–22. No course numbers dropped out compared with 2020–21."
+      }
     ]
   ]
 }

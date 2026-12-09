@@ -80,7 +80,12 @@
     "loonie",
     "unemployment",
     "industrial production",
-    "yield curve"
+    "yield curve",
+    "egg prices",
+    "gasoline",
+    "housing starts",
+    "labour force",
+    "UBC courses"
   ],
   "icon": "database",
   "url": "/datadrawer/",

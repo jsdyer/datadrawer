@@ -7,6 +7,10 @@ from collections import defaultdict
 from statistics import mean
 
 SERIES = {
+    "useggs": ["APU0000708111"],
+    "usgas": ["APU000074714"],
+    "usstarts": ["HOUST"],
+    "uswomen": ["LNS11300002"],
     "factory": ["INDPRO"],
     "usjobs": ["UNRATE"],
     "loonie": ["DEXCAUS"],
@@ -82,7 +86,7 @@ def observations(k, series):
             v -= rest[0][date]
         monthly[date[:7]].append(v)
     for m, values in sorted(monthly.items()):
-        if k in ("factory", "usjobs") and len(values) != 1:
+        if k not in ("loonie", "yieldgap") and len(values) != 1:
             raise ValueError("Unexpected frequency")
         yield m, round(mean(values), 5), len(values)
 
@@ -101,7 +105,7 @@ def records(meta):
     for month, value, count in observations(k, series):
         detail = (
             "Monthly release"
-            if k in ("factory", "usjobs")
+            if k not in ("loonie", "yieldgap")
             else str(count) + " reported trading days averaged"
         )
         yield month, row(

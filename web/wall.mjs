@@ -47,7 +47,7 @@ function buildCard(host, c, d) {
     marker = el("span", null, "marker");
   img.width = 540;
   img.height = 260;
-  img.alt = d.label + ". " + d.fact;
+  img.alt = "Chart for " + d.range + ". Use the slider or open the list below for individual values.";
   img.src = c.featured
     ? "./feed/" + c.slug + ".svg"
     : "data:image/svg+xml;charset=utf-8," + encodeURIComponent(d.svg);
@@ -114,7 +114,9 @@ function buildCard(host, c, d) {
     const doc = d.documents?.[t];
     if (doc) {
       paths.append(link("Source for " + dateText(t, g.rate), doc[0]));
-      read.textContent = s + (doc[1] ? " · " + doc[1] : "");
+      read.textContent = c.k === "courses"
+        ? doc[1].replace(/^([0-9]{4}–[0-9]{2})\. /, "$1 · " + fmt(d.points[i][1]) + " " + (c.id === "added" ? "added" : c.id === "missing" ? "missing" : "listed") + ". ")
+        : s + (doc[1] ? " · " + doc[1] : "");
       slider.setAttribute("aria-valuetext", read.textContent);
     }
     if (matchLink) paths.append(matchLink);
@@ -171,11 +173,7 @@ function buildCard(host, c, d) {
     summary = el("summary", "Source, context & more links"),
     further = el("div", null, "related");
   const credit = el("small");
-  credit.append(
-    g.credit + " · ",
-    link(g.terms, g.licence),
-    " · Checked " + stamp(g.checked),
-  );
+  credit.textContent = (g.credit !== g.publisher ? g.credit + " · " : "") + "Checked " + stamp(g.checked);
   detail.append(summary, el("p", g.notes), credit, further);
   const table = el("details");
   table.append(
@@ -184,12 +182,12 @@ function buildCard(host, c, d) {
   table.ontoggle = () => {
     if (table.open && table.children.length === 1) {
       const list = el("ol");
-      for (const r of d.points) list.append(el("li", describe(r)));
+      for (const r of d.points) list.append(el("li", describe(r) + (c.k === "courses" ? " · " + (d.documents?.[r[0]]?.[1] || "") : "")));
       table.append(list);
     }
   };
   const pub = el("small", null, "byline");
-  pub.append(source(g), " · ", link(g.terms, g.licence));
+  pub.append(source(g), " · ", g.url === g.licence ? g.terms : link(g.terms, g.licence));
   const actions = el("div", null, "actions"),
     permalink = link("Chart link", target(c.slug)),
     msg = el("small");
@@ -238,6 +236,7 @@ function buildCard(host, c, d) {
   const twins=link("Find a similar shape","./play/?mode=shapes&card="+encodeURIComponent(c.slug));
   if(c.game) actions.append(twins);
   actions.append(save, download, copy, permalink);
+  if (c.k === "courses") body.append(el("small", "Pick a school year to see what changed."));
   body.append(read, slider);
   if (d.note) body.append(el("p", d.note));
   body.append(el("p", d.fact, "fact"), paths, pub, actions, msg, detail, table);
