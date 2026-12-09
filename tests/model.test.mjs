@@ -186,3 +186,32 @@ test("a crossover can be found by either partner and the later year", () => {
   );
   assert.equal(selectEvents(data, index, hits, "mix", "2015", 1).length, 0);
 });
+test("direct place matches stay ahead of unrelated rows sharing a collection keyword", () => {
+  const hits = rank(
+    {
+      glow: {
+        dates: [],
+        cards: [
+          ["CAN007008", "Halifax", "", [], 1],
+          ["CAN002014", "Greater Vancouver", "", [], 1],
+        ],
+      },
+      bcmun: {
+        dates: [],
+        cards: [
+          ["1", "Langley, District", "", [], 1],
+          ["2", "Langley, City", "", [], 1],
+        ],
+      },
+    },
+    {
+      glow: { name: "Night", keywords: "Langley" },
+      bcmun: { name: "Population" },
+    },
+    "Langley",
+  );
+  assert.deepEqual(
+    hits.map((c) => c.id),
+    ["1", "2", "CAN002014", "CAN007008"],
+  );
+});

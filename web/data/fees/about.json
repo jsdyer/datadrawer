@@ -1,0 +1,22 @@
+{
+  "id": "fees",
+  "adapter": "historical",
+  "reader": "tool_exports",
+  "minutes": 10080,
+  "cadence": "Checks the CoolCode export weekly",
+  "period": "year",
+  "minimum_periods": 20,
+  "related": "",
+  "feed": "https://coolcode.ca/tuitiontrail/data/edition.json",
+  "name": "Canadian undergraduate tuition",
+  "question": "What was average tuition in this field and place?",
+  "default": "Law|Ontario",
+  "unit": "CAD per academic year",
+  "keywords": "Canada university tuition education costs fees undergraduate domestic students",
+  "publisher": "Statistics Canada · Table 37-10-0003-01",
+  "url": "https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=3710000301",
+  "stat_product": "Canadian undergraduate tuition fees by field of study, Table 37-10-0003-01",
+  "notes": "Tuition Trail reads the annual average for full-time Canadian undergraduate students. Each year labels the start of the academic year. Amounts are Canadian dollars of the day. Housing, books and other costs are separate. Averages can change with enrolment and program mix. Check the selected reading for preliminary figures.",
+  "terms": "Statistics Canada Open Licence",
+  "licence": "https://www.statcan.gc.ca/en/reference/licence"
+}

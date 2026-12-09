@@ -9,7 +9,7 @@
 <header class="mast"><div class="wrap"><a href="/">CoolCode.ca</a> / <a href="./">{{TITLE}}</a><a class="right" href="{{SOURCE_URL}}">Source code</a></div></header>
 <main id="main" class="wrap wall">
 <div class="wallIntro"><div><h1>Data Drawer</h1><p>Scroll through history, one chart at a time.</p>{{COMMITMENTS}}</div>
-<nav aria-label="More ways to explore"><a id="openStream" href="?stream=1">∞ Endless scroll</a><a class="dailyPlay" href="./play/">Play five charts</a><a href="./?view=archive#find">Full archive</a><a href="./yearbook/">Compare years</a><a href="./yearbook/#guess">Guess the ending</a><a href="/facts/data-drawer/">Facts &amp; quiz</a></nav></div>
+<nav aria-label="More ways to explore"><a id="openStream" href="?stream=1">∞ Endless scroll</a><a href="?stream=1&amp;via=tools">From other CoolCode tools</a><a class="dailyPlay" href="./play/">Play five charts</a><a href="./?view=archive#find">Full archive</a><a href="./yearbook/">Compare years</a><a href="./yearbook/#guess">Guess the ending</a><a href="/facts/data-drawer/">Facts &amp; quiz</a></nav></div>
 <div id="streamBar" hidden>
 <a href="./" id="exitStream">Grid</a>
 <button id="filterStream" type="button" aria-expanded="false" aria-controls="wallFilters">Filters</button>
@@ -18,8 +18,10 @@
 </div>
 <div id="streamIntro" hidden>
 <label>Explore <select id="sources"><option value="">Public sources</option><option value="all">All sources</option></select></label>
+<label class="viaLabel">Show <select id="via" aria-label="Charts from CoolCode tools"><option value="">All charts</option><option value="tools">From other tools</option></select></label>
 <button type="button" id="remix">Shuffle ↻</button>
-<details><summary>Where do these numbers come from?</summary><p>Public sources includes selected government agencies, public libraries, observatories and international bodies such as the World Bank. CoolCode draws the charts and sometimes counts, converts or combines records. Estimates, predictions and revisions appear here too. Choose All sources to include independent archives and other publishers.</p><p>Tap a date and open Check this number for the saved reading, method and source. Each chart has its own scale. Gaps can mean missing records. The mix rotates through subjects and collections and stops when you have seen every matching chart.</p></details>
+<nav id="tryTools" aria-label="Try a visual from another CoolCode tool" hidden>Try <a href="?stream=1&amp;via=tools&amp;card=radar">Red River radar</a> · <a href="?stream=1&amp;via=tools&amp;card=langley-glow">Langley at night</a> · <a href="?stream=1&amp;via=tools&amp;card=bread-price">1914 grocery prices</a> · <a href="?stream=1&amp;via=tools&amp;card=luna">Toronto pet names</a></nav>
+<details><summary>Where do these numbers come from?</summary><p>Choose From other tools to see charts made with records collected by another CoolCode tool. Follow the tool name to explore the same subject there. The publisher link identifies the original data.</p><p>Public sources includes selected government agencies, public libraries, observatories and international bodies such as the World Bank. CoolCode draws the charts and sometimes counts, converts or combines records. Estimates, predictions and revisions appear here too. Choose All sources to include independent archives and other publishers.</p><p>Tap a date and open Check this number for the saved reading, method and source. Each chart has its own scale. Gaps can mean missing records. The mix rotates through subjects and collections and stops when you have seen every matching chart.</p></details>
 </div>
 <form id="wallFilters" hidden role="search" aria-label="Find charts">
 <input type="search" id="q" name="q" aria-label="Search charts by subject, place or tool" placeholder="Try Halifax, honey, phones…">

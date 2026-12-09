@@ -23,10 +23,20 @@ export function explore(cards, seed) {
     buckets.get(key).push(c);
   }
   const out = [];
+  const onlyTools = cards.length && cards.every((c) => c.group.origin);
+  const boostVisual = (Number(seed) & 1) === 0;
+  const illustrated = (c) =>
+    c.featured &&
+    ["radar", "langley-glow", "halifax-glow", "petlicences", "grocer"].some(
+      (x) => x === c.k || x === c.slug,
+    );
   while (topics.size) {
     const round = shuffle([...topics.keys()]);
     while (round.length) {
       const last = out.at(-1);
+      // Give an imported chart an early turn without overriding subject rotation.
+      const preferTool =
+        out.length === (onlyTools ? 0 : 2) && !out.some(illustrated);
       const candidates = [];
       for (const t of round) {
         const groups = topics.get(t);
@@ -36,7 +46,12 @@ export function explore(cards, seed) {
           for (const [key, pile] of g.buckets) {
             const c = pile.at(-1);
             const score =
-              (last?.group.topic !== t ? 16 : 0) +
+              (last?.group.topic !== t ? 64 : 0) +
+              (preferTool && c.group.origin
+                ? boostVisual && illustrated(c)
+                  ? 48
+                  : 32
+                : 0) +
               (last?.k !== c.k ? 8 : 0) +
               (!!c.featured === (out.length % 3 !== 2) ? 4 : 0) +
               (last?.style !== c.style ? 2 : 0) +

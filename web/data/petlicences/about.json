@@ -1,0 +1,21 @@
+{
+  "id": "petlicences",
+  "adapter": "historical",
+  "reader": "tool_exports",
+  "minutes": 10080,
+  "cadence": "Checks the CoolCode export weekly",
+  "period": "year",
+  "minimum_periods": 15,
+  "related": "",
+  "feed": "https://coolcode.ca/petnamewaves/data/names.json",
+  "name": "Toronto pet names",
+  "question": "How often did this name appear on licences for Toronto cats or dogs?",
+  "default": "dog|LUNA",
+  "unit": "licences",
+  "keywords": "Toronto pet names cats dogs animals kittens puppies Ontario",
+  "publisher": "City of Toronto · Licensed dog and cat names",
+  "url": "https://open.toronto.ca/dataset/licensed-dog-and-cat-names/",
+  "terms": "Open Government Licence – Toronto",
+  "licence": "https://open.toronto.ca/open-data-licence/",
+  "notes": "Pet Name Waves uses licence records. For 2012–2019 it combines spelling matches after normalizing spaces and case, drops placeholders and keeps the top 200 ranks including ties. From 2020 Toronto supplies its top 200. Missing names may be below the cutoff. Counts cover licensed pets only. The current year can change."
+}

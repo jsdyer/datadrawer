@@ -66,6 +66,15 @@ def generate(stage):
                     if not url.startswith("https://"):
                         raise ValueError("Invalid document link")
                     documents.setdefault(row["id"], {})[t] = [url, row.get("detail", "")]
+        if k == "fees":
+            d = dict(
+                d,
+                preliminary=sorted(
+                    t
+                    for t, edition in versions.items()
+                    if any(" · preliminary" in r["detail"] for r in edition["rows"])
+                ),
+            )
         pictures.add(k, d, periods, rows, names, units, step, changed, documents)
         # Keep the exact readings here. Long chart previews deliberately skip points.
         if d.get("period") == "year" and not d.get("categorical"):

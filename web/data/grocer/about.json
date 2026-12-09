@@ -1,0 +1,22 @@
+{
+  "id": "grocer",
+  "adapter": "historical",
+  "reader": "tool_exports",
+  "minutes": 10080,
+  "cadence": "Checks the CoolCode export weekly",
+  "period": "year",
+  "minimum_periods": 57,
+  "related": "",
+  "feed": "https://coolcode.ca/yesterdaysgroceries/data/urban.json",
+  "name": "The Canadian corner grocer",
+  "question": "What did basic groceries cost in Canadian cities?",
+  "default": "bread",
+  "unit": "Canadian cents",
+  "keywords": "Canadian historical food prices grocery shopping bread butter eggs flour sugar inflation",
+  "publisher": "Dominion Bureau of Statistics · Urban retail prices",
+  "url": "https://publications.gc.ca/site/eng/9.843684/publication.html",
+  "attribution": "Adapted from Dominion Bureau of Statistics, Urban Retail Food Prices and Prices and Price Indexes, via Pantry Prices and Yesterday’s Groceries. Statistics Canada does not endorse this product.",
+  "notes": "Urban annual averages in Canadian cents of the day. Pantry Prices transcribed the historical tables. Yesterday’s Groceries stores tenths of a cent, so Data Drawer divides by ten. Check the package size on each chart. The source changes in 1960 to Table 10 of Prices and Price Indexes. Open the selected source for the scanned page and find the year.",
+  "terms": "Statistics Canada Open Licence",
+  "licence": "https://www.statcan.gc.ca/en/reference/licence"
+}

@@ -3,7 +3,7 @@ import { dateText } from "./mix.mjs";
 
 // Read the selected archive edition only on demand. Check the plotted values
 // before showing its sources in case a deployment changed during a visit.
-export async function trace(c, d, i, load = get) {
+async function reading(c, d, i, load) {
   const [t, ...values] = d.points[i];
   const base = "./data/" + encodeURIComponent(c.k) + "/";
   const ref = (await load(base + "index.json")).latest[t];
@@ -12,6 +12,19 @@ export async function trace(c, d, i, load = get) {
     (x) => x.period === t && x.hash === ref.hash,
   );
   if (!edition) throw Error("Edition unavailable");
+  for (const [j, key] of [c.id, d.other].entries()) {
+    if (
+      key &&
+      (edition.rows.find((x) => x.id === key)?.value ?? null) !== values[j]
+    )
+      throw Error("Edition changed");
+  }
+  return { edition, path, ref };
+}
+
+async function trace(c, d, i, load) {
+  const [t, ...values] = d.points[i];
+  const { edition, path, ref } = await reading(c, d, i, load);
   const result = el("div", null, "receipt");
   result.append(
     el("strong", "Behind the reading for " + dateText(t, c.group.rate)),
@@ -19,14 +32,21 @@ export async function trace(c, d, i, load = get) {
   for (const [j, key] of [c.id, d.other].entries()) {
     if (!key) continue;
     const r = edition.rows.find((x) => x.id === key);
-    if ((r?.value ?? null) !== values[j]) throw Error("Edition changed");
     if (values[j] == null) continue;
     const p = el("p");
     const raw = r.document || r.source || edition.source;
+    const intermediate = new URL(raw, location.href).hostname === "coolcode.ca";
     p.append(
       el("b", r.name + " · " + r.value + " " + (r.unit || d.unit)),
       el("small", "Record " + key + (r.detail ? " · " + r.detail : "")),
-      link("Open source for " + dateText(t, c.group.rate), raw),
+      link(
+        (intermediate ? "CoolCode input for " : "Open source for ") +
+          dateText(t, c.group.rate),
+        raw,
+      ),
+      ...(intermediate && c.group.url !== raw
+        ? [" · ", link(c.group.publisher, c.group.url)]
+        : []),
     );
     result.append(p);
   }
@@ -89,5 +109,5 @@ export function evidence(c, d) {
     }, 120);
   }
   panel.ontoggle = () => update(selected);
-  return { panel, update };
+  return { panel, update, editionFor: (i) => reading(c, d, i, load) };
 }

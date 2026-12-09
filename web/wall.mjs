@@ -7,6 +7,7 @@ import { poster } from "./poster.mjs";
 import { explore, landmarks, difference } from "./stream.mjs";
 import { mountStream } from "./scroll.mjs";
 import { evidence } from "./trace.mjs";
+import { companionView } from "./companion-views.mjs";
 
 let stopStream;
 const storage = "coolcode:datadrawer:prints",
@@ -57,6 +58,7 @@ function buildCard(host, c, d, options = {}) {
           new URLSearchParams({
             stream: "1",
             topic: g.topic,
+            ...(p.via ? { via: p.via } : {}),
             ...(p.sources ? { sources: p.sources } : {}),
           }),
       ),
@@ -64,7 +66,14 @@ function buildCard(host, c, d, options = {}) {
     );
     if (!c.featured) label.textContent = g.name + " · " + d.label;
   }
-  title.append(link(c.title, target(c.slug)));
+  const cardURL =
+    stream && g.origin
+      ? target(c.slug) +
+        "&stream=1" +
+        (p.via ? "&via=" + encodeURIComponent(p.via) : "") +
+        (p.sources === "all" ? "&sources=all" : "")
+      : target(c.slug);
+  title.append(link(c.title, cardURL));
   heading.append(sub, title, label);
   const plot = el("div", null, "picture"),
     img = el("img"),
@@ -93,9 +102,26 @@ function buildCard(host, c, d, options = {}) {
   function describe(row) {
     const [t, ...vs] = row;
     const suffix =
-      !c.featured && !d.legend.length && d.unit ? " " + d.unit : "";
+      (!c.featured || g.origin) && !d.legend.length && d.unit
+        ? c.k === "grocer"
+          ? "¢ per " + d.unit.split(" per ")[1]
+          : c.k === "radar"
+            ? "% of valid pixels"
+            : " " + d.unit
+        : "";
+    let period = dateText(t, g.rate);
+    if (["parkcounts", "fees"].includes(c.k)) {
+      const year = +t.slice(0, 4);
+      period +=
+        "–" +
+        String(year + 1).slice(-2) +
+        (c.k === "parkcounts" ? " · April to March" : " · academic year");
+      if (g.preliminary?.includes(t)) period += " · preliminary";
+    }
+    if (c.k === "petlicences" && +t.slice(0, 4) >= new Date().getUTCFullYear())
+      period += " · year in progress";
     return (
-      dateText(t, g.rate) +
+      period +
       "   ·   " +
       vs
         .map(
@@ -143,6 +169,40 @@ function buildCard(host, c, d, options = {}) {
     compare();
   });
   const deeper = el("div", null, "deeper");
+  const originLink = link("", "./");
+  const originBar = el("div", null, "fromTool");
+  let view;
+  if (g.origin) {
+    const supplying = destinations(c.k, c.id, d.other || "", d.focus).find(
+      (x) => x.supplies,
+    );
+    if (supplying) {
+      originLink.textContent = "Open in " + g.origin.title + " →";
+      originLink.title = supplying.description;
+      originBar.append(originLink);
+      if (
+        cards.some(
+          (other) =>
+            other !== c &&
+            other.group.origin?.id === g.origin.id &&
+            (!g.publicSource || other.group.publicSource),
+        )
+      )
+        originBar.append(
+          link(
+            "More from this tool",
+            "?" +
+              new URLSearchParams({
+                stream: "1",
+                via: g.origin.id,
+                ...(g.publicSource ? {} : { sources: "all" }),
+              }),
+          ),
+        );
+      if (stream)
+        view = companionView(c, d, inspect, supplying, proof.editionFor);
+    }
+  }
   let selected = -1,
     baseline = null;
   function compare() {
@@ -158,7 +218,7 @@ function buildCard(host, c, d, options = {}) {
     comparison.append(
       link(
         "Pinned " + dateText(t, g.rate) + " · " + fmt(base),
-        target(c.slug) + "&at=" + encodeURIComponent(t),
+        cardURL + "&at=" + encodeURIComponent(t),
       ),
     );
     if (baseline === selected)
@@ -222,7 +282,11 @@ function buildCard(host, c, d, options = {}) {
             "#phones",
         ),
       );
-    const tools = destinations(c.k, c.id, d.other || "", t);
+    const destinationsAtDate = destinations(c.k, c.id, d.other || "", t);
+    const supplying = destinationsAtDate.find((x) => x.supplies);
+    if (supplying) originLink.href = supplying.path;
+    view?.update?.(i);
+    const tools = destinationsAtDate.filter((x) => !x.supplies);
     if (stream && tools.length) {
       const a = link(tools[0].title + " →", tools[0].path);
       a.title = tools[0].description;
@@ -254,7 +318,8 @@ function buildCard(host, c, d, options = {}) {
         ),
       );
     for (const x of tools.slice(2)) further.append(link(x.title, x.path));
-    permalink.href = target(c.slug) + "&at=" + encodeURIComponent(t);
+    permalink.href = cardURL + "&at=" + encodeURIComponent(t);
+    if (stream && g.origin) title.firstChild.href = permalink.href;
   }
   slider.oninput = () => inspect(+slider.value);
   function point(e) {
@@ -419,7 +484,11 @@ function buildCard(host, c, d, options = {}) {
     body.insertBefore(el("p", d.fact, "fact"), read);
     heading.append(creditLine);
     proof.panel.append(
-      el("small", "Last successful check · " + stamp(g.checked)),
+      el(
+        "small",
+        (g.origin ? "CoolCode export checked · " : "Last successful check · ") +
+          stamp(g.checked),
+      ),
       el("small", g.credit),
       link(g.terms, g.licence),
     );
@@ -461,7 +530,14 @@ function buildCard(host, c, d, options = {}) {
       d.points.findIndex((r) => r[0] === d.focus),
     );
   inspect(i);
-  host.replaceChildren(heading, plot, body);
+  if (originBar.childElementCount) heading.append(originBar);
+  if (view?.below) proof.panel.before(view.panel);
+  host.replaceChildren(
+    heading,
+    ...(view && !view.below ? [view.panel] : []),
+    plot,
+    body,
+  );
 }
 async function fill(node, c, options = {}) {
   try {
@@ -542,6 +618,25 @@ function render(restore = batch) {
   $("main").classList.toggle("stream", stream);
   $("streamBar").hidden = $("streamIntro").hidden = !stream;
   $("sources").value = p.sources || "";
+  const allowed = cards.filter(
+    (c) => c.group.origin && (p.sources === "all" || c.group.publicSource),
+  );
+  const origins = new Map(
+    allowed.map((c) => [c.group.origin.id, c.group.origin.title]),
+  );
+  $("via").replaceChildren(
+    new Option("All charts", ""),
+    new Option("From other tools", "tools"),
+  );
+  for (const [id, title] of [...origins].sort((a, b) =>
+    a[1].localeCompare(b[1]),
+  ))
+    $("via").add(new Option(title, id));
+  $("via").value = p.via || "";
+  $("tryTools").hidden =
+    !stream ||
+    p.via !== "tools" ||
+    !!(p.q || p.topic || p.group || p.shelf || p.period);
   $("position").textContent = "";
   $("blind").hidden = stream;
   $("openStream").href =
@@ -675,11 +770,13 @@ function restore() {
       "guess",
       "stream",
       "sources",
+      "via",
     ].map((k) => [k, q.get(k) || ""]),
   );
   p.stream = p.stream === "1" ? "1" : "";
   p.sources = p.stream && p.sources === "all" ? "all" : "";
   if (p.stream) p.guess = "";
+  else p.via = "";
   for (const id of ["q", "topic", "period", "shelf"]) $(id).value = p[id];
   seed =
     history.state?.seed ??
@@ -708,8 +805,21 @@ async function start() {
     if (open) $("q").focus({ preventScroll: true });
   };
   $("remix").onclick = restart;
+  $("via").onchange = () => {
+    p.via = $("via").value;
+    p.card = p.at = p.group = "";
+    offset = 0;
+    change();
+  };
   $("sources").onchange = () => {
     p.sources = $("sources").value;
+    if (
+      p.sources !== "all" &&
+      p.via &&
+      p.via !== "tools" &&
+      !cards.some((c) => c.group.publicSource && c.group.origin?.id === p.via)
+    )
+      p.via = "tools";
     p.card = p.at = "";
     offset = 0;
     change();

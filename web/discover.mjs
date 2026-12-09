@@ -1,4 +1,4 @@
-import { destinations, linkedNames, visitMeasures } from "./tools.mjs";
+import { destinations, glowPlace, linkedNames, visitMeasures } from "./tools.mjs";
 import { $, el, fold, fmt, get, svg } from "./shared.mjs";
 import { reading, selectEvents, decorate, spread } from "./findings.mjs";
 export const yearOnly = (k, d) => k === "licences" || d.period === "year";
@@ -41,7 +41,8 @@ export function rank(index, meta, query, scope = "") {
     const titleScore = phrase && title.includes(phrase) ? 6 : 0;
     const matches = [];
     for (const [id, name, unit, line, count] of cards) {
-      const narrow = normalize(name + " " + id + " " + unit);
+      const place = k === "glow" ? glowPlace(id) : "";
+      const narrow = normalize(name + " " + id + " " + unit + " " + place);
       const has = (s, w) =>
         w.length < 3 ? (" " + s + " ").includes(" " + w + " ") : s.includes(w);
       if (!words.every((w) => has(narrow, w) || has(broad, w))) continue;
@@ -50,6 +51,9 @@ export function rank(index, meta, query, scope = "") {
         const label = normalize(name);
         score += titleScore;
         if (label === phrase) score += 12;
+        // Keep municipalities with the same name together for disambiguation.
+        else if (k === "bcmun" && normalize(name.split(",")[0]) === phrase)
+          score += 8;
         else if (words.length > 1 && label.includes(phrase)) score += 3;
       }
       matches.push({ k, id, name, unit, line, count, dates, score });
@@ -82,7 +86,9 @@ export function rank(index, meta, query, scope = "") {
       else j++;
     }
   }
-  return out;
+  // A collection keyword can match every row. Keep that context after
+  // direct matches, preserving the rotation between equally relevant tools.
+  return words.length ? out.sort((a, b) => b.score - a.score) : out;
 }
 function mini(c) {
   const plot = svg("svg", { viewBox: "0 0 300 80", "aria-hidden": "true" });

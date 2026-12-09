@@ -1,0 +1,21 @@
+{
+  "id": "parkcounts",
+  "adapter": "historical",
+  "reader": "tool_exports",
+  "minutes": 10080,
+  "cadence": "Checks the CoolCode export weekly",
+  "period": "year",
+  "minimum_periods": 25,
+  "related": "",
+  "feed": "https://coolcode.ca/parkvisits/data/edition.json",
+  "name": "Parks Canada attendance",
+  "question": "How many visits did this park or historic site record?",
+  "default": "Fort Langley National Historic Site",
+  "unit": "visits",
+  "keywords": "Canada national parks historic sites tourism visitors attendance travel",
+  "publisher": "Parks Canada · Attendance",
+  "url": "https://open.canada.ca/data/en/dataset/1e2bd6b2-d6c7-415b-8c95-f5f6b2459759",
+  "terms": "Open Government Licence – Canada",
+  "licence": "https://open.canada.ca/en/open-government-licence-canada",
+  "notes": "Park Visits reads Parks Canada’s annual attendance files. Each year starts in April and ends the following March. A visitor can count more than once. Sites estimate attendance in different ways. Missing, temporarily closed and unable-to-report entries leave gaps. A published zero stays zero and gives no reason for the count."
+}

@@ -1,5 +1,5 @@
 import { fold } from "./shared.mjs";
-import { linkedNames } from "./tools.mjs";
+import { linkedNames, origin } from "./tools.mjs";
 const clean = (s) =>
   fold(s)
     .replaceAll("₂", "2")
@@ -28,6 +28,7 @@ export function prepare(index) {
   for (const [k, d] of Object.entries(index.groups))
     groups.set(k, {
       ...d,
+      origin: origin(k),
       searchText:
         " " +
         clean([k, d.name, d.keywords, d.unit, d.publisher].join(" ")) +
@@ -60,13 +61,25 @@ export function match(cards, p, saved) {
   const specific = new Map();
   if (words.length)
     for (const c of cards) {
-      if (!["pantry", "sown", "nsbirth"].includes(c.k)) continue;
+      if (
+        ![
+          "pantry",
+          "sown",
+          "nsbirth",
+          "grocer",
+          "petlicences",
+          "fees",
+        ].includes(c.k)
+      )
+        continue;
       if (!specific.has(c.k)) specific.set(c.k, new Set());
       for (const v of words) if (found(c.text, v)) specific.get(c.k).add(v);
     }
   return cards.filter((c) => {
     if (
       (p.stream && p.sources !== "all" && !c.group.publicSource) ||
+      (p.via &&
+        (p.via === "tools" ? !c.group.origin : c.group.origin?.id !== p.via)) ||
       (p.group && c.k !== p.group) ||
       (p.topic && c.group.topic !== p.topic) ||
       (p.guess && !c.game) ||

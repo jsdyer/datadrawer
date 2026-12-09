@@ -232,9 +232,23 @@ class Pictures:
             name = names[key]["name"]
             title = story.get("title", name)
             note = story.get("note", self.cfg["context"].get(k, ""))
+            fact_labels = labels
+            if k in ("fees", "parkcounts"):
+                fact_labels = [
+                    label
+                    + "–"
+                    + str(int(label) + 1)[-2:]
+                    + (" preliminary" if date in d.get("preliminary", []) else "")
+                    for date, label in zip(dates, labels)
+                ]
+            elif k == "petlicences":
+                fact_labels = [
+                    label + (" (possibly partial)" if t == periods[-1] else "")
+                    for t, label in zip(dates, labels)
+                ]
             fact = insight(
                 points,
-                labels,
+                fact_labels,
                 unit,
                 slug,
                 legend,
@@ -274,6 +288,8 @@ class Pictures:
                     "unit",
                 )
             }
+            if d.get("preliminary"):
+                self.groups[k]["preliminary"] = d["preliminary"]
             self.groups[k].update(
                 topic=topic, rate=rate, credit=credit(d),
                 publicSource=bool(d.get("url")) and self.cfg.get("publicSources", {}).get(k) == d["url"],

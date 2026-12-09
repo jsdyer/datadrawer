@@ -49,6 +49,10 @@ def statewide(directory, fetch, url, temperature):
 def records(meta, fetch):
     k = meta["id"]
     url = meta["feed"]
+    if meta.get("reader") == "tool_exports":
+        from drawers.tool_exports import records as tool_records
+        yield from tool_records(meta, fetch)
+        return
     if meta.get("reader") == "fields_and_books":
         from drawers.fields_and_books import read as series
         yield from series(meta, fetch)
@@ -301,11 +305,15 @@ def collect_source(meta, seed, index, errors):
         seen = {r["id"] for rows in groups.values() for r in rows}
         if configured != seen:
             raise ValueError("Missing configured series")
+    if meta.get("reader") in ("fields_and_books", "tool_exports"):
         files = {}
         for t, v in index["latest"].items():
             name = v["file"]
             if name not in files:
                 files[name] = {x["hash"]: x for x in read(DATA / meta["id"] / name)}
+            if meta["id"] == "petlicences" and t in groups:
+                # Both complete rankings were validated. A name may leave the list.
+                continue
             previous = files[name][v["hash"]]["rows"]
             if {r["id"] for r in previous} - {r["id"] for r in groups.get(t, [])}:
                 raise ValueError("Missing previously recorded reading in " + t)

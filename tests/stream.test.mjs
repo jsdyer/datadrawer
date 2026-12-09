@@ -95,3 +95,27 @@ test("pinned differences retain units and tiny changes without implying relative
   assert.equal(difference(0, 0, "people"), "has the same value.");
   assert.equal(difference(-0.0000001, 0, "mm"), "is 0.0000001 mm higher.");
 });
+test("supplying tools, public publishers and topics are independent filters", () => {
+  const items = prepare({
+    groups: {
+      pantry: { publicSource: true, topic: "Food" },
+      grocer: { publicSource: true, topic: "Food" },
+      fees: { publicSource: true, topic: "Education" },
+      ports: { topic: "Networks" },
+    },
+    cards: ["pantry", "grocer", "fees", "ports"].map((k) => ({
+      k,
+      slug: k,
+      title: k,
+    })),
+  });
+  const keys = (params) =>
+    match(items, { stream: "1", via: "tools", ...params }, new Set()).map(
+      (c) => c.k,
+    );
+  assert.deepEqual(keys({}), ["grocer", "fees"]);
+  assert.deepEqual(keys({ topic: "Food" }), ["grocer"]);
+  assert.deepEqual(keys({ via: "tuitiontrail" }), ["fees"]);
+  assert.deepEqual(keys({ via: "ix-ledger" }), []);
+  assert.deepEqual(keys({ sources: "all" }), ["grocer", "fees", "ports"]);
+});

@@ -1,5 +1,6 @@
 // Reviewed public destinations. Only carry identifiers supported by the receiving tool.
 const titles = {
+  petnamewaves: "Pet Name Waves",
   sciencearcade: "Science Arcade",
   planetpapers: "Planet Papers",
   slowweb: "Slow Web",
@@ -94,9 +95,56 @@ const titles = {
   winterroadcalendar: "Winter Road Calendar",
   yesterdaysgroceries: "Yesterday’s Groceries",
 };
+// Only identify a supplying tool when the collector actually reads its export.
+// Keep related suggestions independent of this register.
+const suppliers = {
+  petlicences: "petnamewaves",
+  parkcounts: "parkvisits",
+  fees: "tuitiontrail",
+  grocer: "yesterdaysgroceries",
+  glow: "cityglow",
+  christmassnow: "weatherarchive",
+  radar: "radarscenes",
+  streets: "licencestreets",
+  mergers: "mergerdiary",
+  outages: "powerreturn",
+  petitions: "petitionpulse",
+  clocks: "clockchanges",
+  ports: "ix-ledger",
+  webeditions: "govtrackercensus",
+  webdomains: "govtrackercensus",
+  webcookies: "govtrackercensus",
+};
+export function origin(k) {
+  const id = suppliers[k];
+  return typeof id === "string" ? { id, title: titles[id] } : null;
+}
 const guides = {
-  ozone: { sciencearcade: "Change an ozone column and see how an idealized beam fades through it." },
-  perimeter: { sciencearcade: "Try a quantum computer or explore the Canadian research behind the experiments." },
+  petlicences: {
+    petnamewaves:
+      "Compare this name for cats and dogs, then browse the rankings for the selected year.",
+    namewaves: "Look for the same name among Canadian babies.",
+  },
+  parkcounts: {
+    parkvisits:
+      "Open this site and fiscal year, then compare another park or historic site.",
+  },
+  fees: {
+    tuitiontrail:
+      "Compare this field, place and academic year with another province.",
+  },
+  grocer: {
+    yesterdaysgroceries:
+      "Put this item on a receipt for the selected year and change the basket.",
+  },
+  ozone: {
+    sciencearcade:
+      "Change an ozone column and see how an idealized beam fades through it.",
+  },
+  perimeter: {
+    sciencearcade:
+      "Try a quantum computer or explore the Canadian research behind the experiments.",
+  },
   planets: {
     sciencearcade: "Try a simulated transit or bend light with gravity.",
     planetpapers: "Inspect real observations of exoplanets.",
@@ -641,6 +689,28 @@ function geography(k, id) {
   return provinces[id.replace(/-(in|out)$/, "")];
 }
 
+const glowPlaces = {
+  CAN007008: "halifax",
+  CAN002014: "langley",
+  CAN013001: "whitehorse",
+  CAN009046: "toronto",
+  CAN007003: "sydney",
+  CAN011078: "montreal",
+  CAN001016: "fort-mcmurray",
+  CAN002013: "abbotsford",
+  CAN002003: "victoria",
+  CAN002007: "kelowna",
+  CAN001006: "calgary",
+  CAN001011: "edmonton",
+  CAN003011: "winnipeg",
+  CAN009031: "ottawa",
+  CAN011085: "quebec",
+  CAN005001: "st-johns",
+};
+export function glowPlace(id) {
+  return glowPlaces[id] || "";
+}
+
 export function destinations(k, id, other = "", period = "") {
   const guide = { ...guides[k] };
   if (k === "bcmun" && [id, other].some((i) => ["15001", "15002"].includes(i)))
@@ -648,6 +718,35 @@ export function destinations(k, id, other = "", period = "") {
       "Follow development applications and Township permits around Langley.";
   return Object.entries(guide).map(([tool, description]) => {
     let path = "/" + tool + "/";
+    const year = period.slice(0, 4);
+    if (k === "petlicences" && tool === "petnamewaves")
+      path += "#" + new URLSearchParams({ name: id.split("|")[1] || "", year });
+    if (k === "parkcounts" && tool === "parkvisits")
+      path +=
+        "?" +
+        new URLSearchParams({
+          first: id,
+          ...(other ? { second: other } : {}),
+          ...(year ? { year: year + "-" + String(+year + 1).slice(-2) } : {}),
+        }) +
+        "#explore";
+    if (k === "fees" && tool === "tuitiontrail") {
+      const [field, left] = id.split("|");
+      const right =
+        other?.split("|")[1] ||
+        (left === "Canada" ? "British Columbia" : "Canada");
+      path +=
+        "?" +
+        new URLSearchParams({
+          field,
+          left,
+          right,
+          ...(year ? { year: year + "/" + (+year + 1) } : {}),
+        }) +
+        "#fees";
+    }
+    if (k === "grocer" && tool === "yesterdaysgroceries")
+      path += "#" + new URLSearchParams({ s: "urban", p: year, q: id + ".1" });
     if (tool === "sciencearcade") {
       if (k === "perimeter") {
         path += id === "papers" ? "error-correction/" : id === "postdocs" ? "canada/" : "quantum-computer/";
@@ -690,25 +789,7 @@ export function destinations(k, id, other = "", period = "") {
         });
     }
     if (tool === "cityglow" && /^CAN\d+$/.test(id)) {
-      const city =
-        {
-          CAN007008: "halifax",
-          CAN002014: "langley",
-          CAN013001: "whitehorse",
-          CAN009046: "toronto",
-          CAN007003: "sydney",
-          CAN011078: "montreal",
-          CAN001016: "fort-mcmurray",
-          CAN002013: "abbotsford",
-          CAN002003: "victoria",
-          CAN002007: "kelowna",
-          CAN001006: "calgary",
-          CAN001011: "edmonton",
-          CAN003011: "winnipeg",
-          CAN009031: "ottawa",
-          CAN011085: "quebec",
-          CAN005001: "st-johns",
-        }[id] || "langley";
+      const city = glowPlace(id) || "langley";
       path +=
         "#" +
         new URLSearchParams({
@@ -830,7 +911,12 @@ export function destinations(k, id, other = "", period = "") {
         (k === "ports" ? "?" + new URLSearchParams({ service: id }) : "") +
         "#history";
     if (tool === "bidwindow" && k === "publicjobs") path += "#extensions";
-    return { title: titles[tool], path, description };
+    return {
+      title: titles[tool],
+      path,
+      description,
+      ...(tool === suppliers[k] ? { supplies: true } : {}),
+    };
   });
 }
 

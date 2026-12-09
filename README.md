@@ -4,6 +4,7 @@ Shuffle illustrated histories by subject or place. Inspect a date, guess the end
 
 <!-- coolcode:guide -->
 Choose Endless scroll for a different subject with each swipe while the mix allows. Public sources is the default. Open Filters to stay with one topic, or choose All sources to include independent collections. Try Dune. Pin October 2021, jump to High and open Check this number to see the Seattle library rows behind the count. Compare the land Canadian farmers planted with wheat and canola back to the first overlapping year.
+In Endless scroll, change Show to From other tools or pick one by name. Step through satellite passes over the Red River, slide between two night maps of Langley, or move the year on a bread chart to see a whole grocery receipt. Open in takes you into the tool that supplied the records. Check this number shows how to trace a reading.
 Search for FRED to find coffee and electricity prices, factory hours, the share of people with jobs, egg and gasoline prices, home construction, women’s participation in the labour force, the Canadian dollar, US unemployment, industrial production and Treasury yields. On the UBC charts, pick a school year to see exactly which computer science numbers changed in that range. Look below zero on the yield chart to find months when two-year yields were higher. Explore 15 Perimeter Institute annual reports. Pick a year to open its source, then try building a quantum circuit in Science Arcade. The report ending in 2025 covers eight months.
 Explore planets by discovery year. Compare transits with microlensing, then change the geometry in Science Arcade or inspect observations in Planet Papers.
 Play five charts a day. Name a mystery line, guess which of two records peaked first and draw the missing end of a real series. Follow Similar shapes to see what else rose and fell in the same pattern.
@@ -43,6 +44,16 @@ The usual Actions collector checks pantry (Statistics Canada food availability b
 
 
 Data Drawer is a permanent home for independent small archives. A dedicated repository becomes useful when a collection needs a distinct search, interface or schedule. A long history alone does not require a move. Start at web/data/status.json. Each folder in web/data has its own about.json with source, reuse terms, coverage and units, an index.json with check times and errors, and self-contained JSON history files. Code lives in scripts/drawers beside its source-specific fixtures or configuration.
+
+### Charts from other CoolCode tools
+
+[Browse the mix from other tools](https://coolcode.ca/datadrawer/?stream=1&via=tools) or pick a single supplier, such as [Park Visits](https://coolcode.ca/datadrawer/?stream=1&via=parkvisits). Public sources applies in either view. A related link alone cannot put a chart here. The publisher supplies the underlying records. The named tool collects or processes them and Data Drawer draws its own chart. When possible the tool link follows the selected date, place or subject.
+
+* The Red River view requests the matching processed Sentinel-1 image from Radar Scenes. Weak returns can have several causes. The City Glow divider requests its map index and two NASA composites for matched places only. Those fixed images cover different years and an area that can differ from the annual regional series below. Both views use public files on CoolCode. If images are unavailable the chart still works.
+* Pet Name Waves and Yesterday’s Groceries use the selected saved edition for the small ranking or the receipt. Toronto’s list can change membership. We require both full lists for each year, save revisions and leave unlisted names blank. The grocery links open the scanned table at its page. Prices are nominal.
+* Park Visits uses the April start year. Tuition Trail uses the academic start year and flags preliminary data. The usual collector checks these four exports weekly. A check date records when Data Drawer read the export. The publisher may update on a different schedule.
+
+To include another tool, add its export URL, original publisher, terms and interval in web/data/ID/about.json. For annual files like parkcounts use the historical adapter and tool_exports reader. Add validation and conversion in scripts/drawers/tool_exports.py with a source per row and a test for missing values. Register the supplying ID, title and destination in web/tools.mjs. Keep suggestions in guides. In web/stories.json choose the topic and optional featured questions, and review public eligibility below. Add any optional visual to web/companion-views.mjs with credits and a fallback. Run python scripts/collect.py --only ID --force, review editions, run the tests and build below, and try a dated link in the supplier. Publish the reviewed archive and code together on main. The existing schedule picks up the configured interval.
 
 ### Endless scroll and checking a number
 

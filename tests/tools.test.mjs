@@ -80,16 +80,56 @@ test("selected dates, outcomes and streets travel into the detailed tools", () =
   assert.match(destinations("petitions", "e-7850")[0].path, /id=e-7850/);
 });
 test("science connections open the matching experiment", () => {
- for (const [k,id,slug] of [["ozone","minimum","absorption"],["planets","microlensing","lens"],["planets","all","transit"],["planets","radial-velocity","orbit"],["co2","","warming"]])
-   assert.ok(destinations(k,id).some(t=>t.path==="/sciencearcade/"+slug+"/"));
+  for (const [k, id, slug] of [
+    ["ozone", "minimum", "absorption"],
+    ["planets", "microlensing", "lens"],
+    ["planets", "all", "transit"],
+    ["planets", "radial-velocity", "orbit"],
+    ["co2", "", "warming"],
+  ])
+    assert.ok(
+      destinations(k, id).some(
+        (t) => t.path === "/sciencearcade/" + slug + "/",
+      ),
+    );
 });
 
 test("the transit chart opens the Canadian MOST size example", () => {
-  const link = destinations("planets", "transit").find(t => t.title === "Science Arcade");
+  const link = destinations("planets", "transit").find(
+    (t) => t.title === "Science Arcade",
+  );
   assert.equal(link.path, "/sciencearcade/transit/#v=1.95,0,0");
   assert.match(link.description, /MOST/);
 });
-test("Perimeter research charts lead into the linked quantum activities",()=>{
-  for(const [id,path] of [["talks","quantum-computer"],["papers","error-correction"],["postdocs","canada"]])
-    assert.ok(destinations("perimeter",id).some(t=>t.path==="/sciencearcade/"+path+"/"));
+test("Perimeter research charts lead into the linked quantum activities", () => {
+  for (const [id, path] of [
+    ["talks", "quantum-computer"],
+    ["papers", "error-correction"],
+    ["postdocs", "canada"],
+  ])
+    assert.ok(
+      destinations("perimeter", id).some(
+        (t) => t.path === "/sciencearcade/" + path + "/",
+      ),
+    );
+});
+test("the tool supplying a reading is distinct from a related link", () => {
+  const path = (...args) => destinations(...args).find((x) => x.supplies)?.path;
+  assert.equal(path("pantry", "bread"), undefined);
+  assert.equal(
+    path("petlicences", "dog|M & M", "", "2020-01"),
+    "/petnamewaves/#name=M+%26+M&year=2020",
+  );
+  assert.equal(
+    path("grocer", "bread", "", "1914-01"),
+    "/yesterdaysgroceries/#s=urban&p=1914&q=bread.1",
+  );
+  assert.equal(
+    path("parkcounts", "A", "B", "1999-01"),
+    "/parkvisits/?first=A&second=B&year=1999-00#explore",
+  );
+  assert.equal(
+    path("fees", "Law|Ontario", "Law|British Columbia", "2025-01"),
+    "/tuitiontrail/?field=Law&left=Ontario&right=British+Columbia&year=2025%2F2026#fees",
+  );
 });

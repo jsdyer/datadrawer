@@ -30,7 +30,9 @@
       "courses",
       "pantry",
       "seattle",
-      "sown"
+      "sown",
+      "petlicences",
+      "grocer"
     ],
     "Music & film": [
       "radio",
@@ -52,7 +54,8 @@
       "checkpointtime",
       "parkingspaces",
       "clocks",
-      "islands"
+      "islands",
+      "parkcounts"
     ],
     "People & places": [
       "bcmun",
@@ -100,7 +103,8 @@
       "uscoffee",
       "uspower",
       "ushours",
-      "usemployed"
+      "usemployed",
+      "fees"
     ],
     "Science & research": [
       "perimeter"
@@ -180,7 +184,11 @@
     "ustemp": "CoolCode averages the twelve monthly statewide temperatures reported by NOAA. Local temperatures can vary widely within a state.",
     "usrain": "Each year adds up twelve monthly statewide precipitation estimates from NOAA. Snow counts by how much water it contains.",
     "ns": "Nova Scotia counts marriages where the ceremony took place, including visitors. A registration backlog may affect 2023.",
-    "cal": "A transfer can count as another boarding. Calgary estimates ridership from fares. Some fare groups overlap."
+    "cal": "A transfer can count as another boarding. Calgary estimates ridership from fares. Some fare groups overlap.",
+    "parkcounts": "The year starts in April and ends the next March. Repeat visits count. A gap means the site has no numeric attendance figure here.",
+    "petlicences": "Toronto licence records. A name can fall outside the published list, so gaps stay blank. The list method changed in 2020. The latest year can be partial.",
+    "fees": "Average annual tuition for full-time domestic undergraduates, in dollars of the day. The year is when classes start. The newest figures can be preliminary.",
+    "grocer": "Canadian urban averages in cents of the day. The source changes in 1960. Pick a year to check the scanned table."
   },
   "stories": [
     {
@@ -1029,6 +1037,154 @@
       "style": "bars",
       "palette": "lagoon",
       "next": "dune"
+    },
+    {
+      "k": "parkcounts",
+      "id": "Fort Langley National Historic Site",
+      "slug": "fort-visits",
+      "title": "How busy was Fort Langley’s historic site?",
+      "label": "Visits per fiscal year · Fort Langley, BC",
+      "style": "bars",
+      "palette": "lagoon",
+      "next": "citadel-visits",
+      "note": "The year starts in April and ends the next March. Repeat visits count. A gap means the site has no numeric attendance figure here."
+    },
+    {
+      "k": "parkcounts",
+      "id": "Halifax Citadel National Historic Site",
+      "slug": "citadel-visits",
+      "title": "How many visits did Halifax Citadel record?",
+      "label": "Visits per fiscal year · Halifax, Nova Scotia",
+      "style": "line",
+      "palette": "night",
+      "next": "ferry",
+      "note": "The year starts in April and ends the next March. Repeat visits count. A gap means the site has no numeric attendance figure here."
+    },
+    {
+      "k": "parkcounts",
+      "id": "Banff National Park",
+      "slug": "rockies-visits",
+      "title": "How do Banff and Jasper compare?",
+      "label": "National park visits per fiscal year · Alberta",
+      "style": "line",
+      "palette": "meadow",
+      "next": "fort-visits",
+      "note": "The year starts in April and ends the next March. Repeat visits count. A gap means the site has no numeric attendance figure here.",
+      "other": "Jasper National Park",
+      "names": [
+        "Banff",
+        "Jasper"
+      ]
+    },
+    {
+      "k": "petlicences",
+      "id": "dog|LUNA",
+      "slug": "luna",
+      "title": "Did Toronto license more dogs or cats named Luna?",
+      "label": "Toronto licences for pets named Luna · counts by year",
+      "style": "line",
+      "palette": "orchid",
+      "next": "max-cats",
+      "note": "Toronto licence records. A name can fall outside the published list, so gaps stay blank. The list method changed in 2020. The latest year can be partial.",
+      "other": "cat|LUNA",
+      "names": [
+        "Dogs",
+        "Cats"
+      ]
+    },
+    {
+      "k": "petlicences",
+      "id": "cat|MAX",
+      "slug": "max-cats",
+      "title": "Are Toronto cats still called Max?",
+      "label": "Toronto cat licences in the name Max",
+      "style": "lollipops",
+      "palette": "mint",
+      "next": "luna",
+      "note": "Toronto licence records. A name can fall outside the published list, so gaps stay blank. The list method changed in 2020. The latest year can be partial."
+    },
+    {
+      "k": "petlicences",
+      "id": "dog|BELLA",
+      "slug": "bella-dogs",
+      "title": "When did Bella peak as a Toronto dog name?",
+      "label": "Toronto dog licences in the name Bella",
+      "style": "bars",
+      "palette": "maple",
+      "next": "luna",
+      "note": "Toronto licence records. A name can fall outside the published list, so gaps stay blank. The list method changed in 2020. The latest year can be partial."
+    },
+    {
+      "k": "fees",
+      "id": "Law|Ontario",
+      "slug": "law-fees",
+      "title": "How far apart are law fees in Ontario and BC?",
+      "label": "Average undergraduate tuition · Canadian dollars per academic year",
+      "style": "line",
+      "palette": "ice",
+      "next": "nursing-fees",
+      "note": "Average annual tuition for full-time domestic undergraduates, in dollars of the day. The year is when classes start. The newest figures can be preliminary.",
+      "other": "Law|British Columbia",
+      "names": [
+        "Ontario",
+        "BC"
+      ]
+    },
+    {
+      "k": "fees",
+      "id": "Nursing|Nova Scotia",
+      "slug": "nursing-fees",
+      "title": "How much did nursing students pay in Nova Scotia?",
+      "label": "Average undergraduate tuition · Canadian dollars per academic year",
+      "style": "lollipops",
+      "palette": "lagoon",
+      "next": "law-fees",
+      "note": "Average annual tuition for full-time domestic undergraduates, in dollars of the day. The year is when classes start. The newest figures can be preliminary."
+    },
+    {
+      "k": "fees",
+      "id": "Total, field of study|Canada",
+      "slug": "canada-fees",
+      "title": "How has the average Canadian tuition bill changed?",
+      "label": "Undergraduate tuition across all fields · Canadian dollars per academic year",
+      "style": "line",
+      "palette": "paper",
+      "next": "law-fees",
+      "note": "Average annual tuition for full-time domestic undergraduates, in dollars of the day. The year is when classes start. The newest figures can be preliminary."
+    },
+    {
+      "k": "grocer",
+      "id": "bread",
+      "slug": "bread-price",
+      "title": "What did a pound of bread cost in Canada?",
+      "label": "Canadian cities · cents per pound of bread",
+      "style": "line",
+      "palette": "maple",
+      "next": "butter-price",
+      "note": "Canadian urban averages in cents of the day. The source changes in 1960. Pick a year to check the scanned table.",
+      "focus": "1914-01"
+    },
+    {
+      "k": "grocer",
+      "id": "butter",
+      "slug": "butter-price",
+      "title": "What did a pound of butter cost through two world wars?",
+      "label": "Canadian cities · cents per pound of butter",
+      "style": "bars",
+      "palette": "night",
+      "next": "eggs-price",
+      "note": "Canadian urban averages in cents of the day. The source changes in 1960. Pick a year to check the scanned table."
+    },
+    {
+      "k": "grocer",
+      "id": "eggs",
+      "slug": "eggs-price",
+      "title": "What did Canadians pay for a dozen eggs?",
+      "label": "Canadian cities · cents per dozen eggs",
+      "style": "line",
+      "palette": "meadow",
+      "next": "bread-price",
+      "note": "Canadian urban averages in cents of the day. The source changes in 1960. Pick a year to check the scanned table."
     }
   ],
   "publicSources": {
@@ -1108,6 +1264,11 @@
     "uswomen": "https://fred.stlouisfed.org/series/LNS11300002",
     "vanpermits": "https://opendata.vancouver.ca/explore/dataset/issued-building-permits/",
     "visitors": "https://data.worldbank.org/indicator/ST.INT.ARVL",
-    "yieldgap": "https://fred.stlouisfed.org/series/DGS10"
+    "yieldgap": "https://fred.stlouisfed.org/series/DGS10",
+    "parkcounts": "https://open.canada.ca/data/en/dataset/1e2bd6b2-d6c7-415b-8c95-f5f6b2459759",
+    "petlicences": "https://open.toronto.ca/dataset/licensed-dog-and-cat-names/",
+    "fees": "https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=3710000301",
+    "grocer": "https://publications.gc.ca/site/eng/9.843684/publication.html",
+    "radar": "https://planetarycomputer.microsoft.com/dataset/sentinel-1-rtc"
   }
 }

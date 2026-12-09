@@ -97,8 +97,10 @@ def check_stream(page, url):
     target.evaluate("e=>e.scrollIntoView()")
     target.locator(".readout").wait_for()
     slug = target.get_attribute("data-slug")
+    href = target.locator("h2 a").get_attribute("href")
+    assert "?card=" + slug in href
     target.locator("h2 a").click()
-    page.wait_for_url("**?card=" + slug)
+    page.wait_for_url(href)
     page.go_back()
     expect(page.locator("#pauseStream")).to_have_text("Resume scroll")
     expect(target).to_have_attribute("data-slug", slug)
@@ -125,3 +127,75 @@ def check_stream(page, url):
     first.locator("input[type=range]").press("Home")
     expect(first.locator(".receipt p")).to_have_count(1)
     expect(first.locator(".receipt")).to_contain_text("v114995671")
+
+    page.goto(url + "?stream=1&via=tools&card=bread-price")
+    expect(page.locator("#via")).to_have_value("tools")
+    expect(first.locator(".priceSlip a")).to_have_count(5)
+    expect(first.locator(".priceSlip")).to_contain_text("4.3¢")
+    expect(first.locator(".priceSlip a").first).to_have_attribute(
+        "href", re.compile(r"https://publications.gc.ca/.*#page=\d+")
+    )
+    first.get_by_text("Latest", exact=True).click()
+    expect(first.locator(".priceSlip")).to_contain_text("1970")
+    origin = first.locator(".fromTool a").first
+    expect(origin).to_have_attribute(
+        "href", re.compile(r"/yesterdaysgroceries/#s=urban&p=1970&q=bread.1$")
+    )
+    page.select_option("#via", "tuitiontrail")
+    expect(origin).to_have_text("Open in Tuition Trail →")
+    assert "via=tuitiontrail" in page.url
+    page.goto(url + "?stream=1&card=luna&at=2012-01")
+    expect(first.locator(".sameYear")).to_contain_text("2012")
+    expect(first.locator(".nameBar").first).to_contain_text("Charlie")
+    expect(first.locator(".rankLists > div").last).to_contain_text("Max")
+    expect(origin).to_have_attribute(
+        "href", re.compile("/petnamewaves/#name=LUNA&year=2012$")
+    )
+    first.locator("input[type=range]").press("ArrowRight")
+    expect(first.locator(".sameYear")).to_contain_text("2013")
+    expect(origin).to_have_attribute("href", re.compile("year=2013$"))
+    assert page.evaluate("document.documentElement.scrollWidth<=innerWidth")
+
+    # The local server hosts only this repository. Substitute small image fixtures
+    # to exercise selection, alignment and the divider without a network dependency.
+    def image(route):
+        route.fulfill(
+            content_type="image/svg+xml",
+            body='<svg xmlns="http://www.w3.org/2000/svg" width="20" height="12"/>',
+        )
+
+    def maps(route):
+        route.fulfill(
+            json={
+                "url": "https://example.org/{year}/{y}/{x}",
+                "places": [
+                    {
+                        "area": "CAN002014",
+                        "slug": "langley",
+                        "title": "Langley",
+                        "tiles": [[18, 25]],
+                    }
+                ],
+            }
+        )
+
+    page.route("**/radarscenes/data/*.png", image)
+    page.route("**/cityglow/maps/*.webp", image)
+    page.route("**/cityglow/maps/index.json", maps)
+    try:
+        page.goto(url + "?stream=1&card=radar")
+        first.get_by_text("Later", exact=True).click()
+        expect(first.locator(".passView img")).to_have_attribute(
+            "src", "/radarscenes/data/2022-05-09.png"
+        )
+        expect(origin).to_have_attribute("href", re.compile("2022-05-09"))
+        expect(first.locator(".readout")).to_contain_text("2022-05-09")
+        page.goto(url + "?stream=1&card=langley-glow")
+        slider = first.locator(".nightView input")
+        slider.press("End")
+        expect(slider).to_have_attribute("aria-valuetext", re.compile("^100%"))
+        expect(first.locator(".nightPair img")).to_have_count(2)
+    finally:
+        page.unroute("**/radarscenes/data/*.png", image)
+        page.unroute("**/cityglow/maps/*.webp", image)
+        page.unroute("**/cityglow/maps/index.json", maps)
