@@ -194,8 +194,12 @@ function evidence(c, d, pred = []) {
   );
   return div(
     "result",
+    el("small", c.group.name, "kicker"),
     el("h3", d.title),
-    el("p", d.name + " · " + d.unit + " · " + d.range),
+    el(
+      "p",
+      (d.name === d.title ? "" : d.name + " · ") + d.unit + " · " + d.range,
+    ),
     el("p", d.fact),
     el("p", d.note),
     links,
@@ -214,6 +218,10 @@ function finish(c, message, ...results) {
   box.append(answer, ...results);
   recap.push({ c, message });
   advance();
+  const jump = btn(next.querySelector("button").textContent, () =>
+    next.querySelector("button").click(),
+  );
+  answer.append(div("choices", jump, link("Explore this chart", chart(c))));
   answer.focus({ preventScroll: true });
   answer.scrollIntoView({ block: "nearest" });
 }
@@ -311,6 +319,19 @@ function mystery(c, d) {
     alt,
   );
   const answer = (x) => {
+    const low = values[lowAt],
+      high = values[peakAt],
+      pad = (high - low) * 0.06;
+    box.querySelector("h2").textContent = c.group.name;
+    box.querySelector("h2 + p").textContent = d.name + " · " + d.unit;
+    box
+      .querySelector("svg")
+      .replaceWith(
+        graph(description, [{ v: values }], date(c, c.start), date(c, c.end), [
+          low - pad,
+          high + pad,
+        ]).g,
+      );
     options.remove();
     clue.remove();
     hint.remove();
@@ -358,7 +379,7 @@ async function first(c, token) {
       panels.append(
         div(
           "",
-          el("strong", data[i].name),
+          el("strong", x.group.name + " · " + data[i].name),
           mini(x),
           el(
             "p",
@@ -389,7 +410,10 @@ async function first(c, token) {
     panels.append(
       div(
         "",
-        el("strong", (i ? "B · " : "A · ") + data[i].name),
+        el(
+          "strong",
+          (i ? "B · " : "A · ") + x.group.name + " · " + data[i].name,
+        ),
         mini(x, false),
       ),
     );
@@ -397,6 +421,128 @@ async function first(c, token) {
   });
   opts.append(btn("Show the dates", () => reveal(null)));
 }
+function overlay(all, data) {
+  const section = div("overlay"),
+    pick = el("select"),
+    choice = el("label", "Lay another line over the first"),
+    slider = el("input"),
+    position = el("label", "Move through both records"),
+    frame = div(""),
+    left = el("p"),
+    right = el("p", null, "drawKey");
+  slider.type = "range";
+  slider.min = 0;
+  slider.max = 1000;
+  slider.value = 500;
+  all
+    .slice(1)
+    .forEach((x, j) =>
+      pick.add(
+        new Option(
+          j + 1 + " · " + x.group.name + " · " + data[j + 1].name,
+          j + 1,
+        ),
+      ),
+    );
+  choice.append(pick);
+  position.append(slider);
+  section.append(
+    choice,
+    frame,
+    position,
+    left,
+    right,
+    el(
+      "small",
+      "Each line uses its own dates and low-to-high range. The marker reads the closest actual observation on each line.",
+    ),
+  );
+  let guide, L, R;
+  function read() {
+    const f = slider.value / 1000,
+      x = L + f * (R - L);
+    guide.setAttribute("x1", x);
+    guide.setAttribute("x2", x);
+    for (const [index, out, prefix] of [
+      [0, left, "Solid"],
+      [Number(pick.value), right, "Dashed"],
+    ]) {
+      const d = data[index],
+        c = all[index],
+        p = d.points[Math.round(f * (d.points.length - 1))];
+      out.textContent =
+        prefix +
+        " · " +
+        c.group.name +
+        " · " +
+        d.name +
+        " · " +
+        date(c, p[0]) +
+        " · " +
+        fmt(p[1]) +
+        " " +
+        d.unit;
+    }
+    slider.setAttribute(
+      "aria-valuetext",
+      left.textContent + ". " + right.textContent,
+    );
+  }
+  function paint() {
+    const n = Number(pick.value);
+    const lines = [0, n].map((j, i) => {
+      const v = data[j].points.map((p) => p[1]),
+        lo = Math.min(...v),
+        span = Math.max(...v) - lo;
+      return {
+        v: v.map((x) => (255 * (x - lo)) / span),
+        colour: i ? rust : mint,
+        dash: !!i,
+      };
+    });
+    const g = graph(
+      "Solid " +
+        label(all[0]) +
+        ". Dashed " +
+        label(all[n]) +
+        ". Both scaled from their own minimum to maximum.",
+      lines,
+      "Start",
+      "End",
+    );
+    L = g.L;
+    R = g.R;
+    guide = svg("line", {
+      y1: g.T,
+      y2: g.B,
+      stroke: "#243748",
+      "stroke-width": 2,
+    });
+    g.g.append(guide);
+    frame.replaceChildren(g.g);
+    function inspect(e) {
+      const x = new DOMPoint(e.clientX, e.clientY).matrixTransform(
+        g.g.getScreenCTM().inverse(),
+      ).x;
+      slider.value = Math.round(1000 * limit((x - L) / (R - L), 0, 1));
+      read();
+    }
+    g.g.onpointerdown = (e) => {
+      g.g.setPointerCapture(e.pointerId);
+      inspect(e);
+    };
+    g.g.onpointermove = (e) => {
+      if (g.g.hasPointerCapture(e.pointerId) || e.pointerType === "mouse")
+        inspect(e);
+    };
+    read();
+  }
+  slider.oninput = read;
+  pick.onchange = paint;
+  paint();
+  return section;
+}
+
 async function similar(c, token) {
   const near = neighbours(c, cards, shapes),
     all = [c, ...near],
@@ -409,6 +555,7 @@ async function similar(c, token) {
       "Each line stretches from its first to last reading and from its own low to high. Dates, units and causes can differ. These are visual matches.",
     ),
   );
+  if (all.length > 1) box.append(overlay(all, data));
   const grid = div("duo");
   all.forEach((x, i) => {
     const d = data[i],
@@ -416,7 +563,7 @@ async function similar(c, token) {
     const tile = div(
       "result",
       el("span", i ? "Match " + i : "Starting chart", "kicker"),
-      el("h3", d.name),
+      el("h3", x.group.name + " · " + d.name),
       mini(x),
       el("p", d.unit),
       el("p", d.fact),
@@ -476,7 +623,7 @@ function draw(c, d) {
   known.forEach((v, i) => list.append(el("li", dateAt(i) + " · " + fmt(v))));
   box.append(
     el("h2", "Draw the missing ending"),
-    el("p", d.name + " · " + d.unit),
+    el("p", c.group.name + " · " + d.name + " · " + d.unit),
     el(
       "strong",
       dateAt(cut - 1) + " · " + fmt(initial) + " was the last visible reading.",

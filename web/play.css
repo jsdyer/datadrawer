@@ -217,4 +217,32 @@
     font-size: 0.83rem;
   }
 }
-.game #notice:empty{display:none}.game .answer{color:#153238}.game #stage .handles input{min-height:44px}.game .handles label{font-variant-numeric:tabular-nums}
+.game #notice:empty {
+  display: none;
+}
+.game .answer {
+  color: #153238;
+}
+.game #stage .handles input {
+  min-height: 44px;
+}
+.game .handles label {
+  font-variant-numeric: tabular-nums;
+}
+.game .overlay {
+  border-top: 1px solid #90aaa5;
+  padding-top: 0.75rem;
+  margin-top: 1rem;
+}
+.game .overlay select {
+  width: 100%;
+  text-overflow: ellipsis;
+}
+.game .overlay svg {
+  cursor: crosshair;
+  touch-action: pan-y;
+}
+.game .overlay p:first-of-type {
+  color: #0b6660;
+  font-weight: 700;
+}
