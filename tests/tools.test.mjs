@@ -80,6 +80,12 @@ test("selected dates, outcomes and streets travel into the detailed tools", () =
   assert.match(destinations("petitions", "e-7850")[0].path, /id=e-7850/);
 });
 test("science connections open the matching experiment", () => {
- for (const [k,id,slug] of [["ozone","minimum","absorption"],["planets","microlensing","lens"],["planets","transit","transit"],["co2","","warming"]])
+ for (const [k,id,slug] of [["ozone","minimum","absorption"],["planets","microlensing","lens"],["planets","all","transit"],["planets","radial-velocity","orbit"],["co2","","warming"]])
    assert.ok(destinations(k,id).some(t=>t.path==="/sciencearcade/"+slug+"/"));
+});
+
+test("the transit chart opens the Canadian MOST size example", () => {
+  const link = destinations("planets", "transit").find(t => t.title === "Science Arcade");
+  assert.equal(link.path, "/sciencearcade/transit/#v=1.95,0,0");
+  assert.match(link.description, /MOST/);
 });

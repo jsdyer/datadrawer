@@ -627,8 +627,26 @@ export function destinations(k, id, other = "", period = "") {
       "Follow development applications and Township permits around Langley.";
   return Object.entries(guide).map(([tool, description]) => {
     let path = "/" + tool + "/";
-    if (tool === "sciencearcade")
-      path += k === "ozone" ? "absorption/" : k === "planets" ? (id === "microlensing" ? "lens/" : id === "radial-velocity" ? "orbit/" : "transit/") : "warming/";
+    if (tool === "sciencearcade") {
+      if (k === "ozone") {
+        path += "absorption/";
+        description = "Change the ozone column, then see how a Canadian instrument measures ozone using ultraviolet light.";
+      } else if (k === "planets" && id === "transit") {
+        path += "transit/#v=1.95,0,0";
+        description = "Try the size of 55 Cancri e measured with Canada’s MOST telescope. Drag the planet across its star.";
+      } else if (k === "planets" && id === "microlensing") {
+        path += "lens/";
+        description = "Try bending light, then see real arcs in the Canada–France–Hawaii Telescope gallery. The arcs illustrate lensing on a larger scale.";
+      } else if (k === "planets" && id === "radial-velocity") {
+        path += "orbit/";
+        description = "Change an orbit and compare its shape with Canada’s Alouette 1 satellite.";
+      } else if (k === "planets") {
+        path += "transit/";
+        description = "Compare with a different view of a planet crossing its star.";
+      } else {
+        path += "warming/";
+      }
+    }
     if (tool === "eclipseatlas" && /^\d{4}/.test(period))
       path += "#year=" + period.slice(0, 4);
     if (tool === "slowweb") path += "#transfer";

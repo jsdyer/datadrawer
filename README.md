@@ -21,6 +21,8 @@ NASA Ozone Watch supplies two spring averages. The weekly reader checks date win
 
 ### Planet discoveries
 
+The transit chart links to a separate Canadian example in Science Arcade. The MOST team reported a radius ratio of 0.0195 for 55 Cancri e in its [2011 paper](https://doi.org/10.1088/2041-8205/737/1/L18). The link in web/tools.mjs sets a 1.95% radius ratio and a central crossing. Squaring the ratio gives about 380 parts per million for an evenly lit disc. This illustrates the method independently of the discovery-year counts. Keep the settings, web/stories.json prompt and tests/tools.test.mjs in sync if revising the example.
+
 The weekly collector reads two factual columns from the NASA Exoplanet Archive Planetary Systems table, restricted to default rows. It publishes original counts by discovery year and method through the last completed UTC year. A zero means no matching catalogue entries. Later revisions can move counts. NASA Exoplanet Archive is operated by Caltech under contract with NASA through the Exoplanet Exploration Program. See [archive citations](https://exoplanetarchive.ipac.caltech.edu/docs/acknowledge.html). Configure web/data/planets/about.json, run `python3 scripts/collect.py --only planets --force`, test and build as below. The regular Actions collection picks it up automatically.
 
 ### Five charts a day and new collections

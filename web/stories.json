@@ -143,7 +143,7 @@
       "k": "planets",
       "id": "transit",
       "title": "Why did so many new worlds appear in one year?",
-      "note": "A planet passing in front of its star can dim the light just enough to spot it. Find the tallest spike, then try hiding a planet yourself in Science Arcade. The spike counts discoveries assigned to that year.",
+      "note": "Find the tallest spike in transit discoveries. Then try a separate example in Science Arcade. Canada’s MOST telescope observed 55 Cancri e crossing its star. Can you spot a dip of about 380 parts per million in the simplified model?",
       "next": "planet-wobble",
       "label": "Confirmed planets by discovery year · transit",
       "style": "line",
