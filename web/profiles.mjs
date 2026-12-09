@@ -24,7 +24,7 @@ function toggle(parent, names, change) {
   group.lastChild.setAttribute("aria-pressed", "false");
   parent.append(group);
 }
-function bars(host, labels, values, format, highlight = -1) {
+function bars(host, labels, values, format, highlight = []) {
   const max = Math.max(1, ...values);
   host.replaceChildren(
     ...labels.map((label, i) => {
@@ -33,7 +33,7 @@ function bars(host, labels, values, format, highlight = -1) {
         fill = el("i");
       fill.style.width = (100 * values[i]) / max + "%";
       track.append(fill);
-      if (i === highlight) row.classList.add("pfPick");
+      if (highlight.includes(i)) row.classList.add("pfPick");
       row.append(el("span", label), track, el("b", format(values[i], i)));
       return row;
     }),
@@ -44,7 +44,52 @@ export function monthValues(counts, year, daily) {
     daily ? v / new Date(Date.UTC(year, j + 1, 0)).getUTCDate() : v,
   );
 }
-function monthly(parent, d) {
+function leaders(values) {
+  const top = Math.max(...values);
+  return values.flatMap((v, i) => (v === top ? [i] : []));
+}
+
+// Compare the full set of joint leaders, before display rounding.
+export function changedMonths(points, profiles) {
+  return profiles.flatMap((counts, i) => {
+    const year = points[i][0].slice(0, 4);
+    const raw = leaders(counts);
+    const daily = leaders(monthValues(counts, +year, true));
+    if (raw.join() === daily.join()) return [];
+    const names = (list) => list.map((j) => months[j]).join(" and ");
+    return [[i, year + " · " + names(raw) + " → " + names(daily)]];
+  });
+}
+
+export function weekdayPeaks(profiles) {
+  const frequencies = new Map();
+  // Within one month every weekday hour has the same denominator.
+  const peaks = profiles.map(([, totals]) => leaders(totals[0]));
+  for (const group of peaks)
+    for (const h of group) frequencies.set(h, (frequencies.get(h) || 0) + 1);
+  const ranked = [...frequencies].sort((a, b) => b[1] - a[1] || a[0] - b[0]);
+  const [typical, count] = ranked[0];
+  return { typical, count, peaks };
+}
+
+function jumps(parent, summary, method, choices, select) {
+  const details = el("details", null, "pfFind"),
+    heading = el("summary", summary),
+    list = el("div", null, "pfOptions");
+  for (const [index, label] of choices) {
+    list.append(
+      button(label, () => {
+        select(index);
+        details.open = false;
+        heading.focus();
+      }),
+    );
+  }
+  details.append(heading, el("p", method), list);
+  parent.append(details);
+}
+
+function monthly(parent, d, select) {
   const title = el("strong"),
     rows = el("div"),
     note = el("p"),
@@ -57,6 +102,18 @@ function monthly(parent, d) {
     daily = !!v;
     update(index);
   });
+  const changes = changedMonths(d.points, d.profiles);
+  jumps(
+    parent,
+    "Counting per day changes the top month in " +
+      changes.length +
+      " of " +
+      d.points.length +
+      " years",
+    "For each year, compare the highest monthly count with the highest daily average. We include ties before rounding. Each arrow shows the change from monthly totals to daily averages. Pick a year and switch views.",
+    changes,
+    select,
+  );
   parent.append(note, rows, units);
   function update(i) {
     index = i;
@@ -78,7 +135,7 @@ function monthly(parent, d) {
       (daily
         ? "Each month’s count is divided by its number of days."
         : "Switch to daily averages to give shorter months equal weight.");
-    bars(rows, months, values, (v) => num(v, 1), values.indexOf(top));
+    bars(rows, months, values, (v) => num(v, 1), leaders(values));
     units.textContent =
       (daily
         ? "Average " + d.unit + " per day"
@@ -113,14 +170,14 @@ function money(parent, d) {
       "% of notes and " +
       num((100 * values[6]) / values[8], 1) +
       "% of their face value.";
-    bars(rows, labels, series.slice(0, 8), (v) => num(v, 4), 6);
+    bars(rows, labels, series.slice(0, 8), (v) => num(v, 4), [6]);
     units.textContent =
       (mode ? "Billions of US dollars" : "Billions of notes") +
       ". Higher includes $500 to $10,000 notes. Each bar starts at zero. The Board rounds each figure separately.";
   }
   return update;
 }
-function bridge(parent, d) {
+function bridge(parent, d, select) {
   const title = el("strong"),
     note = el("p"),
     picker = el("select"),
@@ -130,7 +187,37 @@ function bridge(parent, d) {
   for (let h = 0; h < 24; h++) picker.add(new Option(hour(h), String(h)));
   picker.value = "8";
   label.append(picker);
-  parent.append(title, note);
+  parent.append(title);
+  const { typical, count, peaks } = weekdayPeaks(d.profiles);
+  const choices = peaks.flatMap((hours, i) =>
+    hours.includes(typical)
+      ? []
+      : [[i, d.points[i][0] + " · " + hours.map(hour).join(" and ")]],
+  );
+  const example = peaks.findLastIndex((hours) => hours.includes(typical));
+  choices.unshift([
+    example,
+    d.points[example][0] + " · " + hour(typical) + " example",
+  ]);
+  jumps(
+    parent,
+    hour(typical) +
+      " was a weekday peak in " +
+      count +
+      " of " +
+      peaks.length +
+      " months",
+    "We found the busiest weekday hour in each month, including ties. Try the latest month with a " +
+      hour(typical) +
+      " peak or pick any month when another hour beat it.",
+    choices,
+    (i) => {
+      picker.value = String(i === example ? typical : peaks[i][0]);
+      select(i);
+      inspect();
+    },
+  );
+  parent.append(note);
   const plots = ["Mon–Fri", "Sat–Sun"].map((name, j) => {
     const caption = el("b"),
       plot = el("div", null, "pfHours");

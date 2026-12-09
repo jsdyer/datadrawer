@@ -1,6 +1,11 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { monthValues, sunlitPath } from "../web/profiles.mjs";
+import {
+  changedMonths,
+  weekdayPeaks,
+  monthValues,
+  sunlitPath,
+} from "../web/profiles.mjs";
 
 test("February averages use real calendar days without changing the saved counts", () => {
   const counts = [31, 812];
@@ -15,4 +20,38 @@ test("the lit area goes from empty to half to a full disk", () => {
   assert.match(sunlitPath(0.5), /A0 1/);
   assert.match(sunlitPath(0.75), /A0.5 1 0 0 1/);
   assert.match(sunlitPath(1), /A1 1 0 0 1 0 -1Z/);
+});
+
+test("month shortcuts compare every leader before rounding and keep the chart index", () => {
+  assert.deepEqual(
+    changedMonths(
+      [["2024-01"], ["2023-01"], ["2022-01"]],
+      [
+        [31, 29],
+        [31, 30],
+        [31, 31],
+      ],
+    ),
+    [
+      [0, "2024 · Jan → Jan and Feb"],
+      [1, "2023 · Jan → Feb"],
+      [2, "2022 · Jan and Feb → Feb"],
+    ],
+  );
+});
+
+test("weekday peak frequency includes tied hours and ignores weekend counts", () => {
+  const data = [
+    [0, 5, 5],
+    [0, 3, 4],
+    [9, 1, 0],
+  ].map((row) => [
+    [20, 9],
+    [row, [50, 0, 0]],
+  ]);
+  assert.deepEqual(weekdayPeaks(data), {
+    typical: 2,
+    count: 2,
+    peaks: [[1, 2], [2], [0]],
+  });
 });

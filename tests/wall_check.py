@@ -298,7 +298,15 @@ def check_profiles(page, url):
             expect(panel).to_contain_text("Oct had")
             panel.get_by_text("Per calendar day").click()
             expect(panel).to_contain_text("Sep had")
+            panel.locator(".pfFind summary").click()
+            jump = panel.locator(".pfFind button").first
+            year = jump.inner_text()[:4]
+            jump.click()
+            expect(card.locator(".readout")).to_contain_text(year)
+            expect(panel).to_contain_text("daily average")
         elif slug == "fremont-hours":
+            panel.locator(".pfFind summary").click()
+            panel.locator(".pfFind button").first.click()
             panel.locator("select").select_option("15")
             expect(panel).to_contain_text("3 pm to 4 pm")
         else:
