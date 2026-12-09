@@ -228,6 +228,10 @@ const guides = {
       "See what you can make at Toronto and other public libraries.",
     bookgraveyard: "Open a passage from a Canadian classic.",
   },
+  factory: { importtrail: "Explore what Canada buys from US producers and other trading partners." },
+  usjobs: { wagewindow: "Switch to Canada and compare pay by occupation and region." },
+  loonie: { bankrates: "Check daily Canadian dollar rates against the US dollar and euro." },
+  yieldgap: { bankrates: "Explore Canadian rates alongside this US comparison." },
   boc: {
     bankrates: "Switch from monthly averages to daily exchange rates.",
     bankfamily: "Check the legal institution behind a Canadian banking brand.",
@@ -735,8 +739,8 @@ export function destinations(k, id, other = "", period = "") {
     }
     if (tool === "govtrackercensus" && period)
       path += "#" + new URLSearchParams({ visit: period, id });
-    if (tool === "bankrates") {
-      const series = id.replace(/^FXM/, "FX");
+    if (tool === "bankrates" && k !== "yieldgap") {
+      const series = k === "loonie" ? "FXUSDCAD" : id.replace(/^FXM/, "FX");
       path += query({
         view: "fx",
         series,

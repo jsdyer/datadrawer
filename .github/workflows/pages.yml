@@ -32,10 +32,17 @@ jobs:
           node-version: '24'
       - name: Install collection dependencies
         run: python -m pip install -r requirements.txt
+      - name: Fetch the five reviewed FRED series when due
+        if: github.ref == 'refs/heads/main' && (github.event_name == 'schedule' || github.event_name == 'workflow_dispatch')
+        env:
+          FRED_API_KEY: ${{ secrets.FRED_API_KEY }}
+          FRED_INPUT: ${{ runner.temp }}/fred
+        run: PYTHONPATH=scripts python scripts/drawers/fred.py
       - name: Collect and validate public records
         id: refresh
         if: github.ref == 'refs/heads/main' && (github.event_name == 'schedule' || github.event_name == 'workflow_dispatch')
         env:
+          FRED_INPUT: ${{ runner.temp }}/fred
           GH_READ_TOKEN: ${{ github.token }}
         run: python scripts/collect.py
       - name: Test the application

@@ -1,0 +1,22 @@
+{
+  "id": "usjobs",
+  "name": "US unemployment rate",
+  "question": "Can you spot the month the pandemic hit US jobs?",
+  "publisher": "U.S. Bureau of Labor Statistics via FRED, Federal Reserve Bank of St. Louis · UNRATE",
+  "url": "https://fred.stlouisfed.org/series/UNRATE",
+  "terms": "Public domain, citation requested · FRED terms",
+  "licence": "https://fred.stlouisfed.org/legal/",
+  "minutes": 1440,
+  "cadence": "Checked daily",
+  "unit": "%",
+  "default": "usjobs",
+  "notes": "Look for the narrow peak in 2020. Follow it back to the slower climb around 2008. This is the seasonally adjusted share of the labour force who are unemployed. People outside the labour force are excluded. This product uses the FRED® API but is not endorsed or certified by the Federal Reserve Bank of St. Louis.",
+  "keywords": "jobs work labour labor unemployment BLS jobless pandemic layoffs recession FRED economy United States UNRATE",
+  "period": "month",
+  "feed": "https://fred.stlouisfed.org/series/UNRATE",
+  "adapter": "historical",
+  "reader": "fred",
+  "related": "",
+  "minimum_periods": 900,
+  "signed": false
+}

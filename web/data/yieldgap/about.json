@@ -1,0 +1,22 @@
+{
+  "id": "yieldgap",
+  "name": "US ten-year minus two-year Treasury yield",
+  "question": "When did lending for two years pay more than lending for ten?",
+  "publisher": "Board of Governors of the Federal Reserve System (US) via FRED, Federal Reserve Bank of St. Louis · DGS10 and DGS2",
+  "url": "https://fred.stlouisfed.org/series/DGS10",
+  "terms": "Public domain, citation requested · FRED terms",
+  "licence": "https://fred.stlouisfed.org/legal/",
+  "minutes": 1440,
+  "cadence": "Checked daily",
+  "unit": "percentage points",
+  "default": "yieldgap",
+  "notes": "Look below zero. That is an inverted yield curve. A reading of −0.5 means the two-year yield averaged half a percentage point more than the ten-year yield. This gap alone cannot predict a recession. Monthly averages use available days. The newest month can be partial. Only matching dates are used. The two-year source is https://fred.stlouisfed.org/series/DGS2. This product uses the FRED® API but is not endorsed or certified by the Federal Reserve Bank of St. Louis.",
+  "keywords": "interest rates bonds inversion spread yield curve treasury recession DGS2 short long FRED economy United States DGS10 DGS2",
+  "period": "month",
+  "feed": "https://fred.stlouisfed.org/series/DGS10",
+  "adapter": "historical",
+  "reader": "fred",
+  "related": "",
+  "minimum_periods": 570,
+  "signed": true
+}

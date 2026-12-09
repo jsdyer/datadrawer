@@ -62,7 +62,7 @@ def collect(seed=None, only=None, force=False):
             datetime.now(timezone.utc)
             - datetime.fromisoformat(index.get("checked") or "1970-01-01T00:00:00Z")
         ).total_seconds()
-        if not force and not index["errors"] and age < meta["minutes"] * 60:
+        if not force and not (meta.get("reader") == "fred" and os.getenv("GITHUB_EVENT_NAME") == "workflow_dispatch") and not index["errors"] and age < meta["minutes"] * 60:
             # A source note can change between checks. Keep the true check time.
             if k in old["drawers"]:
                 old["drawers"][k].update(meta)

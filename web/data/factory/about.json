@@ -1,0 +1,22 @@
+{
+  "id": "factory",
+  "name": "US industrial production",
+  "question": "Can you find World War II on a factory chart?",
+  "publisher": "Board of Governors of the Federal Reserve System (US) via FRED, Federal Reserve Bank of St. Louis · INDPRO",
+  "url": "https://fred.stlouisfed.org/series/INDPRO",
+  "terms": "Public domain, citation requested · FRED terms",
+  "licence": "https://fred.stlouisfed.org/legal/",
+  "minutes": 1440,
+  "cadence": "Checked daily",
+  "unit": "index, 2022 = 100",
+  "default": "factory",
+  "notes": "Trace the climb in the early 1940s and the drop after the war. A reading of 50 means half the average output of 2022. This seasonally adjusted index covers manufacturing, mining and utilities. This product uses the FRED® API but is not endorsed or certified by the Federal Reserve Bank of St. Louis.",
+  "keywords": "production factories industry war depression recession manufacturing electricity mines FRED economy United States INDPRO",
+  "period": "month",
+  "feed": "https://fred.stlouisfed.org/series/INDPRO",
+  "adapter": "historical",
+  "reader": "fred",
+  "related": "",
+  "minimum_periods": 1200,
+  "signed": false
+}

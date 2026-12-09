@@ -86,7 +86,11 @@
       "publicjobs",
       "mergers",
       "outages",
-      "petitions"
+      "petitions",
+      "factory",
+      "usjobs",
+      "loonie",
+      "yieldgap"
     ],
     "Science & research": [
       "perimeter"
@@ -138,9 +142,57 @@
     "islands": "Totals cover reported intervals only. Sales and redemptions can happen in different months. The latest month in the file is held back.",
     "christmassnow": "December 25 at one station. Traces and missing values stay blank. Open the calendar for the complete set of flags.",
     "planets": "The archive assigns one discovery method to each confirmed planet. Large batches can appear in a single publication year. Only completed years are shown.",
-    "ozone": "NASA Ozone Watch reports two spring averages over different date windows. The 1995 gap is missing data."
+    "ozone": "NASA Ozone Watch reports two spring averages over different date windows. The 1995 gap is missing data.",
+    "factory": "Seasonally adjusted. Earlier figures can be revised.",
+    "usjobs": "Seasonally adjusted. Earlier figures can be revised.",
+    "loonie": "Monthly averages use available days. The newest month can be partial.",
+    "yieldgap": "Monthly averages use available days. The newest month can be partial. Only matching dates are used. The two-year source is https://fred.stlouisfed.org/series/DGS2."
   },
   "stories": [
+    {
+      "slug": "factory-floor",
+      "k": "factory",
+      "id": "factory",
+      "title": "Can you find World War II on a factory chart?",
+      "style": "line",
+      "palette": "night",
+      "note": "Trace the climb in the early 1940s and the drop after the war. A reading of 50 means half the average output of 2022. This seasonally adjusted index covers manufacturing, mining and utilities.",
+      "label": "US industrial production · index, 2022 = 100",
+      "next": "us-unemployment"
+    },
+    {
+      "slug": "us-unemployment",
+      "k": "usjobs",
+      "id": "usjobs",
+      "title": "Can you spot the month the pandemic hit US jobs?",
+      "style": "line",
+      "palette": "night",
+      "note": "Look for the narrow peak in 2020. Follow it back to the slower climb around 2008. This is the seasonally adjusted share of the labour force who are unemployed. People outside the labour force are excluded.",
+      "label": "US unemployment rate · %",
+      "next": "dollar-parity"
+    },
+    {
+      "slug": "dollar-parity",
+      "k": "loonie",
+      "id": "loonie",
+      "title": "When was a Canadian dollar worth more than a US dollar?",
+      "style": "line",
+      "palette": "night",
+      "note": "Find the stretches below one. In those months a US dollar cost less than a Canadian dollar on average. Higher on this chart means a weaker loonie. These are reference rates before retail fees. Monthly averages use available days. The newest month can be partial.",
+      "label": "Canadian dollars for one US dollar · CAD per USD",
+      "next": "upside-down-rates"
+    },
+    {
+      "slug": "upside-down-rates",
+      "k": "yieldgap",
+      "id": "yieldgap",
+      "title": "When did lending for two years pay more than lending for ten?",
+      "style": "line",
+      "palette": "night",
+      "note": "Look below zero. That is an inverted yield curve. A reading of −0.5 means the two-year yield averaged half a percentage point more than the ten-year yield. This gap alone cannot predict a recession. Monthly averages use available days. The newest month can be partial. Only matching dates are used. The two-year source is https://fred.stlouisfed.org/series/DGS2.",
+      "label": "US ten-year minus two-year Treasury yield · percentage points",
+      "next": "factory-floor"
+    },
     {
       "slug": "planet-transits",
       "k": "planets",

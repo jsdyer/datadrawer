@@ -1,0 +1,117 @@
+"""Only the reviewed public-domain series. Credentials never enter archive metadata."""
+
+from drawers import row
+import csv, datetime as dt, math, os, json, urllib.parse, urllib.request
+from pathlib import Path
+from collections import defaultdict
+from statistics import mean
+
+SERIES = {
+    "factory": ["INDPRO"],
+    "usjobs": ["UNRATE"],
+    "loonie": ["DEXCAUS"],
+    "yieldgap": ["DGS10", "DGS2"],
+}
+
+
+def parse(pairs):
+    out = {}
+    for date, s in pairs:
+        dt.date.fromisoformat(date)
+        if s in ("", "."):
+            continue
+        if date in out or not math.isfinite(float(s)):
+            raise ValueError("Invalid FRED observation")
+        out[date] = float(s)
+    if not out:
+        raise ValueError("Missing FRED observations")
+    return out
+
+
+def download(root, output):
+    due = []
+    for k, ids in SERIES.items():
+        path = root / k / "index.json"
+        checked = json.loads(path.read_text()).get("checked") if path.exists() else None
+        if (
+            checked
+            and os.getenv("GITHUB_EVENT_NAME") != "workflow_dispatch"
+            and (
+                dt.datetime.now(dt.timezone.utc)
+                - dt.datetime.fromisoformat(checked.replace("Z", "+00:00"))
+            ).total_seconds()
+            < 86400
+        ):
+            continue
+        due += ids
+    output.mkdir(parents=True, exist_ok=True)
+    for code in due:
+        try:
+            key = os.environ["FRED_API_KEY"].strip()
+            if not key:
+                raise ValueError()
+            query = urllib.parse.urlencode(
+                dict(series_id=code, api_key=key, file_type="json", limit=100000)
+            )
+            with urllib.request.urlopen(
+                "https://api.stlouisfed.org/fred/series/observations?" + query,
+                timeout=45,
+            ) as response:
+                data = json.load(response)
+            if int(data["count"]) != len(data["observations"]):
+                raise ValueError()
+            values = parse((r["date"], r["value"]) for r in data["observations"])
+            (output / code).write_text(json.dumps(values))
+            print("FRED API", code, len(values), "observations through", max(values))
+        except Exception:
+            # Even HTTP exceptions can include the credential-bearing URL.
+            print(
+                "::warning::FRED download failed for "
+                + code
+                + ". Previous edition retained."
+            )
+
+
+def observations(k, series):
+    monthly = defaultdict(list)
+    first, *rest = series
+    for date, v in sorted(first.items()):
+        if rest:
+            if date not in rest[0]:
+                continue
+            v -= rest[0][date]
+        monthly[date[:7]].append(v)
+    for m, values in sorted(monthly.items()):
+        if k in ("factory", "usjobs") and len(values) != 1:
+            raise ValueError("Unexpected frequency")
+        yield m, round(mean(values), 5), len(values)
+
+
+def records(meta):
+    k = meta["id"]
+    try:
+        series = [
+            json.loads((Path(os.environ["FRED_INPUT"]) / code).read_text())
+            for code in SERIES[k]
+        ]
+    except (KeyError, OSError, ValueError):
+        raise ValueError(
+            "Reviewed FRED data unavailable. Keeping the last successful edition."
+        ) from None
+    for month, value, count in observations(k, series):
+        detail = (
+            "Monthly release"
+            if k in ("factory", "usjobs")
+            else str(count) + " reported trading days averaged"
+        )
+        yield month, row(
+            k,
+            meta["name"],
+            value,
+            detail + " · " + " and ".join(SERIES[k]) + " via FRED",
+            source=meta["url"],
+        )
+
+
+if __name__ == "__main__":
+    download(Path("web/data"), Path(os.environ["FRED_INPUT"]))
