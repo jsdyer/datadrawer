@@ -75,7 +75,12 @@
     "random charts",
     "guess the ending",
     "graphs",
-    "visual history"
+    "visual history",
+    "FRED",
+    "loonie",
+    "unemployment",
+    "industrial production",
+    "yield curve"
   ],
   "icon": "database",
   "url": "/datadrawer/",
