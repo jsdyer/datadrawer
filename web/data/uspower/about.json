@@ -1,0 +1,22 @@
+{
+  "id": "uspower",
+  "name": "Electricity prices in US cities",
+  "question": "What would it cost to run a 1,000-watt heater for an hour?",
+  "publisher": "U.S. Bureau of Labor Statistics via FRED, Federal Reserve Bank of St. Louis · APU000072610",
+  "url": "https://fred.stlouisfed.org/series/APU000072610",
+  "terms": "Public domain, citation requested · FRED terms",
+  "licence": "https://fred.stlouisfed.org/legal/",
+  "minutes": 1440,
+  "cadence": "Checked daily",
+  "unit": "US dollars per kWh",
+  "default": "uspower",
+  "notes": "One hour at 1,000 watts uses one kilowatt-hour. Multiply the plotted price by ten for ten hours at full power. This city average includes fixed charges, so the extra cost on your own bill can differ. Monthly US city average, before inflation or seasonal adjustments. This product uses the FRED® API but is not endorsed or certified by the Federal Reserve Bank of St. Louis.",
+  "keywords": "electricity power energy utilities heating bills FRED United States APU000072610",
+  "period": "month",
+  "feed": "https://fred.stlouisfed.org/series/APU000072610",
+  "adapter": "historical",
+  "reader": "fred",
+  "related": "",
+  "minimum_periods": 500,
+  "signed": false
+}

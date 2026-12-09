@@ -94,7 +94,11 @@
       "useggs",
       "usgas",
       "usstarts",
-      "uswomen"
+      "uswomen",
+      "uscoffee",
+      "uspower",
+      "ushours",
+      "usemployed"
     ],
     "Science & research": [
       "perimeter"
@@ -154,9 +158,57 @@
     "useggs": "Monthly US city average, before inflation or seasonal adjustments.",
     "usgas": "Monthly US city average, before inflation or seasonal adjustments.",
     "usstarts": "Monthly, seasonally adjusted. Earlier figures can be revised.",
-    "uswomen": "Monthly, seasonally adjusted. Earlier figures can be revised."
+    "uswomen": "Monthly, seasonally adjusted. Earlier figures can be revised.",
+    "uscoffee": "Monthly US city average, before inflation or seasonal adjustments.",
+    "uspower": "Monthly US city average, before inflation or seasonal adjustments.",
+    "ushours": "Monthly, seasonally adjusted. Earlier figures can be revised.",
+    "usemployed": "Monthly, seasonally adjusted. Earlier figures can be revised."
   },
   "stories": [
+    {
+      "slug": "coffee-pound",
+      "k": "uscoffee",
+      "id": "uscoffee",
+      "title": "When did a pound of ground coffee pass US$7?",
+      "style": "line",
+      "palette": "night",
+      "note": "Follow the shelf price for 100% ground roast coffee across package sizes. A pound is about 454 grams. Gaps mark months without a published price.",
+      "label": "A pound of ground coffee in US cities · US dollars per pound",
+      "next": "eggs-dozen"
+    },
+    {
+      "slug": "power-price",
+      "k": "uspower",
+      "id": "uspower",
+      "title": "What would it cost to run a 1,000-watt heater for an hour?",
+      "style": "line",
+      "palette": "night",
+      "note": "One hour at 1,000 watts uses one kilowatt-hour. Multiply the plotted price by ten for ten hours at full power. This city average includes fixed charges, so the extra cost on your own bill can differ.",
+      "label": "Electricity prices in US cities · US dollars per kWh",
+      "next": "pump-price"
+    },
+    {
+      "slug": "factory-week",
+      "k": "ushours",
+      "id": "ushours",
+      "title": "When did the average factory workweek stretch past 45 hours?",
+      "style": "line",
+      "palette": "night",
+      "note": "Look at the early 1940s. The line tracks average paid weekly hours for production and nonsupervisory employees in US manufacturing. Overtime counts. A shorter week can bring the line down even if nobody loses a job.",
+      "label": "Hours per week in US manufacturing · hours per week",
+      "next": "working-share"
+    },
+    {
+      "slug": "working-share",
+      "k": "usemployed",
+      "id": "usemployed",
+      "title": "Out of 100 people aged 16 and up, how many had a job?",
+      "style": "line",
+      "palette": "night",
+      "note": "A reading of 60 means about 60 in 100 had jobs. The other 40 can include students, retirees and people looking for work. The survey excludes active-duty military personnel and people living in institutions.",
+      "label": "Share of the US civilian population aged 16 and up with jobs · percent employed",
+      "next": "us-unemployment"
+    },
     {
       "slug": "eggs-dozen",
       "k": "useggs",

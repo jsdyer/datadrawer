@@ -1,0 +1,22 @@
+{
+  "id": "uscoffee",
+  "name": "A pound of ground coffee in US cities",
+  "question": "When did a pound of ground coffee pass US$7?",
+  "publisher": "U.S. Bureau of Labor Statistics via FRED, Federal Reserve Bank of St. Louis · APU0000717311",
+  "url": "https://fred.stlouisfed.org/series/APU0000717311",
+  "terms": "Public domain, citation requested · FRED terms",
+  "licence": "https://fred.stlouisfed.org/legal/",
+  "minutes": 1440,
+  "cadence": "Checked daily",
+  "unit": "US dollars per pound",
+  "default": "uscoffee",
+  "notes": "Follow the shelf price for 100% ground roast coffee across package sizes. A pound is about 454 grams. Gaps mark months without a published price. Monthly US city average, before inflation or seasonal adjustments. This product uses the FRED® API but is not endorsed or certified by the Federal Reserve Bank of St. Louis.",
+  "keywords": "coffee groceries food inflation FRED United States APU0000717311",
+  "period": "month",
+  "feed": "https://fred.stlouisfed.org/series/APU0000717311",
+  "adapter": "historical",
+  "reader": "fred",
+  "related": "",
+  "minimum_periods": 430,
+  "signed": false
+}
