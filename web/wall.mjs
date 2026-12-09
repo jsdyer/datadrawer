@@ -65,6 +65,7 @@ function buildCard(host, c, d) {
   read.className = "readout";
   function describe(row) {
     const [t, ...vs] = row;
+    const suffix = !c.featured && !d.legend.length && d.unit ? " " + d.unit : "";
     return (
       dateText(t, g.rate) +
       "   ·   " +
@@ -78,7 +79,7 @@ function buildCard(host, c, d) {
                 ? v
                   ? "Shadow"
                   : "No shadow"
-                : fmt(v)),
+                : fmt(v) + suffix),
         )
         .join("    /    ")
     );
@@ -98,6 +99,11 @@ function buildCard(host, c, d) {
     "More in " + g.name,
     "?group=" + encodeURIComponent(c.k),
   );
+  const numbers = d.numbers && el("details");
+  function courseReading(t, count, note) {
+    const action = c.id === "added" ? "added" : c.id === "missing" ? "missing" : "listed";
+    return note.replace(/^([0-9]{4}–[0-9]{2})\. /, "$1 · " + fmt(count) + " " + action + ". ");
+  }
   let selected = -1;
   function inspect(i) {
     if (i === selected) return;
@@ -115,9 +121,18 @@ function buildCard(host, c, d) {
     if (doc) {
       paths.append(link("Source for " + dateText(t, g.rate), doc[0]));
       read.textContent = c.k === "courses"
-        ? doc[1].replace(/^([0-9]{4}–[0-9]{2})\. /, "$1 · " + fmt(d.points[i][1]) + " " + (c.id === "added" ? "added" : c.id === "missing" ? "missing" : "listed") + ". ")
+        ? courseReading(t, row[1], doc[1])
         : s + (doc[1] ? " · " + doc[1] : "");
       slider.setAttribute("aria-valuetext", read.textContent);
+    }
+    if (numbers) {
+      const codes = d.numbers[t];
+      const year = t.slice(0,4);
+      numbers.replaceChildren(
+        el("summary", "Which " + codes.length + " numbers were listed in " + year + "?"),
+        el("p", "Look under Computer Science (CPSC) in the linked calendar. Each of these numbers counts once."),
+        el("p", codes.join(", ")),
+      );
     }
     if (matchLink) paths.append(matchLink);
     if (["phones", "mobile", "broadband"].includes(c.k))
@@ -144,6 +159,8 @@ function buildCard(host, c, d) {
         "#explore",
     );
     further.replaceChildren(one, related);
+    if (["ustemp","usrain"].includes(c.k))
+      further.append(link("NOAA dataset on Data.gov", "https://catalog.data.gov/dataset/noaa-monthly-u-s-climate-divisional-database-nclimdiv"));
     for (const x of tools.slice(2)) further.append(link(x.title, x.path));
     permalink.href = target(c.slug) + "&at=" + encodeURIComponent(t);
   }
@@ -182,7 +199,10 @@ function buildCard(host, c, d) {
   table.ontoggle = () => {
     if (table.open && table.children.length === 1) {
       const list = el("ol");
-      for (const r of d.points) list.append(el("li", describe(r) + (c.k === "courses" ? " · " + (d.documents?.[r[0]]?.[1] || "") : "")));
+      for (const r of d.points) {
+        const note = d.documents?.[r[0]]?.[1];
+        list.append(el("li", c.k === "courses" && note ? courseReading(r[0], r[1], note) : describe(r)));
+      }
       table.append(list);
     }
   };
@@ -238,6 +258,7 @@ function buildCard(host, c, d) {
   actions.append(save, download, copy, permalink);
   if (c.k === "courses") body.append(el("small", "Pick a school year to see what changed."));
   body.append(read, slider);
+  if (numbers) body.append(numbers);
   if (d.note) body.append(el("p", d.note));
   body.append(el("p", d.fact, "fact"), paths, pub, actions, msg, detail, table);
   const next = neighbour(c, cards);

@@ -41,7 +41,7 @@ def ticks(low, high):
     return [i * step for i in range(math.floor(low / step), math.ceil(high / step) + 1)]
 
 
-def draw(style, palette, points, clock, breaks, labels, slug, legend):
+def draw(style, palette, points, clock, breaks, labels, slug, legend, *, whole=False):
     bg, fg, a, b = INK[palette]
     bits = [
         f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" height="{H}" font-family="system-ui,sans-serif" font-size="17" fill="{fg}"><rect width="100%" height="100%" fill="{bg}"/>'
@@ -149,6 +149,13 @@ def draw(style, palette, points, clock, breaks, labels, slug, legend):
             lo = min(0, lo)
             hi = max(0, hi)
         scale = ticks(lo, hi)
+        if whole:
+            step = max(1, math.ceil((hi - lo) / 4))
+            scale = list(
+                range(
+                    math.floor(lo / step) * step, math.ceil(hi / step) * step + 1, step
+                )
+            )
         if slug == "ice":
             scale = [0, 25, 50, 75, 100]
         if len({short(y) for y in scale}) != len(scale):

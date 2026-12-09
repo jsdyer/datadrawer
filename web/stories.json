@@ -816,8 +816,8 @@
       "title": "How many computer science courses did UBC Vancouver list?",
       "style": "line",
       "palette": "night",
-      "note": "Each point counts different course numbers in the yearly catalogue. CPSC 107 counts once, even if three classes use that number. The catalogue alone can’t tell us which classes ran.",
-      "label": "UBC Vancouver · Computer science · all levels per school year",
+      "note": "One course number counts once, even if several classes share it. The catalogue tells us what UBC listed. It can’t tell us which classes ran.",
+      "label": "UBC Vancouver computer science · Different course numbers listed each year, across all levels",
       "focus": "2012-01",
       "takeaway": "2012–13 and 2021–22 both had 111 numbers. Move between those years to see how the mix changed.",
       "next": "p-2fd66fd7254d9a94"
@@ -826,13 +826,13 @@
       "slug": "p-2fd66fd7254d9a94",
       "k": "courses",
       "id": "graduate",
-      "title": "Which advanced computer science courses vanished from UBC’s list?",
+      "title": "How did UBC’s list of advanced computer science courses change?",
       "style": "line",
       "palette": "night",
-      "note": "Each point counts different course numbers in this range in the yearly catalogue. Several classes with the same number count once. The catalogue alone can’t tell us which classes ran.",
-      "label": "UBC Vancouver · Computer science · 500 and above per school year",
+      "note": "One course number counts once, even if several classes share it. The catalogue tells us what UBC listed. It can’t tell us which classes ran.",
+      "label": "UBC Vancouver computer science · Number of courses numbered 500 or higher listed each year",
       "focus": "2017-01",
-      "takeaway": "The list shrank from 54 to 50 in 2017–18. Select that year to see the four missing numbers.",
+      "takeaway": "The list shrank from 54 to 50 in 2017–18. A missing number alone can’t tell us whether UBC cancelled a course.",
       "next": "p-a433d9bc758ce505"
     },
     {
@@ -842,10 +842,10 @@
       "title": "Did UBC list more upper-level computer science courses over time?",
       "style": "line",
       "palette": "night",
-      "note": "Each point counts different course numbers in this range in the yearly catalogue. Several classes with the same number count once. The catalogue alone can’t tell us which classes ran.",
-      "label": "UBC Vancouver · Computer science · 300 and 400 levels per school year",
+      "note": "One course number counts once, even if several classes share it. The catalogue tells us what UBC listed. It can’t tell us which classes ran.",
+      "label": "UBC Vancouver computer science · Number of 300- and 400-level courses listed each year",
       "focus": "2021-01",
-      "takeaway": "The list grew from 40 numbers in 2015–16 to 47 in 2021–22. Pick a year to see which numbers changed.",
+      "takeaway": "The list grew from 40 numbers in 2015–16 to 47 in 2021–22.",
       "next": "p-e371a2a6aea87413"
     },
     {
@@ -855,8 +855,8 @@
       "title": "How many lower-level computer science courses could you find in UBC’s calendar?",
       "style": "line",
       "palette": "night",
-      "note": "Each point counts different course numbers in the yearly catalogue. CPSC 107 counts once, even if three classes use that number. The catalogue alone can’t tell us which classes ran.",
-      "label": "UBC Vancouver · Computer science · 100 and 200 levels per school year",
+      "note": "One course number counts once, even if several classes share it. The catalogue tells us what UBC listed. It can’t tell us which classes ran.",
+      "label": "UBC Vancouver computer science · Number of 100- and 200-level courses listed each year",
       "focus": "2018-01",
       "takeaway": "The list grew from 9 in 2006–07 to 15 in 2018–19. CPSC 107 joined the list in 2018–19.",
       "next": "p-63940459a5c03968"
@@ -868,8 +868,8 @@
       "title": "Which computer science course numbers appeared at UBC?",
       "style": "bars",
       "palette": "night",
-      "note": "Count the numbers listed this year that were missing a year earlier. A returning number counts too. The catalogue alone can’t tell us which classes ran.",
-      "label": "UBC Vancouver · Computer science · numbers added per school year",
+      "note": "A returning number counts too. A familiar course can also get a new number.",
+      "label": "UBC Vancouver computer science · Numbers in this year’s catalogue that were missing the year before",
       "focus": "2006-01",
       "takeaway": "In 2006–07, three numbers appeared and two dropped out. The total grew by just one.",
       "next": "p-2af9417bda6d1300"
@@ -881,10 +881,10 @@
       "title": "Which computer science course numbers dropped out of UBC’s calendar?",
       "style": "bars",
       "palette": "night",
-      "note": "Count the numbers in last year’s list that are missing this year. Courses can return or get a new number. The catalogue alone can’t tell us which classes ran.",
-      "label": "UBC Vancouver · Computer science · numbers missing per school year",
+      "note": "A missing number can return later. A course can also change numbers or move to another department.",
+      "label": "UBC Vancouver computer science · Numbers from last year’s catalogue that are missing this year",
       "focus": "2013-01",
-      "takeaway": "Five numbers disappeared from the 2013–14 list. Pick a year to see which ones were missing.",
+      "takeaway": "Five numbers disappeared from the 2013–14 list.",
       "next": "p-4f1342f7af5b5841"
     }
   ]

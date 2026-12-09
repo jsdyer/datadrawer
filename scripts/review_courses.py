@@ -71,6 +71,7 @@ def main():
     args = parser.parse_args()
     path = Path(__file__).resolve().parents[1] / "web/data/courses/about.json"
     meta = json.loads(path.read_text())
+    lists = {}
     prev = last = None
     for entry in meta["figures"]:
         period, url = entry[:2]
@@ -89,9 +90,13 @@ def main():
         if entry[2] and counts != entry[2]:
             raise ValueError(f"Review changed totals for {year}: {counts}")
         entry[2:] = [counts, notes]
+        lists[period] = sorted(current)
         prev, last = current, year
     meta["reviewed"] = datetime.datetime.now(datetime.timezone.utc).strftime(
         "%Y-%m-%dT%H:%M:%SZ"
+    )
+    Path(__file__).with_name("course_numbers.json").write_text(
+        json.dumps(lists, sort_keys=True) + "\n"
     )
     path.write_text(json.dumps(meta, indent=2, ensure_ascii=False) + "\n")
 

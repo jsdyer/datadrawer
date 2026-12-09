@@ -167,6 +167,6 @@ Set the repository Actions secret FRED_API_KEY for this application. Only the de
 
 ## Reading the UBC calendars
 
-One point counts distinct Computer Science course numbers listed at UBC Vancouver in the academic year starting on the axis date. Pick a year for additions and omissions within that chart’s number range. A listing says nothing about enrolment, sections taught or permanent cancellation. The first calendar is a baseline.
+One point counts distinct Computer Science course numbers listed at UBC Vancouver in the academic year starting on the axis date. Pick a year for additions and omissions within that chart’s number range. Open the list beneath the slider to see the exact numbers behind each total. The review script writes these numeric identifiers to scripts/course_numbers.json. The build checks each count against its list. A listing says nothing about enrolment, sections taught or permanent cancellation. The first calendar is a baseline.
 
 To extend the review, append a consecutive year, verified URL, empty object and empty object to figures in web/data/courses/about.json. Run `python scripts/review_courses.py` to recount headings and compare each band, inspect the diff against the calendars and check the editorial examples in web/stories.json. Then run `python scripts/collect.py --only courses --force`, rebuild and publish as above. Older archived editions retain their original department-wide notes.

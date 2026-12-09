@@ -5,6 +5,8 @@ from hashlib import sha256
 from html import escape
 import json
 from urllib.parse import urlencode
+from pathlib import Path
+from review_courses import groups as course_groups
 from plots import draw, INK
 
 
@@ -22,8 +24,11 @@ def fingerprint(points):
     out = []
     for n in range(32):
         i, fraction = divmod(n * (len(values) - 1), 31)
-        v = values[i] + (values[min(i+1,len(values)-1)] - values[i]) * fraction / 31
-        out.append(round(255 * (v-lo) / (hi-lo)))
+        v = (
+            values[i]
+            + (values[min(i + 1, len(values) - 1)] - values[i]) * fraction / 31
+        )
+        out.append(round(255 * (v - lo) / (hi - lo)))
     return [out, points[values.index(hi)][0]]
 
 
@@ -211,7 +216,15 @@ class Pictures:
             palette = story.get("palette", list(INK)[seed // 11 % len(INK)])
             legend = story.get("names", [])
             graphic, pos = draw(
-                style, palette, points, clock, breaks, labels, slug, legend
+                style,
+                palette,
+                points,
+                clock,
+                breaks,
+                labels,
+                slug,
+                legend,
+                whole=k == "courses",
             )
             unit = units[key]
             name = names[key]["name"]
@@ -310,6 +323,18 @@ class Pictures:
                 focus=focus,
                 unit=unit,
             )
+            if k == "courses" and key in ("all", "lower", "upper", "graduate"):
+                by_year = json.loads(
+                    Path(__file__).with_name("course_numbers.json").read_text()
+                )
+                data["numbers"] = {}
+                for period, count in points:
+                    codes = sorted(course_groups(set(by_year[period]))[key])
+                    if len(codes) != count:
+                        raise ValueError(
+                            f"Calendar list disagrees with chart for {key} in {period}"
+                        )
+                    data["numbers"][period] = codes
             if documents and key in documents and not other:
                 data["documents"] = documents[key]
             if self.cards[-1]["game"]:
