@@ -58,6 +58,8 @@ with sync_playwright() as p:
         page = c.new_page()
         errors = []
         page.on("pageerror", lambda e: errors.append(str(e)))
+        from play_check import check_play
+        check_play(page,url,out,width)
         check_wall(page,url)
         page.goto(url+"?view=archive", timeout=90000)
         page.locator(ready).first.wait_for(timeout=60000)

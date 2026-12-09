@@ -1,0 +1,25 @@
+{
+  "id": "glow",
+  "name": "Canada after dark",
+  "question": "How much upward light did satellites see in each Canadian reporting area?",
+  "default": "CAN007008",
+  "unit": "mean radiance (published scale)",
+  "publisher": "World Bank Space2Stats · NASA Black Marble",
+  "url": "https://datacatalog.worldbank.org/search/dataset/0066940/space2stats-monthly-annual-black-marble-nighttime-lights",
+  "feed": "https://coolcode.ca/cityglow/regions/index.json",
+  "terms": "World Bank, adapted annual Black Marble ADM2 statistics via City Glow · CC BY 4.0",
+  "licence": "https://creativecommons.org/licenses/by/4.0/",
+  "notes": "Satellite radiance averaged over the whole reporting area can change with lamps, clouds, snow and processing. Boundaries often extend beyond cities. These are rounded published means from the City Glow reference edition. The weekly check looks for a new local edition.",
+  "keywords": "Canada city glow night lights satellite brightness sky NASA Halifax Vancouver Langley",
+  "minimum_periods": 13,
+  "adapter": "historical",
+  "reader": "discovery",
+  "related": "",
+  "period": "year",
+  "minutes": 10080,
+  "cadence": "Checked weekly",
+  "signed": true,
+  "countries": [
+    "CAN"
+  ]
+}

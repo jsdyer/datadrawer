@@ -13,7 +13,8 @@
       "usrain",
       "particles",
       "forest",
-      "radar"
+      "radar",
+      "hadcet"
     ],
     "Everyday life": [
       "maple",
@@ -23,7 +24,8 @@
       "loans",
       "cards",
       "standards",
-      "courses"
+      "courses",
+      "pantry"
     ],
     "Music & film": [
       "radio",
@@ -43,7 +45,8 @@
       "gb",
       "gblocal",
       "checkpointtime",
-      "parkingspaces"
+      "parkingspaces",
+      "clocks"
     ],
     "People & places": [
       "bcmun",
@@ -56,7 +59,8 @@
       "streets",
       "vanpermits",
       "licences",
-      "provincialland"
+      "provincialland",
+      "glow"
     ],
     "Technology": [
       "internet",
@@ -119,9 +123,122 @@
     "jobbank": "A posting can advertise multiple openings. Listings may repeat.",
     "ports": "Selected published fees. Check the terms and connection speeds before comparing.",
     "outages": "Counts cover the sampled Hydro-Québec records.",
-    "petitions": "History starts at the first successful saved check."
+    "petitions": "History starts at the first successful saved check.",
+    "pantry": "Canadian supply per person before losses can exceed what people actually ate.",
+    "hadcet": "Central England regional mean temperature, with early estimates less certain.",
+    "glow": "Satellite radiance averaged over the whole reporting area can change with lamps, clouds, snow and processing.",
+    "clocks": "Each point samples the local offset at noon UTC on January 1 or July 1."
   },
   "stories": [
+    {
+      "slug": "ice-cream",
+      "k": "pantry",
+      "id": "v108526",
+      "title": "Did Canada reach peak ice cream?",
+      "label": "Litres available per person each year",
+      "note": "Find the highest point, then follow the slide. This is supply before waste. Nobody counted scoops.",
+      "next": "avocados",
+      "style": "line",
+      "palette": "night"
+    },
+    {
+      "slug": "missing-friday",
+      "k": "clocks",
+      "id": "Pacific/Apia|1",
+      "title": "How does a clock jump a whole day?",
+      "label": "Apia · hours from UTC on January 1",
+      "note": "Samoa skipped December 30 in 2011. Compare the January readings either side, then replay the missing Friday in Clock Changes.",
+      "next": "yukon-time",
+      "style": "line",
+      "palette": "night"
+    },
+    {
+      "slug": "english-winters",
+      "k": "hadcet",
+      "id": "jan",
+      "title": "How cold did January get in Central England?",
+      "label": "Central England · January mean in °C",
+      "note": "Find the January of 1795, then look for another winter that came close. The early regional estimates carry more uncertainty.",
+      "next": "english-years",
+      "style": "line",
+      "palette": "night"
+    },
+    {
+      "slug": "halifax-glow",
+      "k": "glow",
+      "id": "CAN007008",
+      "title": "What does Halifax look like from orbit?",
+      "label": "Halifax reporting area · annual mean radiance",
+      "note": "This line averages a whole region. Open City Glow and find the much brighter harbour in the night maps. Snow and processing also affect the readings.",
+      "next": "langley-glow",
+      "style": "line",
+      "palette": "night"
+    },
+    {
+      "slug": "avocados",
+      "k": "pantry",
+      "id": "v108963",
+      "title": "When did avocados take off in Canada?",
+      "label": "Fresh avocados · kg available per person",
+      "note": "Look for the point where the line starts climbing quickly. These are national supplies before losses.",
+      "next": "butter",
+      "style": "line",
+      "palette": "night"
+    },
+    {
+      "slug": "butter",
+      "k": "pantry",
+      "id": "v108706",
+      "title": "When did butter and margarine trade places?",
+      "label": "Canada · kg available per person",
+      "note": "Follow both lines through their crossings. These are supplies before losses.",
+      "next": "ice-cream",
+      "style": "line",
+      "palette": "night",
+      "other": "v108915",
+      "names": [
+        "Butter",
+        "Margarine"
+      ]
+    },
+    {
+      "slug": "english-years",
+      "k": "hadcet",
+      "id": "annual",
+      "title": "What can you see in more than 360 English summers and winters?",
+      "label": "Central England · annual mean in °C",
+      "note": "Look for runs of warm years. Each point averages an entire year in one region.",
+      "next": "warming",
+      "style": "line",
+      "palette": "night"
+    },
+    {
+      "slug": "yukon-time",
+      "k": "clocks",
+      "id": "America/Whitehorse|1",
+      "title": "When did winter time catch up with summer in Whitehorse?",
+      "label": "Whitehorse · hours from UTC",
+      "note": "A gap between the two lines means January and July used different offsets that year. Open Clock Changes for the exact transitions.",
+      "next": "missing-friday",
+      "style": "line",
+      "palette": "night",
+      "other": "America/Whitehorse|7",
+      "names": [
+        "January",
+        "July"
+      ]
+    },
+    {
+      "slug": "langley-glow",
+      "k": "glow",
+      "id": "CAN002014",
+      "title": "Can you pick out Langley from space?",
+      "label": "Greater Vancouver · annual mean radiance",
+      "note": "Langley shares this regional average with Vancouver. Slide between the two night maps in City Glow to see the pattern behind the average.",
+      "next": "langley",
+      "style": "line",
+      "palette": "night"
+    },
     {
       "slug": "sunspots",
       "k": "sun",

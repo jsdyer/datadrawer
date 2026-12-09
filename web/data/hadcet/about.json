@@ -1,0 +1,23 @@
+{
+  "id": "hadcet",
+  "name": "Central England since 1659",
+  "question": "How unusual was a hot July or a freezing January in Central England?",
+  "default": "annual",
+  "unit": "°C",
+  "publisher": "Met Office Hadley Centre · HadCET",
+  "url": "https://www.metoffice.gov.uk/hadobs/hadcet/",
+  "feed": "https://www.metoffice.gov.uk/hadobs/hadcet/data/meantemp_monthly_totals.txt",
+  "terms": "Contains public sector information licensed under the Open Government Licence v3.0",
+  "licence": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
+  "notes": "Central England regional mean temperature, with early estimates less certain. Each monthly line compares the same month across years. The annual mean comes directly from the Met Office. Recent readings can be revised. Adapted from HadCET (Manley 1974, Parker et al. 1992, Parker and Horton 2005).",
+  "keywords": "United Kingdom UK Britain cold winter summer climate temperature England weather frost 1659",
+  "minimum_periods": 360,
+  "adapter": "historical",
+  "reader": "discovery",
+  "related": "",
+  "period": "year",
+  "minutes": 10080,
+  "cadence": "Checked weekly",
+  "signed": true,
+  "attribution": "Met Office Hadley Centre HadCET. Contains public sector information licensed under the Open Government Licence v3.0."
+}

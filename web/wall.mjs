@@ -228,6 +228,9 @@ function buildCard(host, c, d) {
       );
     }
   });
+  if (c.game) actions.append(link("Draw the ending", "./play/?mode=draw&card="+encodeURIComponent(c.slug)));
+  const twins=link("Find a similar shape","./play/?mode=shapes&card="+encodeURIComponent(c.slug));
+  if(c.game) actions.append(twins);
   actions.append(save, download, copy, permalink);
   body.append(read, slider);
   if (d.note) body.append(el("p", d.note));

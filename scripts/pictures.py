@@ -14,6 +14,19 @@ def dump(path, value):
     )
 
 
+def fingerprint(points):
+    values = [p[1] for p in points]
+    lo, hi = min(values), max(values)
+    if hi == lo:
+        raise ValueError("A constant line has no shape")
+    out = []
+    for n in range(32):
+        i, fraction = divmod(n * (len(values) - 1), 31)
+        v = values[i] + (values[min(i+1,len(values)-1)] - values[i]) * fraction / 31
+        out.append(round(255 * (v-lo) / (hi-lo)))
+    return [out, points[values.index(hi)][0]]
+
+
 def number(v):
     if v == int(v):
         return f"{v:,.0f}"
@@ -135,6 +148,7 @@ class Pictures:
         self.folder.mkdir(exist_ok=True)
         self.cards = []
         self.front = {}
+        self.shapes = {}
         self.groups = {}
         self.used = set()
 
@@ -295,6 +309,8 @@ class Pictures:
                 focus=focus,
                 unit=unit,
             )
+            if self.cards[-1]["game"]:
+                self.shapes[slug] = fingerprint(points)
             if story:
                 (self.folder / (slug + ".svg")).write_text(graphic)
                 self.front[slug] = dict(
@@ -317,6 +333,7 @@ class Pictures:
             for s in self.cfg["stories"]
             if s["slug"] in self.front
         ]
+        dump(self.folder / "shapes.json", self.shapes)
         dump(self.folder / "front.json", front)
         dump(self.folder / "index.json", dict(groups=self.groups, cards=self.cards))
         path = self.stage / "index.html"

@@ -3,6 +3,7 @@
 Shuffle illustrated histories by subject or place. Inspect a date, guess the ending or open the full record to compare dates and download the source data.
 
 <!-- coolcode:guide -->
+Play five charts a day. Name a mystery line, guess which of two records peaked first and draw the missing end of a real series. Follow Similar shapes to see what else rose and fell in the same pattern.
 Start with Shuffle, or search for Halifax to read a year of ferry traffic across each row. Choose 100+ years for longer stories. Guess first hides the last stretch of eligible charts until you make a prediction. Tap a chart or move its slider to inspect a date. Save keeps a favourite in this browser. Save image includes the source and a link back. Full archive opens the original search and comparisons.
 Put two years into the Yearbook to see what changed across collections. Try 2014 and 2024 for Great Lakes ice. Guess how the chart ends, then check the numbers or open the original NOAA table.
 Try a tool name and a place together, such as Gov Tracker Census Langley. Follow the link below a search result or open its chart for more CoolCode tools. Compare both Langleys in Census Lens, check departures from the selected Halifax ferry terminal or move the date slider on a government website chart to inspect that exact visit. Choose Surprise me for a mix of places and subjects, or search for coal, select One overtakes another and enter 2016. Open a card to see both readings, the full history and the original source.
@@ -12,6 +13,15 @@ Try the Red River radar chart or compare Main Street with West Broadway, then op
 By Jeffrey Dyer. Free access without an account. The public interface reads saved files. Searches stay in the browser. Shared URLs can contain the selection.
 
 ## Expand or customize
+
+### Five charts a day and new collections
+
+[Play](https://coolcode.ca/datadrawer/play/) draws from the same archive as the wall. The UTC date seeds five different collections, so a revised archive can change the deal. Shared question links carry a mode and card. Guesses stay in memory. Draw with a pointer or use the three keyboard sliders. The initial scale uses visible readings only. The score is the mean absolute difference across all hidden readings, in original units, alongside a flat continuation. A peak means the first maximum within that series. Only regularly spaced complete single lines qualify.
+
+For similar shapes, scripts/pictures.py samples 32 evenly spaced positions using linear interpolation and rounds the normalized height to a byte. web/play-model.mjs ranks squared distances and takes one result per other collection. Shapes ignore units and calendar alignment. No causal relationship is implied. Change the daily pattern and round rendering together in web/play-model.mjs and web/play.mjs.
+
+The usual Actions collector checks pantry (Statistics Canada food availability before losses), hadcet (Met Office Central England temperatures), clocks and glow weekly. The latter two read the reviewed Clock Changes and City Glow editions. Their check dates indicate when this mirror was inspected. To expand, edit zones or countries in the corresponding web/data/<id>/about.json and run `python scripts/collect.py --only clocks --force` or substitute the collection ID. Review the status, area labels, source notes and web/tools.mjs destinations, then build, test and publish as below. Historical revisions remain available. The two negative 1984 residual food entries retain their published signs. Missing readings stay empty.
+
 
 Data Drawer is a permanent home for independent small archives. A dedicated repository becomes useful when a collection needs a distinct search, interface or schedule. A long history alone does not require a move. Start at web/data/status.json. Each folder in web/data has its own about.json with source, reuse terms, coverage and units, an index.json with check times and errors, and self-contained JSON history files. Code lives in scripts/drawers beside its source-specific fixtures or configuration.
 

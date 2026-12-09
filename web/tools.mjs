@@ -1,5 +1,8 @@
 // Reviewed public destinations. Only carry identifiers supported by the receiving tool.
 const titles = {
+  cityglow: "City Glow",
+  clockchanges: "Clock Changes",
+  eclipseatlas: "Eclipse Atlas",
   iceweeks: "Ice Weeks",
   lakeprofiles: "Lake Profiles",
   prefixdiary: "Canadian Phone Prefix Lookup",
@@ -88,6 +91,13 @@ const titles = {
   yesterdaysgroceries: "Yesterday’s Groceries",
 };
 const guides = {
+  pantry: { yesterdaysgroceries: "See what groceries used to cost." },
+  hadcet: { weatherarchive: "Look up historical weather in Canada." },
+  clocks: { clockchanges: "Replay the clock changes around this date." },
+  glow: {
+    cityglow:
+      "Compare this reporting area with another one and explore Canadian night maps.",
+  },
   radar: {
     radarscenes:
       "Put this radar date on the right and slide between two passes.",
@@ -209,7 +219,8 @@ const guides = {
     lakeprofiles: "Explore oxygen measurements in Halifax lakes.",
   },
   phones: {
-    prefixdiary: "Look up the area and exchange behind a Canadian phone prefix.",
+    prefixdiary:
+      "Look up the area and exchange behind a Canadian phone prefix.",
     "ccts-ledger": "Explore Canadian telephone service complaints.",
   },
   broadband: {
@@ -337,6 +348,7 @@ const guides = {
     screenradar: "Explore Canadian films and actors by birthplace.",
   },
   eclipse: {
+    eclipseatlas: "Replay an eclipse from your own location.",
     skygeometry: "Explore the sky above a Canadian city.",
     nightfinder: "See how the Moon changes the hours of darkness.",
   },
@@ -593,6 +605,45 @@ export function destinations(k, id, other = "", period = "") {
       "Follow development applications and Township permits around Langley.";
   return Object.entries(guide).map(([tool, description]) => {
     let path = "/" + tool + "/";
+    if (tool === "cityglow" && /^CAN\d+$/.test(id)) {
+      const city =
+        {
+          CAN007008: "halifax",
+          CAN002014: "langley",
+          CAN013001: "whitehorse",
+          CAN009046: "toronto",
+          CAN007003: "sydney",
+          CAN011078: "montreal",
+          CAN001016: "fort-mcmurray",
+          CAN002013: "abbotsford",
+          CAN002003: "victoria",
+          CAN002007: "kelowna",
+          CAN001006: "calgary",
+          CAN001011: "edmonton",
+          CAN003011: "winnipeg",
+          CAN009031: "ottawa",
+          CAN011085: "quebec",
+          CAN005001: "st-johns",
+        }[id] || "langley";
+      path +=
+        "#" +
+        new URLSearchParams({
+          city,
+          a: id,
+          b: id === "CAN007008" ? "CAN002014" : "CAN007008",
+          year: period.slice(0, 4),
+        });
+    }
+    if (tool === "clockchanges" && id.includes("|")) {
+      const [zone, m] = id.split("|"),
+        y = Number(period.slice(0, 4));
+      path +=
+        "#" +
+        new URLSearchParams({
+          zone,
+          ...(y ? { at: Date.UTC(y, +m - 1, 1, 12) / 1000 } : {}),
+        });
+    }
     const query = (values) => "?" + new URLSearchParams(values);
     if (
       tool === "census-lens" &&

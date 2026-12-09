@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en-CA" data-theme="custom">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>{{TITLE}} · Data Drawer · CoolCode</title>
+    <meta name="description" content="{{DESCRIPTION}}" />
+    <link rel="icon" href="../mark.svg" />
+    <link rel="stylesheet" href="../style.css" />
+    <link rel="stylesheet" href="../play.css" />
+    <script type="module" src="../play.mjs"></script>
+    {{VISIT_COUNTER}}
+  </head>
+  <body data-tool-id="{{TOOL_ID}}">
+    <a class="skip" href="#main">Skip to the chart</a>
+    <header class="mast">
+      <div class="wrap">
+        <a href="/">CoolCode.ca</a> / <a href="../">Data Drawer</a
+        ><a class="right" href="{{SOURCE_URL}}">Source code</a>
+      </div>
+    </header>
+    <main id="main" class="wrap game">
+      <div class="intro">
+        <h1>{{TITLE}}</h1>
+        {{COMMITMENTS}}
+      </div>
+      <nav class="modes" aria-label="Ways to play">
+        <a href="./" data-mode="daily">Daily five</a
+        ><a href="?mode=mystery" data-mode="mystery">Name the chart</a
+        ><a href="?mode=draw" data-mode="draw">Draw the ending</a
+        ><a href="?mode=first" data-mode="first">Which peaked first?</a
+        ><a href="?mode=shapes" data-mode="shapes">Similar shapes</a>
+      </nav>
+      <form id="filters" hidden>
+        <label>Subject<select id="topic"></select></label
+        ><label
+          >Find a chart<input
+            type="search"
+            id="search"
+            placeholder="Ice cream, Halifax, 1659…" /></label
+        ><button>Deal a chart</button>
+      </form>
+      <div class="turn">
+        <span id="progress"></span><a id="share" hidden>Share this round</a>
+      </div>
+      <section id="stage" aria-label="Chart round" aria-busy="true">
+        Dealing the charts…
+      </section>
+      <div id="advance"></div>
+      <p id="notice" role="status"></p>
+      <details>
+        <summary>How these games work</summary>
+        <p>
+          Each day’s five use the UTC date and the available collection. New
+          editions can change the selection or the answer. Your guesses stay on
+          this page. A round link opens the question without your answer.
+        </p>
+        <p>
+          Only single series with at least eight consecutive readings qualify.
+          For a tied peak we take its first occurrence in the displayed record.
+          A peak can be the end of a short record. The drawing game compares
+          your line with every hidden observation. You can change the drawing
+          scale before revealing.
+        </p>
+        <p>
+          Similar shapes compares 32 equally spaced positions along each series
+          after scaling its own low to zero and high to one. The closest matches
+          have the smallest average squared difference. We show one per other
+          collection. Timing, units and causes can be completely different.
+        </p>
+      </details>
+      <footer>
+        By Jeffrey Dyer · <a href="../">Browse charts</a> ·
+        <a href="../yearbook/">Compare years</a> · {{ISSUE_LINK}}
+      </footer>
+    </main>
+  </body>
+</html>

@@ -1,1 +1,12 @@
-[{"slug":"yearbook","title":"Compare two years in Data Drawer","description":"Choose two years and explore what changed in your town, across Canada and around the world. Guess the ending of a historical chart and check the original figures."}]
+[
+  {
+    "slug": "yearbook",
+    "title": "Compare two years in Data Drawer",
+    "description": "Choose two years and explore what changed in your town, across Canada and around the world. Guess the ending of a historical chart and check the original figures."
+  },
+  {
+    "slug": "play",
+    "title": "Five charts a day",
+    "description": "Name a mystery chart, draw the missing ending and guess which peak came first. Play five historical charts, reveal the evidence and follow similar shapes into new subjects."
+  }
+]

@@ -1,0 +1,23 @@
+{
+  "id": "pantry",
+  "name": "Canada’s changing pantry",
+  "question": "How much food was available per person in Canada?",
+  "default": "v108526",
+  "unit": "per person per year",
+  "publisher": "Statistics Canada · Table 32-10-0054-01",
+  "url": "https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=3210005401",
+  "feed": "https://www150.statcan.gc.ca/n1/tbl/csv/32100054-eng.zip",
+  "terms": "Statistics Canada Open Licence",
+  "licence": "https://www.statcan.gc.ca/en/terms-conditions/open-licence",
+  "notes": "Canadian supply per person before losses can exceed what people actually ate. Different product equivalents can overlap. Check the units before comparing. Adapted independently from Statistics Canada, Table 32-10-0054-01. Statistics Canada has not endorsed this product. Two 1984 residual vegetable balances are negative in the source. They are accounting residuals.",
+  "keywords": "grocery groceries dairy fruit food supply diet avocado cheese ice cream coffee milk Canada",
+  "minimum_periods": 60,
+  "adapter": "historical",
+  "reader": "discovery",
+  "related": "",
+  "period": "year",
+  "minutes": 10080,
+  "cadence": "Checked weekly",
+  "signed": true,
+  "stat_product": "Food available in Canada"
+}
