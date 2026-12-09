@@ -36,6 +36,24 @@ const random = () => crypto.getRandomValues(new Uint32Array(1))[0];
 const target = (slug, guess = false) =>
   "?" + new URLSearchParams({ card: slug, ...(guess ? { guess: "1" } : {}) });
 const source = (group) => link(group.publisher, group.url);
+function caption(c, d, stream) {
+  const g = c.group;
+  const href = stream
+    ? "?" +
+      new URLSearchParams({
+        stream: "1",
+        topic: g.topic,
+        ...(p.via ? { via: p.via } : {}),
+        ...(p.sources ? { sources: p.sources } : {}),
+      })
+    : "?group=" + encodeURIComponent(c.k);
+  const sub = el("div", null, "caption");
+  sub.append(
+    link(stream || c.featured ? g.topic : g.name, href),
+    el("span", d.range),
+  );
+  return sub;
+}
 function buildCard(host, c, d, options = {}) {
   const stream = !!options.next,
     proof = evidence(c, d),
@@ -45,27 +63,8 @@ function buildCard(host, c, d, options = {}) {
     heading = el("div", null, "ink headInk"),
     title = el("h2"),
     label = el("div", d.label, "unit");
-  const sub = el("div", null, "caption");
-  sub.append(
-    link(c.featured ? g.topic : g.name, "?group=" + encodeURIComponent(c.k)),
-    el("span", d.range),
-  );
-  if (stream) {
-    sub.replaceChildren(
-      link(
-        g.topic,
-        "?" +
-          new URLSearchParams({
-            stream: "1",
-            topic: g.topic,
-            ...(p.via ? { via: p.via } : {}),
-            ...(p.sources ? { sources: p.sources } : {}),
-          }),
-      ),
-      el("span", d.range),
-    );
-    if (!c.featured) label.textContent = g.name + " · " + d.label;
-  }
+  const sub = caption(c, d, stream);
+  if (stream && !c.featured) label.textContent = g.name + " · " + d.label;
   const cardURL = stream
     ? target(c.slug) +
       "&stream=1" +
@@ -522,7 +521,7 @@ async function fill(node, c, options = {}) {
         feed = link("Open in The Feed", "/feed/?item=chart-" + c.slug),
         scroll = link("Keep scrolling →", "?stream=1&card=" + c.slug);
       h.append(link(c.title, target(c.slug)));
-      head.append(el("small", c.group.name + " · " + d.range), h);
+      head.append(caption(c, d, !!options.next), h, el("div", c.group.name, "unit"));
       const save = button(saved.has(c.slug) ? "★ Saved" : "☆ Save", () => {
         if (saved.has(c.slug)) saved.delete(c.slug);
         else saved.add(c.slug);

@@ -305,7 +305,12 @@ def check_experiments(page, url):
         )
         panel = card.locator(".exPanel, .dateProfile")
         panel.wait_for(timeout=45000)
-        if slug == "canada-day":
+        expect(card.locator(".caption a")).to_be_visible()
+        if slug == "telescope-week":
+            topic = card.locator(".caption a")
+            expect(topic).to_have_text("Space")
+            expect(topic).to_have_attribute("href", re.compile(r"[?&]topic=Space(?:&|$)"))
+        elif slug == "canada-day":
             panel.get_by_text("Noon", exact=True).click()
             expect(panel).to_contain_text("12:00 pm")
             card.get_by_text("Link to this view").click()
