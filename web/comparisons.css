@@ -1,0 +1,121 @@
+.dateProfile label input[type="range"] {
+  width: 100%;
+  max-width: 100%;
+  display: block;
+  padding: 0;
+}
+.dateProfile label select {
+  max-width: 100%;
+}
+.dateProfile .pfReleases,
+.dateProfile .pfHistory {
+  display: grid;
+  gap: 0.3rem;
+}
+.dateProfile .pfReleases button {
+  display: grid;
+  grid-template-columns: auto 1fr 3.7rem;
+  align-items: center;
+  gap: 0.25rem;
+  text-align: right;
+}
+.pfReleases span {
+  position: relative;
+  background: linear-gradient(
+    90deg,
+    transparent 49.5%,
+    #557382 49.5% 50.5%,
+    transparent 50.5%
+  );
+  height: 1rem;
+}
+.pfReleases i {
+  position: absolute;
+  top: 10%;
+  height: 80%;
+  background: #00898b;
+}
+.dateProfile :is(.pfReleases, .pfHistory) button[aria-pressed="true"] {
+  outline: 2px solid #125668;
+  outline-offset: -3px;
+  background: #d4edf2;
+  color: #12314a;
+}
+.pfTimes div {
+  margin: 0.9rem 0;
+  padding: 0.4rem;
+  background: white;
+  border-radius: 0.4rem;
+}
+.pfTimes b {
+  display: block;
+  font-size: 1.24rem;
+}
+.pfTimes i {
+  display: block;
+  height: 0.65rem;
+  background: #16757b;
+  border-radius: 0.2rem;
+}
+.pfTimes div:nth-child(2) i {
+  background: #a54011;
+}
+.pfMap {
+  position: relative;
+  width: 100%;
+  max-width: 24rem;
+  margin: 1rem auto;
+}
+.dateProfile .pfMap canvas {
+  width: 100%;
+  height: 100%;
+  image-rendering: pixelated;
+  cursor: crosshair;
+  display: block;
+}
+.pfMap i {
+  position: absolute;
+  width: 16px;
+  height: 16px;
+  transform: translate(-50%, -50%);
+  border: 2px solid #fff;
+  box-shadow:
+    0 0 0 2px #111,
+    inset 0 0 0 1px #111;
+  border-radius: 100%;
+  pointer-events: none;
+}
+.pfHistory button {
+  text-align: left;
+}
+.pfSwatch {
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  margin: 0 0.35rem;
+  vertical-align: middle;
+  border: 1px solid #183849;
+}
+.dateProfile .pfReleases button[aria-pressed="true"]::before {
+  content: none;
+}
+.pfFrost {
+  margin: 0.9rem 0;
+  user-select: none;
+}
+.pfFrost div {
+  display: grid;
+  grid-template-columns: 2em repeat(31, minmax(0, 1fr));
+  gap: 1px;
+  margin-bottom: 2px;
+  font-size: 0.8rem;
+}
+.pfFrost i {
+  cursor: crosshair;
+  min-height: 18px;
+}
+.pfFrost .chosen {
+  outline: 2px solid #172735;
+  box-shadow: inset 0 0 0 1px white;
+  z-index: 1;
+}

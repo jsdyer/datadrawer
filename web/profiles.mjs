@@ -1,3 +1,4 @@
+import { fields, releases, transfer, freezingDays } from "./comparisons.mjs";
 // Data Drawer and The Feed both draw from the selected archive edition.
 import { el, link } from "./shared.mjs";
 
@@ -395,6 +396,10 @@ export function profileView(card, data, select) {
   if (!data.profiles) return null;
   const create = {
     moonlight: moon,
+    cropmaps: fields,
+    freezing: freezingDays,
+    gdprevisions: releases,
+    webweight: transfer,
     ontariomonths: monthly,
     usnotes: money,
     fremont: bridge,
@@ -402,5 +407,5 @@ export function profileView(card, data, select) {
   if (!create) return null;
   const panel = el("section", null, "dateProfile pf-" + card.k);
   panel.setAttribute("aria-label", "Explore this reading");
-  return { panel, update: create(panel, data, select) };
+  return { panel, update: create(panel, data, select, card) };
 }

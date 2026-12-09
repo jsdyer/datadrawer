@@ -1,0 +1,56 @@
+{
+  "id": "cropmaps",
+  "adapter": "experiments",
+  "name": "Fields seen from space",
+  "question": "How often do the same fields change colour?",
+  "publisher": "Agriculture and Agri-Food Canada",
+  "url": "https://open.canada.ca/data/en/dataset/ba2645d5-4458-414d-b196-6303ac06c1c9",
+  "feed": "https://open.canada.ca/data/api/3/action/package_show?id=ba2645d5-4458-414d-b196-6303ac06c1c9",
+  "terms": "Open Government Licence – Canada",
+  "licence": "https://open.canada.ca/en/open-government-licence-canada",
+  "attribution": "CoolCode calculations using Agriculture and Agri-Food Canada · Fields seen from space.",
+  "keywords": "agriculture satellite crop fields rotation Langley Quebec Saskatchewan Canada farm canola corn pasture",
+  "notes": "Each map samples the Annual Crop Inventory at the same 9,216 grid locations each year. North is up. Colours follow the published classes. The main chart counts the highlighted class as a share of all samples, including unclassified points. These are satellite classifications and can be wrong. A changing pixel alone cannot prove a farmer changed crops. The grid spans equal degrees of latitude and longitude, with approximate local proportions on screen.",
+  "unit": "% of samples",
+  "default": "fraser",
+  "period": "year",
+  "minimum_periods": 7,
+  "minutes": 129600,
+  "cadence": "Checked every 90 days",
+  "related": "",
+  "topic": "People & places",
+  "breakdown": true,
+  "first_year": 2019,
+  "areas": {
+    "fraser": [
+      "Fraser Valley",
+      [
+        -122.6,
+        49.02,
+        -122.45,
+        49.17
+      ],
+      122
+    ],
+    "prairie": [
+      "South of Saskatoon",
+      [
+        -106.7,
+        51.8,
+        -106.55,
+        51.95
+      ],
+      153
+    ],
+    "quebec": [
+      "Near Saint-Hyacinthe",
+      [
+        -73.1,
+        45.55,
+        -72.95,
+        45.7
+      ],
+      147
+    ]
+  }
+}

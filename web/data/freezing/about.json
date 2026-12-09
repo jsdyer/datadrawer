@@ -1,0 +1,29 @@
+{
+  "id": "freezing",
+  "adapter": "experiments",
+  "name": "Both sides of freezing",
+  "question": "How often did the air go below and above zero on the same day?",
+  "publisher": "Environment and Climate Change Canada · MSC GeoMet",
+  "url": "https://api.weather.gc.ca/collections/climate-daily",
+  "feed": "https://api.weather.gc.ca/collections/climate-daily/items",
+  "terms": "ECCC Data Server End-use Licence",
+  "licence": "https://eccc-msc.github.io/open-data/licence/readme_en/",
+  "attribution": "Adapted by CoolCode from Environment and Climate Change Canada daily climate observations, MSC GeoMet. The calculations are independent and have no government endorsement.",
+  "keywords": "weather temperature winter frost zero cold spring thaw Halifax Vancouver airport climate calendar daily highs lows OGC",
+  "notes": "We count local station days with a low strictly below 0 °C and a high strictly above it. Touching zero alone does not count. This describes air temperatures. It cannot establish whether the ground froze or how often temperatures crossed zero within a day. Each station ID has its own series. We keep completed years with at least 350 paired readings and include flagged numeric values. Missing readings can lower the count. Inspect each day for flags.",
+  "unit": "days",
+  "default": "8202251",
+  "period": "year",
+  "minimum_periods": 45,
+  "minutes": 43200,
+  "cadence": "Checked every 30 days",
+  "related": "",
+  "topic": "Weather & nature",
+  "breakdown": true,
+  "stations": {
+    "1108447": ["Vancouver airport",1971,2012],
+    "8202250": ["Halifax Stanfield",1971,2012],
+    "1108395": ["Vancouver airport",2014,null],
+    "8202251": ["Halifax Stanfield",2014,null]
+  }
+}

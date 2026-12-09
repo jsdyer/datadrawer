@@ -1,5 +1,15 @@
 // Reviewed public destinations. Only carry identifiers supported by the receiving tool.
 const titles = {
+  wordweave: "Word Weave",
+  trailglass: "Trailglass",
+  tidereceipt: "Tide Receipt",
+  snowcourses: "Snow Courses",
+  skyarchive: "Sky Archive Explorer",
+  seabusclock: "SeaBus Clock",
+  researchledger: "Research Ledger",
+  quakeecho: "Quake Echo",
+  metroeconomy: "Metro Economy",
+  heatbench: "Heat Bench",
   mintmarks: "Mint Marks",
   petnamewaves: "Pet Name Waves",
   sciencearcade: "Science Arcade",
@@ -121,6 +131,54 @@ export function origin(k) {
   return typeof id === "string" ? { id, title: titles[id] } : null;
 }
 const guides = {
+  freezing: {weatherarchive: "Look up a date in Weather Archive.", rinkweather: "Compare outdoor rink conditions in Montréal."},
+  dayclock: {
+    clockchanges: "Explore how local clocks change during the year.",
+    seabusclock: "See which hours are busiest on the SeaBus.",
+  },
+  solarplaces: {
+    gridpulse: "Compare electricity production by province.",
+    heatbench: "Explore home heating energy use.",
+  },
+  landmotion: {
+    quakeecho: "Explore recorded earthquakes.",
+    tidereceipt: "Explore local water levels and tides.",
+  },
+  terrainlines: {
+    trailglass: "Examine BC trail maps.",
+    sightlines: "Compare heights on a city skyline.",
+  },
+  telescopeweek: {
+    skyarchive: "Compare individual observations from other telescopes.",
+    planetpapers: "Explore published exoplanet discoveries.",
+  },
+  cropmaps: {
+    radarscenes: "Compare Canadian radar imagery on two dates.",
+  },
+  gdprevisions: {
+    metroeconomy: "Explore employment in Canadian cities.",
+  },
+  wordhistory: {
+    bookgraveyard: "Explore books from the past.",
+    wordweave: "Explore the words in your own text.",
+  },
+  solarradio: {
+    skygeometry: "Explore the sky from a Canadian city.",
+    sciencearcade: "Experiment with light and waves.",
+  },
+  webweight: {
+    slowweb: "Experience a slow connection with illustrated postcards.",
+    govtrackercensus: "See what government sites load.",
+  },
+  papertitles: {
+    researchledger: "Browse Canadian research by topic.",
+    researchgrants: "Explore Canadian research funding.",
+    sciencearcade: "Try a quantum experiment.",
+  },
+  bcsnow: {
+    snowcourses: "Follow a winter at one snow station.",
+    riverpulse: "Explore river measurements.",
+  },
   moonlight: {
     eclipseatlas: "Watch the Moon move across the Sun in a local eclipse.",
     skygeometry: "Explore the sky from a Canadian city.",
@@ -761,7 +819,8 @@ export function destinations(k, id, other = "", period = "") {
     }
     if (k === "grocer" && tool === "yesterdaysgroceries")
       path += "#" + new URLSearchParams({ s: "urban", p: year, q: id + ".1" });
-    if (tool === "sciencearcade") {
+    if (tool === "sciencearcade" && k === "papertitles" && id === "quantum") path += "quantum-computer/";
+    if (tool === "sciencearcade" && k !== "papertitles" && k !== "solarradio") {
       if (k === "perimeter") {
         path += id === "papers" ? "error-correction/" : id === "postdocs" ? "canada/" : "quantum-computer/";
       } else if (k === "ozone") {
@@ -892,7 +951,7 @@ export function destinations(k, id, other = "", period = "") {
     }
     if (tool === "petitionpulse" && id)
       path += "#" + new URLSearchParams({ id });
-    if (tool === "radarscenes" && period)
+    if (tool === "radarscenes" && k === "radar" && period)
       path +=
         "#" +
         new URLSearchParams({

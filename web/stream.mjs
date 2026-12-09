@@ -26,10 +26,11 @@ export function explore(cards, seed) {
   const onlyTools = cards.length && cards.every((c) => c.group.origin);
   const boostVisual = (Number(seed) & 1) === 0;
   const illustrated = (c) =>
-    c.featured &&
-    ["radar", "langley-glow", "halifax-glow", "petlicences", "grocer"].some(
-      (x) => x === c.k || x === c.slug,
-    );
+    c.style === "interactive" ||
+    (c.featured &&
+      ["radar", "langley-glow", "halifax-glow", "petlicences", "grocer"].some(
+        (x) => x === c.k || x === c.slug,
+      ));
   while (topics.size) {
     const round = shuffle([...topics.keys()]);
     while (round.length) {

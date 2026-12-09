@@ -258,9 +258,11 @@ function buildCard(host, c, d, options = {}) {
         ),
       );
     relatedLinks.replaceChildren();
-    if (visual) {
+    if (visual || d.explore) {
       const params = new URLSearchParams({ item: "chart-" + c.slug, at: t });
-      relatedLinks.append(link(visual + " in The Feed →", "/feed/?" + params));
+      relatedLinks.append(
+        link((visual || "Open") + " in The Feed →", "/feed/?" + params),
+      );
     }
     for (const x of destinations(c.k, c.id, d.other || "", t)) {
       const a = link((x.supplies ? "Records via " : "") + x.title, x.path);
@@ -511,6 +513,50 @@ async function fill(node, c, options = {}) {
       signal: options.signal,
     });
     if (!node.isConnected || options.signal?.aborted) return;
+    if (d.exhibit) {
+      const { exhibit } = await import("./exhibits.mjs");
+      const head = el("div", null, "ink headInk"),
+        h = el("h2"),
+        body = el("div", null, "ink"),
+        open = link("Link to this view", target(c.slug)),
+        feed = link("Open in The Feed", "/feed/?item=chart-" + c.slug);
+      h.append(link(c.title, target(c.slug)));
+      head.append(el("small", c.group.name + " · " + d.range), h);
+      const save = button(saved.has(c.slug) ? "★ Saved" : "☆ Save", () => {
+        if (saved.has(c.slug)) saved.delete(c.slug);
+        else saved.add(c.slug);
+        try {
+          localStorage.setItem(storage, JSON.stringify([...saved]));
+        } catch {
+          save.title = "Saved only until you leave this page";
+        }
+        save.textContent = saved.has(c.slug) ? "★ Saved" : "☆ Save";
+      });
+      await exhibit(
+        body,
+        d,
+        c.group,
+        options.signal,
+        options.date || (p.card === c.slug ? p.at : ""),
+        (value) => {
+          open.href = target(c.slug) + "&at=" + encodeURIComponent(value);
+          feed.href =
+            "/feed/?item=chart-" + c.slug + "&at=" + encodeURIComponent(value);
+          options.select?.(value);
+        },
+      );
+      if (!node.isConnected || options.signal?.aborted) return;
+      const actions = el("div", null, "actions");
+      actions.append(save, open, feed);
+      if (options.next)
+        actions.append(
+          button("Next chart →", () => options.next(+node.dataset.index + 1)),
+        );
+      else actions.append(link("Keep scrolling →", "?stream=1&card=" + c.slug));
+      body.append(actions);
+      node.replaceChildren(head, body);
+      return;
+    }
     if (p.guess) puzzle(node, c, d, (host) => buildCard(host, c, d));
     else buildCard(node, c, d, options);
   } catch (e) {

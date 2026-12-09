@@ -786,3 +786,4 @@ body:has(main.stream) :is(#streamEnd, .nextPage, footer, cc-links) {
 .chartLinks:empty {
   display: none;
 }
+.wallIntro .discover a {display:block;padding:.3rem 0}.wallIntro .discover summary {cursor:pointer;font-weight:700}

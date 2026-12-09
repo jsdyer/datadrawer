@@ -1,0 +1,129 @@
+.exPanel,
+.exFoot {
+  font:
+    1rem/1.45 system-ui,
+    sans-serif;
+  overflow-wrap: anywhere;
+  text-align: left;
+  margin: 0.7rem 0;
+  min-width: 0;
+}
+.exPanel {
+  background: #f0f8f7;
+  color: #143746;
+  padding: clamp(0.65rem, 3vw, 1.1rem);
+  border-radius: 16px;
+  border: 1px solid #96bab5;
+  font-variant-numeric: tabular-nums;
+}
+.exPanel label,
+.exPanel strong,
+.exPanel small,
+.exFoot small {
+  display: block;
+  color: inherit;
+  line-height: 1.42;
+  margin: 0.5rem 0;
+}
+.exPanel p,
+.exPanel b,
+.exPanel summary,
+.exPanel a,
+.exPanel label,
+.exPanel strong,
+.exPanel small,
+.exPanel details {
+  color: #143746;
+  background: transparent;
+}
+.exPanel a {
+  text-decoration: underline;
+}
+.exPanel .exBig {
+  font-size: 1.5rem;
+}
+.exPanel select,
+.exPanel input,
+.exPanel button {
+  display: block;
+  box-sizing: border-box;
+  max-width: 100%;
+  width: 100%;
+  min-height: 42px;
+  margin: 0.25rem 0;
+  padding: 0.34rem;
+  color: #153044;
+  background: #fff;
+  border: 1px solid #577689;
+  font: inherit;
+  border-radius: 8px;
+}
+.exPanel input[type="range"] {
+  padding: 0;
+  accent-color: #006367;
+  cursor: pointer;
+}
+.exPanel button {
+  width: auto;
+  padding: 0.35rem 0.65rem;
+  cursor: pointer;
+}
+.exButtons {
+  display: flex;
+  gap: 0.48rem;
+  align-items: center;
+  flex-wrap: wrap;
+  margin: 0.55rem 0;
+}
+.exPanel canvas {
+  display: block;
+  max-width: 100%;
+  width: 100%;
+  height: auto;
+  cursor: pointer;
+}
+.exPair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+.exPair > div {
+  min-width: 0;
+}
+.exPair canvas {
+  cursor: default;
+}
+.exSun > div {
+  display: grid;
+  align-items: center;
+  grid-template-columns: 2.2rem 1fr minmax(6rem, auto);
+  gap: 0.4rem;
+  font-size: 0.88rem;
+  margin: 0.25rem 0;
+}
+.exSun i {
+  display: block;
+  background: #006b71;
+  height: 0.54rem;
+  margin: 2px 0;
+}
+.exSun i + i {
+  background: #ac4a19;
+}
+.exSun span {
+  text-align: right;
+}
+.exWeek {
+  display: grid;
+  grid-template-columns: repeat(24, minmax(0, 1fr));
+  gap: 1px;
+  margin: 1rem 0;
+}
+.exWeek i {
+  height: 1.45rem;
+  cursor: pointer;
+}
+.exWeek .exMark {
+  outline: 3px solid #db4c11;
+  z-index: 1;
+}

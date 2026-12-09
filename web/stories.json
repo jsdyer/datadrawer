@@ -4,7 +4,9 @@
       "sun",
       "eclipse",
       "planets",
-      "moonlight"
+      "moonlight",
+      "solarradio",
+      "telescopeweek"
     ],
     "Weather & nature": [
       "lakeice",
@@ -18,7 +20,10 @@
       "radar",
       "hadcet",
       "christmassnow",
-      "ozone"
+      "ozone",
+      "bcsnow",
+      "solarplaces",
+      "freezing"
     ],
     "Everyday life": [
       "maple",
@@ -33,7 +38,9 @@
       "seattle",
       "sown",
       "petlicences",
-      "grocer"
+      "grocer",
+      "dayclock",
+      "wordhistory"
     ],
     "Music & film": [
       "radio",
@@ -72,7 +79,9 @@
       "licences",
       "provincialland",
       "glow",
-      "ontariomonths"
+      "ontariomonths",
+      "cropmaps",
+      "terrainlines"
     ],
     "Technology": [
       "internet",
@@ -84,7 +93,8 @@
       "webdomains",
       "ports",
       "rackrates",
-      "dropday"
+      "dropday",
+      "webweight"
     ],
     "Money & public life": [
       "jobbank",
@@ -108,10 +118,13 @@
       "ushours",
       "usemployed",
       "fees",
-      "usnotes"
+      "usnotes",
+      "gdprevisions"
     ],
     "Science & research": [
-      "perimeter"
+      "perimeter",
+      "landmotion",
+      "papertitles"
     ]
   },
   "context": {
@@ -196,9 +209,245 @@
     "moonlight": "We use NASA’s calculated view at 12:00 UTC each day. Future dates are predictions.",
     "ontariomonths": "Ontario registrations for years with twelve published months. Recent counts can change.",
     "fremont": "Both sidewalk sensors count crossings. One rider can cross more than once.",
-    "usnotes": "The Federal Reserve counts bills outstanding at year end, including notes held outside the US."
+    "usnotes": "The Federal Reserve counts bills outstanding at year end, including notes held outside the US.",
+    "gdprevisions": "Each point is a quarter. Choose one to see what Statistics Canada said about that same quarter on successive release dates.",
+    "cropmaps": "Each dot samples one location in a satellite classification. A different colour can reflect a different crop or a classification error. These percentages describe the samples only.",
+    "wordhistory": "Google counts exact spellings in its sample of English books, with no smoothing. The mix of books and the meanings of words change over time.",
+    "solarradio": "Penticton measures radio waves from the Sun. Adjusting for Earth’s changing distance helps reveal changes in the Sun itself.",
+    "bcsnow": "Millimetres here measure the water left if the snow melted. The April survey date can vary by a few days. Open a point for the actual date.",
+    "papertitles": "OpenAlex counts matching titles with at least one Canadian institutional affiliation. Its search matches related word forms. Coverage and publication volume change over time.",
+    "webweight": "Each point describes the middle of the pages HTTP Archive tested in one crawl. The sample and testing methods change over time.",
+    "freezing": "We count days with air temperatures on both sides of 0 °C. A missing low or high leaves the day uncounted. Years need at least 350 paired readings."
   },
   "stories": [
+    {
+      "k": "gdprevisions",
+      "id": "first",
+      "slug": "first-estimate",
+      "title": "How much can a GDP headline change later?",
+      "label": "Canadian economic output · growth from the previous quarter (%)",
+      "style": "line",
+      "palette": "lagoon",
+      "takeaway": "Pick July to September 2024. Step through the releases to see how the estimate changed as new information arrived.",
+      "note": "Each point is a quarter. Choose one to see what Statistics Canada said about that same quarter on successive release dates.",
+      "focus": "2024-07",
+      "other": "latest",
+      "names": [
+        "First estimate",
+        "Latest available"
+      ],
+      "next": "fraser-fields"
+    },
+    {
+      "k": "freezing",
+      "id": "1108447",
+      "slug": "vancouver-freezing-history",
+      "title": "Which days crossed zero in the older Vancouver airport record?",
+      "label": "Days per year · Vancouver airport · station 1108447",
+      "style": "line",
+      "palette": "ice",
+      "takeaway": "Slide through the years, then choose a day in the calendar to see its low and high. We keep station IDs separate when the airport record changes.",
+      "note": "We count days with air temperatures on both sides of 0 °C. A missing low or high leaves the day uncounted. Years need at least 350 paired readings.",
+      "focus": "2012-01",
+      "next": "vancouver-freezing"
+    },
+    {
+      "k": "freezing",
+      "id": "8202250",
+      "slug": "halifax-freezing-history",
+      "title": "Which days crossed zero in the older Halifax airport record?",
+      "label": "Days per year · Halifax Stanfield · station 8202250",
+      "style": "line",
+      "palette": "ice",
+      "takeaway": "Slide through the years, then choose a day in the calendar to see its low and high. We keep station IDs separate when the airport record changes.",
+      "note": "We count days with air temperatures on both sides of 0 °C. A missing low or high leaves the day uncounted. Years need at least 350 paired readings.",
+      "focus": "2012-01",
+      "next": "halifax-freezing"
+    },
+    {
+      "k": "freezing",
+      "id": "1108395",
+      "slug": "vancouver-freezing",
+      "title": "How often did Vancouver airport go above and below freezing on the same day?",
+      "label": "Days per year · Vancouver airport · station 1108395",
+      "style": "line",
+      "palette": "ice",
+      "takeaway": "Slide through the years, then choose a day in the calendar to see its low and high. We keep station IDs separate when the airport record changes.",
+      "note": "We count days with air temperatures on both sides of 0 °C. A missing low or high leaves the day uncounted. Years need at least 350 paired readings.",
+      "focus": "2025-01",
+      "next": "vancouver-freezing-history"
+    },
+    {
+      "k": "freezing",
+      "id": "8202251",
+      "slug": "halifax-freezing",
+      "title": "How often did Halifax airport go above and below freezing on the same day?",
+      "label": "Days per year · Halifax Stanfield · station 8202251",
+      "style": "line",
+      "palette": "ice",
+      "takeaway": "Slide through the years, then choose a day in the calendar to see its low and high. We keep station IDs separate when the airport record changes.",
+      "note": "We count days with air temperatures on both sides of 0 °C. A missing low or high leaves the day uncounted. Years need at least 350 paired readings.",
+      "focus": "2025-01",
+      "next": "halifax-freezing-history"
+    },
+    {
+      "k": "cropmaps",
+      "id": "fraser",
+      "slug": "fraser-fields",
+      "title": "What grows in this patch of the Fraser Valley?",
+      "label": "Share of sample points mapped as pasture or forage (%)",
+      "style": "line",
+      "palette": "meadow",
+      "takeaway": "Pick one spot on the map. Follow that same spot through the years.",
+      "note": "Each dot samples one location in a satellite classification. A different colour can reflect a different crop or a classification error. These percentages describe the samples only.",
+      "focus": "2025-01",
+      "next": "solar-radio"
+    },
+    {
+      "k": "solarradio",
+      "id": "flux",
+      "slug": "solar-radio",
+      "title": "Can a radio telescope pick up the solar cycle?",
+      "label": "Monthly average radio signal at 10.7 cm · solar flux units",
+      "style": "line",
+      "palette": "night",
+      "takeaway": "Look at the spacing between the broad peaks. The Sun goes through a roughly eleven-year cycle. Each month here uses at least 20 days of observations.",
+      "note": "Penticton measures radio waves from the Sun. Adjusting for Earth’s changing distance helps reveal changes in the Sun itself.",
+      "focus": "2024-08",
+      "next": "grouse-snow"
+    },
+    {
+      "k": "bcsnow",
+      "id": "3A01",
+      "slug": "grouse-snow",
+      "title": "How much water is in the snow on Grouse Mountain?",
+      "label": "April snow survey · millimetres of water",
+      "style": "line",
+      "palette": "ice",
+      "takeaway": "A reading of 500 mm means the snow would leave half a metre of water if it all melted in place. Compare different springs at the same survey site.",
+      "note": "Millimetres here measure the water left if the snow melted. The April survey date can vary by a few days. Open a point for the actual date.",
+      "focus": "2015-01",
+      "next": "dial-up"
+    },
+    {
+      "k": "webweight",
+      "id": "bytestotal-desktop",
+      "slug": "dial-up",
+      "title": "How long would this much web take on dial-up?",
+      "label": "Median desktop page transfer · KB",
+      "style": "line",
+      "palette": "orchid",
+      "takeaway": "Change the connection speed, then move between years. The timer estimates how long the bytes alone would take to arrive.",
+      "note": "Each point describes the middle of the pages HTTP Archive tested in one crawl. The sample and testing methods change over time.",
+      "focus": "2026-11-01",
+      "next": "telephone"
+    },
+    {
+      "k": "wordhistory",
+      "id": "telephone",
+      "slug": "telephone",
+      "title": "When did “telephone” overtake “telegraph” in books?",
+      "label": "Occurrences per million words in English books",
+      "style": "line",
+      "palette": "paper",
+      "takeaway": "Look for the first crossing, then check whether the lead lasted.",
+      "note": "Google counts exact spellings in its sample of English books, with no smoothing. The mix of books and the meanings of words change over time.",
+      "focus": "1900-01",
+      "other": "telegraph",
+      "names": [
+        "telephone",
+        "telegraph"
+      ],
+      "next": "quantum-papers"
+    },
+    {
+      "k": "papertitles",
+      "id": "quantum",
+      "slug": "quantum-papers",
+      "title": "How often does quantum computing appear in research titles?",
+      "label": "Indexed works with a Canadian affiliation",
+      "style": "line",
+      "palette": "night",
+      "takeaway": "Try an early year and a recent one. The search uses the words “quantum computing” in titles. A year without a match in the response is left blank.",
+      "note": "OpenAlex counts matching titles with at least one Canadian institutional affiliation. Its search matches related word forms. Coverage and publication volume change over time.",
+      "focus": "2025-01",
+      "next": "prairie-fields"
+    },
+    {
+      "k": "cropmaps",
+      "id": "prairie",
+      "slug": "prairie-fields",
+      "title": "Where does canola turn up south of Saskatoon?",
+      "label": "Share of points mapped as canola or rapeseed (%)",
+      "style": "line",
+      "palette": "maple",
+      "takeaway": "Move between years and watch the patches change. Select one spot to see every classification there.",
+      "note": "Each dot samples one location in a satellite classification. A different colour can reflect a different crop or a classification error. These percentages describe the samples only.",
+      "focus": "2024-01",
+      "next": "quebec-fields"
+    },
+    {
+      "k": "cropmaps",
+      "id": "quebec",
+      "slug": "quebec-fields",
+      "title": "Where does the map show grain corn near Saint-Hyacinthe?",
+      "label": "Share of points mapped as corn for grain (%)",
+      "style": "line",
+      "palette": "mint",
+      "takeaway": "Choose a spot to see which years the satellite map marked it as corn.",
+      "note": "Each dot samples one location in a satellite classification. A different colour can reflect a different crop or a classification error. These percentages describe the samples only.",
+      "focus": "2025-01",
+      "next": "computer-books"
+    },
+    {
+      "k": "wordhistory",
+      "id": "computer",
+      "slug": "computer-books",
+      "title": "When did books mention computers more than typewriters?",
+      "label": "Occurrences per million words in English books",
+      "style": "line",
+      "palette": "orchid",
+      "takeaway": "The word “computer” could once describe a person doing calculations. The chart counts the singular forms of both words.",
+      "note": "Google counts exact spellings in its sample of English books, with no smoothing. The mix of books and the meanings of words change over time.",
+      "focus": "1955-01",
+      "other": "typewriter",
+      "names": [
+        "computer",
+        "typewriter"
+      ],
+      "next": "radio-books"
+    },
+    {
+      "k": "wordhistory",
+      "id": "radio",
+      "slug": "radio-books",
+      "title": "How did radio and television compare on the printed page?",
+      "label": "Occurrences per million words in English books",
+      "style": "line",
+      "palette": "lagoon",
+      "takeaway": "Slide through the twentieth century to follow both words. A mention tells us little about how much anyone watched or listened.",
+      "note": "Google counts exact spellings in its sample of English books, with no smoothing. The mix of books and the meanings of words change over time.",
+      "focus": "1960-01",
+      "other": "television",
+      "names": [
+        "radio",
+        "television"
+      ],
+      "next": "mobile-weight"
+    },
+    {
+      "k": "webweight",
+      "id": "bytestotal-mobile",
+      "slug": "mobile-weight",
+      "title": "How much data does a typical mobile page transfer?",
+      "label": "Median mobile page transfer · KB",
+      "style": "line",
+      "palette": "maple",
+      "takeaway": "Compare a light page with a heavy one in the same crawl. Then go back a decade.",
+      "note": "Each point describes the middle of the pages HTTP Archive tested in one crawl. The sample and testing methods change over time.",
+      "focus": "2026-11-01",
+      "next": "first-estimate"
+    },
     {
       "k": "moonlight",
       "id": "distance",
@@ -1405,6 +1654,21 @@
     "moonlight": "https://svs.gsfc.nasa.gov/5587/",
     "ontariomonths": "https://data.ontario.ca/en/dataset/vital-events-data-by-month",
     "fremont": "https://data.seattle.gov/d/65db-xm6k",
-    "usnotes": "https://www.federalreserve.gov/paymentsystems/coin_currcircvolume.htm"
+    "usnotes": "https://www.federalreserve.gov/paymentsystems/coin_currcircvolume.htm",
+    "bcsnow": "https://catalogue.data.gov.bc.ca/dataset/705df46f-e9d6-4124-bc4a-66f54c07b228",
+    "cropmaps": "https://open.canada.ca/data/en/dataset/ba2645d5-4458-414d-b196-6303ac06c1c9",
+    "dayclock": "https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=4510010501",
+    "gdprevisions": "https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=3610043101",
+    "landmotion": "https://webapp.csrs-scrs.nrcan-rncan.gc.ca/geod/tools-outils/nad83-docs.php",
+    "solarplaces": "https://open.canada.ca/data/en/dataset/8b434ac7-aedb-4698-90df-ba77424a551f",
+    "solarradio": "https://www.spaceweather.gc.ca/forecast-prevision/solar-solaire/solarflux/sx-5-en.php",
+    "telescopeweek": "https://open.canada.ca/data/en/dataset/c5b69291-40b9-47bb-926b-46f7434b6088",
+    "terrainlines": "https://natural-resources.canada.ca/science-data/data-analysis/geospatial-data-tools-services/elevation-api",
+    "freezing": "https://api.weather.gc.ca/collections/climate-daily"
+  },
+  "independentSources": {
+    "papertitles": "https://openalex.org/",
+    "webweight": "https://httparchive.org/reports/page-weight",
+    "wordhistory": "https://books.google.com/ngrams/graph?content=telephone%2Ctelegraph%2Ccomputer%2Ctypewriter%2Celectricity%2Cradio%2Ctelevision%2CInternet%2Crailroad%2Cautomobile&year_start=1800&year_end=2022&corpus=en-2020&smoothing=0"
   }
 }

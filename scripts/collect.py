@@ -25,7 +25,7 @@ def add(folder, index, period, source, rows, observed, revision="", *, meta=None
     if not source.startswith("https://"):
         raise ValueError("Missing source")
     bucket = period[:7] + ".json" if "T" in period else period[:4] + ".json"
-    if meta.get("adapter") in ("historical", "profiles"):
+    if meta.get("adapter") in ("historical", "profiles", "experiments"):
         bucket = (period[:7] if meta.get("period") == "day" else period[:3] + "0s") + ".json"
     rows.sort(key=lambda r: r["id"])
     h = sha(dump([rows, source]))
@@ -79,7 +79,7 @@ def collect(seed=None, only=None, force=False):
                 else module.collect(seed, index, errors)
             )
             # Check the entire historical download before writing any revisions.
-            if meta.get("adapter") in ("historical", "profiles"):
+            if meta.get("adapter") in ("historical", "profiles", "experiments"):
                 incoming = list(incoming)
                 periods = {a[0] for a in incoming}
                 # Some annual feeds retire older years. Keep archived editions
@@ -87,7 +87,7 @@ def collect(seed=None, only=None, force=False):
                 required = set(index["latest"])
                 if meta.get("rolling_history") and periods:
                     required = {t for t in required if t >= min(periods)}
-                if not required.issubset(periods):
+                if not meta.get("exhibit") and not required.issubset(periods):
                     raise ValueError(
                         "A previously published period is missing. Check source coverage."
                     )

@@ -1,0 +1,33 @@
+{
+  "id": "bcsnow",
+  "adapter": "experiments",
+  "name": "Water in BC mountain snow",
+  "question": "How much water was stored in the spring snowpack?",
+  "publisher": "Government of British Columbia · Snow Survey",
+  "url": "https://catalogue.data.gov.bc.ca/dataset/705df46f-e9d6-4124-bc4a-66f54c07b228",
+  "feed": "https://catalogue.data.gov.bc.ca/api/3/action/package_show?id=705df46f-e9d6-4124-bc4a-66f54c07b228",
+  "terms": "Open Government Licence – British Columbia",
+  "licence": "https://www2.gov.bc.ca/gov/content/data/open-data/open-government-licence-bc",
+  "attribution": "CoolCode calculations using Government of British Columbia · Snow Survey · Water in BC mountain snow.",
+  "keywords": "snowpack melt water Grouse Mountain Barkerville British Columbia mountain survey",
+  "notes": "Water equivalent is the depth of water that melting a snow sample would leave. The April 1 survey can occur on a nearby date. Check each point for its actual survey date. A missing survey leaves a gap. Each station represents one location.",
+  "unit": "mm of water",
+  "default": "3A01",
+  "period": "year",
+  "minimum_periods": 85,
+  "minutes": 10080,
+  "cadence": "Checked weekly",
+  "related": "",
+  "topic": "Weather & nature",
+  "dataset": "705df46f-e9d6-4124-bc4a-66f54c07b228",
+  "stations": {
+    "3A01": "Grouse Mountain",
+    "1A03": "Barkerville",
+    "2C01": "Sinclair Pass",
+    "2F02": "Summerland Reservoir",
+    "2D04": "Nelson",
+    "3A10": "Dog Mountain",
+    "1F01A": "Aberdeen Lake",
+    "2D02": "Ferguson"
+  }
+}

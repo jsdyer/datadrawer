@@ -1,0 +1,83 @@
+{
+  "id": "landmotion",
+  "adapter": "experiments",
+  "name": "Canadian ground movement",
+  "question": "How far could the ground move in a lifetime?",
+  "publisher": "Natural Resources Canada · Canadian Geodetic Survey",
+  "url": "https://webapp.csrs-scrs.nrcan-rncan.gc.ca/geod/tools-outils/nad83-docs.php",
+  "feed": "https://webapp.csrs-scrs.nrcan-rncan.gc.ca/CSRS/tools/TRX/vel/geo",
+  "terms": "Government of Canada · non-commercial reproduction with credit",
+  "licence": "https://www.canada.ca/en/transparency/terms.html",
+  "attribution": "Adapted by CoolCode from Natural Resources Canada · Canadian Geodetic Survey, Canadian ground movement. This independent presentation has no government endorsement.",
+  "keywords": "geodesy motion uplift sinking crust velocity ground NAD83 geology ice",
+  "notes": "TRX interpolates velocities at representative coordinates in NAD83(CSRS), with input epoch 2010.0 and height zero. Up is relative to the reference ellipsoid. Horizontal speed combines both horizontal components. Multiplying these rates by years illustrates constant motion in that reference frame. Local conditions, earthquakes and future changes can differ. Sea level has its own motion.",
+  "unit": "places",
+  "default": "coverage",
+  "period": "day",
+  "minimum_periods": 1,
+  "minutes": 129600,
+  "cadence": "Checked every 90 days",
+  "related": "",
+  "topic": "Science & research",
+  "places": {
+    "Langley": [
+      49.104,
+      -122.661
+    ],
+    "Halifax": [
+      44.648,
+      -63.575
+    ],
+    "Vancouver": [
+      49.283,
+      -123.121
+    ],
+    "Victoria": [
+      48.429,
+      -123.366
+    ],
+    "Whitehorse": [
+      60.721,
+      -135.057
+    ],
+    "Yellowknife": [
+      62.454,
+      -114.372
+    ],
+    "Iqaluit": [
+      63.747,
+      -68.517
+    ],
+    "Churchill": [
+      58.769,
+      -94.165
+    ],
+    "Winnipeg": [
+      49.895,
+      -97.138
+    ],
+    "Calgary": [
+      51.045,
+      -114.071
+    ],
+    "Toronto": [
+      43.653,
+      -79.383
+    ],
+    "Ottawa": [
+      45.421,
+      -75.697
+    ],
+    "Montréal": [
+      45.502,
+      -73.568
+    ],
+    "St. John’s": [
+      47.562,
+      -52.713
+    ]
+  },
+  "exhibit": "moving-ground",
+  "span": "Modelled ground motion",
+  "measure": "Reference locations included"
+}

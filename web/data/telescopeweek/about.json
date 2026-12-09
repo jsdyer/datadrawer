@@ -1,0 +1,31 @@
+{
+  "id": "telescopeweek",
+  "adapter": "experiments",
+  "name": "A week at the Canada–France–Hawaii Telescope",
+  "question": "When did the telescope record observations?",
+  "publisher": "Canadian Astronomy Data Centre · National Research Council Canada",
+  "url": "https://open.canada.ca/data/en/dataset/c5b69291-40b9-47bb-926b-46f7434b6088",
+  "feed": "https://ws.cadc-ccda.hia-iha.nrc-cnrc.gc.ca/argus/sync?REQUEST=doQuery&LANG=ADQL&FORMAT=csv&QUERY=",
+  "terms": "Open Government Licence – Canada",
+  "licence": "https://open.canada.ca/en/open-government-licence-canada",
+  "attribution": "CoolCode calculations using Canadian Astronomy Data Centre · National Research Council Canada · A week at the Canada–France–Hawaii Telescope.",
+  "keywords": "astronomy telescope stars sky observations instruments TAP Hawaii Canada",
+  "notes": "We query public CFHT science records with calibration level 1 in the Canadian Astronomy Data Centre. Within each sampled UTC week we count each observation ID once, at its earliest matching plane start time in that week. Modified Julian dates are converted to UTC hour bins. Empty bins mean no matching records. The telescope may have been doing other work. These counts cannot measure exposure duration or observing conditions.",
+  "unit": "weeks",
+  "default": "coverage",
+  "period": "day",
+  "minimum_periods": 1,
+  "minutes": 129600,
+  "cadence": "Checked every 90 days",
+  "related": "",
+  "topic": "Space",
+  "weeks": [
+    "2023-02-25",
+    "2023-07-15",
+    "2024-02-25",
+    "2025-02-25"
+  ],
+  "exhibit": "telescope-week",
+  "span": "Selected UTC weeks",
+  "measure": "Weeks sampled"
+}

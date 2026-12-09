@@ -8,10 +8,13 @@ from playwright.sync_api import expect
 def check_wall(page, url):
     page.goto(url, timeout=90000)
     card = page.locator(".printCard").first
-    card.locator(".readout").wait_for(timeout=60000)
-    assert card.locator("img").evaluate(
-        "async i=>{await i.decode();return i.naturalWidth>0}"
-    )
+    card.locator(".readout, .exPanel").wait_for(timeout=60000)
+    if card.locator(".exPanel").count():
+        expect(card.locator(".exFoot a").first).to_be_visible()
+    else:
+        assert card.locator("img").evaluate(
+            "async i=>{await i.decode();return i.naturalWidth>0}"
+        )
     assert page.evaluate("document.documentElement.scrollWidth<=innerWidth")
     slug = card.get_attribute("data-slug")
     page.click("#shuffle")
@@ -83,9 +86,9 @@ def check_wall(page, url):
 def check_stream(page, url):
     page.goto(url + "?stream=1&seed=47", timeout=90000)
     first = page.locator("#prints article").first
-    first.locator(".readout").wait_for(timeout=60000)
+    first.locator(".readout, .exPanel").wait_for(timeout=60000)
     assert page.evaluate("document.documentElement.scrollWidth<=innerWidth")
-    assert first.locator(".creditLine a").get_attribute("href").startswith("https://")
+    assert first.locator(".creditLine a, .exFoot a").first.get_attribute("href").startswith("https://")
     # Pass the ordinary wall's stopping point. Distant graphics should be released.
     for n in range(12, 31, 6):
         page.locator("#loadMore").evaluate("e=>e.scrollIntoView()")
@@ -99,7 +102,7 @@ def check_stream(page, url):
     assert page.locator("#prints .picture").count() < 14
     target = page.locator("#prints article").nth(27)
     target.evaluate("e=>e.scrollIntoView()")
-    target.locator(".readout").wait_for()
+    target.locator(".readout, .exPanel").wait_for()
     slug = target.get_attribute("data-slug")
     href = target.locator("h2 a").get_attribute("href")
     assert "?card=" + slug in href
@@ -108,7 +111,7 @@ def check_stream(page, url):
     page.go_back()
     expect(page.locator("#pauseStream")).to_have_text("Resume scroll")
     expect(target).to_have_attribute("data-slug", slug)
-    expect(target.locator(".picture")).to_be_in_viewport()
+    expect(target.locator(".picture, .exPanel")).to_be_in_viewport()
     page.click("#filterStream")
     page.fill("#q", "Dune")
     expect(first).to_have_attribute("data-slug", "dune")
@@ -277,7 +280,62 @@ def check_stream(page, url):
         page.unroute("**/feed/example/")
 
 
+def check_experiments(page, url):
+    card = page.locator("#prints article").first
+    for slug in (
+        "canada-day",
+        "solar-roofs",
+        "moving-ground",
+        "land-slices",
+        "telescope-week",
+        "first-estimate",
+        "fraser-fields",
+        "halifax-freezing",
+        "dial-up",
+    ):
+        page.goto(
+            url
+            + "?stream=1&card="
+            + slug
+            + ("&sources=all" if slug == "dial-up" else ""),
+            timeout=90000,
+        )
+        panel = card.locator(".exPanel, .dateProfile")
+        panel.wait_for(timeout=45000)
+        if slug == "canada-day":
+            panel.get_by_text("Noon", exact=True).click()
+            expect(panel).to_contain_text("12:00 pm")
+            card.get_by_text("Link to this view").click()
+            expect(panel).to_contain_text("12:00 pm")
+        elif slug == "solar-roofs":
+            expect(panel).to_contain_text("Halifax")
+            panel.locator("input[type=search]").first.fill("Whitehorse")
+            expect(panel).to_contain_text("Whitehorse")
+        elif slug == "first-estimate":
+            panel.get_by_text("First release", exact=True).click()
+            expect(panel).to_contain_text("2024-11-29")
+        elif slug == "fraser-fields":
+            panel.locator("input").first.fill("3")
+            panel.locator(".pfHistory button").first.click()
+            expect(panel.locator("strong").first).to_contain_text("2019")
+        elif slug == "halifax-freezing":
+            panel.locator("input").fill("45")
+            expect(panel.locator(".pfFrost .chosen")).to_have_attribute(
+                "title", re.compile("-02-14")
+            )
+        elif slug == "dial-up":
+            panel.locator("select").select_option("3000000")
+            expect(panel).to_contain_text(" ms")
+        else:
+            panel.locator("input[type=range]").fill("13")
+            expect(card.get_by_text("Link to this view")).to_have_attribute(
+                "href", re.compile("~13$")
+            )
+        assert page.evaluate("document.documentElement.scrollWidth<=innerWidth")
+
+
 def check_profiles(page, url):
+    check_experiments(page, url)
     from playwright.sync_api import expect
 
     for slug in ("moon-size", "ontario-births", "fremont-hours", "dollar-bills"):

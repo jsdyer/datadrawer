@@ -192,6 +192,7 @@ async function start() {
       " dates · " +
       d.publisher;
     $("notes").textContent = d.notes;
+    if (d.exhibit) $("notes").prepend(link("Open the interactive view →", "?card=" + d.exhibit), " · This archive lists capture dates. ");
     $("credit").replaceChildren(
       link(d.publisher, d.url),
       " · ",

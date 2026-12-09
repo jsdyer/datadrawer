@@ -157,6 +157,28 @@ class Pictures:
         self.groups = {}
         self.used = set()
 
+    def exhibit(self, k, d, t, ref):
+        # A survey clock or geographic profile has no time-series x axis.
+        # Point directly to the selected edition, never invent a calendar date.
+        slug = d["exhibit"]
+        if slug in self.used:
+            raise ValueError("Duplicate exhibit " + slug)
+        self.used.add(slug)
+        g = {key: d[key] for key in (
+            "name", "publisher", "question", "keywords", "url", "unit",
+            "notes", "terms", "licence", "checked", "topic"
+        )}
+        g.update(rate="snapshot", credit=credit(d), incomplete=bool(d.get("errors")),
+                 publicSource=self.cfg["publicSources"].get(k) == d["url"])
+        self.groups[k] = g
+        self.cards.append(dict(k=k, id=d["default"], slug=slug, style="interactive",
+            title=d["question"], start=t, end=t, game=False, featured=True, words=d["span"]))
+        dump(self.folder / (slug + ".json"), dict(
+            slug=slug, exhibit=k, range=d["span"], title=d["question"],
+            archive=ref["file"], period=t, hash=ref["hash"],
+            feed=d["feed"] if k in ("dayclock", "solarplaces") else ""
+        ))
+
     def add(self, k, d, periods, rows, names, units, step, changed, documents=None, profiles=None):
         if not self.cfg:
             return
@@ -295,6 +317,8 @@ class Pictures:
                 publicSource=bool(d.get("url")) and self.cfg.get("publicSources", {}).get(k) == d["url"],
                 incomplete=bool(d.get("errors")),
             )
+            if d.get("independent"):
+                self.groups[k]["independent"] = self.cfg.get("independentSources", {}).get(k) == d["url"]
             self.cards.append(
                 dict(
                     slug=slug,
@@ -345,6 +369,8 @@ class Pictures:
                 focus=focus,
                 unit=unit,
             )
+            if d.get("adapter") == "experiments":
+                data["explore"] = True
             if profiles:
                 data["profiles"] = [profiles[key][t] for t in dates]
                 if k == "moonlight":

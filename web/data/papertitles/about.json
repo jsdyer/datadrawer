@@ -1,0 +1,31 @@
+{
+  "id": "papertitles",
+  "adapter": "experiments",
+  "name": "Canadian research in titles",
+  "question": "How often does quantum computing appear in Canadian research titles?",
+  "publisher": "OpenAlex",
+  "url": "https://openalex.org/",
+  "feed": "https://api.openalex.org/works",
+  "terms": "OpenAlex metadata · CC0",
+  "licence": "https://help.openalex.org/access/overview/",
+  "attribution": "CoolCode calculations using OpenAlex · Canadian research in titles.",
+  "keywords": "university science physics research Canada quantum computing black holes gravitational waves climate wildfire machine learning",
+  "notes": "Each search counts indexed works with at least one Canadian institutional affiliation, grouped by publication year. Title search can match variations. Works can appear in several searches. Years without a returned group are left blank. The index changes, especially for recent years. Counts measure attention in this index and cannot establish scientific merit.",
+  "unit": "indexed works",
+  "default": "quantum",
+  "period": "year",
+  "minimum_periods": 32,
+  "minutes": 43200,
+  "cadence": "Checked every 30 days",
+  "related": "",
+  "topic": "Science & research",
+  "queries": {
+    "quantum": "quantum computing",
+    "holes": "black holes",
+    "gravity": "gravitational waves",
+    "smoke": "wildfire smoke",
+    "learning": "machine learning",
+    "climate": "climate change"
+  },
+  "independent": true
+}

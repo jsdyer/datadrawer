@@ -1,0 +1,22 @@
+{
+  "id": "solarradio",
+  "adapter": "experiments",
+  "name": "Listening to the Sun in Penticton",
+  "question": "How does the Sun’s radio signal change over time?",
+  "publisher": "Natural Resources Canada · Space Weather Canada",
+  "url": "https://www.spaceweather.gc.ca/forecast-prevision/solar-solaire/solarflux/sx-5-en.php",
+  "feed": "https://www.spaceweather.gc.ca/solar_flux_data/daily_flux_values/fluxtable.txt",
+  "terms": "Government of Canada · non-commercial reproduction with credit",
+  "licence": "https://www.canada.ca/en/transparency/terms.html",
+  "attribution": "Adapted by CoolCode from Natural Resources Canada · Space Weather Canada, Listening to the Sun in Penticton. This independent presentation has no government endorsement.",
+  "keywords": "F10.7 solar cycle sunspots British Columbia Penticton space weather astronomy",
+  "notes": "Monthly mean of available 20:00 UTC measurements of the Sun’s radio signal at a wavelength of 10.7 centimetres. Using the adjusted flux removes the effect of the changing distance to the Sun. Only completed months with at least 20 samples appear. The signal tracks solar activity. It cannot predict a local aurora by itself.",
+  "unit": "solar flux units",
+  "default": "flux",
+  "period": "month",
+  "minimum_periods": 235,
+  "minutes": 10080,
+  "cadence": "Checked weekly",
+  "related": "",
+  "topic": "Space"
+}

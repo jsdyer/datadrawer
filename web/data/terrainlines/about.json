@@ -1,0 +1,63 @@
+{
+  "id": "terrainlines",
+  "adapter": "experiments",
+  "name": "Cross sections of Canada",
+  "question": "What shape is the land between two points?",
+  "publisher": "Natural Resources Canada · Canadian Digital Elevation Model",
+  "url": "https://natural-resources.canada.ca/science-data/data-analysis/geospatial-data-tools-services/elevation-api",
+  "feed": "https://geogratis.gc.ca/services/elevation/cdem/profile",
+  "terms": "Government of Canada · non-commercial reproduction with credit",
+  "licence": "https://www.canada.ca/en/transparency/terms.html",
+  "attribution": "Adapted by CoolCode from Natural Resources Canada · Canadian Digital Elevation Model, Cross sections of Canada. This independent presentation has no government endorsement.",
+  "keywords": "elevation mountains relief hills profile geography west coast Halifax",
+  "notes": "Each line joins two sample coordinates. We query 61 evenly spaced coordinate pairs from the Canadian Digital Elevation Model. Spacing and distance are approximate. Samples can miss peaks or include surface features. The vertical scale is exaggerated. These cuts through terrain are unsuitable for navigation.",
+  "unit": "lines",
+  "default": "coverage",
+  "period": "day",
+  "minimum_periods": 1,
+  "minutes": 129600,
+  "cadence": "Checked every 90 days",
+  "related": "",
+  "topic": "People & places",
+  "lines": {
+    "Langley north to the Coast Mountains": [
+      -122.66,
+      49.04,
+      -122.66,
+      49.65
+    ],
+    "Across the Halifax peninsula": [
+      -63.625,
+      44.66,
+      -63.562,
+      44.66
+    ],
+    "Vancouver north to the mountains": [
+      -123.12,
+      49.22,
+      -123.12,
+      49.5
+    ],
+    "Across the Rockies": [
+      -117.5,
+      51.2,
+      -114.1,
+      51.2
+    ],
+    "Across Montréal": [
+      -73.68,
+      45.51,
+      -73.52,
+      45.51
+    ],
+    "Across the Prairies": [
+      -114,
+      50,
+      -97,
+      50
+    ]
+  },
+  "exhibit": "land-slices",
+  "span": "Canadian elevation samples",
+  "measure": "Cross sections included"
+}

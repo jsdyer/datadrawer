@@ -4,6 +4,7 @@ Shuffle illustrated histories by subject or place. Inspect a date, guess the end
 
 <!-- coolcode:guide -->
 Data Drawer shows charts. Choose a subject above the first chart or leave All subjects selected for a surprise. The Feed is a separate page for tools, news, experiments and pictures.
+Play a day in Canada to compare sleep on weekdays and weekends. Follow one point on the Fraser Valley crop map through the years, or compare solar estimates for two towns. Choose All sources in the scroll for Google Books, HTTP Archive and OpenAlex.
 Try Ontario births in 2023. Switch to Per calendar day and watch September overtake October. On the Moon chart, compare two almost full Moons on the same scale or pick your birthday. On Seattle’s Fremont Bridge, compare a weekday with a weekend hour by hour. On US bills, switch between counting notes and counting dollars.
 Choose Endless scroll and move the slider to read a date. Public sources is the default. Open Filters to search, pick a time scale, see saved charts or include independent collections with All sources. Try Dune. Pin October 2021, jump to High and open Check this number to see the Seattle library records.
 Each chart names the publisher. Expand Chart details, links & downloads for related tools. On the Red River chart, select a day and follow Satellite images in The Feed to see that pass. The same idea works for historical grocery receipts, night maps and Toronto pet names.
@@ -15,6 +16,16 @@ Put two years into the Yearbook to see what changed across collections. Try 2014
 Try a tool name and a place together, such as Gov Tracker Census Langley. Follow the link below a search result or open its chart for more CoolCode tools. Compare both Langleys in Census Lens, check departures from the selected Halifax ferry terminal or move the date slider on a government website chart to inspect that exact visit. Choose Surprise me for a mix of places and subjects, or search for coal, select One overtakes another and enter 2016. Open a card to see both readings, the full history and the original source.
 Try the Red River radar chart or compare Main Street with West Broadway, then open the same year in Licence Streets. Before you links one company name to five public searches. Monthly discoveries has a free RSS feed.
 <!-- /coolcode:guide -->
+
+### Interactive sources without accounts
+
+The existing Pages collection checks each source when its interval in `web/data/<id>/about.json` expires. The thirteen collections in `scripts/drawers/experiments.py` use public downloads or small anonymous queries. Visitors run the comparisons locally. A failed refresh keeps the previous check time and surfaces the error. Review source terms and field definitions before extending coverage.
+
+* Statistics Canada supplies the survey clock (five-minute estimates, gaps and intervals) and quarterly real GDP by release date. Each release describes the same reference quarter.
+* Federal data covers modelled solar production, ground velocities and elevation profiles, selected telescope weeks and observed solar radio flux. MSC GeoMet supplies daily highs and lows for the Halifax and Vancouver airport calendars. We keep station IDs separate, including the older 1971–2012 comparison window. The BC catalogue supplies April snow surveys. Agriculture Canada supplies the annual classified maps. Reuse the same bounds when following a pixel through time.
+* HTTP Archive supplies crawl percentiles. Google Books supplies unsmoothed English word frequencies. OpenAlex supplies title search counts by publication year. These three independent collections appear in the broader mix only. Anonymous services can throttle or change, particularly the Ngram website endpoint. A missing year cannot be assumed to mean zero.
+
+For a new location, crop window, telescope week or search term, extend the matching list in about.json and run `python scripts/collect.py --only ID --force` with that drawer ID. Review changes before publishing. The five views without a historical time axis keep editions by capture date when content changes. Their cards load the matching archive hash and label the actual survey, model or sampled period. Review the exact publisher URL in web/stories.json before including any new collection in either source list. Both sites load the same saved data and controls.
 
 By Jeffrey Dyer. Free access without an account. The public interface reads saved files. Searches stay in the browser. Shared URLs can contain the selection.
 

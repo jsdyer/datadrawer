@@ -77,7 +77,10 @@ def generate(stage):
             )
         # Attach the breakdown from exactly the same revision as each point.
         profiles = {}
-        if d.get("adapter") == "profiles":
+        if d.get("exhibit"):
+            t = max(versions)
+            pictures.exhibit(k, d, t, index[t])
+        if d.get("adapter") == "profiles" or d.get("breakdown"):
             for t, edition in versions.items():
                 for r in edition["rows"]:
                     profiles.setdefault(r["id"], {})[t] = r["profile"]
@@ -85,7 +88,8 @@ def generate(stage):
                 profiles["pages"] = {
                     t[:4]: edition["rows"][0]["second"] for t, edition in versions.items()
                 }
-        pictures.add(k, d, periods, rows, names, units, step, changed, documents, profiles)
+        if not d.get("exhibit"):
+            pictures.add(k, d, periods, rows, names, units, step, changed, documents, profiles)
         # Keep the exact readings here. Long chart previews deliberately skip points.
         if d.get("period") == "year" and not d.get("categorical"):
             for t, edition in versions.items():

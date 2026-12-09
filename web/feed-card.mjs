@@ -18,6 +18,9 @@ export function attach({ card, data, before, after, beside = after, select }) {
   if (view) (view.below ? after : before).append(view.panel);
   const open = tool && link("Open in " + tool.title + " →", tool.path);
   if (open) after.append(open);
+  if (data.explore)
+    for (const { title, path } of destinations(card.k, card.id))
+      after.append(link(title + " →", path));
   after.append(proof.panel);
   return (i) => {
     proof.update(i);
