@@ -1,0 +1,327 @@
+"""Publish an illustrated feed from the selected archive editions, without extra requests."""
+
+from datetime import datetime
+from hashlib import sha256
+from html import escape
+import json
+from urllib.parse import urlencode
+from plots import draw, INK
+
+
+def dump(path, value):
+    path.write_text(
+        json.dumps(value, ensure_ascii=False, separators=(",", ":"), allow_nan=False)
+    )
+
+
+def number(v):
+    if v == int(v):
+        return f"{v:,.0f}"
+    return f"{v:,.2f}".rstrip("0").rstrip(".") if abs(v) >= 1 else f"{v:.4g}"
+
+
+def date_label(t, rate):
+    if rate == "year":
+        return t[:4]
+    if rate == "quarter":
+        return t[:4] + " Q" + str(1 + (int(t[5:7]) - 1) // 3)
+    if "T" in t:
+        return t[:16].replace("T", " ")
+    return t
+
+
+def instant(t):
+    dt = datetime.fromisoformat(
+        (t + "-01" if len(t) == 7 else t).replace("Z", "+00:00")
+    )
+    return dt.toordinal() * 86400 + dt.hour * 3600 + dt.minute * 60 + dt.second
+
+
+def gaps(dates, step, rate, indices):
+    month = lambda s: 12 * int(s[:4]) + int(s[5:7])
+    return {
+        i
+        for i in range(1, len(dates))
+        if indices[i] != indices[i - 1] + 1
+        or (step and month(dates[i]) - month(dates[i - 1]) != step)
+        or (rate == "day" and instant(dates[i]) - instant(dates[i - 1]) != 86400)
+    }
+
+
+def credit(d):
+    if d.get("stat_product"):
+        return f'Adapted from Statistics Canada, {d["stat_product"]}, {d["first"]} to {d["last"]}. This does not constitute an endorsement by Statistics Canada of this product.'
+    return d.get("attribution") or d["publisher"]
+
+
+def insight(points, labels, unit, slug, legend, breaks=(), variant=0):
+    # Specific comparisons are recomputed from the selected edition.
+    first, last = points[0][1], points[-1][1]
+    if slug == "eclipses":
+        five = [label for label, p in zip(labels, points) if p[1] == 5]
+        if len(five) == 2:
+            return f"Only {five[0]} and {five[1]} have five solar eclipses in this entire catalogue."
+    if slug == "warming":
+        start = len(points)
+        while start and points[start - 1][1] > 0:
+            start -= 1
+        if start < len(points):
+            return f"Every year from {labels[start]} through {labels[-1]} was above the reference average."
+    if slug == "ice":
+        i = max(range(len(points)), key=lambda j: points[j][1])
+        return f"Even in {labels[i]}, the iciest winter shown, {number(100-points[i][1])}% of the surface was still open at the peak."
+    if slug == "landlines":
+        i = max(range(len(points)), key=lambda j: points[j][1])
+        return f"Canada had {number(first)} fixed lines per 100 people in {labels[0]}, reached {number(points[i][1])} in {labels[i]} and had {number(last)} in {labels[-1]}."
+    if slug == "music" and all(v and v > 0 for v in points[-1][1:]):
+        return f"In {labels[-1]}, reported streaming sales were {points[-1][1]/points[-1][2]:.1f} times CD sales."
+    if slug in ("maple", "honey") and first:
+        return f"The {labels[-1]} harvest was {last/first:.1f} times the size of the {labels[0]} harvest."
+    if slug == "langley" and points[-1][2]:
+        return f"In {labels[-1]}, the Township had about {last/points[-1][2]:.1f} residents for every one in the City."
+    if slug == "ferry":
+        by_date = dict(points)
+        if by_date.get("2019-04") and "2020-04" in by_date:
+            return f"April boardings fell from {number(by_date['2019-04'])} in 2019 to {number(by_date['2020-04'])} a year later."
+    if variant == 1 and first != last:
+        return f"First and last readings in {unit}  ·  {number(first)} in {labels[0]} and {number(last)} in {labels[-1]}."
+    if variant == 2:
+        steps = [i for i in range(1, len(points)) if i not in breaks]
+        if steps:
+            i = max(steps, key=lambda j: abs(points[j][1] - points[j - 1][1]))
+            a, b = points[i - 1][1], points[i][1]
+            if a != b and number(a) != number(b):
+                return f"The largest change between neighbouring readings went from {number(a)} in {labels[i-1]} to {number(b)} in {labels[i]} ({unit})."
+    if variant == 3:
+        i = min(range(len(points)), key=lambda j: points[j][1])
+        j = max(range(len(points)), key=lambda j: points[j][1])
+        return f"Lowest and highest readings in {unit}  ·  {number(points[i][1])} ({labels[i]}) and {number(points[j][1])} ({labels[j]})."
+    if slug == "groundhog":
+        return f"Sam saw a shadow in {sum(p[1] for p in points)} of the {len(points)} years shown."
+    if legend:
+        both = [i for i, p in enumerate(points) if None not in p[1:]]
+        if both:
+            i = both[-1]
+            a, b = points[i][1:]
+            return (
+                f"{labels[i]}  ·  {legend[0]} {number(a)}   /   {legend[1]} {number(b)}"
+            )
+    peak = max(p[1] for p in points)
+    hits = [labels[i] for i, p in enumerate(points) if p[1] == peak]
+    extra = (
+        f" and {len(hits)-1} other " + ("date" if len(hits) == 2 else "dates")
+        if len(hits) > 1
+        else ""
+    )
+    return f"Highest shown  ·  {number(peak)} {unit} ({hits[0]}{extra})"
+
+
+def static_card(r):
+    e = escape
+    return f"""<article class="printCard"><div class="ink"><div class="caption">{e(r['topic'])} · {e(r['range'])}</div>
+    <h2><a href="?card={r['slug']}">{e(r['title'])}</a></h2><div>{e(r['label'])}</div></div>
+    <img width="540" height="260" src="./feed/{r['slug']}.svg" alt="{e(r['fact'])}">
+    <div class="ink"><strong>{e(r['fact'])}</strong><p>{e(r['note'])}</p>
+    <a href="{e(r['record'])}">Open full record</a> · <a href="{e(r['source'])}">{e(r['publisher'])}</a>
+    <small>{e(r['credit'])} · <a href="{e(r['licence'])}">{e(r['terms'])}</a></small></div></article>"""
+
+
+class Pictures:
+    def __init__(self, stage):
+        self.stage = stage
+        path = stage / "stories.json"
+        self.cfg = json.loads(path.read_text()) if path.exists() else {}
+        self.folder = stage / "feed"
+        self.folder.mkdir(exist_ok=True)
+        self.cards = []
+        self.front = {}
+        self.groups = {}
+        self.used = set()
+
+    def add(self, k, d, periods, rows, names, units, step, changed):
+        if not self.cfg:
+            return
+        topic = next(
+            (t for t, keys in self.cfg["topics"].items() if k in keys), "Other"
+        )
+        rate = (
+            "year"
+            if k == "licences"
+            else d.get("period") or ("check" if "T" in periods[0] else "month")
+        )
+        if rate == "year" and not step:
+            step = 12
+        stories = {r["id"]: r for r in self.cfg["stories"] if r["k"] == k}
+        for key, values in rows.items():
+            story = stories.get(key, {})
+            if (
+                key in changed
+                or len(values) < 3
+                or min(values.values()) == max(values.values())
+                or (d.get("categorical") and not story)
+            ):
+                continue
+            other = story.get("other")
+            if other and (
+                other in changed or not rows.get(other) or units[key] != units[other]
+            ):
+                continue
+            h = sha256(json.dumps([k, key]).encode()).hexdigest()
+            slug = story.get("slug", "p-" + h[:16])
+            if slug in self.used:
+                raise ValueError("Duplicate picture " + slug)
+            self.used.add(slug)
+            keys = [key, other] if other else [key]
+            indices = sorted(set().union(*(rows[q] for q in keys)))
+            points = [[periods[i], *(rows[q].get(i) for q in keys)] for i in indices]
+            dates = [p[0] for p in points]
+            labels = [date_label(t, rate) for t in dates]
+            breaks = gaps(dates, step, rate, indices)
+            clock = [instant(t) for t in dates]
+            seed = int(h[:8], 16)
+            style = "line"
+            if rate in ("check", "irregular") or len(breaks) > len(points) / 4:
+                style = "dots"
+            elif (
+                rate == "month"
+                and 36 <= len(points)
+                and (clock[-1] - clock[0]) < 25 * 366 * 86400
+                and seed % 3 == 0
+            ):
+                style = "calendar"
+            elif min(values.values()) < 0 < max(values.values()) and seed % 2:
+                style = "balance"
+            elif len(values) < 12 or seed % 3 == 0:
+                style = "bars"
+            style = story.get("style", style)
+            palette = story.get("palette", list(INK)[seed // 11 % len(INK)])
+            legend = story.get("names", [])
+            graphic, pos = draw(
+                style, palette, points, clock, breaks, labels, slug, legend
+            )
+            unit = units[key]
+            name = names[key]["name"]
+            title = story.get("title", name)
+            note = story.get("note", self.cfg["context"].get(k, ""))
+            fact = insight(
+                points,
+                labels,
+                unit,
+                slug,
+                legend,
+                breaks,
+                0 if story or rate in ("check", "irregular") else seed // 37 % 4,
+            )
+            peak = max(values, key=values.get)
+            focus = story.get("focus", periods[peak])
+            if focus not in dates:
+                focus = periods[peak]
+            record = (
+                "?"
+                + urlencode(
+                    dict(
+                        drawer=k,
+                        id=key,
+                        **({"compare": other} if other else {}),
+                        **{"from": dates[0], "to": dates[-1]},
+                    )
+                )
+                + "#explore"
+            )
+            span = labels[0] + " – " + labels[-1] + (" UTC" if rate == "check" else "")
+            self.groups[k] = {
+                f: d.get(f, "")
+                for f in (
+                    "name",
+                    "question",
+                    "keywords",
+                    "publisher",
+                    "notes",
+                    "url",
+                    "terms",
+                    "licence",
+                    "checked",
+                    "unit",
+                )
+            }
+            self.groups[k].update(topic=topic, rate=rate, credit=credit(d))
+            self.cards.append(
+                dict(
+                    slug=slug,
+                    k=k,
+                    id=key,
+                    title=title,
+                    start=dates[0],
+                    end=dates[-1],
+                    style=style,
+                    featured=bool(story),
+                    game=rate in ("year", "quarter", "month", "day")
+                    and len(points) >= 8
+                    and not breaks
+                    and not d.get("categorical")
+                    and not other,
+                    words=" ".join(
+                        [
+                            unit,
+                            *(
+                                [name, names[other]["name"]]
+                                if other
+                                else [name] if story else []
+                            ),
+                            *legend,
+                            note if story else "",
+                        ]
+                    ),
+                )
+            )
+            info = dict(
+                slug=slug,
+                title=title,
+                label=story.get("label", unit),
+                note=note,
+                fact=fact,
+                range=span,
+                topic=topic,
+                record=record,
+            )
+            data = dict(
+                **info,
+                other=other,
+                legend=legend,
+                points=points,
+                name=name,
+                pos=pos,
+                focus=focus,
+                unit=unit,
+            )
+            if story:
+                (self.folder / (slug + ".svg")).write_text(graphic)
+                self.front[slug] = dict(
+                    **info,
+                    source=d["url"],
+                    publisher=d["publisher"],
+                    credit=credit(d),
+                    licence=d["licence"],
+                    terms=d["terms"],
+                )
+            else:
+                data["svg"] = graphic
+            dump(self.folder / (slug + ".json"), data)
+
+    def finish(self):
+        if not self.cfg:
+            return
+        front = [
+            self.front[s["slug"]]
+            for s in self.cfg["stories"]
+            if s["slug"] in self.front
+        ]
+        dump(self.folder / "front.json", front)
+        dump(self.folder / "index.json", dict(groups=self.groups, cards=self.cards))
+        path = self.stage / "index.html"
+        if path.exists():
+            path.write_text(
+                path.read_text().replace(
+                    "<!-- chart-feed -->", "".join(map(static_card, front[:4]))
+                )
+            )

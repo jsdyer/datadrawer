@@ -1,0 +1,398 @@
+{
+  "topics": {
+    "Space": [
+      "sun",
+      "eclipse"
+    ],
+    "Weather & nature": [
+      "lakeice",
+      "sam",
+      "temp",
+      "co2",
+      "ustemp",
+      "usrain",
+      "particles",
+      "forest",
+      "radar"
+    ],
+    "Everyday life": [
+      "maple",
+      "honey",
+      "swim",
+      "tpl",
+      "loans",
+      "cards",
+      "standards",
+      "courses"
+    ],
+    "Music & film": [
+      "radio",
+      "tv",
+      "drivein",
+      "movies",
+      "music",
+      "tapes"
+    ],
+    "Travel": [
+      "halifax",
+      "cal",
+      "cstation",
+      "rail",
+      "air",
+      "visitors",
+      "gb",
+      "gblocal",
+      "checkpointtime",
+      "parkingspaces"
+    ],
+    "People & places": [
+      "bcmun",
+      "pop",
+      "move",
+      "ns",
+      "nsbirth",
+      "lifecsv",
+      "fertility",
+      "streets",
+      "vanpermits",
+      "licences",
+      "provincialland"
+    ],
+    "Technology": [
+      "internet",
+      "mobile",
+      "phones",
+      "broadband",
+      "webeditions",
+      "webcookies",
+      "webdomains",
+      "ports",
+      "rackrates",
+      "dropday"
+    ],
+    "Money & public life": [
+      "jobbank",
+      "boc",
+      "eia",
+      "renew",
+      "publicjobs",
+      "mergers",
+      "outages",
+      "petitions"
+    ]
+  },
+  "context": {
+    "checkpointtime": "Upper end of the displayed wait range at each check. Times are UTC.",
+    "parkingspaces": "Empty spaces at the time of each check, in UTC. The operator’s reading may be older.",
+    "webeditions": "Each dot is one browser visit. Results can vary between visits.",
+    "webcookies": "Cookies seen during one visit on each date.",
+    "webdomains": "Outside domains seen during one visit on each date.",
+    "streets": "Vancouver licence rows can include renewals and several licences at one address. The newest year can be incomplete.",
+    "licences": "These are Vancouver licence records. The latest licence year can be incomplete.",
+    "vanpermits": "The newest month may still be incomplete.",
+    "drivein": "Labels use the first year of each survey period. Some categories were combined in particular provinces.",
+    "movies": "The survey runs every two years and can exclude smaller cinemas.",
+    "music": "Surveyed record producers and distributors. Dollar amounts are in the prices of the year.",
+    "tapes": "Only three survey years are available. Dollar amounts use the prices of the year.",
+    "radio": "Accounting changed in 2009. Dollar amounts use the prices of the year.",
+    "tv": "Dollar amounts use the prices of the year.",
+    "bcmun": "BC Stats estimates. Municipal boundaries and methods can change.",
+    "move": "Moves between provinces. Net moves equal arrivals minus departures.",
+    "air": "Passengers are grouped by the airline’s country of registration. One person can make many trips.",
+    "visitors": "Arrivals can count repeat trips by the same person.",
+    "mobile": "People can have more than one subscription, so the rate can exceed 100.",
+    "phones": "Several people can share a line. Businesses can have many lines.",
+    "broadband": "One fixed connection can serve a whole household or business.",
+    "particles": "Provisional daily PM2.5 averages require at least 18 hours of readings.",
+    "mergers": "A completed review describes a Competition Bureau action. The last year can be partial.",
+    "publicjobs": "Fiscal years start in April. The newest file can be partial.",
+    "standards": "Dates label fiscal years by their starting year. Check coverage before comparing.",
+    "swim": "The 2023 and 2026 figures are recommendations in fee reports.",
+    "eclipse": "Worldwide calculations from NASA, including future eclipses. Visibility depends on location.",
+    "lakeice": "Each lake can reach its winter maximum on a different day.",
+    "tpl": "Visits include repeat visitors. Closures and reporting changes can affect totals.",
+    "halifax": "Monthly boardings in the direction shown. One passenger can make many trips.",
+    "honey": "Canadian totals exclude Newfoundland and Labrador.",
+    "maple": "Maple products are converted to syrup equivalents for the combined production series.",
+    "nsbirth": "Births follow the mother’s county of residence.",
+    "courses": "A course code can disappear because of a renaming or renumbering.",
+    "jobbank": "A posting can advertise multiple openings. Listings may repeat.",
+    "ports": "Selected published fees. Check the terms and connection speeds before comparing.",
+    "outages": "Counts cover the sampled Hydro-Québec records.",
+    "petitions": "History starts at the first successful saved check."
+  },
+  "stories": [
+    {
+      "slug": "sunspots",
+      "k": "sun",
+      "id": "sun",
+      "title": "Can you see the Sun’s eleven-year rhythm?",
+      "style": "line",
+      "palette": "night",
+      "note": "Each crest is a busy spell on the Sun. Count the peaks in a century. Their spacing varies, and some cycles are much stronger than others.",
+      "label": "Annual mean sunspot number"
+    },
+    {
+      "slug": "ferry",
+      "k": "halifax",
+      "id": "FerryDH",
+      "title": "Read the seasons in Halifax ferry traffic",
+      "style": "calendar",
+      "palette": "lagoon",
+      "note": "Read each row from January to December. The bright patches mark busy months on the Dartmouth to Halifax crossing. Look for the break in that pattern in 2020.",
+      "label": "Monthly boardings toward Halifax",
+      "focus": "2020-04"
+    },
+    {
+      "slug": "maple",
+      "k": "maple",
+      "id": "v47941",
+      "title": "A century of maple harvests in Canada",
+      "style": "bars",
+      "palette": "maple",
+      "note": "The harvest can swing sharply in a single year. Statistics Canada puts syrup, sugar, butter and taffy on the same scale by converting them to syrup equivalents.",
+      "label": "Gallons of syrup equivalent"
+    },
+    {
+      "slug": "coal",
+      "k": "eia",
+      "id": "NGETPUS",
+      "other": "CLETPUS",
+      "names": [
+        "Natural gas",
+        "Coal"
+      ],
+      "title": "The year gas passed coal in the US",
+      "style": "line",
+      "palette": "paper",
+      "focus": "2016-01",
+      "note": "Follow the two lines into 2016. That year US generators produced more electricity from natural gas than from coal.",
+      "label": "US electricity generation · GWh"
+    },
+    {
+      "slug": "groundhog",
+      "k": "sam",
+      "id": "sam",
+      "title": "Did Shubenacadie Sam see a shadow?",
+      "style": "tiles",
+      "palette": "meadow",
+      "note": "Each tile is one Groundhog Day in Nova Scotia. A shadow meant a prediction of six more weeks of winter. The tiles show Sam’s calls. Their accuracy is a separate question.",
+      "label": "Groundhog Day predictions"
+    },
+    {
+      "slug": "ice",
+      "k": "lakeice",
+      "id": "bas",
+      "title": "How close did the Great Lakes come to freezing over?",
+      "style": "bars",
+      "palette": "ice",
+      "note": "A frozen lake and a frozen lake system are different things. Each bar marks the iciest day that winter across all five lakes combined.",
+      "label": "Peak share of the surface covered by ice · %"
+    },
+    {
+      "slug": "langley",
+      "k": "bcmun",
+      "id": "15001",
+      "other": "15002",
+      "names": [
+        "Township",
+        "City"
+      ],
+      "title": "Two Langleys, two growth curves",
+      "style": "line",
+      "palette": "orchid",
+      "note": "Langley City and the Township of Langley are separate municipalities. BC Stats calls the Township a district municipality.",
+      "label": "Estimated residents"
+    },
+    {
+      "slug": "warming",
+      "k": "temp",
+      "id": "global",
+      "title": "When did the warm years start to cluster?",
+      "style": "stripes",
+      "palette": "paper",
+      "note": "Blue years were cooler than the 1951–1980 global mean. Red years were warmer. Read from left to right to see how the balance shifts.",
+      "label": "Global land and ocean temperature difference · °C"
+    },
+    {
+      "slug": "radar",
+      "k": "radar",
+      "id": "weak",
+      "title": "A spring on the Red River, seen from orbit",
+      "style": "dots",
+      "palette": "lagoon",
+      "note": "Each dot is a Sentinel-1 radar pass over the same part of Manitoba. Smooth water can look dark. Open Radar Scenes to see which patches changed. Darkness alone cannot establish flooding.",
+      "label": "Share of cells with weak radar returns · %"
+    },
+    {
+      "slug": "landlines",
+      "k": "phones",
+      "id": "CAN",
+      "title": "The rise and retreat of the Canadian landline",
+      "style": "line",
+      "palette": "mint",
+      "note": "A household could share one line and a business could have dozens. Compare these subscriptions with mobile phones and broadband in the phone comparison.",
+      "label": "Fixed subscriptions per 100 people"
+    },
+    {
+      "slug": "music",
+      "k": "music",
+      "id": "v1045572999",
+      "other": "v98179223",
+      "names": [
+        "Streaming",
+        "CDs"
+      ],
+      "title": "From the CD shelf to the streaming bill",
+      "style": "line",
+      "palette": "night",
+      "note": "Canadian record producers and distributors reported these sales. The streaming series begins later. Earlier blank years have no value here.",
+      "label": "Surveyed sales · current Canadian dollars"
+    },
+    {
+      "slug": "langley-air",
+      "k": "particles",
+      "id": "E209178",
+      "title": "A day at a time in the air over Langley",
+      "style": "bars",
+      "palette": "ice",
+      "note": "These provisional daily averages at Langley Central need at least 18 hourly readings. A spike alone cannot tell you what produced the particles.",
+      "label": "Daily fine particles · µg/m³"
+    },
+    {
+      "slug": "eclipses",
+      "k": "eclipse",
+      "id": "*",
+      "title": "Five centuries of solar eclipses, one square per year",
+      "style": "tiles",
+      "palette": "night",
+      "note": "Read across each row. Brighter squares mean more eclipses somewhere on Earth. NASA’s catalogue includes calculated future events. Only a narrow part of Earth sees any one total eclipse.",
+      "label": "Solar eclipses worldwide per year"
+    },
+    {
+      "slug": "nova-scotia",
+      "k": "move",
+      "id": "Nova Scotia",
+      "title": "When did Nova Scotia gain people from other provinces?",
+      "style": "balance",
+      "palette": "paper",
+      "note": "Above zero, more people arrived from other provinces than left for them. Below zero, the balance ran the other way. International moves are outside this count.",
+      "label": "Net interprovincial moves per quarter · people"
+    },
+    {
+      "slug": "vinyl",
+      "k": "tapes",
+      "id": "v31245737",
+      "title": "Vinyl sales in the CD years",
+      "style": "bars",
+      "palette": "orchid",
+      "note": "Three surveys caught vinyl in the CD era. Canadian record companies reported less than a million dollars in vinyl album sales in each of these years. The spaces between bars reflect the survey dates.",
+      "label": "Vinyl album sales · current Canadian dollars",
+      "focus": "2003-01"
+    },
+    {
+      "slug": "honey",
+      "k": "honey",
+      "id": "v47879",
+      "title": "How much honey did Canada’s bees make?",
+      "style": "line",
+      "palette": "meadow",
+      "note": "Follow a century of harvests measured by weight. The Canadian total excludes Newfoundland and Labrador. Some colonies also work as pollinators.",
+      "label": "Honey production · pounds"
+    },
+    {
+      "slug": "online",
+      "k": "internet",
+      "id": "CAN",
+      "other": "USA",
+      "names": [
+        "Canada",
+        "United States"
+      ],
+      "title": "When going online became ordinary",
+      "style": "line",
+      "palette": "mint",
+      "focus": "2000-01",
+      "note": "The measure counts people who used the internet in the previous three months. Think back to who shared your first connection.",
+      "label": "Internet users · % of population"
+    },
+    {
+      "slug": "cinema",
+      "k": "movies",
+      "id": "v105964800",
+      "title": "How far have Canadian cinemas come back?",
+      "style": "bars",
+      "palette": "maple",
+      "focus": "2020-01",
+      "note": "Each ticket counts as a paid admission, even if the same person saw the film twice. Statistics Canada surveys cinemas every two years.",
+      "label": "Paid cinema admissions"
+    },
+    {
+      "slug": "calgary",
+      "k": "cal",
+      "id": "Ridership",
+      "title": "Calgary Transit, month by month",
+      "style": "calendar",
+      "palette": "orchid",
+      "note": "Compare the same column across years to see the same season. Calgary estimates trips using fare recoveries.",
+      "label": "Estimated monthly trips"
+    },
+    {
+      "slug": "main-street",
+      "k": "streets",
+      "id": "MAIN ST",
+      "other": "W BROADWAY",
+      "names": [
+        "Main Street",
+        "West Broadway"
+      ],
+      "title": "Two Vancouver streets through the licence books",
+      "style": "line",
+      "palette": "paper",
+      "note": "Follow a street into Licence Streets to look up individual storefronts. Renewals, changes in disclosure and the partial latest year affect the counts.",
+      "label": "Vancouver business licence rows"
+    },
+    {
+      "slug": "drive-ins",
+      "k": "drivein",
+      "id": "v26563433",
+      "title": "How many drive-ins were still around?",
+      "style": "bars",
+      "palette": "night",
+      "note": "Canada’s historical survey labels each season by its starting year. Some provinces combined venues under movie theatres in particular years.",
+      "label": "Drive-in theatres reported in Canada"
+    },
+    {
+      "slug": "victoria",
+      "k": "parkingspaces",
+      "id": "5367",
+      "title": "Watch a Victoria parkade fill and empty",
+      "style": "dots",
+      "palette": "mint",
+      "note": "Each dot is a saved check of the Johnson Street counter. Times are UTC. The operator may have measured the spaces earlier.",
+      "label": "Reported empty spaces"
+    },
+    {
+      "slug": "rail",
+      "k": "rail",
+      "id": "CAN",
+      "title": "How far did Canada’s rail passengers travel?",
+      "style": "line",
+      "palette": "lagoon",
+      "focus": "2020-01",
+      "note": "Ten people riding 100 kilometres each contribute 1,000 passenger-kilometres. Distance and passenger counts both move the line.",
+      "label": "Million passenger-kilometres"
+    },
+    {
+      "slug": "flights",
+      "k": "air",
+      "id": "CAN",
+      "title": "The sudden dip in Canadian airline traffic",
+      "style": "line",
+      "palette": "ice",
+      "focus": "2021-01",
+      "note": "These passengers flew with carriers registered in Canada, wherever the flights went. One person can make many trips.",
+      "label": "Passengers carried"
+    }
+  ]
+}

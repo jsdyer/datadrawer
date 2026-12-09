@@ -1,0 +1,37 @@
+// Old bookmarks, including fragment-only links, open the full explorer.
+function archive() {
+  const p = new URLSearchParams(location.search);
+  return (
+    p.get("view") === "archive" ||
+    [
+      "drawer",
+      "id",
+      "search",
+      "scope",
+      "kind",
+      "year",
+      "month",
+      "mix",
+      "compare",
+      "from",
+      "to",
+    ].some((k) => p.has(k)) ||
+    (!!location.hash &&
+      !["#main", "#prints"].includes(location.hash) &&
+      document
+        .getElementById("archiveView")
+        ?.content.getElementById(location.hash.slice(1)) != null)
+  );
+}
+const old = archive();
+const template = document.getElementById("archiveView");
+if (old) {
+  document.querySelector("main").remove();
+  template.replaceWith(template.content);
+  await import("./app.mjs");
+} else {
+  window.addEventListener("hashchange", () => {
+    if (archive()) location.reload();
+  });
+  await import("./wall.mjs");
+}

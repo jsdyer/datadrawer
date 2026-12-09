@@ -1,8 +1,9 @@
 # [Data Drawer](https://coolcode.ca/datadrawer/)
 
-Search historical charts by subject or place. Open a graph to compare dates and download the source records.
+Shuffle illustrated histories by subject or place. Inspect a date, guess the ending or open the full record to compare dates and download the source data.
 
 <!-- coolcode:guide -->
+Start with Shuffle, or search for Halifax to read a year of ferry traffic across each row. Choose 100+ years for longer stories. Guess first hides the last stretch of eligible charts until you make a prediction. Tap a chart or move its slider to inspect a date. Save keeps a favourite in this browser. Save image includes the source and a link back. Full archive opens the original search and comparisons.
 Put two years into the Yearbook to see what changed across collections. Try 2014 and 2024 for Great Lakes ice. Guess how the chart ends, then check the numbers or open the original NOAA table.
 Try a tool name and a place together, such as Gov Tracker Census Langley. Follow the link below a search result or open its chart for more CoolCode tools. Compare both Langleys in Census Lens, check departures from the selected Halifax ferry terminal or move the date slider on a government website chart to inspect that exact visit. Choose Surprise me for a mix of places and subjects, or search for coal, select One overtakes another and enter 2016. Open a card to see both readings, the full history and the original source.
 Try the Red River radar chart or compare Main Street with West Broadway, then open the same year in Licence Streets. Before you links one company name to five public searches. Monthly discoveries has a free RSS feed.
@@ -13,6 +14,16 @@ By Jeffrey Dyer. Free access without an account. The public interface reads save
 ## Expand or customize
 
 Data Drawer is a permanent home for independent small archives. A dedicated repository becomes useful when a collection needs a distinct search, interface or schedule. A long history alone does not require a move. Start at web/data/status.json. Each folder in web/data has its own about.json with source, reuse terms, coverage and units, an index.json with check times and errors, and self-contained JSON history files. Code lives in scripts/drawers beside its source-specific fixtures or configuration.
+
+### The scrolling chart feed
+
+The root opens the feed. [Full archive](https://coolcode.ca/datadrawer/?view=archive#find) keeps the original explorer, including old query and fragment links. Filter words and selected dates can appear in URLs. Only explicitly saved chart IDs use local storage (coolcode:datadrawer:prints). The feed shuffles by collection to give small archives a turn. Hand-picked stories appear among automatically illustrated records. Each card links to the full series, publisher, terms and related tools where available.
+
+The normal offline build runs scripts/pictures.py and scripts/plots.py on the gallery’s selected editions. Three varying numeric readings with consistent units qualify. Single snapshots, flat series and other omitted rows remain in the full archive. Fast checks use the latest saved month. Lines break at missing readings and known date gaps. Time axes use observation dates. Calendars run January to December and leave missing cells empty. Each plot has its own labelled scale. Captions use full readings before display rounding. The website and exported images use the latest saved edition, so a link can show revised data later.
+
+Edit web/stories.json to assign a topic, add context or feature a specific row. Copy a story with a similar plot, give it a permanent slug and set k and id from the archive. Optional other and names compare same-unit rows. Check the dates, units, colour key, story text and credits against the publisher. Run the normal tests and build below, then publish to main. The existing Actions build regenerates illustrations and the small feed/front.json selection used by CoolCode. No separate refresh job is needed.
+
+[Guess first](https://coolcode.ca/datadrawer/?guess=1) takes continuous single series with at least eight observations on a regular schedule. It hides roughly the final quarter. The initial scale and starting estimate use only visible clues. A guess stays in memory. Shared challenges follow the latest edition. For fixed questions and answers use the reviewed Yearbook rounds below.
 
 ### Yearbook and questions
 

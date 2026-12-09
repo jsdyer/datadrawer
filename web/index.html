@@ -1,13 +1,34 @@
 <!doctype html>
 <html lang="en-CA" data-theme="custom"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="{{DESCRIPTION}}"><title>Search historical charts by place or subject | Data Drawer · CoolCode</title>
+<meta name="description" content="{{DESCRIPTION}}"><title>Shuffle charts, explore history and guess the ending | Data Drawer · CoolCode</title>
 <link rel="icon" href="./mark.svg"><link rel="stylesheet" href="./style.css">
 <link rel="alternate" type="application/rss+xml" title="Monthly discoveries" href="./changes/feed.xml">
-<script type="module" src="./app.mjs"></script>{{VISIT_COUNTER}}</head>
+<link rel="stylesheet" href="./wall.css"><script>if(new URLSearchParams(location.search).has("guess"))document.documentElement.classList.add("conceal")</script><script type="module" src="./entry.mjs"></script>{{VISIT_COUNTER}}</head>
 <body data-tool-id="{{TOOL_ID}}"><a class="skip" href="#main">Skip to the tool</a>
-<header class="mast"><div class="wrap"><a href="/">CoolCode.ca</a> / <a href="./">{{TITLE}}</a><a class="right" href="{{SOURCE_URL}}">Source code ↗</a></div></header>
-<main id="main" class="wrap"><div class="intro"><div class="eyebrow">Local and global records  /  A growing archive</div><h1>Data Drawer</h1><p class="lead">{{DESCRIPTION}}</p>{{COMMITMENTS}}</div>
+<header class="mast"><div class="wrap"><a href="/">CoolCode.ca</a> / <a href="./">{{TITLE}}</a><a class="right" href="{{SOURCE_URL}}">Source code</a></div></header>
+<main id="main" class="wrap wall">
+<div class="wallIntro"><div><h1>Data Drawer</h1><p>Scroll through history, one chart at a time.</p>{{COMMITMENTS}}</div>
+<nav aria-label="More ways to explore"><a href="./?view=archive#find">Full archive</a><a href="./yearbook/">Compare years</a><a href="./yearbook/#guess">Guess the ending</a><a href="/facts/data-drawer/">Facts &amp; quiz</a></nav></div>
+<form id="wallFilters" hidden role="search" aria-label="Find charts">
+<input type="search" id="q" name="q" aria-label="Search charts by subject, place or tool" placeholder="Try Halifax, honey, phones…">
+<button id="shuffle" type="button">Shuffle</button>
+<select id="topic" aria-label="Subject"><option value="">Subjects</option></select>
+<button type="button" id="extra" aria-expanded="false" aria-controls="period shelf">More filters</button>
+<select id="period" aria-label="Time scale"><option value="">Any time scale</option><option value="check">Individual checks</option><option value="day">Daily</option><option value="month">Monthly</option><option value="quarter">Quarterly</option><option value="year">Yearly</option><option value="century">100+ years</option></select>
+<select id="shelf" aria-label="Which charts to show"><option value="">All charts</option><option value="stories">Hand-picked stories</option><option value="saved">My saved charts</option></select>
+<button id="blind" type="button" aria-pressed="false">Guess first</button>
+</form>
+<div id="wallStatus"><span id="tally" role="status">From the archive</span><a id="clearWall" href="./" hidden>Clear filters</a></div>
+<noscript>Here are four stories from the collection. Enable JavaScript to shuffle, search and inspect each reading.</noscript>
+<section class="prints" id="prints" aria-label="Charts"><!-- chart-feed --></section>
+<div class="nextPage"><button id="loadMore" hidden>Show more charts ↓</button><a href="#main">Back to top ↑</a></div>
+<footer><p>Charts use the latest saved edition for each date. Each graph has its own scale. For collections checked throughout the day, the feed shows the latest saved month. Open the full archive for earlier checks, single readings, revisions and downloads.</p>
+<p><a href="/facts/data-drawer/">Facts and quiz</a> · <a id="archiveSearch" href="./?view=archive#find">Search the full archive</a> · <a href="./?view=archive#updates">Sources and update schedules</a> · <a href="./changes/">Monthly discoveries and RSS</a> · <a href="./?view=archive#before">Before you move, buy or travel</a></p>
+<p>Search runs here. Filtered URLs can include your words. Saved charts stay in this browser when storage is available. Guesses stay on this page. Opening a source visits its publisher.</p>
+<p>By Jeffrey Dyer · <a href="{{SOURCE_URL}}#readme">How the charts work</a> · {{ISSUE_LINK}}</p></footer>
+</main>
+<template id="archiveView"><main id="main" class="wrap"><p><a href="./">← Shuffle through charts</a></p><div class="intro"><div class="eyebrow">Local and global records  /  A growing archive</div><h1>Data Drawer</h1><p class="lead">{{DESCRIPTION}}</p>{{COMMITMENTS}}</div>
 <noscript>Enable JavaScript for the explorer. <a href="./data/status.json">Download the archive index</a>.</noscript>
 <nav class="playLinks" aria-label="Explore by year or question">
 <a href="./yearbook/"><strong>Compare two years →</strong><span>Start with your birth year</span></a>
@@ -69,4 +90,4 @@
 <label>Filter by collection, publisher, schedule or terms<input id="updateFilter" type="search" placeholder="Try weekly, Calgary or non-commercial"></label><p id="shownUpdates" role="status"></p><div id="updateList"></div></details>
 <h2>From the archives</h2><p>Try <a href="?search=Halifax+radio#find">Halifax radio in 1974</a> or <a href="?search=cloud+consumption#find">government cloud consumption</a>. These searches include links to original reports. Linked material follows its publisher’s terms.</p>
 <h2>Why a shared archive?</h2><p>Some useful records disappear as soon as a new figure replaces them. Data Drawer keeps independent collections together so you can see earlier figures, check what changed and reuse the data. A collection can stay here indefinitely or grow into a tool of its own.</p><p>Each collection has its own source, files and check history. When a publisher revises a period, the chart uses the latest saved edition of it. The archive files keep earlier versions. Gaps can reflect a missed check or a change in coverage. A record disappearing from a file cannot by itself explain why.</p><p id="checked"></p>
-<footer><p><a href="/warningreplay/">Warning Replay</a> · <a href="/documenttrail/">Document Trail</a> · <a href="/crtcfile/">CRTC File</a></p><p>By Jeffrey Dyer · <a href="./data/status.json">Collection status and data</a> · <a href="https://github.com/jsdyer/datadrawer#readme">Method and code</a> · {{ISSUE_LINK}}</p><p>Search and comparison run in your browser. Chart previews use independent scales and show the last numeric value. Dense previews retain highs and lows. Open a chart for all readings. Opening a source visits the publisher. Shared links include your selection.</p></footer><!-- common-use-links --></main></body></html>
+<footer><p><a href="/warningreplay/">Warning Replay</a> · <a href="/documenttrail/">Document Trail</a> · <a href="/crtcfile/">CRTC File</a></p><p>By Jeffrey Dyer · <a href="./data/status.json">Collection status and data</a> · <a href="https://github.com/jsdyer/datadrawer#readme">Method and code</a> · {{ISSUE_LINK}}</p><p>Search and comparison run in your browser. Chart previews use independent scales and show the last numeric value. Dense previews retain highs and lows. Open a chart for all readings. Opening a source visits the publisher. Shared links include your selection.</p></footer><!-- common-use-links --></main></template></body></html>

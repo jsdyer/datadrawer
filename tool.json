@@ -1,7 +1,7 @@
 {
   "id": "datadrawer",
   "title": "Data Drawer",
-  "description": "Search historical charts by place or subject. Compare two years across the archive, guess how a graph ends and follow the figures into related tools.",
+  "description": "Shuffle through historical charts by subject or place. Guess how a graph ends, compare years and follow a surprising result to its source.",
   "category": "explorers",
   "tags": [
     "historical",
@@ -71,7 +71,11 @@
     "ice cover",
     "landlines",
     "fixed broadband",
-    "birth year"
+    "birth year",
+    "random charts",
+    "guess the ending",
+    "graphs",
+    "visual history"
   ],
   "icon": "database",
   "url": "/datadrawer/",

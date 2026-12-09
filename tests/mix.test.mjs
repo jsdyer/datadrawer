@@ -1,0 +1,45 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { mix, prepare, match, dateText } from "../web/mix.mjs";
+const groups = {
+  a: { topic: "Weather", rate: "day", name: "Montréal" },
+  b: { topic: "Space", rate: "year" },
+  c: { topic: "Travel", rate: "year" },
+};
+const cards = prepare({
+  groups,
+  cards: Array.from({ length: 103 }, (_, i) => ({
+    k: i < 100 ? "a" : i === 100 ? "b" : "c",
+    slug: "s" + i,
+    title: "Reading " + i,
+    start: i === 100 ? "1700-01" : "2024-01",
+    end: "2025-01",
+    game: i === 100,
+  })),
+});
+test("a large collection gets one turn in the opening deal and no duplicates", () => {
+  const first = mix(cards, 19);
+  assert.equal(new Set(first.slice(0, 3).map((c) => c.k)).size, 3);
+  assert.deepEqual(first, mix(cards, 19));
+  assert.notDeepEqual(first, mix(cards, 20));
+  assert.equal(new Set(first).size, cards.length);
+  const picked = cards.map((c, i) => ({ ...c, featured: i % 4 === 0 }));
+  assert.ok(
+    mix(picked, 3)
+      .slice(0, 2)
+      .every((c) => c.featured),
+  );
+});
+test("combine search, century, topic, saved and playable filters", () => {
+  assert.equal(match(cards, { q: "montreal", period: "day" }).length, 100);
+  assert.deepEqual(
+    match(
+      cards,
+      { topic: "Space", period: "century", guess: "1", shelf: "saved" },
+      new Set(["s100"]),
+    ),
+    [cards[100]],
+  );
+  assert.equal(match(cards, { q: "Montreal", guess: "1" }).length, 0);
+  assert.equal(dateText("2020-04", "quarter"), "2020 Q2");
+});

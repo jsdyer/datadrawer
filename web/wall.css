@@ -1,0 +1,384 @@
+.wall {
+  max-width: 75rem;
+  --line: #b8ccc8;
+}
+.wallIntro {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.1rem;
+  padding: 1.2rem 0 1rem;
+}
+.wallIntro h1 {
+  font:
+    bold clamp(2.4rem, 5vw, 3.6rem)/1 Georgia,
+    serif;
+  letter-spacing: -0.045em;
+}
+.wallIntro p {
+  margin: 0.35rem 0 0;
+}
+.wallIntro [data-coolcode-commitments] {
+  color: #415762;
+  margin: 0;
+}
+.wallIntro nav {
+  display: grid;
+  grid-template-columns: auto auto;
+  gap: 0.7rem 1.3rem;
+  font-weight: 650;
+  font-size: 0.94rem;
+}
+#wallFilters {
+  display: grid;
+  grid-template-columns:
+    minmax(12rem, 2fr) repeat(3, minmax(7rem, 1fr))
+    auto auto;
+  align-items: stretch;
+  gap: 0.5rem;
+}
+#wallFilters :is(input, select, button) {
+  margin: 0;
+  min-width: 0;
+}
+#shuffle {
+  order: 2;
+  background: var(--ink);
+  color: white;
+  border-color: var(--ink);
+  font-size: 1.05rem;
+}
+#shuffle:hover {
+  background: #196476;
+}
+#wallStatus {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.3rem 1rem;
+  font-size: 0.91rem;
+  margin: 0.9rem 0;
+  color: #36545b;
+}
+.prints {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.35rem;
+  align-items: start;
+}
+.conceal .prints {
+  visibility: hidden;
+}
+.printCard {
+  background: white;
+  border-radius: 15px;
+  overflow: hidden;
+  min-width: 0;
+  box-shadow:
+    0 2px 6px #123e4a10,
+    0 0 0 1px #143d451d;
+}
+.printCard .ink,
+.prints > .ink {
+  padding: 1.15rem 1.35rem;
+}
+.printCard .headInk {
+  padding-bottom: 0.9rem;
+}
+.printCard .caption {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.15rem 0.65rem;
+  flex-wrap: wrap;
+  font-weight: 700;
+  font-size: 0.83rem;
+  color: #236361;
+}
+.printCard .caption a {
+  color: inherit;
+  text-decoration: none;
+}
+.printCard .caption a:hover,
+.printCard h2 a:hover {
+  text-decoration: underline;
+}
+.printCard .caption span {
+  color: #425660;
+  font-size: 0.8rem;
+  font-weight: 550;
+}
+.printCard h2 {
+  font:
+    700 clamp(1.6rem, 2.5vw, 2.1rem)/1.08 Georgia,
+    serif;
+  letter-spacing: -0.023em;
+  margin: 0.45rem 0;
+  color: #102f3a;
+}
+.printCard h2 a {
+  text-decoration: none;
+  color: inherit;
+}
+.printCard .unit {
+  color: #425660;
+  font-size: 0.96rem;
+}
+.printCard img,
+.puzzlePlot {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: none;
+}
+.puzzlePlot {
+  background: #152e40;
+  color: white;
+}
+.picture {
+  position: relative;
+  cursor: crosshair;
+  touch-action: pan-y;
+}
+.marker {
+  position: absolute;
+  width: 15px;
+  height: 15px;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  background: #fff;
+  border: 3px solid #112530;
+  box-shadow: 0 0 0 2px #fff;
+  pointer-events: none;
+}
+.printCard .lower {
+  padding-top: 0.8rem;
+}
+.readout {
+  display: block;
+  font-size: 1.08rem;
+  font-weight: 750;
+  font-variant-numeric: tabular-nums;
+  color: #143d45;
+}
+.printCard input[type="range"] {
+  margin: 0;
+  min-height: 36px;
+}
+.printCard p {
+  margin: 0.3rem 0 0.75rem;
+}
+.printCard .fact {
+  font-size: 0.92rem;
+  font-weight: 650;
+  color: #34515c;
+}
+.printCard small {
+  display: block;
+  line-height: 1.45;
+  color: #43535a;
+  margin: 0.45rem 0;
+}
+.printCard .related,
+.printCard .actions,
+.nextPage {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 1rem;
+}
+.printCard .related {
+  font-size: 0.94rem;
+  font-weight: 640;
+  margin: 0.7rem 0;
+}
+.printCard .related a:first-child {
+  color: #00655f;
+}
+.printCard .actions {
+  border-top: 1px solid #dfe9e5;
+  margin: 0.85rem 0 0.3rem;
+  padding-top: 0.75rem;
+  gap: 0.45rem;
+  font-size: 0.9rem;
+}
+.printCard .actions button {
+  padding: 0.45rem 0.63rem;
+  border-color: #a6bbb8;
+}
+.printCard summary {
+  cursor: pointer;
+  font-size: 0.91rem;
+}
+.printCard details {
+  margin: 0.45rem 0 0;
+}
+.printCard ol {
+  max-height: 15rem;
+  overflow: auto;
+}
+.nextPage {
+  justify-content: center;
+  margin: 1.5rem 0;
+}
+.makeGuess {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: end;
+  gap: 0.5rem;
+}
+.makeGuess input[type="range"] {
+  grid-column: 1/-1;
+}
+.answer button {
+  margin: 0.5rem 0.5rem 0 0;
+}
+@media (max-width: 980px) {
+  .wallIntro {
+    display: block;
+  }
+  .wallIntro nav {
+    display: flex;
+    flex-wrap: wrap;
+    margin-top: 0.45rem;
+    gap: 0.35rem 1rem;
+  }
+  #wallFilters {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  #q {
+    grid-column: 1/4;
+  }
+  #shuffle {
+    order: 0;
+  }
+}
+@media (max-width: 740px) {
+  .prints {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.1rem;
+  }
+  .wallIntro {
+    padding: 0.65rem 0 0.8rem;
+  }
+  .wallIntro p {
+    font-size: 0.94rem;
+    line-height: 1.35;
+  }
+  .wallIntro nav {
+    font-size: 0.84rem;
+    gap: 0.3rem 0.75rem;
+  }
+  #wallFilters {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 0.36rem;
+  }
+  #q {
+    grid-column: 1/-1;
+  }
+  #shuffle {
+    grid-area: 2/1;
+  }
+  #blind {
+    grid-area: 2/2;
+  }
+  #wallFilters #shelf {
+    grid-column: 1/-1;
+  }
+  #wallFilters :is(input, select, button) {
+    padding: 0.35rem 0.5rem;
+  }
+  #wallStatus {
+    font-size: 0.8rem;
+    margin: 0.6rem 0;
+  }
+  .printCard .ink {
+    padding: 0.9rem 1rem;
+  }
+  .printCard .caption {
+    font-size: 0.78rem;
+  }
+  .printCard .unit {
+    font-size: 0.88rem;
+  }
+}
+@media print {
+  #wallFilters,
+  .wallIntro nav,
+  .nextPage,
+  .actions,
+  .marker,
+  .printCard input,
+  .printCard button {
+    display: none !important;
+  }
+  .prints {
+    display: block;
+  }
+  .printCard {
+    break-inside: avoid;
+    border: 1px solid #999;
+    margin-bottom: 1rem;
+  }
+}
+#extra {
+  display: none;
+}
+.puzzlePlot {
+  cursor: crosshair;
+}
+@media (min-width: 981px) {
+  .headInk h2 {
+    min-height: 2.16em;
+  }
+}
+@media (max-width: 740px) {
+  #extra {
+    display: block;
+  }
+  #wallFilters:has(#extra[aria-expanded="false"]) :is(#period, #shelf),
+  .howTo {
+    display: none;
+  }
+  #wallFilters #shelf {
+    grid-column: auto;
+  }
+  .wallIntro nav {
+    font-size: 0.82rem;
+  }
+  .wallIntro nav a:last-child {
+    display: none;
+  }
+  .wallIntro p {
+    margin-top: 0.16rem;
+  }
+  .wallIntro nav {
+    margin-top: 0.28rem;
+  }
+  #wallFilters {
+    grid-template-columns: 1fr 1fr 1fr;
+  }
+  #wallFilters #q {
+    grid-area: 1/1/2/3;
+  }
+  #wallFilters #shuffle {
+    grid-area: 1/3;
+  }
+  #wallFilters #topic {
+    grid-area: 2/1;
+  }
+  #wallFilters #blind {
+    grid-area: 2/2;
+  }
+  #wallFilters #extra {
+    grid-area: 2/3;
+  }
+  #wallFilters #shelf {
+    grid-column: 2/4;
+  }
+  #wallFilters #extra,
+  #wallFilters #blind {
+    font-size: 0.91rem;
+  }
+}

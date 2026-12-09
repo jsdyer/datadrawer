@@ -2,6 +2,7 @@
 
 import json, math
 from findings import find
+from pictures import Pictures
 from collections import defaultdict
 from pathlib import Path
 
@@ -14,6 +15,7 @@ def generate(stage):
     root = stage / "data"
     if not (root / "status.json").exists():
         return
+    pictures = Pictures(stage)
     result = {}
     discoveries = {}
     annual = defaultdict(dict)
@@ -45,12 +47,17 @@ def generate(stage):
         }
         rows = defaultdict(dict)
         names = {}
+        changed = set()
         for i, t in enumerate(periods):
             for r in versions[t]["rows"]:
+                prior = names.get(r["id"])
+                if prior and prior.get("unit", d["unit"]) != r.get("unit", d["unit"]):
+                    changed.add(r["id"])
                 names[r["id"]] = r
                 if r["value"] is not None:
                     rows[r["id"]][i] = r["value"]
         units = {key: r.get("unit", d["unit"]) for key, r in names.items()}
+        pictures.add(k, d, periods, rows, names, units, step, changed)
         # Keep the exact readings here. Long chart previews deliberately skip points.
         if d.get("period") == "year" and not d.get("categorical"):
             for t, edition in versions.items():
@@ -103,6 +110,7 @@ def generate(stage):
             )
         )
         result[k] = {"dates": periods, "cards": cards}
+    pictures.finish()
     # Match World Bank economy codes only. Keep missing years distinct from zero.
     lines = {}
     for year, readings in sorted(annual.items()):
