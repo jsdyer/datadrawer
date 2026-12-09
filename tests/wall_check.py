@@ -1,5 +1,7 @@
 """Exercise both browsing modes without sending analytics or a guess."""
 
+import re
+
 from playwright.sync_api import expect
 
 
@@ -20,9 +22,13 @@ def check_wall(page, url):
     expect(card.locator(".readout")).to_contain_text("288")
     card.locator("input[type=range]").press("ArrowLeft")
     expect(card.locator(".readout")).to_contain_text("Eight months")
-    assert "2025-annual-report" in card.get_by_text("Source for 2025").get_attribute("href")
+    assert "2025-annual-report" in card.get_by_text("Source for 2025").get_attribute(
+        "href"
+    )
     card.locator("input[type=range]").press("Home")
-    assert card.get_by_text("Source for 2012").get_attribute("href").endswith("#page=38")
+    assert (
+        card.get_by_text("Source for 2012").get_attribute("href").endswith("#page=38")
+    )
     assert card.locator('a[href*="/sciencearcade/quantum-computer/"]').count()
     page.goto(url + "?q=FRED")
     expect(page.locator("[data-slug=eggs-dozen]")).to_be_visible(timeout=20000)
@@ -68,3 +74,54 @@ def check_wall(page, url):
     assert not card.locator(".answer").count()
     page.goto(url + "#find")
     page.locator("#gallery a").first.wait_for(timeout=60000)
+
+
+def check_stream(page, url):
+    page.goto(url + "?stream=1&seed=47", timeout=90000)
+    first = page.locator("#prints article").first
+    first.locator(".readout").wait_for(timeout=60000)
+    assert page.evaluate("document.documentElement.scrollWidth<=innerWidth")
+    assert first.locator(".creditLine a").get_attribute("href").startswith("https://")
+    # Pass the ordinary wall's stopping point. Distant graphics should be released.
+    for n in range(12, 31, 6):
+        page.locator("#loadMore").evaluate("e=>e.scrollIntoView()")
+        page.wait_for_function(
+            "n=>document.querySelectorAll('#prints article').length>=n", arg=n
+        )
+    page.locator("#pauseStream").click()
+    page.locator("#loadMore").evaluate("e=>e.scrollIntoView()")
+    page.wait_for_timeout(250)
+    assert page.locator("#prints article").count() == 30
+    assert page.locator("#prints .picture").count() < 14
+    target = page.locator("#prints article").nth(27)
+    target.evaluate("e=>e.scrollIntoView()")
+    target.locator(".readout").wait_for()
+    slug = target.get_attribute("data-slug")
+    target.locator("h2 a").click()
+    page.wait_for_url("**?card=" + slug)
+    page.go_back()
+    expect(page.locator("#pauseStream")).to_have_text("Resume scroll")
+    expect(target).to_have_attribute("data-slug", slug)
+    expect(target.locator(".picture")).to_be_in_viewport()
+    page.click("#filterStream")
+    page.fill("#q", "Dune")
+    expect(first).to_have_attribute("data-slug", "dune")
+    expect(page.locator("#streamEnd")).to_be_visible()
+    first.get_by_text("Check this number", exact=True).click()
+    expect(first.locator(".receipt")).to_contain_text("2021-10")
+    link = first.locator(".receipt p a")
+    assert "checkoutmonth=10" in link.get_attribute("href")
+    first.get_by_text("Pin date", exact=True).click()
+    first.get_by_text("High", exact=True).click()
+    expect(first.locator(".difference")).to_contain_text("higher")
+    expect(link).to_have_attribute("href", re.compile(".*checkoutmonth=4.*"))
+    page.fill("#q", "Perimeter Institute")
+    expect(page.locator("#prints article")).to_have_count(0)
+    page.select_option("#sources", "all")
+    expect(page.locator("#prints article").first.locator(".readout")).to_be_visible()
+    page.goto(url + "?stream=1&card=wheat-canola")
+    first.get_by_text("Check this number", exact=True).click()
+    expect(first.locator(".receipt p")).to_have_count(2)
+    first.locator("input[type=range]").press("Home")
+    expect(first.locator(".receipt p")).to_have_count(1)
+    expect(first.locator(".receipt")).to_contain_text("v114995671")

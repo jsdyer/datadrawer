@@ -3,6 +3,7 @@
 Shuffle illustrated histories by subject or place. Inspect a date, guess the ending or open the full record to compare dates and download the source data.
 
 <!-- coolcode:guide -->
+Choose Endless scroll for a different subject with each swipe while the mix allows. Public sources is the default. Open Filters to stay with one topic, or choose All sources to include independent collections. Try Dune. Pin October 2021, jump to High and open Check this number to see the Seattle library rows behind the count. Compare the land Canadian farmers planted with wheat and canola back to the first overlapping year.
 Search for FRED to find coffee and electricity prices, factory hours, the share of people with jobs, egg and gasoline prices, home construction, women’s participation in the labour force, the Canadian dollar, US unemployment, industrial production and Treasury yields. On the UBC charts, pick a school year to see exactly which computer science numbers changed in that range. Look below zero on the yield chart to find months when two-year yields were higher. Explore 15 Perimeter Institute annual reports. Pick a year to open its source, then try building a quantum circuit in Science Arcade. The report ending in 2025 covers eight months.
 Explore planets by discovery year. Compare transits with microlensing, then change the geometry in Science Arcade or inspect observations in Planet Papers.
 Play five charts a day. Name a mystery line, guess which of two records peaked first and draw the missing end of a real series. Follow Similar shapes to see what else rose and fell in the same pattern.
@@ -42,6 +43,24 @@ The usual Actions collector checks pantry (Statistics Canada food availability b
 
 
 Data Drawer is a permanent home for independent small archives. A dedicated repository becomes useful when a collection needs a distinct search, interface or schedule. A long history alone does not require a move. Start at web/data/status.json. Each folder in web/data has its own about.json with source, reuse terms, coverage and units, an index.json with check times and errors, and self-contained JSON history files. Code lives in scripts/drawers beside its source-specific fixtures or configuration.
+
+### Endless scroll and checking a number
+
+[Endless scroll](https://coolcode.ca/datadrawer/?stream=1) deals one chart per available topic each round and rotates collections inside each topic. It mixes hand-picked questions with other charts and varies chart styles when possible. A large collection gets more turns once smaller ones run out. The order is shuffled locally, with no recommendations based on reader behaviour. The last matching chart offers a new shuffle. Pause scroll lets you reach the footer and request batches manually. Browsers without intersection observation use the manual button. The ordinary two-column wall and Guess first remain available.
+
+The feed keeps nearby charts loaded and remembers the order, approximate position and nearby selected dates in the tab’s history for Back. A shared chart opens at the selected date. A pinned comparison is temporary and can reset when its chart leaves the loaded area. Low and High select the first occurrence of an extreme in the displayed series. Pin date compares a second reading with that baseline in the chart’s own units. Each chart has its own scale.
+
+Public sources uses the explicit publicSources list in web/stories.json. After reviewing the actual publisher, collection method and reuse terms, add the collection ID and exact publisher URL there to opt it in. A changed URL or unlisted source stays in All sources pending review. The selection includes public agencies, libraries, observatories and intergovernmental publishers. CoolCode draws the charts and may calculate counts, means or other measures from those records. The filter identifies provenance. Estimates, model results and projections still have limitations.
+
+Check this number fetches the saved index and edition on demand. It verifies the plotted values against the selected rows, then shows the record keys, publisher inputs, saved file, observation time and edition hash prefix. If a new deployment no longer agrees, reload. A publisher can revise a linked file. The full archive keeps earlier editions. The check date describes collection and may be much later than the observation period.
+
+### Canadian fields and Seattle reading
+
+[Wheat and canola](https://coolcode.ca/datadrawer/?card=wheat-canola) uses Statistics Canada table 32-10-0359-01. Filter to Canada, Seeded area (hectares) and the crop. Match the vector shown under Check this number. All wheat starts in 1908. Canola (rapeseed) starts in 1943. Add another vector and its exact crop label to crops in web/data/sown/about.json. The reader checks country, measure, units, scale and crop name.
+
+[Seattle e-books](https://coolcode.ca/datadrawer/?stream=1&group=seattle) uses The Seattle Public Library’s public-domain Checkouts by Title dataset. Add a stable key and an exact title and author pair under books in web/data/seattle/about.json. The reader sums checkouts for matching EBOOK rows by checkout year and month. For example, the two October 2021 Dune rows total 162 loans. Alternate spellings, formats and separately catalogued titles can have different histories. Gaps remain unknown. The selected source link repeats the filters on the original rows.
+
+Both collections use the existing scheduled collector, with a seven-day check interval and no API keys. To check immediately run `python3 scripts/collect.py --only sown --force` or `python3 scripts/collect.py --only seattle --force`. Inspect errors and editions in web/data, run the tests and offline build below, then commit the configuration and validated archive changes to main. A missing previously recorded series or month fails validation and leaves the previous edition available. Prefer adding a new key to changing the meaning of an old one.
 
 ### The scrolling chart feed
 

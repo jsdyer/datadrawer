@@ -210,6 +210,8 @@ class Pictures:
                 style = "calendar"
             elif min(values.values()) < 0 < max(values.values()) and seed % 2:
                 style = "balance"
+            elif rate == "year" and len(values) <= 24 and seed % 2 and not breaks:
+                style = "lollipops"
             elif len(values) < 12 or seed % 3 == 0:
                 style = "bars"
             style = story.get("style", style)
@@ -272,7 +274,11 @@ class Pictures:
                     "unit",
                 )
             }
-            self.groups[k].update(topic=topic, rate=rate, credit=credit(d))
+            self.groups[k].update(
+                topic=topic, rate=rate, credit=credit(d),
+                publicSource=bool(d.get("url")) and self.cfg.get("publicSources", {}).get(k) == d["url"],
+                incomplete=bool(d.get("errors")),
+            )
             self.cards.append(
                 dict(
                     slug=slug,

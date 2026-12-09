@@ -11,8 +11,8 @@ export function link(text, url) {
   if (u.origin === location.origin || u.protocol === "https:") a.href = u.href;
   return a;
 }
-export async function get(url) {
-  const r = await fetch(url);
+export async function get(url, options) {
+  const r = await fetch(url, options);
   if (!r.ok) throw Error("Archive request failed");
   return r.json();
 }

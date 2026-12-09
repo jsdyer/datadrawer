@@ -49,6 +49,10 @@ def statewide(directory, fetch, url, temperature):
 def records(meta, fetch):
     k = meta["id"]
     url = meta["feed"]
+    if meta.get("reader") == "fields_and_books":
+        from drawers.fields_and_books import read as series
+        yield from series(meta, fetch)
+        return
     if meta.get("reader") == "fred":
         from drawers.fred import records as fred_records
         yield from fred_records(meta)
@@ -291,6 +295,20 @@ def collect_source(meta, seed, index, errors):
         not meta.get("rolling_history") and len(groups) < len(index["latest"]) * 0.8
     ):
         raise ValueError("Incomplete series")
+    if meta.get("reader") == "fields_and_books":
+        # Reject a partial import even when another series covers the missing date.
+        configured = set(meta.get("books") or meta["crops"])
+        seen = {r["id"] for rows in groups.values() for r in rows}
+        if configured != seen:
+            raise ValueError("Missing configured series")
+        files = {}
+        for t, v in index["latest"].items():
+            name = v["file"]
+            if name not in files:
+                files[name] = {x["hash"]: x for x in read(DATA / meta["id"] / name)}
+            previous = files[name][v["hash"]]["rows"]
+            if {r["id"] for r in previous} - {r["id"] for r in groups.get(t, [])}:
+                raise ValueError("Missing previously recorded reading in " + t)
     observed = now()
     for period, rows in sorted(groups.items()):
         yield period, meta["feed"], rows, observed

@@ -4,6 +4,11 @@ import { destinations } from "./tools.mjs";
 import { puzzle } from "./guess.mjs";
 import { poster } from "./poster.mjs";
 
+import { explore, landmarks, difference } from "./stream.mjs";
+import { mountStream } from "./scroll.mjs";
+import { evidence } from "./trace.mjs";
+
+let stopStream;
 const storage = "coolcode:datadrawer:prints",
   grid = $("prints"),
   batch = 8;
@@ -30,7 +35,11 @@ const random = () => crypto.getRandomValues(new Uint32Array(1))[0];
 const target = (slug, guess = false) =>
   "?" + new URLSearchParams({ card: slug, ...(guess ? { guess: "1" } : {}) });
 const source = (group) => link(group.publisher, group.url);
-function buildCard(host, c, d) {
+function buildCard(host, c, d, options = {}) {
+  const stream = !!options.next,
+    proof = evidence(c, d),
+    jumps = el("div", null, "jumps");
+  const index = Number(host.dataset.index);
   const g = c.group,
     heading = el("div", null, "ink headInk"),
     title = el("h2"),
@@ -40,6 +49,21 @@ function buildCard(host, c, d) {
     link(c.featured ? g.topic : g.name, "?group=" + encodeURIComponent(c.k)),
     el("span", d.range),
   );
+  if (stream) {
+    sub.replaceChildren(
+      link(
+        g.topic,
+        "?" +
+          new URLSearchParams({
+            stream: "1",
+            topic: g.topic,
+            ...(p.sources ? { sources: p.sources } : {}),
+          }),
+      ),
+      el("span", d.range),
+    );
+    if (!c.featured) label.textContent = g.name + " · " + d.label;
+  }
   title.append(link(c.title, target(c.slug)));
   heading.append(sub, title, label);
   const plot = el("div", null, "picture"),
@@ -47,7 +71,10 @@ function buildCard(host, c, d) {
     marker = el("span", null, "marker");
   img.width = 540;
   img.height = 260;
-  img.alt = "Chart for " + d.range + ". Use the slider or open the list below for individual values.";
+  img.alt =
+    "Chart for " +
+    d.range +
+    ". Use the slider or open the list below for individual values.";
   img.src = c.featured
     ? "./feed/" + c.slug + ".svg"
     : "data:image/svg+xml;charset=utf-8," + encodeURIComponent(d.svg);
@@ -65,7 +92,8 @@ function buildCard(host, c, d) {
   read.className = "readout";
   function describe(row) {
     const [t, ...vs] = row;
-    const suffix = !c.featured && !d.legend.length && d.unit ? " " + d.unit : "";
+    const suffix =
+      !c.featured && !d.legend.length && d.unit ? " " + d.unit : "";
     return (
       dateText(t, g.rate) +
       "   ·   " +
@@ -101,13 +129,54 @@ function buildCard(host, c, d) {
   );
   const numbers = d.numbers && el("details");
   function courseReading(t, count, note) {
-    const action = c.id === "added" ? "added" : c.id === "missing" ? "missing" : "listed";
-    return note.replace(/^([0-9]{4}–[0-9]{2})\. /, "$1 · " + fmt(count) + " " + action + ". ");
+    const action =
+      c.id === "added" ? "added" : c.id === "missing" ? "missing" : "listed";
+    return note.replace(
+      /^([0-9]{4}–[0-9]{2})\. /,
+      "$1 · " + fmt(count) + " " + action + ". ",
+    );
   }
-  let selected = -1;
+  const flag = el("span", null, "marker pinned"),
+    comparison = el("div", null, "difference");
+  const pin = button("Pin date", () => {
+    baseline = baseline === null ? selected : null;
+    compare();
+  });
+  const deeper = el("div", null, "deeper");
+  let selected = -1,
+    baseline = null;
+  function compare() {
+    flag.hidden = baseline === null || baseline === selected;
+    pin.textContent = baseline === null ? "Pin date" : "Unpin";
+    pin.setAttribute("aria-pressed", String(baseline !== null));
+    comparison.replaceChildren();
+    if (baseline === null) return;
+    const [t, base] = d.points[baseline],
+      [u, value] = d.points[selected];
+    flag.style.left = d.pos[baseline][0] / 5.4 + "%";
+    flag.style.top = d.pos[baseline][1] / 2.6 + "%";
+    comparison.append(
+      link(
+        "Pinned " + dateText(t, g.rate) + " · " + fmt(base),
+        target(c.slug) + "&at=" + encodeURIComponent(t),
+      ),
+    );
+    if (baseline === selected)
+      comparison.append(" · Pick another date to compare.");
+    else {
+      comparison.append(
+        " · " + dateText(u, g.rate) + " " + difference(base, value, d.unit),
+      );
+    }
+  }
   function inspect(i) {
     if (i === selected) return;
     selected = i;
+    proof.update(i);
+    if (stream) compare();
+    options.select?.(d.points[i][0]);
+    for (const b of jumps.querySelectorAll("[data-point]"))
+      b.setAttribute("aria-pressed", String(+b.dataset.point === i));
     slider.value = i;
     const row = d.points[i],
       t = row[0],
@@ -120,17 +189,24 @@ function buildCard(host, c, d) {
     const doc = d.documents?.[t];
     if (doc) {
       paths.append(link("Source for " + dateText(t, g.rate), doc[0]));
-      read.textContent = c.k === "courses"
-        ? courseReading(t, row[1], doc[1])
-        : s + (doc[1] ? " · " + doc[1] : "");
+      read.textContent =
+        c.k === "courses"
+          ? courseReading(t, row[1], doc[1])
+          : s + (doc[1] ? " · " + doc[1] : "");
       slider.setAttribute("aria-valuetext", read.textContent);
     }
     if (numbers) {
       const codes = d.numbers[t];
-      const year = t.slice(0,4);
+      const year = t.slice(0, 4);
       numbers.replaceChildren(
-        el("summary", "Which " + codes.length + " numbers were listed in " + year + "?"),
-        el("p", "Look under Computer Science (CPSC) in the linked calendar. Each of these numbers counts once."),
+        el(
+          "summary",
+          "Which " + codes.length + " numbers were listed in " + year + "?",
+        ),
+        el(
+          "p",
+          "Look under Computer Science (CPSC) in the linked calendar. Each of these numbers counts once.",
+        ),
         el("p", codes.join(", ")),
       );
     }
@@ -147,7 +223,12 @@ function buildCard(host, c, d) {
         ),
       );
     const tools = destinations(c.k, c.id, d.other || "", t);
-    for (const x of tools.slice(0, 2)) {
+    if (stream && tools.length) {
+      const a = link(tools[0].title + " →", tools[0].path);
+      a.title = tools[0].description;
+      deeper.replaceChildren("Explore further  ", a);
+    }
+    for (const x of tools.slice(stream ? 1 : 0, 2)) {
       const a = link(x.title, x.path);
       a.title = x.description;
       paths.append(a);
@@ -155,12 +236,23 @@ function buildCard(host, c, d) {
     const one = link(
       "Inspect " + dateText(t, g.rate) + " in the archive",
       "?" +
-        new URLSearchParams({ drawer: c.k, id: c.id, from: t, to: t }) +
+        new URLSearchParams({
+          drawer: c.k,
+          id: c.id,
+          ...(d.other ? { compare: d.other } : {}),
+          from: t,
+          to: t,
+        }) +
         "#explore",
     );
     further.replaceChildren(one, related);
-    if (["ustemp","usrain"].includes(c.k))
-      further.append(link("NOAA dataset on Data.gov", "https://catalog.data.gov/dataset/noaa-monthly-u-s-climate-divisional-database-nclimdiv"));
+    if (["ustemp", "usrain"].includes(c.k))
+      further.append(
+        link(
+          "NOAA dataset on Data.gov",
+          "https://catalog.data.gov/dataset/noaa-monthly-u-s-climate-divisional-database-nclimdiv",
+        ),
+      );
     for (const x of tools.slice(2)) further.append(link(x.title, x.path));
     permalink.href = target(c.slug) + "&at=" + encodeURIComponent(t);
   }
@@ -190,7 +282,10 @@ function buildCard(host, c, d) {
     summary = el("summary", "Source, context & more links"),
     further = el("div", null, "related");
   const credit = el("small");
-  credit.textContent = (g.credit !== g.publisher ? g.credit + " · " : "") + "Checked " + stamp(g.checked);
+  credit.textContent =
+    (g.credit !== g.publisher ? g.credit + " · " : "") +
+    "Checked " +
+    stamp(g.checked);
   detail.append(summary, el("p", g.notes), credit, further);
   const table = el("details");
   table.append(
@@ -201,13 +296,24 @@ function buildCard(host, c, d) {
       const list = el("ol");
       for (const r of d.points) {
         const note = d.documents?.[r[0]]?.[1];
-        list.append(el("li", c.k === "courses" && note ? courseReading(r[0], r[1], note) : describe(r)));
+        list.append(
+          el(
+            "li",
+            c.k === "courses" && note
+              ? courseReading(r[0], r[1], note)
+              : describe(r),
+          ),
+        );
       }
       table.append(list);
     }
   };
   const pub = el("small", null, "byline");
-  pub.append(source(g), " · ", g.url === g.licence ? g.terms : link(g.terms, g.licence));
+  pub.append(
+    source(g),
+    " · ",
+    g.url === g.licence ? g.terms : link(g.terms, g.licence),
+  );
   const actions = el("div", null, "actions"),
     permalink = link("Chart link", target(c.slug)),
     msg = el("small");
@@ -252,28 +358,102 @@ function buildCard(host, c, d) {
       );
     }
   });
-  if (c.game) actions.append(link("Draw the ending", "./play/?mode=draw&card="+encodeURIComponent(c.slug)));
-  const twins=link("Find a similar shape","./play/?mode=shapes&card="+encodeURIComponent(c.slug));
-  if(c.game) actions.append(twins);
+  if (c.game)
+    actions.append(
+      link(
+        "Draw the ending",
+        "./play/?mode=draw&card=" + encodeURIComponent(c.slug),
+      ),
+    );
+  const twins = link(
+    "Find a similar shape",
+    "./play/?mode=shapes&card=" + encodeURIComponent(c.slug),
+  );
+  if (c.game) actions.append(twins);
   actions.append(save, download, copy, permalink);
-  if (c.k === "courses") body.append(el("small", "Pick a school year to see what changed."));
+  if (c.k === "courses")
+    body.append(el("small", "Pick a school year to see what changed."));
   body.append(read, slider);
   if (numbers) body.append(numbers);
   if (d.note) body.append(el("p", d.note));
-  body.append(el("p", d.fact, "fact"), paths, pub, actions, msg, detail, table);
-  const next = neighbour(c, cards);
+  if (g.incomplete)
+    pub.append(
+      el("strong", " · Latest check incomplete. Showing earlier records."),
+    );
+  if (stream) {
+    const buttons = landmarks(d.points);
+    if (c.slug !== "groundhog" && !d.other) {
+      for (const [name, i] of buttons) {
+        const b = button(name, () => inspect(i));
+        b.dataset.point = i;
+        b.title = dateText(d.points[i][0], g.rate);
+        jumps.append(b);
+      }
+      pin.title = "Keep this reading on the chart and compare another date";
+      jumps.append(pin);
+      plot.append(flag);
+      slider.after(jumps, comparison);
+    }
+    const creditLine = el("div", null, "creditLine");
+    creditLine.append("Data from ", source(g));
+    if (g.incomplete) creditLine.append(" · Latest check incomplete");
+    const more = el("details", null, "moreWays");
+    more.append(
+      el("summary", "Full data, games & related tools"),
+      paths,
+      actions,
+      pub,
+      detail,
+      table,
+    );
+    // Keep the common actions within reach even when the longer notes are folded.
+    const fast = el("div", null, "fast");
+    fast.append(
+      save,
+      copy,
+      link("Full chart", d.record),
+      button("Next ↓", () => options.next(index + 1)),
+    );
+    if (c.game)
+      fast.insertBefore(link("Guess", target(c.slug, true)), fast.lastChild);
+    body.insertBefore(el("p", d.fact, "fact"), read);
+    heading.append(creditLine);
+    proof.panel.append(
+      el("small", "Last successful check · " + stamp(g.checked)),
+      el("small", g.credit),
+      link(g.terms, g.licence),
+    );
+    body.append(proof.panel, fast, msg, deeper, more);
+    if (c.slug === "groundhog")
+      proof.panel.querySelector("summary").textContent =
+        "Check this observation";
+  } else
+    body.append(
+      el("p", d.fact, "fact"),
+      pub,
+      proof.panel,
+      paths,
+      actions,
+      msg,
+      detail,
+      table,
+    );
+  const next = !stream && neighbour(c, cards);
   if (next) {
     const follow = el("div", null, "follow");
     follow.append(
-      el("span", "Next chart"),
+      el("span", "Related chart"),
       link(
         (next.featured ? "" : next.group.name + " · ") + next.title + " →",
         target(next.slug),
       ),
     );
     body.append(follow);
+    body.append(
+      link("Keep scrolling through different subjects →", "?stream=1"),
+    );
   }
-  const requested = c.slug === p.card ? p.at : null;
+  const requested = options.date || (c.slug === p.card ? p.at : null);
   let i = d.points.findIndex((r) => r[0] === requested);
   if (i < 0)
     i = Math.max(
@@ -283,16 +463,19 @@ function buildCard(host, c, d) {
   inspect(i);
   host.replaceChildren(heading, plot, body);
 }
-async function fill(node, c) {
+async function fill(node, c, options = {}) {
   try {
-    const d = await get("./feed/" + c.slug + ".json");
-    if (!node.isConnected) return;
+    const d = await get("./feed/" + c.slug + ".json", {
+      signal: options.signal,
+    });
+    if (!node.isConnected || options.signal?.aborted) return;
     if (p.guess) puzzle(node, c, d, (host) => buildCard(host, c, d));
-    else buildCard(node, c, d);
+    else buildCard(node, c, d, options);
   } catch (e) {
+    if (options.signal?.aborted) return;
     node.replaceChildren(
       el("p", "This chart could not load."),
-      button("Retry", () => fill(node, c)),
+      button("Retry", () => fill(node, c, options)),
       link(
         "Open the archive",
         "?drawer=" +
@@ -335,10 +518,47 @@ function url() {
   }
   return location.pathname + (q.size ? "?" + q : "");
 }
+function filters(open) {
+  $("filterStream").setAttribute("aria-expanded", String(open));
+  $("wallFilters").hidden = !!p.stream && !open;
+}
+function restart() {
+  const first = order[0]?.slug;
+  p.card = p.at = "";
+  offset = 0;
+  seed = random();
+  change();
+  if (order.length > 1 && order[0].slug === first) {
+    offset = 1;
+    change(false);
+  }
+  window.scrollTo(0, 0);
+  $("remix").focus({ preventScroll: true });
+}
 function render(restore = batch) {
+  stopStream?.();
+  stopStream = null;
+  const stream = !!p.stream;
+  $("main").classList.toggle("stream", stream);
+  $("streamBar").hidden = $("streamIntro").hidden = !stream;
+  $("sources").value = p.sources || "";
+  $("position").textContent = "";
+  $("blind").hidden = stream;
+  $("openStream").href =
+    "?" +
+    new URLSearchParams({
+      stream: "1",
+      ...Object.fromEntries(
+        ["q", "group", "period", "topic", "shelf"]
+          .filter((k) => p[k])
+          .map((k) => [k, p[k]]),
+      ),
+    });
+  $("clearWall").href = stream ? "?stream=1" : "./";
+  filters(stream && $("filterStream").getAttribute("aria-expanded") === "true");
   observer?.disconnect();
   const matched = match(cards, p, saved);
-  const deck = mix(matched, seed);
+  const deck = stream ? explore(matched, seed) : mix(matched, seed);
   if (offset >= deck.length) offset = 0;
   order = deck.slice(offset).concat(deck.slice(0, offset));
   const pin = order.findIndex((c) => c.slug === p.card);
@@ -375,7 +595,10 @@ function render(restore = batch) {
   );
   $("blind").setAttribute("aria-pressed", String(!!p.guess));
   $("blind").textContent = p.guess ? "✓ Guess first" : "Guess first";
-  $("clearWall").hidden = !Object.values(p).some(Boolean);
+  $("clearWall").hidden = !Object.entries(p).some(
+    ([k, v]) => k !== "stream" && v,
+  );
+  $("remix").disabled = order.length < 2;
   $("shuffle").disabled = order.length < 2;
   const archive =
     "?view=archive&search=" + encodeURIComponent(p.q || "") + "#find";
@@ -397,12 +620,24 @@ function render(restore = batch) {
             ? "Choose ☆ Save under a chart to keep it in this browser."
             : "Try a shorter search or open the full archive for single readings and other records.",
       ),
-      link("Clear filters", "./"),
+      link("Clear filters", stream ? "?stream=1" : "./"),
       " · ",
       link("Try the full archive", archive),
     );
     grid.append(empty);
   }
+  if (stream) {
+    const label = [p.topic, p.q, p.group && group, p.period, p.shelf]
+      .filter(Boolean)
+      .join(" · ");
+    if (label) $("tally").prepend(el("strong", label + " · "));
+    if (!order.length && p.sources !== "all")
+      grid.firstChild.append(el("p", "You can also try All sources above."));
+    history.replaceState({ ...history.state, seed, offset }, "");
+    stopStream = mountStream(order, fill, restart, history.state || {});
+    return;
+  }
+  $("loadMore").onclick = () => more(true);
   do {
     more();
   } while (shown < Math.min(restore, order.length));
@@ -429,10 +664,22 @@ function change(push = true) {
 function restore() {
   const q = new URLSearchParams(location.search);
   p = Object.fromEntries(
-    ["q", "topic", "period", "shelf", "group", "card", "at", "guess"].map(
-      (k) => [k, q.get(k) || ""],
-    ),
+    [
+      "q",
+      "topic",
+      "period",
+      "shelf",
+      "group",
+      "card",
+      "at",
+      "guess",
+      "stream",
+      "sources",
+    ].map((k) => [k, q.get(k) || ""]),
   );
+  p.stream = p.stream === "1" ? "1" : "";
+  p.sources = p.stream && p.sources === "all" ? "all" : "";
+  if (p.stream) p.guess = "";
   for (const id of ["q", "topic", "period", "shelf"]) $(id).value = p[id];
   seed =
     history.state?.seed ??
@@ -454,6 +701,19 @@ async function start() {
       "aria-expanded",
       String($("extra").getAttribute("aria-expanded") !== "true"),
     );
+  $("filterStream").onclick = () => {
+    const open = $("wallFilters").hidden || window.scrollY > 350;
+    filters(open);
+    window.scrollTo(0, 0);
+    if (open) $("q").focus({ preventScroll: true });
+  };
+  $("remix").onclick = restart;
+  $("sources").onchange = () => {
+    p.sources = $("sources").value;
+    p.card = p.at = "";
+    offset = 0;
+    change();
+  };
   $("wallFilters").hidden = false;
   $("wallFilters").onsubmit = (e) => e.preventDefault();
   $("loadMore").onclick = () => more(true);
@@ -472,6 +732,7 @@ async function start() {
     change();
   };
   $("shuffle").onclick = () => {
+    if (p.stream) return restart();
     const first = order[0].slug;
     p.card = p.at = "";
     offset =

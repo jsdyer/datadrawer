@@ -7,12 +7,22 @@ const clean = (s) =>
     .trim();
 // Match whole words and their beginnings, so rain finds rainfall without
 // finding trains. Only a complete related tool name broadens the search.
+const aliases = new Map([
+  ["baby", ["baby", "birth"]],
+  ["babies", ["baby", "birth"]],
+  ["plane", ["airline", "aviation", "aircraft"]],
+  ["planes", ["airline", "aviation", "aircraft"]],
+  ["airplanes", ["airline", "aviation", "aircraft"]],
+  ["cost", ["cost", "price"]],
+  ["prices", ["price", "cost"]],
+]);
 const forms = (w) =>
-  w.endsWith("ies") && w.length > 4
+  aliases.get(w) ??
+  (w.endsWith("ies") && w.length > 4
     ? [w, w.slice(0, -3) + "y"]
     : w.endsWith("s") && w.length > 3 && !w.endsWith("ss")
       ? [w, w.slice(0, -1)]
-      : [w];
+      : [w]);
 export function prepare(index) {
   const groups = new Map();
   for (const [k, d] of Object.entries(index.groups))
@@ -35,13 +45,28 @@ export function prepare(index) {
 export function match(cards, p, saved) {
   const query = clean(p.q),
     phrase = " " + query + " ",
-    words = query.split(" ").filter(Boolean).map(forms);
+    words = query
+      .split(" ")
+      .filter(
+        (w) => w && !(query.includes(" ") && ["of", "the", "in"].includes(w)),
+      )
+      .map(forms);
   const exactTopic = query && cards.some((c) => c.group.subject === query);
   const broad = new Map();
   const found = (text, variants) =>
     variants.some((w) => text.includes(" " + w + (w.length <= 3 ? " " : "")));
+  // A commodity or crop in a mixed table's keywords should only select
+  // rows about that item. Keep table-wide searches such as Canada intact.
+  const specific = new Map();
+  if (words.length)
+    for (const c of cards) {
+      if (!["pantry", "sown", "nsbirth"].includes(c.k)) continue;
+      if (!specific.has(c.k)) specific.set(c.k, new Set());
+      for (const v of words) if (found(c.text, v)) specific.get(c.k).add(v);
+    }
   return cards.filter((c) => {
     if (
+      (p.stream && p.sources !== "all" && !c.group.publicSource) ||
       (p.group && c.k !== p.group) ||
       (p.topic && c.group.topic !== p.topic) ||
       (p.guess && !c.game) ||
@@ -57,7 +82,9 @@ export function match(cards, p, saved) {
     // A source search should not match Fred Espenak or Fredericton.
     // Longer searches such as "Fred Espenak" still use ordinary word matching.
     if (query === "fred" || query === "federal reserve economic data")
-      return c.group.url?.startsWith("https://fred.stlouisfed.org/series/") === true;
+      return (
+        c.group.url?.startsWith("https://fred.stlouisfed.org/series/") === true
+      );
     if (exactTopic) return c.group.subject === query;
     if (!broad.has(c.k)) {
       const tools = c.group.tools
@@ -66,7 +93,7 @@ export function match(cards, p, saved) {
       const terms = c.group.searchText + tools + " ";
       broad.set(
         c.k,
-        words.filter((v) => !found(terms, v)),
+        words.filter((v) => specific.get(c.k)?.has(v) || !found(terms, v)),
       );
     }
     return broad.get(c.k).every((v) => found(c.text, v));

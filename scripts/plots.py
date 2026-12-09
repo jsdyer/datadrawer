@@ -144,7 +144,7 @@ def draw(style, palette, points, clock, breaks, labels, slug, legend, *, whole=F
         key(304, 27, "#c33f39", f"Warmer ({hi:+g}° max)")
         ends(left, right)
     else:
-        bars = style in ("bars", "balance", "dots")
+        bars = style in ("bars", "balance", "dots", "lollipops")
         if bars:
             lo = min(0, lo)
             hi = max(0, hi)
@@ -228,6 +228,10 @@ def draw(style, palette, points, clock, breaks, labels, slug, legend, *, whole=F
                     continue
                 if bars:
                     colour = b if v < 0 else c
+                    if style == "lollipops":
+                        rect(x-1.4, min(y(v), y(0)), 2.8, abs(y(v)-y(0)), colour)
+                        dot(x, y(v), colour, min(7, width/2))
+                        continue
                     if v:
                         rect(
                             x - (1 if style == "dots" else max(0.6, width) / 2),

@@ -1,0 +1,47 @@
+{
+  "id": "seattle",
+  "adapter": "historical",
+  "reader": "fields_and_books",
+  "minutes": 10080,
+  "cadence": "Checked weekly",
+  "related": "",
+  "name": "Seattle library e-books",
+  "question": "When did Seattle readers borrow these e-books?",
+  "default": "dune",
+  "unit": "e-book checkouts",
+  "period": "month",
+  "minimum_periods": 120,
+  "keywords": "library Seattle Washington books reading fiction borrowing novels ebooks literature authors",
+  "publisher": "The Seattle Public Library · Checkouts by Title",
+  "url": "https://data.seattle.gov/Community-and-Culture/Checkouts-by-Title/tmmm-ytt6",
+  "feed": "https://data.seattle.gov/resource/tmmm-ytt6.json",
+  "terms": "Public domain · City of Seattle",
+  "licence": "https://data.seattle.gov/Community-and-Culture/Checkouts-by-Title/tmmm-ytt6",
+  "notes": "CoolCode adds the library’s monthly checkout counts across records with the exact title, creator and EBOOK format shown in the source query. Other spellings, formats and titles are excluded. A person can borrow more than once. Gaps mean no matching record. The counts alone cannot explain a spike.",
+  "books": {
+    "dune": [
+      "Dune: Dune Series, Book 1",
+      "Frank Herbert"
+    ],
+    "anne": [
+      "Anne of Green Gables",
+      "Lucy Maud Montgomery"
+    ],
+    "martian": [
+      "The Martian: A Novel",
+      "Andy Weir"
+    ],
+    "handmaid": [
+      "The Handmaid's Tale",
+      "Margaret Atwood"
+    ],
+    "frankenstein": [
+      "Frankenstein",
+      "Mary Shelley"
+    ],
+    "hail": [
+      "Project Hail Mary: A Novel",
+      "Andy Weir"
+    ]
+  }
+}

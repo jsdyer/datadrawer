@@ -1,7 +1,7 @@
 {
   "id": "datadrawer",
   "title": "Data Drawer",
-  "description": "Shuffle through historical charts by subject or place. Guess how a graph ends, compare years and follow a surprising result to its source.",
+  "description": "Scroll through a surprise mix of charts from public sources, follow one subject or guess the ending. Pick a date to check the numbers.",
   "category": "explorers",
   "tags": [
     "historical",
@@ -85,7 +85,14 @@
     "gasoline",
     "housing starts",
     "labour force",
-    "UBC courses"
+    "UBC courses",
+    "endless scroll",
+    "public sources",
+    "Seattle",
+    "library checkouts",
+    "Canadian crops",
+    "canola",
+    "wheat"
   ],
   "icon": "database",
   "url": "/datadrawer/",

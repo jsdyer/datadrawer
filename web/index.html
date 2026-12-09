@@ -9,7 +9,18 @@
 <header class="mast"><div class="wrap"><a href="/">CoolCode.ca</a> / <a href="./">{{TITLE}}</a><a class="right" href="{{SOURCE_URL}}">Source code</a></div></header>
 <main id="main" class="wrap wall">
 <div class="wallIntro"><div><h1>Data Drawer</h1><p>Scroll through history, one chart at a time.</p>{{COMMITMENTS}}</div>
-<nav aria-label="More ways to explore"><a class="dailyPlay" href="./play/">Play five charts</a><a href="./?view=archive#find">Full archive</a><a href="./yearbook/">Compare years</a><a href="./yearbook/#guess">Guess the ending</a><a href="/facts/data-drawer/">Facts &amp; quiz</a></nav></div>
+<nav aria-label="More ways to explore"><a id="openStream" href="?stream=1">∞ Endless scroll</a><a class="dailyPlay" href="./play/">Play five charts</a><a href="./?view=archive#find">Full archive</a><a href="./yearbook/">Compare years</a><a href="./yearbook/#guess">Guess the ending</a><a href="/facts/data-drawer/">Facts &amp; quiz</a></nav></div>
+<div id="streamBar" hidden>
+<a href="./" id="exitStream">Grid</a>
+<button id="filterStream" type="button" aria-expanded="false" aria-controls="wallFilters">Filters</button>
+<span id="position" aria-label="Position in this mix"></span>
+<button id="pauseStream" type="button">Pause scroll</button>
+</div>
+<div id="streamIntro" hidden>
+<label>Explore <select id="sources"><option value="">Public sources</option><option value="all">All sources</option></select></label>
+<button type="button" id="remix">Shuffle ↻</button>
+<details><summary>Where do these numbers come from?</summary><p>Public sources includes selected government agencies, public libraries, observatories and international bodies such as the World Bank. CoolCode draws the charts and sometimes counts, converts or combines records. Estimates, predictions and revisions appear here too. Choose All sources to include independent archives and other publishers.</p><p>Tap a date and open Check this number for the saved reading, method and source. Each chart has its own scale. Gaps can mean missing records. The mix rotates through subjects and collections and stops when you have seen every matching chart.</p></details>
+</div>
 <form id="wallFilters" hidden role="search" aria-label="Find charts">
 <input type="search" id="q" name="q" aria-label="Search charts by subject, place or tool" placeholder="Try Halifax, honey, phones…">
 <button id="shuffle" type="button">Shuffle</button>
@@ -22,6 +33,7 @@
 <div id="wallStatus"><span id="tally" role="status">From the archive</span><a id="clearWall" href="./" hidden>Clear filters</a></div>
 <noscript>Here are four stories from the collection. Enable JavaScript to shuffle, search and inspect each reading.</noscript>
 <section class="prints" id="prints" aria-label="Charts"><!-- chart-feed --></section>
+<div id="streamEnd" hidden><p>That’s the last chart in this mix.</p><button type="button" id="restartStream">Start a new shuffle</button> <a href="?stream=1">All subjects</a></div>
 <div class="nextPage"><button id="loadMore" hidden>Show more charts ↓</button><a href="#main">Back to top ↑</a></div>
 <footer><p>Explore the US economy and Canadian dollar in <a href="?q=FRED">FRED charts</a>. This product uses the FRED® API but is not endorsed or certified by the Federal Reserve Bank of St. Louis.</p><p>Charts use the latest saved edition for each date. Each graph has its own scale. For collections checked throughout the day, the feed shows the latest saved month. Open the full archive for earlier checks, single readings, revisions and downloads.</p>
 <p><a href="/facts/data-drawer/">Facts and quiz</a> · <a id="archiveSearch" href="./?view=archive#find">Search the full archive</a> · <a href="./?view=archive#updates">Sources and update schedules</a> · <a href="./changes/">Monthly discoveries and RSS</a> · <a href="./?view=archive#before">Before you move, buy or travel</a></p>

@@ -357,6 +357,14 @@ const guides = {
     collisionledger: "Compare Canadian collision rates per distance travelled.",
     bikecounts: "Switch to individual bicycle counters in Canadian cities.",
   },
+  seattle: {
+    bookgraveyard: "Read a passage from a Canadian classic.",
+    libraryworkbench: "Explore what Canadian libraries lend and offer.",
+  },
+  sown: {
+    prairiegrain: "Follow crops from Prairie shipping points.",
+    exportneighbours: "Explore the countries buying Canadian crops.",
+  },
   honey: {
     importtrail: "Look up honey imports and the countries they come from.",
     prairiegrain: "Explore another harvest by crop and shipping point.",
