@@ -1,0 +1,22 @@
+{
+  "adapter": "historical",
+  "reader": "discovery",
+  "related": "",
+  "minutes": 10080,
+  "cadence": "Checked weekly",
+  "id": "islands",
+  "name": "Toronto Island ferry tickets",
+  "question": "When do people redeem Toronto Island ferry tickets?",
+  "default": "redeemed",
+  "unit": "tickets",
+  "publisher": "City of Toronto · Parks, Forestry and Recreation",
+  "url": "https://open.toronto.ca/dataset/toronto-island-ferry-ticket-counts/",
+  "feed": "https://ckan0.cf.opendata.inter.prod-toronto.ca/dataset/000ec8ae-1231-49ca-b6f8-6eb35b74a7ee/resource/6c8e7ce0-1961-4c11-ba89-9db5deda88c0/download/toronto-island-ferry-ticket-counts.csv",
+  "terms": "Open Government Licence – Toronto",
+  "licence": "https://open.toronto.ca/open-data-licence/",
+  "attribution": "Contains information licensed under the Open Government Licence – Toronto. Adapted from Toronto Island Ferry Ticket Counts.",
+  "period": "month",
+  "minimum_periods": 100,
+  "keywords": "Jack Layton Ferry Terminal Centre Island Hanlan Ward Toronto Ontario summer boats ferries harbour tickets",
+  "notes": "Sums of sales and redemptions in published quarter-hour rows, grouped by the calendar month and hour printed by the source. A ticket can be used after its purchase. The counts cannot identify individual riders, vessels or return trips. Unreported intervals are unknown. Months can have incomplete coverage. The final month with observations is withheld until the file advances."
+}

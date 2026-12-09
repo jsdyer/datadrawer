@@ -14,7 +14,8 @@
       "particles",
       "forest",
       "radar",
-      "hadcet"
+      "hadcet",
+      "christmassnow"
     ],
     "Everyday life": [
       "maple",
@@ -46,7 +47,8 @@
       "gblocal",
       "checkpointtime",
       "parkingspaces",
-      "clocks"
+      "clocks",
+      "islands"
     ],
     "People & places": [
       "bcmun",
@@ -127,7 +129,9 @@
     "pantry": "Canadian supply per person before losses can exceed what people actually ate.",
     "hadcet": "Central England regional mean temperature, with early estimates less certain.",
     "glow": "Satellite radiance averaged over the whole reporting area can change with lamps, clouds, snow and processing.",
-    "clocks": "Each point samples the local offset at noon UTC on January 1 or July 1."
+    "clocks": "Each point samples the local offset at noon UTC on January 1 or July 1.",
+    "islands": "Totals cover reported intervals only. Sales and redemptions can happen in different months. The latest month in the file is held back.",
+    "christmassnow": "December 25 at one station. Traces and missing values stay blank. Open the calendar for the complete set of flags."
   },
   "stories": [
     {
@@ -138,6 +142,39 @@
       "label": "Litres available per person each year",
       "note": "Find the highest point, then follow the slide. This is supply before waste. Nobody counted scoops.",
       "next": "avocados",
+      "style": "line",
+      "palette": "night"
+    },
+    {
+      "k": "christmassnow",
+      "id": "1102912:0",
+      "slug": "langley-christmas",
+      "title": "Which Christmas buried Fort Langley in snow?",
+      "label": "Telegraph Trail · centimetres on the ground on December 25",
+      "note": "Snow can stay on the ground for days. Open Weather Archive and switch to new snowfall to see how much actually fell that day.",
+      "next": "halifax-christmas",
+      "style": "line",
+      "palette": "night"
+    },
+    {
+      "k": "islands",
+      "id": "redeemed",
+      "slug": "island-summer",
+      "title": "Can you spot summer on Toronto Island?",
+      "label": "Ferry ticket redemptions per month",
+      "note": "Each spike is a busy season at the ferry terminal. The city counts ticket redemptions. A return journey need not create another redemption. Missing intervals can lower a total.",
+      "next": "ferry",
+      "style": "line",
+      "palette": "night"
+    },
+    {
+      "k": "christmassnow",
+      "id": "8202250:3",
+      "slug": "halifax-christmas",
+      "title": "How mild can Christmas get at Halifax Stanfield?",
+      "label": "December 25 high · °C · station 8202250",
+      "note": "Look for Christmases above freezing. A mild afternoon can still follow a snowy morning. Open the station calendar to compare depth with the daily high.",
+      "next": "english-winters",
       "style": "line",
       "palette": "night"
     },

@@ -37,3 +37,36 @@ class Discovery(unittest.TestCase):
         self.assertEqual(len(a[0]), 32)
         self.assertEqual(a[0][0], 0)
         self.assertEqual(a[0][-1], 255)
+
+
+class MoreSources(unittest.TestCase):
+    def test_ferry_keeps_metrics_separate_and_withholds_newest_month(self):
+        data = b"Timestamp,Redemption Count,Sales Count\n2025-03-01T11:00:00,8,2\n2025-03-01T11:15:00,0,3\n2025-04-01T12:00:00,4,8"
+        rows = list(read(dict(id="islands", feed="x"), lambda *_: data))
+        self.assertEqual({t for t, r in rows}, {"2025-03"})
+        self.assertEqual(
+            {r["id"]: r["value"] for t, r in rows},
+            {"redeemed": 8, "sold": 5, "redeemed-11": 8, "sold-11": 5},
+        )
+
+    def test_christmas_zero_trace_missing_and_estimate(self):
+        import json
+
+        src = dict(
+            fields=[
+                "SNOW_ON_GROUND",
+                "TOTAL_SNOW",
+                "MIN_TEMPERATURE",
+                "MAX_TEMPERATURE",
+            ],
+            checked="2025-01-01",
+            stations={"abc": {"2000": [[0, None], [0, "T"], [None, "M"], [-4, "E"]]}},
+        )
+
+        def fetch(k, u):
+            return json.dumps(
+                src if k == "christmassnow" else dict(stations=[["abc", "Sample"]])
+            )
+
+        x = list(read(dict(id="christmassnow", feed="x"), fetch))
+        self.assertEqual([r["value"] for t, r in x], [0, None, None, -4])

@@ -20,6 +20,8 @@ By Jeffrey Dyer. Free access without an account. The public interface reads save
 
 For similar shapes, scripts/pictures.py samples 32 evenly spaced positions using linear interpolation and rounds the normalized height to a byte. web/play-model.mjs ranks squared distances and takes one result per other collection. Shapes ignore units and calendar alignment. No causal relationship is implied. Change the daily pattern and round rendering together in web/play-model.mjs and web/play.mjs.
 
+The islands collection checks Toronto Island ticket records weekly, holding back the newest source month and counting only reported intervals. The christmassnow collection checks the dated Weather Archive station edition weekly. Add stations in Weather Archive and the next successful collection imports them.
+
 The usual Actions collector checks pantry (Statistics Canada food availability before losses), hadcet (Met Office Central England temperatures), clocks and glow weekly. The latter two read the reviewed Clock Changes and City Glow editions. Their check dates indicate when this mirror was inspected. To expand, edit zones or countries in the corresponding web/data/<id>/about.json and run `python scripts/collect.py --only clocks --force` or substitute the collection ID. Review the status, area labels, source notes and web/tools.mjs destinations, then build, test and publish as below. Historical revisions remain available. The two negative 1984 residual food entries retain their published signs. Missing readings stay empty.
 
 

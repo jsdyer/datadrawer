@@ -1,5 +1,7 @@
 // Reviewed public destinations. Only carry identifiers supported by the receiving tool.
 const titles = {
+  slowweb: "Slow Web",
+  ferrycountss: "Ferry Counts",
   cityglow: "City Glow",
   clockchanges: "Clock Changes",
   eclipseatlas: "Eclipse Atlas",
@@ -91,6 +93,15 @@ const titles = {
   yesterdaysgroceries: "Yesterday’s Groceries",
 };
 const guides = {
+  islands: {
+    ferrycountss:
+      "Explore Halifax and Vancouver passenger counts. Toronto measures tickets separately.",
+    harbournow: "Follow vessel observations in Canadian harbours.",
+  },
+  christmassnow: {
+    weatherarchive:
+      "Open this station, year and measure in the Christmas calendar.",
+  },
   pantry: { yesterdaysgroceries: "See what groceries used to cost." },
   hadcet: { weatherarchive: "Look up historical weather in Canada." },
   clocks: { clockchanges: "Replay the clock changes around this date." },
@@ -228,6 +239,7 @@ const guides = {
     internetbills: "Compare your bill with Canadian price studies.",
   },
   internet: {
+    slowweb: "Race the same file on dial-up, DSL and fibre.",
     broadbandatlas: "Zoom in on reported Canadian broadband coverage.",
     internetbills: "Compare your bill with Canadian price studies.",
   },
@@ -267,6 +279,7 @@ const guides = {
   },
   halifax: {
     halifaxnext: "Check departures at the ferry terminal.",
+    ferrycountss: "Explore Halifax ferry boardings by hour and direction.",
     harbournow:
       "See when passenger ferries were observed moving around Halifax Harbour.",
     transitreceipt:
@@ -605,6 +618,23 @@ export function destinations(k, id, other = "", period = "") {
       "Follow development applications and Township permits around Langley.";
   return Object.entries(guide).map(([tool, description]) => {
     let path = "/" + tool + "/";
+    if (tool === "slowweb") path += "#transfer";
+    if (k === "christmassnow" && tool === "weatherarchive") {
+      const [station, m] = id.split(":");
+      path +=
+        "christmas/?" +
+        new URLSearchParams({
+          station,
+          year: period.slice(0, 4),
+          metric:
+            [
+              "SNOW_ON_GROUND",
+              "TOTAL_SNOW",
+              "MIN_TEMPERATURE",
+              "MAX_TEMPERATURE",
+            ][+m] || "SNOW_ON_GROUND",
+        });
+    }
     if (tool === "cityglow" && /^CAN\d+$/.test(id)) {
       const city =
         {

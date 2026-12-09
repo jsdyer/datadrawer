@@ -1,0 +1,23 @@
+{
+  "adapter": "historical",
+  "reader": "discovery",
+  "related": "",
+  "minutes": 10080,
+  "cadence": "Checked weekly",
+  "id": "christmassnow",
+  "name": "Christmas at Canadian weather stations",
+  "question": "What did Canadian stations record on December 25?",
+  "default": "1102912:0",
+  "unit": "cm",
+  "publisher": "Environment and Climate Change Canada · MSC GeoMet",
+  "url": "https://api.weather.gc.ca/collections/climate-daily",
+  "feed": "https://coolcode.ca/weatherarchive/christmas/dec25.json",
+  "terms": "ECCC Data Server End-use Licence",
+  "licence": "https://eccc-msc.github.io/open-data/licence/readme_en/",
+  "attribution": "Adapted from Environment and Climate Change Canada daily climate observations via Weather Archive. CoolCode made the calculations independently.",
+  "period": "year",
+  "signed": true,
+  "minimum_periods": 70,
+  "keywords": "Christmas winter holiday snow depth weather Fort Langley Halifax Vancouver Whitehorse Charlottetown Canada temperature",
+  "notes": "Each point is one station on December 25. Trace and missing readings are gaps. Numeric estimates marked E are included. Sites with different IDs stay separate. The weekly check follows the reviewed Weather Archive Christmas edition. Open its calendar to see trace flags, other dates and station coverage."
+}

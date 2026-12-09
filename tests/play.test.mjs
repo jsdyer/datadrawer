@@ -52,3 +52,9 @@ test("regional and clock links carry the actual selection", () => {
   assert.equal(p.get("zone"), "Pacific/Apia");
   assert.equal(Number(p.get("at")), Date.UTC(2012, 6, 1, 12) / 1000);
 });
+test("Christmas calendar receives the selected station, metric and year", () => {
+  assert.equal(
+    destinations("christmassnow", "8202250:3", "", "1991-01")[0].path,
+    "/weatherarchive/christmas/?station=8202250&year=1991&metric=MAX_TEMPERATURE",
+  );
+});

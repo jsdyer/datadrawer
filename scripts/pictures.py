@@ -315,6 +315,7 @@ class Pictures:
                 (self.folder / (slug + ".svg")).write_text(graphic)
                 self.front[slug] = dict(
                     **info,
+                    game=self.cards[-1]["game"],
                     source=d["url"],
                     publisher=d["publisher"],
                     credit=credit(d),

@@ -8,7 +8,70 @@ import calendar, csv, io, json, zipfile
 def read(meta, fetch):
     k = meta["id"]
     data = fetch(k, meta["feed"])
-    if k == "pantry":
+    if k == "islands":
+        from collections import defaultdict
+
+        totals = defaultdict(lambda: defaultdict(lambda: [0, 0, 0]))
+        seen = set()
+        for r in csv.DictReader(io.StringIO(data.decode("utf-8-sig"))):
+            t = datetime.fromisoformat(r["Timestamp"])
+            if t in seen or t.minute % 15 or t.second:
+                raise ValueError("Unexpected ferry interval")
+            seen.add(t)
+            counts = [int(r[f + " Count"]) for f in ("Redemption", "Sales")]
+            if min(counts) < 0:
+                raise ValueError("Negative ticket count")
+            for h in ("", f"{t.hour:02d}"):
+                a = totals[t.strftime("%Y-%m")][h]
+                a[0] += counts[0]
+                a[1] += counts[1]
+                a[2] += 1
+        for month in sorted(totals)[:-1]:
+            for h, (redeemed, sold, n) in totals[month].items():
+                for key, v in [("redeemed", redeemed), ("sold", sold)]:
+                    yield month, row(
+                        key + ("-" + h if h else ""),
+                        "Toronto Island tickets "
+                        + key
+                        + (" · " + h + ":00 hour" if h else ""),
+                        v,
+                        str(n) + " reported quarter-hour rows",
+                    )
+    elif k == "christmassnow":
+        d = json.loads(data)
+        if d["fields"] != [
+            "SNOW_ON_GROUND",
+            "TOTAL_SNOW",
+            "MIN_TEMPERATURE",
+            "MAX_TEMPERATURE",
+        ]:
+            raise ValueError("Weather fields changed")
+        names = {
+            r[0]: r[1].title()
+            for r in json.loads(
+                fetch(
+                    k + "-names",
+                    meta["feed"].split("/christmas/")[0] + "/data/stations.json",
+                )
+            )["stations"]
+        }
+        for station, years in d["stations"].items():
+            for year, values in years.items():
+                for i, label in enumerate(
+                    ["Ground depth", "New snowfall", "Daily low", "Daily high"]
+                ):
+                    v, f = values[i]
+                    yield year, row(
+                        station + ":" + str(i),
+                        names[station] + " · " + label + " · Dec 25 · " + station,
+                        v if f in (None, "", "E") else None,
+                        "Weather Archive edition "
+                        + d["checked"]
+                        + " · "
+                        + (f or "no flag"),
+                        unit="cm" if i < 2 else "°C",
+                    )
+    elif k == "pantry":
         with zipfile.ZipFile(io.BytesIO(data)) as z, z.open("32100054.csv") as f:
             for r in csv.DictReader(io.TextIOWrapper(f, encoding="utf-8-sig")):
                 if r["GEO"] != "Canada" or r["Food categories"] != "Food available":
