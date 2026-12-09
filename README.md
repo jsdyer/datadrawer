@@ -3,6 +3,7 @@
 Shuffle illustrated histories by subject or place. Inspect a date, guess the ending or open the full record to compare dates and download the source data.
 
 <!-- coolcode:guide -->
+Explore 15 Perimeter Institute annual reports. Pick a year to open its source, then try building a quantum circuit in Science Arcade. The report ending in 2025 covers eight months.
 Explore planets by discovery year. Compare transits with microlensing, then change the geometry in Science Arcade or inspect observations in Planet Papers.
 Play five charts a day. Name a mystery line, guess which of two records peaked first and draw the missing end of a real series. Follow Similar shapes to see what else rose and fell in the same pattern.
 Start with Shuffle, or search for Halifax to read a year of ferry traffic across each row. Choose 100+ years for longer stories. Guess first hides the last stretch of eligible charts until you make a prediction. Tap a chart or move its slider to inspect a date. Save keeps a favourite in this browser. Save image includes the source and a link back. Full archive opens the original search and comparisons.
@@ -14,6 +15,10 @@ Try the Red River radar chart or compare Main Street with West Broadway, then op
 By Jeffrey Dyer. Free access without an account. The public interface reads saved files. Searches stay in the browser. Shared URLs can contain the selection.
 
 ## Expand or customize
+
+### Perimeter Institute
+
+The four [Waterloo charts](https://coolcode.ca/datadrawer/?card=perimeter-talks) use selected factual counts from Perimeter’s annual reports. Dates label the end year. The report ending in March 2025 spans eight months. Counts are transcribed as printed, except that the 2011–12 talk total adds seminars and colloquia. The collection is reviewed manually. For a new report check the reporting window, names and units. Append the report URL, values and note to web/data/perimeter/about.json. Use PDF file page numbers under pages for each series when needed. Leave unverified values absent. Advance reviewed to the actual UTC review time, then run `python scripts/collect.py --only perimeter --force`, rebuild and run the tests below. Update the latest focus in web/stories.json. The existing Actions deployment publishes the reviewed edition. No report text, graphics or logos are copied.
 
 ### Antarctic ozone
 

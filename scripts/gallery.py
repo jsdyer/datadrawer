@@ -57,7 +57,16 @@ def generate(stage):
                 if r["value"] is not None:
                     rows[r["id"]][i] = r["value"]
         units = {key: r.get("unit", d["unit"]) for key, r in names.items()}
-        pictures.add(k, d, periods, rows, names, units, step, changed)
+        # Use the selected archived edition, so a revised document follows its own point.
+        documents = {}
+        if d.get("adapter") == "reviewed":
+            for t, edition in versions.items():
+                for row in edition["rows"]:
+                    url = row.get("document", edition["source"])
+                    if not url.startswith("https://"):
+                        raise ValueError("Invalid document link")
+                    documents.setdefault(row["id"], {})[t] = [url, row.get("detail", "")]
+        pictures.add(k, d, periods, rows, names, units, step, changed, documents)
         # Keep the exact readings here. Long chart previews deliberately skip points.
         if d.get("period") == "year" and not d.get("categorical"):
             for t, edition in versions.items():

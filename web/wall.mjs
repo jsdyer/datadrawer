@@ -111,6 +111,12 @@ function buildCard(host, c, d) {
     marker.style.left = d.pos[i][0] / 5.4 + "%";
     marker.style.top = d.pos[i][1] / 2.6 + "%";
     paths.replaceChildren(original);
+    const doc = d.documents?.[t];
+    if (doc) {
+      paths.append(link("Source for " + dateText(t, g.rate), doc[0]));
+      read.textContent = s + (doc[1] ? " · " + doc[1] : "");
+      slider.setAttribute("aria-valuetext", read.textContent);
+    }
     if (matchLink) paths.append(matchLink);
     if (["phones", "mobile", "broadband"].includes(c.k))
       paths.append(

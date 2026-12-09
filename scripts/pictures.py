@@ -152,7 +152,7 @@ class Pictures:
         self.groups = {}
         self.used = set()
 
-    def add(self, k, d, periods, rows, names, units, step, changed):
+    def add(self, k, d, periods, rows, names, units, step, changed, documents=None):
         if not self.cfg:
             return
         topic = next(
@@ -309,6 +309,8 @@ class Pictures:
                 focus=focus,
                 unit=unit,
             )
+            if documents and key in documents and not other:
+                data["documents"] = documents[key]
             if self.cards[-1]["game"]:
                 self.shapes[slug] = fingerprint(points)
             if story:

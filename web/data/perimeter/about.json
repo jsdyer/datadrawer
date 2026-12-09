@@ -1,0 +1,237 @@
+{
+  "id": "perimeter",
+  "name": "Inside Perimeter Institute",
+  "question": "How much physics happens in Waterloo in a year?",
+  "publisher": "Perimeter Institute for Theoretical Physics",
+  "url": "https://perimeterinstitute.ca/about-us/reports-and-reviews",
+  "unit": "count",
+  "default": "talks",
+  "notes": "Each year is the end year printed on a Perimeter Institute annual report. The 2025 report covers only August 2024 through March 2025. The next covers April 2025 through March 2026. These are the reported totals with no adjustment for different lengths. Staff figures are reported counts. Labels and counting practices can change. Paper counts here begin with the 2015–16 report. The video series starts in 2022–23. Earlier missing values mean this selection has no figure. Videos added to the archive may include older talks.",
+  "keywords": "Waterloo Ontario Canada quantum computing Stephen Hawking BlackBerry Mike Lazaridis theoretical physics research scientists papers publications seminars colloquia postdocs PIRSA",
+  "adapter": "reviewed",
+  "minutes": 10080,
+  "cadence": "Annual reports · manual review",
+  "period": "year",
+  "related": "",
+  "terms": "Selected factual counts from annual reports",
+  "licence": "https://perimeterinstitute.ca/about-us/reports-and-reviews",
+  "attribution": "Perimeter Institute annual reports. CoolCode transcribed the counts and drew the charts independently.",
+  "reviewed": "2026-12-09T05:41:22Z",
+  "labels": {
+    "talks": "Scientific seminars and colloquia",
+    "papers": "Reported research papers",
+    "postdocs": "Postdoctoral researchers",
+    "videos": "Videos added to PIRSA"
+  },
+  "units": {
+    "talks": "talks",
+    "papers": "papers",
+    "postdocs": "researchers",
+    "videos": "videos"
+  },
+  "pages": {
+    "2012-01": {
+      "talks": 38,
+      "postdocs": 11
+    },
+    "2013-01": {
+      "talks": 40,
+      "postdocs": 33
+    },
+    "2014-01": {
+      "talks": 40,
+      "postdocs": 33
+    },
+    "2015-01": {
+      "talks": 40,
+      "postdocs": 33
+    },
+    "2016-01": {
+      "talks": 28,
+      "postdocs": 22,
+      "papers": 10
+    },
+    "2017-01": {
+      "talks": 28,
+      "postdocs": 22,
+      "papers": 10
+    },
+    "2018-01": {
+      "talks": 28,
+      "postdocs": 22,
+      "papers": 10
+    },
+    "2019-01": {
+      "talks": 7,
+      "postdocs": 7,
+      "papers": 7
+    },
+    "2020-01": {
+      "talks": 9,
+      "postdocs": 9,
+      "papers": 9
+    },
+    "2021-01": {
+      "talks": 9,
+      "postdocs": 9,
+      "papers": 9
+    },
+    "2022-01": {
+      "talks": 7,
+      "postdocs": 7,
+      "papers": 7
+    }
+  },
+  "figures": [
+    [
+      "2012-01",
+      "https://perimeterinstitute.ca/sites/default/files/2011-2012%20Annual%20Report%20English_accessible.pdf",
+      {
+        "talks": 299,
+        "postdocs": 38
+      },
+      "2011–12 annual report. Talks combine 271 seminars and 28 colloquia."
+    ],
+    [
+      "2013-01",
+      "https://perimeterinstitute.ca/sites/default/files/2012-2013%20Perimeter%20Institute%20Annual%20Report%20English%20accessible.pdf",
+      {
+        "talks": 301,
+        "postdocs": 44
+      },
+      "2012–13 annual report."
+    ],
+    [
+      "2014-01",
+      "https://perimeterinstitute.ca/sites/default/files/2013-2014%20Perimeter%20Institute%20Annual%20Report%20English%20accessible.pdf",
+      {
+        "talks": 286,
+        "postdocs": 44
+      },
+      "2013–14 annual report."
+    ],
+    [
+      "2015-01",
+      "https://perimeterinstitute.ca/sites/default/files/2014-2015%20Perimeter%20Institute%20Annual%20Report%20English%20accessible.pdf",
+      {
+        "talks": 325,
+        "postdocs": 59
+      },
+      "2014–15 annual report."
+    ],
+    [
+      "2016-01",
+      "https://perimeterinstitute.ca/sites/default/files/2015-2016%20Perimeter%20Institute%20Annual%20Report%20English%20accessible.pdf",
+      {
+        "talks": 322,
+        "papers": 453,
+        "postdocs": 58
+      },
+      "2015–16 annual report."
+    ],
+    [
+      "2017-01",
+      "https://perimeterinstitute.ca/sites/default/files/2016-2017%20Perimeter%20Institute%20Annual%20Report%20English%20accessible.pdf",
+      {
+        "talks": 308,
+        "papers": 502,
+        "postdocs": 59
+      },
+      "2016–17 annual report."
+    ],
+    [
+      "2018-01",
+      "https://perimeterinstitute.ca/sites/default/files/2017-2018%20Perimeter%20Institute%20Annual%20Report%20English%20accessible.pdf",
+      {
+        "talks": 290,
+        "papers": 495,
+        "postdocs": 61
+      },
+      "2017–18 annual report."
+    ],
+    [
+      "2019-01",
+      "https://perimeterinstitute.ca/sites/default/files/2018-2019%20Perimeter%20Institute%20Annual%20Report%20English%20accessible.pdf",
+      {
+        "talks": 315,
+        "papers": 459,
+        "postdocs": 63
+      },
+      "2018–19 annual report."
+    ],
+    [
+      "2020-01",
+      "https://perimeterinstitute.ca/sites/default/files/2019-2020%20Perimeter%20Institute%20Annual%20Report%20English%20accessible.pdf",
+      {
+        "talks": 289,
+        "papers": 743,
+        "postdocs": 84
+      },
+      "2019–20 annual report."
+    ],
+    [
+      "2021-01",
+      "https://perimeterinstitute.ca/sites/default/files/2020-2021%20Perimeter%20Institute%20Annual%20Report_EN.pdf",
+      {
+        "talks": 296,
+        "papers": 502,
+        "postdocs": 79
+      },
+      "2020–21 annual report."
+    ],
+    [
+      "2022-01",
+      "https://perimeterinstitute.ca/sites/default/files/2021-2022%20Perimeter%20Institute%20Annual%20Report%20English_Accessible.pdf",
+      {
+        "talks": 305,
+        "papers": 568,
+        "postdocs": 72
+      },
+      "2021–22 annual report."
+    ],
+    [
+      "2023-01",
+      "https://annualreport.2023.perimeterinstitute.ca/research/by-the-numbers/",
+      {
+        "talks": 357,
+        "papers": 649,
+        "postdocs": 76,
+        "videos": 980
+      },
+      "2022–23 annual report."
+    ],
+    [
+      "2024-01",
+      "https://annualreport.2024.perimeterinstitute.ca/research/by-the-numbers/",
+      {
+        "talks": 317,
+        "papers": 527,
+        "postdocs": 70,
+        "videos": 991
+      },
+      "2023–24 annual report."
+    ],
+    [
+      "2025-01",
+      "https://perimeterinstitute.ca/2025-annual-report/research/numbers",
+      {
+        "talks": 195,
+        "papers": 457,
+        "postdocs": 83,
+        "videos": 593
+      },
+      "2024–25 annual report. Eight months, August 2024 to March 2025."
+    ],
+    [
+      "2026-01",
+      "https://perimeterinstitute.ca/2026-annual-report/research/numbers",
+      {
+        "talks": 288,
+        "papers": 593,
+        "postdocs": 83,
+        "videos": 909
+      },
+      "2025–26 annual report. April 2025 to March 2026."
+    ]
+  ]
+}

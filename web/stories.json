@@ -87,6 +87,9 @@
       "mergers",
       "outages",
       "petitions"
+    ],
+    "Science & research": [
+      "perimeter"
     ]
   },
   "context": {
@@ -148,6 +151,18 @@
       "label": "Confirmed planets by discovery year · transit",
       "style": "line",
       "palette": "night"
+    },
+    {
+      "slug": "perimeter-talks",
+      "k": "perimeter",
+      "id": "talks",
+      "title": "How many physics talks fit into a year in Waterloo?",
+      "note": "Count the seminars and colloquia in each Perimeter report. Pick a year to open the source. Dates mark report end years. The 2025 report spans only eight months.",
+      "label": "Scientific seminars and colloquia · Perimeter Institute · 2025 covers eight months",
+      "style": "bars",
+      "palette": "orchid",
+      "next": "perimeter-papers",
+      "focus": "2026-01"
     },
     {
       "slug": "ozone-hole",
@@ -236,6 +251,42 @@
       "next": "halifax-christmas",
       "style": "line",
       "palette": "night"
+    },
+    {
+      "slug": "perimeter-papers",
+      "k": "perimeter",
+      "id": "papers",
+      "title": "How many papers does Perimeter report in a year?",
+      "note": "These totals cover all research areas. A paper may have collaborators at several institutions. Dates mark report end years. The 2025 report spans only eight months.",
+      "label": "Reported research papers · Perimeter Institute · 2025 covers eight months",
+      "style": "bars",
+      "palette": "night",
+      "next": "perimeter-postdocs",
+      "focus": "2026-01"
+    },
+    {
+      "slug": "perimeter-postdocs",
+      "k": "perimeter",
+      "id": "postdocs",
+      "title": "How has Waterloo’s community of postdocs grown?",
+      "note": "Follow the number of postdoctoral researchers listed at Perimeter. Each count describes the community in that report and includes people who may appear in several years. Dates mark report end years. The 2025 report spans only eight months.",
+      "label": "Postdoctoral researchers · Perimeter Institute · 2025 covers eight months",
+      "style": "line",
+      "palette": "lagoon",
+      "next": "perimeter-videos",
+      "focus": "2026-01"
+    },
+    {
+      "slug": "perimeter-videos",
+      "k": "perimeter",
+      "id": "videos",
+      "title": "How many videos go into a physics archive?",
+      "note": "PIRSA is Perimeter’s recorded seminar archive. Additions can include earlier talks and conference sessions. Dates mark report end years. The 2025 report spans only eight months.",
+      "label": "Videos added to PIRSA · Perimeter Institute · 2025 covers eight months",
+      "style": "bars",
+      "palette": "ice",
+      "next": "perimeter-talks",
+      "focus": "2026-01"
     },
     {
       "k": "islands",

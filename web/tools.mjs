@@ -96,6 +96,7 @@ const titles = {
 };
 const guides = {
   ozone: { sciencearcade: "Change an ozone column and see how an idealized beam fades through it." },
+  perimeter: { sciencearcade: "Try a quantum computer or explore the Canadian research behind the experiments." },
   planets: {
     sciencearcade: "Try a simulated transit or bend light with gravity.",
     planetpapers: "Inspect real observations of exoplanets.",
@@ -628,7 +629,9 @@ export function destinations(k, id, other = "", period = "") {
   return Object.entries(guide).map(([tool, description]) => {
     let path = "/" + tool + "/";
     if (tool === "sciencearcade") {
-      if (k === "ozone") {
+      if (k === "perimeter") {
+        path += id === "papers" ? "error-correction/" : id === "postdocs" ? "canada/" : "quantum-computer/";
+      } else if (k === "ozone") {
         path += "absorption/";
         description = "Change the ozone column, then see how a Canadian instrument measures ozone using ultraviolet light.";
       } else if (k === "planets" && id === "transit") {

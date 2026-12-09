@@ -89,3 +89,7 @@ test("the transit chart opens the Canadian MOST size example", () => {
   assert.equal(link.path, "/sciencearcade/transit/#v=1.95,0,0");
   assert.match(link.description, /MOST/);
 });
+test("Perimeter research charts lead into the linked quantum activities",()=>{
+  for(const [id,path] of [["talks","quantum-computer"],["papers","error-correction"],["postdocs","canada"]])
+    assert.ok(destinations("perimeter",id).some(t=>t.path==="/sciencearcade/"+path+"/"));
+});
