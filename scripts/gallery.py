@@ -59,7 +59,7 @@ def generate(stage):
         units = {key: r.get("unit", d["unit"]) for key, r in names.items()}
         # Use the selected archived edition, so a revised document follows its own point.
         documents = {}
-        if d.get("adapter") == "reviewed" or d.get("reader") == "crawl" or k in ("uscomplaints", "usdebt", "treasuryrates", "inflation", "realgrowth", "waterstress"):
+        if d.get("adapter") == "reviewed" or d.get("reader") in ("crawl", "global_series") or k in ("uscomplaints", "usdebt", "treasuryrates", "inflation", "realgrowth", "waterstress"):
             for t, edition in versions.items():
                 for row in edition["rows"]:
                     url = row.get("document") or row.get("source") or edition["source"]
@@ -71,6 +71,15 @@ def generate(stage):
                         # identifiers in the archive and name the edition just once.
                         detail = " · ".join(detail.split(" · ")[:2])
                     documents.setdefault(row["id"], {})[t] = [url, detail]
+        # A small, dated JSON lookup is easier to inspect than a global ZIP.
+        # The evidence panel retains the exact bulk source and archive edition.
+        if k in ("homiciderate", "dptcoverage", "importtariffs", "seaparks"):
+            for t, edition in versions.items():
+                for row in edition["rows"]:
+                    code = row["id"]
+                    url = (f"https://api.worldbank.org/v2/country/{code}/indicator/"
+                           f"{d['indicator']}?date={t[:4]}&format=json")
+                    documents.setdefault(code, {})[t] = [url, row["detail"]]
         if k == "euenergy":
             d = dict(d, provisional={
                 t: [r["id"] for r in edition["rows"] if r["detail"] == "Provisional"]

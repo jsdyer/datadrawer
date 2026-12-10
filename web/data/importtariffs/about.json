@@ -1,0 +1,23 @@
+{
+  "id": "importtariffs",
+  "name": "Trade-weighted merchandise tariffs",
+  "question": "What tariff rates applied to the goods a country imported?",
+  "publisher": "World Bank estimates using UNCTAD TRAINS and WTO data via World Bank · World Development Indicators",
+  "url": "https://data.worldbank.org/indicator/TM.TAX.MRCH.WM.AR.ZS",
+  "feed": "https://api.worldbank.org/v2/en/indicator/TM.TAX.MRCH.WM.AR.ZS?downloadformat=csv",
+  "unit": "% applied tariff",
+  "default": "CAN",
+  "notes": "Average applied tariff across merchandise, weighted by import values. A change in the goods or partners in the mix can move the average even when individual rates stay fixed. This average cannot price a shipment. Some entries are overlapping regional totals. Gaps mean a value is unavailable. The World Bank series code is TM.TAX.MRCH.WM.AR.ZS.",
+  "keywords": "world international World Bank estimates using UNCTAD TRAINS and WTO data Canada TM.TAX.MRCH.WM.AR.ZS",
+  "terms": "World Bank indicator · CC BY 4.0",
+  "licence": "https://creativecommons.org/licenses/by/4.0/",
+  "period": "year",
+  "minutes": 10080,
+  "cadence": "Checked weekly",
+  "adapter": "historical",
+  "minimum_periods": 4,
+  "retain_coverage": true,
+  "related": "",
+  "indicator": "TM.TAX.MRCH.WM.AR.ZS",
+  "attribution": "World Bank estimates using UNCTAD TRAINS and WTO data via World Bank · World Development Indicators. CoolCode selected and charted the figures independently. No endorsement is implied."
+}

@@ -1,0 +1,581 @@
+{
+  "id": "orbitpace",
+  "name": "The pace of orbital launches",
+  "question": "If orbital launches were evenly spaced, how long would you wait?",
+  "publisher": "CelesTrak · SATCAT Launch Boxscore",
+  "url": "https://celestrak.org/satcat/launch-boxscore.php",
+  "feed": "https://celestrak.org/satcat/launch-boxscore.php",
+  "unit": "hours per launch",
+  "default": "hours",
+  "notes": "CoolCode divided the hours in each completed calendar year by the worldwide count of launches in which at least one object reached Earth orbit. Lower means more frequent launches. Several satellites may share one launch. Actual launch times can cluster. We use the published Total column because the individual site columns do not always add to it. This reviewed snapshot covers 1957–2025.",
+  "keywords": "world international space rocket launches satellites Sputnik orbit CelesTrak",
+  "terms": "CoolCode calculations from factual totals · see CelesTrak usage policy for source access",
+  "licence": "https://celestrak.org/usage-policy.php",
+  "period": "year",
+  "minutes": 10080,
+  "cadence": "Completed years · manual review",
+  "adapter": "reviewed",
+  "minimum_periods": 4,
+  "retain_coverage": true,
+  "related": "",
+  "independent": true,
+  "labels": {
+    "hours": "Hours per orbital launch at an even pace"
+  },
+  "figures": [
+    [
+      "1957-01",
+      "https://celestrak.org/satcat/launch-boxscore.php",
+      {
+        "hours": 4380.0
+      },
+      "2 launches in 365 days · hours in the year divided by launches"
+    ],
+    [
+      "1958-01",
+      "https://celestrak.org/satcat/launch-boxscore.php",
+      {
+        "hours": 1095.0
+      },
+      "8 launches in 365 days · hours in the year divided by launches"
+    ],
+    [
+      "1959-01",
+      "https://celestrak.org/satcat/launch-boxscore.php",
+      {
+        "hours": 625.7142857142857
+      },
+      "14 launches in 365 days · hours in the year divided by launches"
+    ],
+    [
+      "1960-01",
+      "https://celestrak.org/satcat/launch-boxscore.php",
+      {
+        "hours": 462.3157894736842
+      },
+      "19 launches in 366 days · hours in the year divided by launches"
+    ],
+    [
+      "1961-01",
+      "https://celestrak.org/satcat/launch-boxscore.php",
+      {
+        "hours": 250.28571428571428
+      },
+      "35 launches in 365 days · hours in the year divided by launches"
+    ],
+    [
+      "1962-01",
+      "https://celestrak.org/satcat/launch-boxscore.php",
+      {
+        "hours": 121.66666666666667
+      },
+      "72 launches in 365 days · hours in the year divided by launches"
+    ],
+    [
+      "1963-01",
+      "https://celestrak.org/satcat/launch-boxscore.php",
+      {
+        "hours": 159.27272727272728
+      },
+      "55 launches in 365 days · hours in the year divided by launches"
+    ],
+    [
+      "1964-01",
+      "https://celestrak.org/satcat/launch-boxscore.php",
+      {
+        "hours": 100.96551724137932
+      },
+      "87 launches in 366 days · hours in the year divided by launches"
+    ],
+    [
+      "1965-01",
+      "https://celestrak.org/satcat/launch-boxscore.php",
+      {
+        "hours": 78.21428571428571
+      },
+      "112 launches in 365 days · hours in the year divided by launches"
+    ],
+    [
+      "1966-01",
+      "https://celestrak.org/satcat/launch-boxscore.php",
+      {
+        "hours": 74.23728813559322
+      },
+      "118 launches in 365 days · hours in the year divided by launches"
+    ],
+    [
+      "1967-01",
+      "https://celestrak.org/satcat/launch-boxscore.php",
+      {
+        "hours": 68.97637795275591
+      },
+      "127 launches in 365 days · hours in the year divided by launches"
+    ],
+    [
+      "1968-01",
+      "https://celestrak.org/satcat/launch-boxscore.php",
+      {
+        "hours": 73.81512605042016
+      },
+      "119 launches in 366 days · hours in the year divided by launches"
+    ],
+    [
+      "1969-01",
+      "https://celestrak.org/satcat/launch-boxscore.php",
+      {
+        "hours": 79.63636363636364
+      },
+      "110 launches in 365 days · hours in the year divided by launches"
+    ],
+    [
+      "1970-01",
+      "https://celestrak.org/satcat/launch-boxscore.php",
+      {
+        "hours": 76.84210526315789
+      },
+      "114 launches in 365 days · hours in the year divided by launches"
+    ],
+    [
+      "1971-01",
+      "https://celestrak.org/satcat/launch-boxscore.php",
+      {
+        "hours": 72.39669421487604
+      },
+      "121 launches in 365 days · hours in the year divided by launches"
+    ],
+    [
+      "1972-01",
+      "https://celestrak.org/satcat/launch-boxscore.php",
+      {
+        "hours": 82.86792452830188
+      },
+      "106 launches in 366 days · hours in the year divided by launches"
+    ],
+    [
+      "1973-01",
+      "https://celestrak.org/satcat/launch-boxscore.php",
+      {
+        "hours": 80.36697247706422
+      },
+      "109 launches in 365 days · hours in the year divided by launches"
+    ],
+    [
+      "1974-01",
+      "https://celestrak.org/satcat/launch-boxscore.php",
+      {
+        "hours": 82.64150943396227
+      },
+      "106 launches in 365 days · hours in the year divided by launches"
+    ],
+    [
+      "1975-01",
+      "https://celestrak.org/satcat/launch-boxscore.php",
+      {
+        "hours": 70.08
+      },
+      "125 launches in 365 days · hours in the year divided by launches"
+    ],
+    [
+      "1976-01",
+      "https://celestrak.org/satcat/launch-boxscore.php",
+      {
+        "hours": 68.625
+      },
+      "128 launches in 366 days · hours in the year divided by launches"
+    ],
+    [
+      "1977-01",
+      "https://celestrak.org/satcat/launch-boxscore.php",
+      {
+        "hours": 70.64516129032258
+      },
+      "124 launches in 365 days · hours in the year divided by launches"
+    ],
+    [
+      "1978-01",
+      "https://celestrak.org/satcat/launch-boxscore.php",
+      {
+        "hours": 70.64516129032258
+      },
+      "124 launches in 365 days · hours in the year divided by launches"
+    ],
+    [
+      "1979-01",
+      "https://celestrak.org/satcat/launch-boxscore.php",
+      {
+        "hours": 82.64150943396227
+      },
+      "106 launches in 365 days · hours in the year divided by launches"
+    ],
+    [
+      "1980-01",
+      "https://celestrak.org/satcat/launch-boxscore.php",
+      {
+        "hours": 83.65714285714286
+      },
+      "105 launches in 366 days · hours in the year divided by launches"
+    ],
+    [
+      "1981-01",
+      "https://celestrak.org/satcat/launch-boxscore.php",
+      {
+        "hours": 71.21951219512195
+      },
+      "123 launches in 365 days · hours in the year divided by launches"
+    ],
+    [
+      "1982-01",
+      "https://celestrak.org/satcat/launch-boxscore.php",
+      {
+        "hours": 72.39669421487604
+      },
+      "121 launches in 365 days · hours in the year divided by launches"
+    ],
+    [
+      "1983-01",
+      "https://celestrak.org/satcat/launch-boxscore.php",
+      {
+        "hours": 68.97637795275591
+      },
+      "127 launches in 365 days · hours in the year divided by launches"
+    ],
+    [
+      "1984-01",
+      "https://celestrak.org/satcat/launch-boxscore.php",
+      {
+        "hours": 68.09302325581395
+      },
+      "129 launches in 366 days · hours in the year divided by launches"
+    ],
+    [
+      "1985-01",
+      "https://celestrak.org/satcat/launch-boxscore.php",
+      {
+        "hours": 72.39669421487604
+      },
+      "121 launches in 365 days · hours in the year divided by launches"
+    ],
+    [
+      "1986-01",
+      "https://celestrak.org/satcat/launch-boxscore.php",
+      {
+        "hours": 85.04854368932038
+      },
+      "103 launches in 365 days · hours in the year divided by launches"
+    ],
+    [
+      "1987-01",
+      "https://celestrak.org/satcat/launch-boxscore.php",
+      {
+        "hours": 79.63636363636364
+      },
+      "110 launches in 365 days · hours in the year divided by launches"
+    ],
+    [
+      "1988-01",
+      "https://celestrak.org/satcat/launch-boxscore.php",
+      {
+        "hours": 75.72413793103448
+      },
+      "116 launches in 366 days · hours in the year divided by launches"
+    ],
+    [
+      "1989-01",
+      "https://celestrak.org/satcat/launch-boxscore.php",
+      {
+        "hours": 86.73267326732673
+      },
+      "101 launches in 365 days · hours in the year divided by launches"
+    ],
+    [
+      "1990-01",
+      "https://celestrak.org/satcat/launch-boxscore.php",
+      {
+        "hours": 75.51724137931035
+      },
+      "116 launches in 365 days · hours in the year divided by launches"
+    ],
+    [
+      "1991-01",
+      "https://celestrak.org/satcat/launch-boxscore.php",
+      {
+        "hours": 99.54545454545455
+      },
+      "88 launches in 365 days · hours in the year divided by launches"
+    ],
+    [
+      "1992-01",
+      "https://celestrak.org/satcat/launch-boxscore.php",
+      {
+        "hours": 92.46315789473684
+      },
+      "95 launches in 366 days · hours in the year divided by launches"
+    ],
+    [
+      "1993-01",
+      "https://celestrak.org/satcat/launch-boxscore.php",
+      {
+        "hours": 110.88607594936708
+      },
+      "79 launches in 365 days · hours in the year divided by launches"
+    ],
+    [
+      "1994-01",
+      "https://celestrak.org/satcat/launch-boxscore.php",
+      {
+        "hours": 98.42696629213484
+      },
+      "89 launches in 365 days · hours in the year divided by launches"
+    ],
+    [
+      "1995-01",
+      "https://celestrak.org/satcat/launch-boxscore.php",
+      {
+        "hours": 118.37837837837837
+      },
+      "74 launches in 365 days · hours in the year divided by launches"
+    ],
+    [
+      "1996-01",
+      "https://celestrak.org/satcat/launch-boxscore.php",
+      {
+        "hours": 120.32876712328768
+      },
+      "73 launches in 366 days · hours in the year divided by launches"
+    ],
+    [
+      "1997-01",
+      "https://celestrak.org/satcat/launch-boxscore.php",
+      {
+        "hours": 101.86046511627907
+      },
+      "86 launches in 365 days · hours in the year divided by launches"
+    ],
+    [
+      "1998-01",
+      "https://celestrak.org/satcat/launch-boxscore.php",
+      {
+        "hours": 113.76623376623377
+      },
+      "77 launches in 365 days · hours in the year divided by launches"
+    ],
+    [
+      "1999-01",
+      "https://celestrak.org/satcat/launch-boxscore.php",
+      {
+        "hours": 120.0
+      },
+      "73 launches in 365 days · hours in the year divided by launches"
+    ],
+    [
+      "2000-01",
+      "https://celestrak.org/satcat/launch-boxscore.php",
+      {
+        "hours": 107.1219512195122
+      },
+      "82 launches in 366 days · hours in the year divided by launches"
+    ],
+    [
+      "2001-01",
+      "https://celestrak.org/satcat/launch-boxscore.php",
+      {
+        "hours": 151.0344827586207
+      },
+      "58 launches in 365 days · hours in the year divided by launches"
+    ],
+    [
+      "2002-01",
+      "https://celestrak.org/satcat/launch-boxscore.php",
+      {
+        "hours": 141.29032258064515
+      },
+      "62 launches in 365 days · hours in the year divided by launches"
+    ],
+    [
+      "2003-01",
+      "https://celestrak.org/satcat/launch-boxscore.php",
+      {
+        "hours": 143.60655737704917
+      },
+      "61 launches in 365 days · hours in the year divided by launches"
+    ],
+    [
+      "2004-01",
+      "https://celestrak.org/satcat/launch-boxscore.php",
+      {
+        "hours": 165.73584905660377
+      },
+      "53 launches in 366 days · hours in the year divided by launches"
+    ],
+    [
+      "2005-01",
+      "https://celestrak.org/satcat/launch-boxscore.php",
+      {
+        "hours": 168.46153846153845
+      },
+      "52 launches in 365 days · hours in the year divided by launches"
+    ],
+    [
+      "2006-01",
+      "https://celestrak.org/satcat/launch-boxscore.php",
+      {
+        "hours": 139.04761904761904
+      },
+      "63 launches in 365 days · hours in the year divided by launches"
+    ],
+    [
+      "2007-01",
+      "https://celestrak.org/satcat/launch-boxscore.php",
+      {
+        "hours": 134.76923076923077
+      },
+      "65 launches in 365 days · hours in the year divided by launches"
+    ],
+    [
+      "2008-01",
+      "https://celestrak.org/satcat/launch-boxscore.php",
+      {
+        "hours": 131.1044776119403
+      },
+      "67 launches in 366 days · hours in the year divided by launches"
+    ],
+    [
+      "2009-01",
+      "https://celestrak.org/satcat/launch-boxscore.php",
+      {
+        "hours": 116.8
+      },
+      "75 launches in 365 days · hours in the year divided by launches"
+    ],
+    [
+      "2010-01",
+      "https://celestrak.org/satcat/launch-boxscore.php",
+      {
+        "hours": 125.14285714285714
+      },
+      "70 launches in 365 days · hours in the year divided by launches"
+    ],
+    [
+      "2011-01",
+      "https://celestrak.org/satcat/launch-boxscore.php",
+      {
+        "hours": 109.5
+      },
+      "80 launches in 365 days · hours in the year divided by launches"
+    ],
+    [
+      "2012-01",
+      "https://celestrak.org/satcat/launch-boxscore.php",
+      {
+        "hours": 117.12
+      },
+      "75 launches in 366 days · hours in the year divided by launches"
+    ],
+    [
+      "2013-01",
+      "https://celestrak.org/satcat/launch-boxscore.php",
+      {
+        "hours": 112.3076923076923
+      },
+      "78 launches in 365 days · hours in the year divided by launches"
+    ],
+    [
+      "2014-01",
+      "https://celestrak.org/satcat/launch-boxscore.php",
+      {
+        "hours": 97.33333333333333
+      },
+      "90 launches in 365 days · hours in the year divided by launches"
+    ],
+    [
+      "2015-01",
+      "https://celestrak.org/satcat/launch-boxscore.php",
+      {
+        "hours": 105.5421686746988
+      },
+      "83 launches in 365 days · hours in the year divided by launches"
+    ],
+    [
+      "2016-01",
+      "https://celestrak.org/satcat/launch-boxscore.php",
+      {
+        "hours": 105.83132530120481
+      },
+      "83 launches in 366 days · hours in the year divided by launches"
+    ],
+    [
+      "2017-01",
+      "https://celestrak.org/satcat/launch-boxscore.php",
+      {
+        "hours": 101.86046511627907
+      },
+      "86 launches in 365 days · hours in the year divided by launches"
+    ],
+    [
+      "2018-01",
+      "https://celestrak.org/satcat/launch-boxscore.php",
+      {
+        "hours": 78.21428571428571
+      },
+      "112 launches in 365 days · hours in the year divided by launches"
+    ],
+    [
+      "2019-01",
+      "https://celestrak.org/satcat/launch-boxscore.php",
+      {
+        "hours": 90.30927835051547
+      },
+      "97 launches in 365 days · hours in the year divided by launches"
+    ],
+    [
+      "2020-01",
+      "https://celestrak.org/satcat/launch-boxscore.php",
+      {
+        "hours": 84.46153846153847
+      },
+      "104 launches in 366 days · hours in the year divided by launches"
+    ],
+    [
+      "2021-01",
+      "https://celestrak.org/satcat/launch-boxscore.php",
+      {
+        "hours": 64.88888888888889
+      },
+      "135 launches in 365 days · hours in the year divided by launches"
+    ],
+    [
+      "2022-01",
+      "https://celestrak.org/satcat/launch-boxscore.php",
+      {
+        "hours": 48.93854748603352
+      },
+      "179 launches in 365 days · hours in the year divided by launches"
+    ],
+    [
+      "2023-01",
+      "https://celestrak.org/satcat/launch-boxscore.php",
+      {
+        "hours": 41.320754716981135
+      },
+      "212 launches in 365 days · hours in the year divided by launches"
+    ],
+    [
+      "2024-01",
+      "https://celestrak.org/satcat/launch-boxscore.php",
+      {
+        "hours": 34.58267716535433
+      },
+      "254 launches in 366 days · hours in the year divided by launches"
+    ],
+    [
+      "2025-01",
+      "https://celestrak.org/satcat/launch-boxscore.php",
+      {
+        "hours": 27.80952380952381
+      },
+      "315 launches in 365 days · hours in the year divided by launches"
+    ]
+  ],
+  "reviewed": "2026-12-10T15:59:49Z",
+  "attribution": "CelesTrak · SATCAT Launch Boxscore. CoolCode selected and charted the figures independently. No endorsement is implied."
+}

@@ -1,0 +1,23 @@
+{
+  "id": "seaparks",
+  "name": "Marine protected areas",
+  "question": "How much territorial water falls inside protected areas?",
+  "publisher": "UNEP-WCMC and IUCN · Protected Planet via World Bank · World Development Indicators",
+  "url": "https://data.worldbank.org/indicator/ER.MRN.PTMR.ZS",
+  "feed": "https://api.worldbank.org/v2/en/indicator/ER.MRN.PTMR.ZS?downloadformat=csv",
+  "unit": "% of territorial waters",
+  "default": "CAN",
+  "notes": "The World Bank reports protected marine area relative to territorial waters. Designation alone says little about enforcement or ecosystem health. Boundaries and reporting can change. Some entries are overlapping regional totals. Gaps mean a value is unavailable. The World Bank series code is ER.MRN.PTMR.ZS.",
+  "keywords": "world international UNEP-WCMC and IUCN · Protected Planet Canada ER.MRN.PTMR.ZS",
+  "terms": "World Bank indicator · CC BY 4.0",
+  "licence": "https://creativecommons.org/licenses/by/4.0/",
+  "period": "year",
+  "minutes": 10080,
+  "cadence": "Checked weekly",
+  "adapter": "historical",
+  "minimum_periods": 4,
+  "retain_coverage": true,
+  "related": "",
+  "indicator": "ER.MRN.PTMR.ZS",
+  "attribution": "UNEP-WCMC and IUCN · Protected Planet via World Bank · World Development Indicators. CoolCode selected and charted the figures independently. No endorsement is implied."
+}

@@ -91,9 +91,16 @@ def check_stream(page, url):
     assert first.locator(".creditLine a, .exFoot a").first.get_attribute("href").startswith("https://")
     # Pass the ordinary wall's stopping point. Distant graphics should be released.
     for n in range(12, 31, 6):
-        page.locator("#loadMore").evaluate("e=>e.scrollIntoView()")
+        # Charts expanding above the button can move it away before the next
+        # frame. Keep scrolling to the end as a reader would. Never click it.
         page.wait_for_function(
-            "n=>document.querySelectorAll('#prints article').length>=n", arg=n
+            """n => {
+              if (document.querySelectorAll('#prints article').length >= n) return true;
+              const end = document.querySelector('#loadMore');
+              const box = end.getBoundingClientRect();
+              if (box.top >= innerHeight || box.bottom <= 0) end.scrollIntoView();
+              return false;
+            }""", arg=n
         )
     page.locator("#pauseStream").click()
     page.locator("#loadMore").evaluate("e=>e.scrollIntoView()")
@@ -106,6 +113,11 @@ def check_stream(page, url):
     slug = target.get_attribute("data-slug")
     href = target.locator("h2 a").get_attribute("href")
     assert "?card=" + slug in href
+    # Leave the heading near the foot of the screen with the preceding
+    # chart still visible. Back should show the chart we chose.
+    target.locator("h2").evaluate(
+        "e => scrollBy(0, e.getBoundingClientRect().top - innerHeight * 0.75)"
+    )
     target.locator("h2 a").click()
     page.wait_for_url(href)
     page.go_back()
@@ -407,7 +419,52 @@ def check_crawl(page, url):
     assert page.evaluate("document.documentElement.scrollWidth<=innerWidth")
 
 
+def check_directory(page, url):
+    page.goto(url + "?view=archive&inputs=open#updates", timeout=90000)
+    method = page.locator("#inputMethod")
+    expect(method).to_be_enabled(timeout=60000)
+    expect(method).to_have_value("open")
+    page.locator("#serviceIndex summary").click()
+    assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+    page.locator("#serviceIndex").get_by_text("UN System Data Commons", exact=True).click()
+    expect(page.locator("#inputService")).to_have_value("UN System Data Commons", timeout=45000)
+    items = page.locator("#updateList article")
+    expect(items.filter(has_text="directly affected by disasters")).to_have_count(1)
+    page.fill("#updateFilter", "UNESCO")
+    expect(items).to_have_count(1)
+    expect(items).to_contain_text("Researchers per million")
+    assert "service=UN+System+Data+Commons" in page.url
+    page.locator("#inputShare").click()
+    page.reload()
+    expect(method).to_be_enabled(timeout=60000)
+    expect(items).to_have_count(1)
+    assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+    page.fill("#updateFilter", "")
+    method.select_option("key")
+    expect(items.first).to_contain_text("FRED")
+    method.select_option("open")
+    page.select_option("#inputService", "NASA JPL Fireball")
+    items.get_by_text("Browse 1 chart →").click()
+    card = page.locator(".printCard").first
+    expect(card.locator(".shareRows > div")).to_have_count(12, timeout=45000)
+    card.locator("input[type=range]").press("Home")
+    expect(card.locator(".dateProfile")).to_contain_text("1994")
+    page.goto(url + "?card=bid-relief&at=2026-01",timeout=90000)
+    expect(card.locator(".dateProfile")).to_contain_text("43 of 412",timeout=45000)
+    expect(card.locator(".dateProfile")).to_contain_text("50%")
+    expect(card.locator('a[href*="gao-27-900747"]').first).to_be_attached()
+    page.goto(url + "?card=fcc-internet&at=2025-01",timeout=90000)
+    expect(card.locator(".shareRows")).to_contain_text("Internet",timeout=45000)
+    assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+    page.goto(url + "?card=research-city&at=2019-01",timeout=90000)
+    panel = card.locator(".worldCompare")
+    panel.locator("summary").click(timeout=45000)
+    expect(panel).to_contain_text("Japan",timeout=45000)
+    expect(card.locator('a[href*="data.un.org/core/api/v2/observation"]').first).to_be_attached()
+
+
 def check_world(page, url):
+    check_directory(page, url)
     check_crawl(page, url)
     page.goto(url + "?card=treasury-debt&at=1843-01", timeout=90000)
     first = page.locator(".printCard").first

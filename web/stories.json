@@ -6,7 +6,9 @@
       "planets",
       "moonlight",
       "solarradio",
-      "telescopeweek"
+      "telescopeweek",
+      "fireballs",
+      "orbitpace"
     ],
     "Weather & nature": [
       "lakeice",
@@ -24,7 +26,9 @@
       "bcsnow",
       "solarplaces",
       "freezing",
-      "waterstress"
+      "waterstress",
+      "seaparks",
+      "disasterimpact"
     ],
     "Everyday life": [
       "maple",
@@ -87,7 +91,12 @@
       "worldpop",
       "poweraccess",
       "urban",
-      "infantmortality"
+      "infantmortality",
+      "displacement",
+      "healthyears",
+      "youthwork",
+      "homiciderate",
+      "dptcoverage"
     ],
     "Technology": [
       "internet",
@@ -104,7 +113,10 @@
       "websize",
       "webprotocol",
       "webfetch",
-      "weblanguages"
+      "weblanguages",
+      "fcc",
+      "signal4",
+      "signal5"
     ],
     "Money & public life": [
       "jobbank",
@@ -135,13 +147,18 @@
       "usdebt",
       "treasuryrates",
       "inflation",
-      "realgrowth"
+      "realgrowth",
+      "gaobids",
+      "importtariffs",
+      "uniondensity"
     ],
     "Science & research": [
       "perimeter",
       "landmotion",
       "papertitles",
-      "euenergy"
+      "euenergy",
+      "researchshare",
+      "researchers"
     ]
   },
   "context": {
@@ -250,7 +267,24 @@
     "websize": "Each year averages the published crawls. Addresses can recur. Try opening one result every second.",
     "webprotocol": "This is the share of HTTP and HTTPS addresses in the crawls. An address can appear again in another release.",
     "webfetch": "Each year combines recorded fetch outcomes. The crawler can skip a page or follow a redirect before ever seeing its contents.",
-    "weblanguages": "The software guesses a primary language. All captures count in the denominator, including unknowns. The sample changes and the first year starts partway through 2018."
+    "weblanguages": "The software guesses a primary language. All captures count in the denominator, including unknowns. The sample changes and the first year starts partway through 2018.",
+    "fireballs": "Pick a year to see the months. A fireball is a very bright meteor. Detection varies and reports can arrive late. A quieter year in this file need not mean fewer meteors in the sky. The latest year may still be growing.",
+    "orbitpace": "Lower means launches were more frequent. Imagine spreading the year’s launches evenly around the clock. A launch counts once if at least one object reached orbit. Several satellites can ride together.",
+    "fcc": "Choose a year to see the full mix. These categories come from the people contacting the FCC. Allegations are unverified and category choices can change. The current year is partial.",
+    "gaobids": "Try fiscal 2023, then 2024. A supplier can get relief when an agency agrees to act before a ruling. Winning the contract is a separate question.",
+    "displacement": "The same person can appear in several years. The total excludes other groups such as people displaced within their own country. Definitions and coverage have changed since 1951.",
+    "healthyears": "A year in less than full health contributes a fraction of a year. WHO adds these fractions across a lifetime under the conditions of each year. The total is an average. It cannot predict the age when someone will become ill.",
+    "researchshare": "Try Canada alongside the Republic of Korea. This includes business research. The share depends on the size of the economy as well as research spending.",
+    "youthwork": "This includes people who are not looking for work, such as some caregivers. It answers a different question from the unemployment rate. Survey methods can differ.",
+    "signal4": "This measures where people live. It cannot tell us how much land has a signal, how many people pay for service or what speeds they get. Coverage estimates can change with reporting methods.",
+    "signal5": "This measures where people live. It cannot tell us how much land has a signal, how many people pay for service or what speeds they get. Coverage estimates can change with reporting methods.",
+    "homiciderate": "Compare places in the same year. Reporting completeness and practices vary. In small populations a few cases can move the rate sharply.",
+    "dptcoverage": "WHO and UNICEF estimate coverage against diphtheria, tetanus and pertussis. Compare a country with the World series. Estimates can change when new records arrive.",
+    "importtariffs": "The mix matters. Even if every individual rate stayed the same, buying more low-tariff goods could bring the average down. This historical series cannot price a shipment today.",
+    "seaparks": "A designation can change a map in one year. The percentage alone says little about enforcement or how quickly wildlife responds.",
+    "researchers": "Imagine a city of exactly one million people with the national mix of research jobs. Two half-time researchers count as one full-time equivalent. Try comparing Canada with Japan.",
+    "uniondensity": "Collective agreements can cover people outside a union. National definitions and reporting years vary. Compare Canada with Sweden in a year both reported.",
+    "disasterimpact": "One person can appear more than once. Reporting varies and a zero can hide gaps. The annual total cannot tell you which event caused a peak."
   },
   "stories": [
     {
@@ -2236,6 +2270,226 @@
       "note": "The crawler can also hit errors, get redirected or run out of time. Even a successful fetch can be left out of the published archive.",
       "world": true,
       "next": "https-web"
+    },
+    {
+      "k": "fireballs",
+      "id": "reports",
+      "slug": "fireball-year",
+      "title": "How many bright meteors made the catalogue?",
+      "label": "Worldwide entries in NASA JPL’s fireball catalogue",
+      "style": "bars",
+      "palette": "night",
+      "note": "Pick a year to see the months. A fireball is a very bright meteor. Detection varies and reports can arrive late. A quieter year in this file need not mean fewer meteors in the sky. The latest year may still be growing.",
+      "world": true,
+      "focus": "2013-01",
+      "next": "orbit-pace"
+    },
+    {
+      "k": "orbitpace",
+      "id": "hours",
+      "slug": "orbit-pace",
+      "title": "If orbital launches were evenly spaced, how long would you wait?",
+      "label": "Hours per orbital launch · each vertical step multiplies by ten",
+      "style": "log",
+      "palette": "night",
+      "note": "Lower means launches were more frequent. Imagine spreading the year’s launches evenly around the clock. A launch counts once if at least one object reached orbit. Several satellites can ride together.",
+      "world": true,
+      "focus": "2025-01",
+      "next": "research-city"
+    },
+    {
+      "k": "fcc",
+      "id": "internet",
+      "slug": "fcc-internet",
+      "title": "Which services prompt people to contact the FCC?",
+      "label": "US FCC records filed under Internet",
+      "style": "bars",
+      "palette": "ice",
+      "note": "Choose a year to see the full mix. These categories come from the people contacting the FCC. Allegations are unverified and category choices can change. The current year is partial.",
+      "world": true,
+      "focus": "2025-01",
+      "next": "money-complaints"
+    },
+    {
+      "k": "gaobids",
+      "id": "relief",
+      "slug": "bid-relief",
+      "title": "How often do suppliers get relief in a US bid protest?",
+      "label": "GAO effectiveness rate · % of closed protests with reported relief",
+      "style": "line",
+      "palette": "paper",
+      "note": "Try fiscal 2023, then 2024. A supplier can get relief when an agency agrees to act before a ruling. Winning the contract is a separate question.",
+      "world": true,
+      "focus": "2023-01",
+      "next": "tariff-history"
+    },
+    {
+      "k": "displacement",
+      "id": "refugees",
+      "slug": "refugee-years",
+      "title": "How many people were refugees at the end of each year?",
+      "label": "People under UNHCR’s refugee mandate worldwide at year end",
+      "style": "line",
+      "palette": "ice",
+      "note": "The same person can appear in several years. The total excludes other groups such as people displaced within their own country. Definitions and coverage have changed since 1951.",
+      "world": true,
+      "next": "eight-billion"
+    },
+    {
+      "k": "healthyears",
+      "id": "CAN",
+      "slug": "healthy-years",
+      "title": "How many years of full health do current conditions imply?",
+      "label": "Canada · expected years of full health at birth",
+      "style": "line",
+      "palette": "lagoon",
+      "note": "A year in less than full health contributes a fraction of a year. WHO adds these fractions across a lifetime under the conditions of each year. The total is an average. It cannot predict the age when someone will become ill.",
+      "world": true,
+      "focus": "2021-01",
+      "next": "first-birthday"
+    },
+    {
+      "k": "researchshare",
+      "id": "124",
+      "slug": "research-economy",
+      "title": "How much of the economy goes into research and development?",
+      "label": "Canada · research and development spending as a share of GDP (%)",
+      "style": "line",
+      "palette": "lagoon",
+      "note": "Try Canada alongside the Republic of Korea. This includes business research. The share depends on the size of the economy as well as research spending.",
+      "world": true,
+      "focus": "2022-01",
+      "next": "research-city"
+    },
+    {
+      "k": "youthwork",
+      "id": "124",
+      "slug": "outside-school",
+      "title": "How many young people are outside employment, education and training?",
+      "label": "Canada · % of 15–24 year olds outside work, education and training",
+      "style": "line",
+      "palette": "lagoon",
+      "note": "This includes people who are not looking for work, such as some caregivers. It answers a different question from the unemployment rate. Survey methods can differ.",
+      "world": true,
+      "focus": "2020-01",
+      "next": "union-members"
+    },
+    {
+      "k": "signal4",
+      "id": "124",
+      "slug": "reach-4g",
+      "title": "How quickly did 4G coverage reach people?",
+      "label": "Canada · % of people within reach of at least 4G",
+      "style": "line",
+      "palette": "night",
+      "note": "This measures where people live. It cannot tell us how much land has a signal, how many people pay for service or what speeds they get. Coverage estimates can change with reporting methods.",
+      "world": true,
+      "focus": "2022-01",
+      "next": "reach-5g"
+    },
+    {
+      "k": "signal5",
+      "id": "124",
+      "slug": "reach-5g",
+      "title": "How quickly did 5G coverage reach people?",
+      "label": "Canada · % of people within reach of at least 5G",
+      "style": "line",
+      "palette": "night",
+      "note": "This measures where people live. It cannot tell us how much land has a signal, how many people pay for service or what speeds they get. Coverage estimates can change with reporting methods.",
+      "world": true,
+      "focus": "2022-01",
+      "next": "fcc-internet"
+    },
+    {
+      "k": "homiciderate",
+      "id": "CAN",
+      "slug": "homicide-history",
+      "title": "How has the recorded homicide rate changed?",
+      "label": "Canada · recorded victims per 100,000 people",
+      "style": "line",
+      "palette": "paper",
+      "note": "Compare places in the same year. Reporting completeness and practices vary. In small populations a few cases can move the rate sharply.",
+      "world": true,
+      "focus": "2020-01",
+      "next": "healthy-years"
+    },
+    {
+      "k": "dptcoverage",
+      "id": "CAN",
+      "slug": "three-doses",
+      "title": "How many children received three doses?",
+      "label": "Canada · % of children aged 12–23 months with three DTP doses",
+      "style": "line",
+      "palette": "lagoon",
+      "note": "WHO and UNICEF estimate coverage against diphtheria, tetanus and pertussis. Compare a country with the World series. Estimates can change when new records arrive.",
+      "world": true,
+      "focus": "2020-01",
+      "next": "infant-survival"
+    },
+    {
+      "k": "importtariffs",
+      "id": "CAN",
+      "slug": "tariff-history",
+      "title": "What tariff rates applied to the goods a country imported?",
+      "label": "Canada · trade-weighted average applied tariff (%)",
+      "style": "line",
+      "palette": "maple",
+      "note": "The mix matters. Even if every individual rate stayed the same, buying more low-tariff goods could bring the average down. This historical series cannot price a shipment today.",
+      "world": true,
+      "focus": "2019-01",
+      "next": "prices-still-rising"
+    },
+    {
+      "k": "seaparks",
+      "id": "CAN",
+      "slug": "protected-seas",
+      "title": "How much territorial water falls inside protected areas?",
+      "label": "Canada · protected share of territorial waters (%)",
+      "style": "line",
+      "palette": "ice",
+      "note": "A designation can change a map in one year. The percentage alone says little about enforcement or how quickly wildlife responds.",
+      "world": true,
+      "focus": "2019-01",
+      "next": "water-over-100"
+    },
+    {
+      "k": "researchers",
+      "id": "CAN",
+      "slug": "research-city",
+      "title": "How many full-time researchers would a city of a million have at the national rate?",
+      "label": "Canada · full-time research equivalents per million residents",
+      "style": "line",
+      "palette": "lagoon",
+      "note": "Imagine a city of exactly one million people with the national mix of research jobs. Two half-time researchers count as one full-time equivalent. Try comparing Canada with Japan.",
+      "world": true,
+      "focus": "2019-01",
+      "next": "research-economy"
+    },
+    {
+      "k": "uniondensity",
+      "id": "CAN",
+      "slug": "union-members",
+      "title": "What share of employees belong to a union?",
+      "label": "Canada · union members as a share of employees (%)",
+      "style": "line",
+      "palette": "lagoon",
+      "note": "Collective agreements can cover people outside a union. National definitions and reporting years vary. Compare Canada with Sweden in a year both reported.",
+      "world": true,
+      "focus": "2018-01",
+      "next": "research-economy"
+    },
+    {
+      "k": "disasterimpact",
+      "id": "CAN",
+      "slug": "disaster-years",
+      "title": "How many people were reported directly affected by disasters?",
+      "label": "Canada · people reported directly affected per 100,000 residents",
+      "style": "bars",
+      "palette": "paper",
+      "note": "One person can appear more than once. Reporting varies and a zero can hide gaps. The annual total cannot tell you which event caused a peak.",
+      "world": true,
+      "focus": "2023-01",
+      "next": "protected-seas"
     }
   ],
   "publicSources": {
@@ -2347,7 +2601,23 @@
     "realgrowth": "https://www.imf.org/external/datamapper/NGDP_RPCH@WEO",
     "urban": "https://data.worldbank.org/indicator/SP.URB.TOTL.IN.ZS",
     "infantmortality": "https://data.worldbank.org/indicator/SP.DYN.IMRT.IN",
-    "waterstress": "https://unstats.un.org/sdgs/dataportal/database"
+    "waterstress": "https://unstats.un.org/sdgs/dataportal/database",
+    "fireballs": "https://cneos.jpl.nasa.gov/fireballs/",
+    "fcc": "https://opendata.fcc.gov/Consumer/CGB-Consumer-Complaints-Data/3xyp-aqkj",
+    "gaobids": "https://www.gao.gov/legal/bid-protests/reference-materials",
+    "displacement": "https://refugeedata.unhcr.org/",
+    "healthyears": "https://www.who.int/data/gho/indicator-metadata-registry/imr-details/7752",
+    "researchshare": "https://unstats.un.org/sdgs/metadata/?Text=&Goal=9&Target=9.5",
+    "youthwork": "https://unstats.un.org/sdgs/metadata/?Text=&Goal=8&Target=8.6",
+    "signal4": "https://unstats.un.org/sdgs/metadata/?Text=&Goal=9&Target=9.c",
+    "signal5": "https://unstats.un.org/sdgs/metadata/?Text=&Goal=9&Target=9.c",
+    "homiciderate": "https://data.worldbank.org/indicator/VC.IHR.PSRC.P5",
+    "dptcoverage": "https://data.worldbank.org/indicator/SH.IMM.IDPT",
+    "importtariffs": "https://data.worldbank.org/indicator/TM.TAX.MRCH.WM.AR.ZS",
+    "seaparks": "https://data.worldbank.org/indicator/ER.MRN.PTMR.ZS",
+    "researchers": "https://databrowser.uis.unesco.org/",
+    "uniondensity": "https://data.un.org/",
+    "disasterimpact": "https://unstats.un.org/sdgs/metadata/files/Metadata-01-05-01.pdf"
   },
   "independentSources": {
     "papertitles": "https://openalex.org/",
@@ -2357,7 +2627,8 @@
     "websize": "https://commoncrawl.github.io/cc-crawl-statistics/plots/crawlsize",
     "webprotocol": "https://commoncrawl.github.io/cc-crawl-statistics/plots/crawlermetrics",
     "webfetch": "https://commoncrawl.github.io/cc-crawl-statistics/plots/crawlermetrics",
-    "weblanguages": "https://commoncrawl.github.io/cc-crawl-statistics/plots/languages"
+    "weblanguages": "https://commoncrawl.github.io/cc-crawl-statistics/plots/languages",
+    "orbitpace": "https://celestrak.org/satcat/launch-boxscore.php"
   },
   "comparisons": {
     "usfood": {
@@ -2425,6 +2696,42 @@
     },
     "weblanguages": {
       "default": "spa"
+    },
+    "healthyears": {
+      "default": "JPN"
+    },
+    "researchshare": {
+      "default": "410"
+    },
+    "youthwork": {
+      "default": "840"
+    },
+    "signal4": {
+      "default": "840"
+    },
+    "signal5": {
+      "default": "840"
+    },
+    "homiciderate": {
+      "default": "USA"
+    },
+    "dptcoverage": {
+      "default": "WLD"
+    },
+    "importtariffs": {
+      "default": "USA"
+    },
+    "seaparks": {
+      "default": "USA"
+    },
+    "researchers": {
+      "default": "JPN"
+    },
+    "uniondensity": {
+      "default": "SWE"
+    },
+    "disasterimpact": {
+      "default": "USA"
     }
   }
 }

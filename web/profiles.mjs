@@ -454,9 +454,58 @@ function crawl(host, data, select, card) {
   };
 }
 
+// Keep the inset tied to the very same revision as the selected chart point.
+function distribution(values, total) {
+  const list = el("div", null, "shareRows");
+  const high = Math.max(1, ...values.map(([, n]) => n));
+  for (const [label, count] of values) {
+    const item = el("div");
+    const track = el("span", null, "shareTrack");
+    const fill = el("span");
+    fill.style.width = (100 * count / high) + "%";
+    track.append(fill);
+    item.append(el("span", label), el("b", num(count) +
+      (total ? " · " + num(100 * count / total, 1) + "%" : "")), track);
+    list.append(item);
+  }
+  return list;
+}
+
+function annualDetails(host, data, select, card) {
+  const body = el("div");
+  body.setAttribute("aria-live", "polite");
+  host.append(body);
+  return (i) => {
+    const year = data.points[i][0].slice(0,4);
+    const profile = data.profiles[i];
+    if (card.k === "fireballs") {
+      const months = profile.map((n,j) => [new Date(Date.UTC(2000,j,1)).toLocaleString("en-CA",
+        {month:"long", timeZone:"UTC"}),n]);
+      body.replaceChildren(el("strong", "Inside " + year + " · reports by month"),
+        distribution(months), el("small", "Zero means no entry in this edition. Later months in a partial year can still be empty. Move the slider to compare another year."));
+    } else if (card.k === "fcc") {
+      const rows = Object.entries(profile).sort((a,b) => b[1] - a[1]);
+      const total = rows.reduce((n, [,v]) => n+v, 0);
+      body.replaceChildren(el("strong", "What people contacted the FCC about in " + year),
+        el("p", num(total) + " submissions across the categories in the file."),
+        distribution(rows,total), el("small", "Percentages use all these records. A missing category may have been unavailable that year. The current year can still change."));
+    } else {
+      const [filed, closed, merits, upheld, rate, relief] = profile;
+      body.replaceChildren(el("strong", "Two different questions · US fiscal year " + year),
+        el("p", "How often did GAO uphold a protest it decided on the merits? " +
+          num(upheld) + " of " + num(merits) + " decisions (" + rate + "%)."),
+        el("p", "How often did a protester get some relief? GAO reports " + relief +
+          "% across closed protests. An agency can change course before GAO rules."),
+        el("small", num(filed) + " cases filed and " + num(closed) +
+          " closed, including cost claims and reconsiderations. Neither case total is the denominator for the two rates. Move the slider to change the fiscal year."));
+    }
+  };
+}
+
 export function profileView(card, data, select) {
   if (!data.profiles) return null;
   const create = {
+    fireballs: annualDetails, fcc: annualDetails, gaobids: annualDetails,
     moonlight: moon,
     cropmaps: fields,
     freezing: freezingDays,

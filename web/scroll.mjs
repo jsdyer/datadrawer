@@ -69,10 +69,11 @@ export function mountStream(order, fill, restart, state = {}) {
     }
     return Math.min(lo, count - 1);
   }
-  function remember() {
+  function remember(opened) {
     if (closed || !count) return;
-    const i = current(),
+    const i = opened ? +opened.dataset.index : current(),
       a = grid.children[i];
+    const top = Math.round(a.getBoundingClientRect().top);
     const recent = order.slice(Math.max(0, i - 12), i + 13);
     const heights = [];
     for (let j = Math.max(0, i - 12); j < Math.min(count, i + 13); j++)
@@ -84,7 +85,9 @@ export function mountStream(order, fill, restart, state = {}) {
       {
         ...history.state,
         anchor: a.dataset.slug,
-        top: Math.round(a.getBoundingClientRect().top),
+        // A title near the bottom can share the screen with the preceding
+        // card. On Back, leave room to see the chart the reader actually opened.
+        top: opened ? Math.min(top, Math.round(innerHeight / 4)) : top,
         paused,
         count,
         sizes: heights,
@@ -143,6 +146,12 @@ export function mountStream(order, fill, restart, state = {}) {
     }
     controls();
     track();
+    // A fast scroll can reach the new end before the observer ever sees
+    // the button leave its margin. Request a fresh intersection for this batch.
+    if (bottom && !paused) {
+      bottom.unobserve(more);
+      if (!more.hidden) bottom.observe(more);
+    }
   }
   function advance(i) {
     if (i >= order.length) {
@@ -195,10 +204,12 @@ export function mountStream(order, fill, restart, state = {}) {
     hydrate(a);
     window.scrollBy(0, a.getBoundingClientRect().top - state.top);
   }
-  bottom?.observe(more);
   // Save synchronously before following a link, even during a fast scroll.
   function leaving(e) {
-    if (e.target.closest("a")) remember();
+    const link = e.target.closest("a");
+    if (!link) return;
+    clearTimeout(timer);
+    remember(link.closest("h2") && link.closest("#prints > article[data-index]"));
   }
   grid.addEventListener("focusout", releaseFocus);
   document.addEventListener("click", leaving, true);

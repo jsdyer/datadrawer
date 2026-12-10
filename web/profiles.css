@@ -198,3 +198,22 @@ section.dateProfile small {
   display: block; width: 100%; max-width: 100%; margin: .3rem 0 .8rem;
   padding: .5rem; font: inherit; color: #153044; background: white; border: 1px solid #587984;
 }
+.dateProfile .shareRows > div {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: .2rem .6rem;
+  margin-block: .5rem;
+  font-size: .92rem;
+}
+.dateProfile .shareTrack {
+  flex: 0 0 100%;
+  background: #cddfe5;
+  border-radius: 5px;
+}
+.dateProfile .shareTrack > span {
+  display: block;
+  height: .48rem;
+  background: #006862;
+  border-radius: inherit;
+}

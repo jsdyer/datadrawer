@@ -11,8 +11,13 @@
 <div class="wallIntro"><div><h1>Data Drawer</h1><p>Scroll through history, one chart at a time. Play <a href="?card=canada-day">a day in Canada</a>, inspect <a href="?card=fraser-fields">fields from space</a> or try <a href="?card=dial-up">today’s web on dial-up</a>.</p>
 <p><a href="?stream=1&amp;shelf=world"><strong>Take a world tour →</strong></a> Compare countries, trace <a href="?card=bank-failures">bank failures</a> or <a href="?card=bread-bananas">spend US$10 in 1980</a>.</p>
 <p><a href="?stream=1&amp;shelf=interactive">Scroll hands-on charts →</a> · <a href="?stream=1&amp;shelf=interactive&amp;sources=all">Include independent collections</a></p>
+<p><a href="?view=archive&amp;inputs=open#updates"><strong>Browse the open APIs →</strong></a> See the charts, original sources and last checks.</p>
 <details class="discover"><summary>More hands-on charts</summary>
 <p>Explore public records and models</p>
+<a href="?card=fireball-year">Open a year of NASA fireball reports</a>
+<a href="?card=bid-relief">What happens when a supplier challenges a US contract?</a>
+<a href="?card=fcc-internet">Compare US communications complaints</a>
+<a href="?card=healthy-years">Compare healthy life expectancy</a>
 <a href="?card=halifax-freezing">Find days on both sides of freezing in Halifax</a>
 <a href="?card=vancouver-freezing">Compare Vancouver airport winters</a>
 <a href="?card=solar-roofs">Compare solar panels in two towns</a>
@@ -29,6 +34,7 @@
 <a href="?card=fremont-hours">Follow rush hour</a>
 <a href="?card=dollar-bills">Count US banknotes</a>
 <p>Try independent collections in All sources</p>
+<a href="?card=orbit-pace">How far apart were orbital launches?</a>
 <a href="?stream=1&amp;sources=all&amp;q=common+crawl">Explore Common Crawl’s web archives</a>
 <a href="?card=read-the-web&amp;sources=all">Time yourself reading a web crawl</a>
 <a href="?card=https-web&amp;sources=all">Watch HTTPS overtake HTTP</a>
@@ -128,11 +134,26 @@
 <section id="related" hidden><h2>Related charts</h2><div id="neighbors" class="cards"></div></section><div class="grid space"><section class="panel"><h2>What the numbers mean</h2><p id="notes"></p><p id="credit"></p><p id="health" class="fine"></p></section>
 <section class="panel"><h2>Use these records</h2><div class="row"><button id="csv">Series CSV</button><button id="json">Selected edition JSON</button></div><p id="archive"></p><p>Downloads include source links. Check each publisher’s reuse terms. Dates with a time are in UTC. A blank value means no comparable reading.</p></section></div>
 <section class="panel space"><h2>Compare the records</h2><p id="caption"></p><label><select id="filter" aria-label="Show records"><option value="">All matching records</option><option value="change">Changed or present on only one date</option></select></label><div class="scroll"><table><thead><tr><th>Record</th><th id="left"></th><th id="right"></th><th>Detail at the later date</th></tr></thead><tbody id="rows"></tbody></table></div><button id="more" class="space">Show more</button></section></div>
-<details id="updates" class="panel space"><summary>Updates, sources and reuse terms</summary>
+<details id="updates" class="panel space"><summary>APIs, updates and reuse terms</summary>
+<div id="inputDirectory">
+<h2>Where Data Drawer gets its numbers</h2>
+<p id="inputTotals">Loading the source directory…</p>
+<details id="serviceIndex" hidden><summary>List all APIs and query feeds by name</summary>
+<p>Choose a service to see its collections. A chart can use more than one service.</p></details>
+<div class="row"><label>How we get the data<select id="inputMethod" disabled>
+<option value="">All sources</option><option value="open">APIs and query feeds · no key</option><option value="key">APIs · key required</option>
+<option value="file">Published files</option><option value="page">Publisher pages and tables</option><option value="copy">Other CoolCode archives</option><option value="review">Manual reviews</option></select></label>
+<label>API or query feed<select id="inputService" disabled><option value="">All services</option></select></label>
+<label>Latest attempt<select id="inputHealth"><option value="">Any status</option><option value="errors">Needs attention</option><option value="ok">Successful</option></select></label></div>
+<label>Filter by collection, publisher, schedule or terms<input id="updateFilter" type="search" placeholder="Try weekly, Calgary or non-commercial"></label>
+<p><a id="inputShare" href="?view=archive#updates">Link to this selection</a> · <a href="./data/inputs.json" download="datadrawer-sources.json">Download directory (JSON)</a> · <a href="?view=archive#updates">Clear filters</a></p>
+<details><summary>How we count services and check for updates</summary>
+<p>Each API counts once even when it supplies hundreds of charts. A collection can use two services. “No key” means our collector can read it without registering. Check each publisher’s reuse terms. Some services are public feeds with no guarantee of continued access.</p>
 <p><a href="https://github.com/jsdyer/datadrawer/actions/workflows/pages.yml">GitHub Actions</a> is scheduled at 13 and 43 minutes past each hour. Each run checks the collections that are due. Delayed or missed runs are possible. A separate watchdog can request a catch-up run.</p>
 <p>A successful check can find the same figures again. Coverage shows the dates in the data. Check times are in UTC. A run link appears once a collection has a recorded Actions run ID. Older checks may have no run link.</p>
 <p>Follow the publisher’s terms before reusing a download. In particular, CATSA’s free reproduction terms cover public non-commercial use. CoolCode is independent of the publishers.</p>
-<label>Filter by collection, publisher, schedule or terms<input id="updateFilter" type="search" placeholder="Try weekly, Calgary or non-commercial"></label><p id="shownUpdates" role="status"></p><div id="updateList"></div></details>
+</details></div>
+<p id="shownUpdates" role="status"></p><div id="updateList"></div></details>
 <h2>From the archives</h2><p>Try <a href="?search=Halifax+radio#find">Halifax radio in 1974</a> or <a href="?search=cloud+consumption#find">government cloud consumption</a>. These searches include links to original reports. Linked material follows its publisher’s terms.</p>
 <h2>Why a shared archive?</h2><p>Some useful records disappear as soon as a new figure replaces them. Data Drawer keeps independent collections together so you can see earlier figures, check what changed and reuse the data. A collection can stay here indefinitely or grow into a tool of its own.</p><p>Each collection has its own source, files and check history. When a publisher revises a period, the chart uses the latest saved edition of it. The archive files keep earlier versions. Gaps can reflect a missed check or a change in coverage. A record disappearing from a file cannot by itself explain why.</p><p id="checked"></p>
 <footer><p><a href="/warningreplay/">Warning Replay</a> · <a href="/documenttrail/">Document Trail</a> · <a href="/crtcfile/">CRTC File</a></p><p>By Jeffrey Dyer · <a href="./data/status.json">Collection status and data</a> · <a href="https://github.com/jsdyer/datadrawer#readme">Method and code</a> · {{ISSUE_LINK}}</p><p>Search and comparison run in your browser. Chart previews use independent scales and show the last numeric value. Dense previews retain highs and lows. Open a chart for all readings. Opening a source visits the publisher. Shared links include your selection.</p></footer><!-- common-use-links --></main></template></body></html>

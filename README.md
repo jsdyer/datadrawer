@@ -17,6 +17,8 @@ Try a tool name and a place together, such as Gov Tracker Census Langley. Follow
 Try the Red River radar chart or compare Main Street with West Broadway, then open the same year in Licence Streets. Before you links one company name to five public searches. Monthly discoveries has a free RSS feed.
 <!-- /coolcode:guide -->
 
+[Browse the open API directory](https://coolcode.ca/datadrawer/?view=archive&inputs=open#updates) or [download the current source list](https://coolcode.ca/datadrawer/data/inputs.json). Both update on publication.
+
 ### Interactive sources without accounts
 
 The existing Pages collection checks each source when its interval in `web/data/<id>/about.json` expires. The thirteen collections in `scripts/drawers/experiments.py` use public downloads or small anonymous queries. Visitors run the comparisons locally. A failed refresh keeps the previous check time and surfaces the error. Review source terms and field definitions before extending coverage.
@@ -30,6 +32,24 @@ For a new location, crop window, telescope week or search term, extend the match
 By Jeffrey Dyer. Free access without an account. The public interface reads saved files. Searches stay in the browser. Shared URLs can contain the selection.
 
 ## Expand or customize
+
+### Live API and source directory
+
+[Browse services that require no key](https://coolcode.ca/datadrawer/?view=archive&inputs=open#updates), [see every collection](https://coolcode.ca/datadrawer/?view=archive#updates) or [download the directory](https://coolcode.ca/datadrawer/data/inputs.json). Open **List all APIs and query feeds by name** for an alphabetical list with chart counts. Pick a service to see what it supplies, how often we check, the last successful check, any later failure, reuse terms and chart links. A check can find an unchanged edition. Dates on a chart describe the observations.
+
+Each offline build joins the published status and chart index using the reviewed connection types in `scripts/inputs.py`. Count each named API or query feed once. The crop maps use both a catalogue and an imagery service. Fixed file exports, HTML reports, other CoolCode archives and manual reviews have their own filters. A publisher can supply data through someone else's API. A key-free query can still have reuse restrictions or change without notice. The keyed FRED entry links to documentation. No credentials belong in this file.
+
+To add a connection, classify its collection in `scripts/inputs.py` and check the anonymous links. World Bank indicator downloads, FRED series and reviewed entries follow their existing rules. For a new collector, register its adapter, supply `web/data/<id>/about.json` and include its settings and rights. Run `python scripts/collect.py --only <id> --force`, inspect the result and add the public or independent source and any featured questions in `web/stories.json`. Add relevant destinations in `web/tools.mjs`. Run the Python, Node, offline build and browser checks below. Commit the reviewed inputs and archive to main. Pages regenerates the directory and the chart files used by The Feed. A missing classification fails the build.
+
+### Space, public records and international comparisons
+
+The existing collector checks these network sources weekly. Earlier observations remain available if a source changes or fails. Select a point for the original source and saved edition.
+
+* [NASA JPL fireballs](https://coolcode.ca/datadrawer/?card=fireball-year) counts entries by UTC month from 1994. Reporting varies and the current year can be partial. [Orbital launch spacing](https://coolcode.ca/datadrawer/?card=orbit-pace) is a separate, manually reviewed CelesTrak calculation. To extend it, review the [usage policy](https://celestrak.org/usage-policy.php) and the Launch Boxscore. Use the published worldwide Total for each completed year. The site columns do not always sum to that total. Divide calendar hours by launches, record the inputs in `orbitpace/about.json`, update the actual review time and run the reviewed import. We do not redistribute the satellite catalogue.
+* [FCC submissions](https://coolcode.ca/datadrawer/?card=fcc-internet) uses a grouped query. No individual complaints enter the archive. [GAO bid protests](https://coolcode.ca/datadrawer/?card=bid-relief) reads five-year tables from two anchor reports and newer reports found in GAO’s list. A changed table or missing fiscal year needs review. Extend the anchors before an older report leaves the listing. Relief and sustains have different denominators.
+* WHO supplies healthy life expectancy with uncertainty intervals. UNHCR supplies worldwide refugee counts. We hold back the newest UNHCR row because it may still be a mid-year figure. The upper query bound allows future years without dating any observation in advance.
+* UN System Data Commons supplies researchers, union membership and reported disaster impacts. The separate UN SDG API supplies research spending, youth employment and education status, and 4G and 5G coverage. To expand the country selection, add ISO codes and labels to `places` or UN numeric codes to `areas` in the respective configuration. Check the source, unit, group and years before publishing. Missing observations stay missing.
+* World Bank downloads supply the UNODC homicide series, WHO and UNICEF immunization estimates, marine protection figures from UNEP-WCMC and IUCN, and trade-weighted tariffs using UNCTAD and WTO inputs. A dated API link opens the current record. The saved edition can differ after revisions. Check each indicator's licence separately before adding it.
 
 ### World tour
 

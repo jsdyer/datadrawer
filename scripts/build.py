@@ -131,6 +131,8 @@ def build(root=ROOT):
         if is_coolcode(tool):
             from gallery import generate
             generate(stage)
+            from inputs import generate as publish_inputs
+            publish_inputs(stage)
             from digest import generate as publish_digest
             publish_digest(stage)
             finish_navigation(stage)

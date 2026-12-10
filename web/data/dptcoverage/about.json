@@ -1,0 +1,23 @@
+{
+  "id": "dptcoverage",
+  "name": "Three doses of DTP vaccine",
+  "question": "How many children received three doses?",
+  "publisher": "WHO and UNICEF via World Bank · World Development Indicators",
+  "url": "https://data.worldbank.org/indicator/SH.IMM.IDPT",
+  "feed": "https://api.worldbank.org/v2/en/indicator/SH.IMM.IDPT?downloadformat=csv",
+  "unit": "% of children aged 12–23 months",
+  "default": "CAN",
+  "notes": "Estimated coverage for three doses against diphtheria, tetanus and pertussis. Surveys and administrative reports have uncertainty. A coverage figure alone cannot establish immunity or explain a change. Some entries are overlapping regional totals. Gaps mean a value is unavailable. The World Bank series code is SH.IMM.IDPT.",
+  "keywords": "world international WHO and UNICEF Canada SH.IMM.IDPT",
+  "terms": "World Bank indicator · CC BY 4.0",
+  "licence": "https://creativecommons.org/licenses/by/4.0/",
+  "period": "year",
+  "minutes": 10080,
+  "cadence": "Checked weekly",
+  "adapter": "historical",
+  "minimum_periods": 4,
+  "retain_coverage": true,
+  "related": "",
+  "indicator": "SH.IMM.IDPT",
+  "attribution": "WHO and UNICEF via World Bank · World Development Indicators. CoolCode selected and charted the figures independently. No endorsement is implied."
+}

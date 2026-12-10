@@ -1,0 +1,29 @@
+{
+  "id": "gaobids",
+  "name": "US federal bid protests",
+  "question": "How often do suppliers challenging a federal bid get relief?",
+  "publisher": "US Government Accountability Office · annual bid protest reports to Congress",
+  "url": "https://www.gao.gov/legal/bid-protests/reference-materials",
+  "feed": "https://www.gao.gov/legal/bid-protests/reference-materials",
+  "unit": "cases",
+  "default": "relief",
+  "notes": "Years end September 30. Cases filed and closed include cost claims and requests for reconsideration. Sustain rate uses only protests decided on their merits. Effectiveness covers reported relief among protests closed, including voluntary corrective action. Relief does not guarantee a contract. Filings and closures can concern different cases. GAO counts separate case numbers and a single procurement can affect many cases.",
+  "keywords": "world international US GAO federal government tenders contracts procurement suppliers bids disputes appeals",
+  "terms": "US government figures · credit the source",
+  "licence": "https://www.usa.gov/government-works",
+  "period": "year",
+  "minutes": 10080,
+  "cadence": "Checked weekly",
+  "adapter": "historical",
+  "reader": "global_series",
+  "format": "gaobids",
+  "minimum_periods": 10,
+  "retain_coverage": true,
+  "related": "",
+  "anchors": {
+    "2021": "https://www.gao.gov/products/gao-22-900379",
+    "2026": "https://www.gao.gov/products/gao-27-900747"
+  },
+  "breakdown": true,
+  "attribution": "US Government Accountability Office · annual bid protest reports to Congress. CoolCode selected and charted the figures independently. No endorsement is implied."
+}

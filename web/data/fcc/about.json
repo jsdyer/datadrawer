@@ -1,0 +1,42 @@
+{
+  "id": "fcc",
+  "name": "US communications complaints",
+  "question": "Which services prompt people to contact the FCC?",
+  "publisher": "Federal Communications Commission · Consumer Help Center",
+  "url": "https://opendata.fcc.gov/Consumer/CGB-Consumer-Complaints-Data/3xyp-aqkj",
+  "feed": "https://opendata.fcc.gov/resource/3xyp-aqkj.json?%24select=date_extract_y%28date_created%29+as+year%2Cissue_type%2Ccount%28%2A%29+as+reports&%24group=date_extract_y%28date_created%29%2Cissue_type&%24limit=1000",
+  "unit": "submissions",
+  "default": "internet",
+  "notes": "Counts of records by creation year and the issue type selected by the person submitting. The file includes informal complaints and other submissions. The FCC does not verify allegations. Reporting practices and category choices can change. Counts cannot establish fault or a complaint rate per customer. We skip the partial 2014 launch year. The current year is incomplete.",
+  "keywords": "world international US FCC telecom phone internet broadband radio TV accessibility consumer complaints",
+  "terms": "US government figures · credit the source",
+  "licence": "https://www.usa.gov/government-works",
+  "period": "year",
+  "minutes": 10080,
+  "cadence": "Checked weekly",
+  "adapter": "historical",
+  "reader": "global_series",
+  "format": "fcc",
+  "minimum_periods": 10,
+  "retain_coverage": true,
+  "related": "",
+  "start": 2015,
+  "breakdown": true,
+  "categories": {
+    "Accessibility": "access",
+    "Emergency": "emergency",
+    "Internet": "internet",
+    "Phone": "phone",
+    "Radio": "radio",
+    "TV": "tv",
+    "Request for Dispute Assistance": "dispute",
+    "Broadband Story": "story"
+  },
+  "required": [
+    "Internet",
+    "Phone",
+    "Radio",
+    "TV"
+  ],
+  "attribution": "Federal Communications Commission · Consumer Help Center. CoolCode selected and charted the figures independently. No endorsement is implied."
+}

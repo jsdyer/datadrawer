@@ -23,6 +23,7 @@ export function select(id, options, value) {
   return s.value;
 }
 export const query = () => new URLSearchParams(location.search);
+let firstChart = true;
 export function state(obj) {
   const u = new URL(location.href);
   const filters = ["kind", "year", "mix"].map((k) => [
@@ -33,7 +34,11 @@ export function state(obj) {
   for (const [k, v] of filters) if (v) u.searchParams.set(k, v);
   for (const [k, v] of Object.entries(obj))
     if (v != null && v !== "") u.searchParams.set(k, v);
-  history.replaceState(null, "", u);
+  // Opening the directory also prepares a chart in the background. Keep
+  // the requested directory URL intact when that chart finishes loading.
+  if (!(firstChart && location.hash === "#updates" && query().get("view") === "archive"))
+    history.replaceState(null, "", u);
+  firstChart = false;
   u.hash = "explore";
   if ($("share")) $("share").href = u.href;
 }

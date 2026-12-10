@@ -1,0 +1,23 @@
+{
+  "id": "homiciderate",
+  "name": "Recorded intentional homicides",
+  "question": "How has the recorded homicide rate changed?",
+  "publisher": "UN Office on Drugs and Crime (UNODC) via World Bank · World Development Indicators",
+  "url": "https://data.worldbank.org/indicator/VC.IHR.PSRC.P5",
+  "feed": "https://api.worldbank.org/v2/en/indicator/VC.IHR.PSRC.P5?downloadformat=csv",
+  "unit": "victims per 100,000 people",
+  "default": "CAN",
+  "notes": "Intentional homicide victims relative to population. Recording practices and completeness vary. A few cases can move the rate substantially in small populations. This measure excludes deaths directly attributable to armed conflict. Some entries are overlapping regional totals. Gaps mean a value is unavailable. The World Bank series code is VC.IHR.PSRC.P5.",
+  "keywords": "world international UN Office on Drugs and Crime (UNODC) Canada VC.IHR.PSRC.P5",
+  "terms": "World Bank indicator · CC BY 4.0",
+  "licence": "https://creativecommons.org/licenses/by/4.0/",
+  "period": "year",
+  "minutes": 10080,
+  "cadence": "Checked weekly",
+  "adapter": "historical",
+  "minimum_periods": 4,
+  "retain_coverage": true,
+  "related": "",
+  "indicator": "VC.IHR.PSRC.P5",
+  "attribution": "UN Office on Drugs and Crime (UNODC) via World Bank · World Development Indicators. CoolCode selected and charted the figures independently. No endorsement is implied."
+}

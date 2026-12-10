@@ -553,6 +553,17 @@ summary {
 #updates summary {
   font-size: 1.2rem;
 }
+#serviceIndex ul {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+  gap: 0.8rem;
+  list-style: none;
+  padding: 0;
+  overflow-wrap: anywhere;
+}
+#serviceIndex small {
+  display: block;
+}
 #updateList {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
@@ -777,3 +788,12 @@ summary {
 .playLinks a:nth-child(3){border-color:#63629d}
 .playLinks a:hover strong,.playLinks a:focus-visible strong{text-decoration:underline}
 .playLinks span {font-size:.91rem;color:#344955}
+#inputDirectory { background: var(--paper, #f4f8f7); padding: 1rem; border-inline-start: .3rem solid #00736d; margin-block: 1rem; }
+#inputDirectory .row { align-items: end; }
+#inputDirectory label { flex: 1 1 15rem; min-width: 0; }
+#inputDirectory select { display: block; width: 100%; max-width: 100%; }
+#updateList article { overflow-wrap: anywhere; }
+#updateList article > small { display: block; margin-top: .6rem; }
+#inputDirectory #updateFilter { display: block; width: 100%; max-width: 100%; }
+#inputDirectory h2 { margin-top: 0; }
+#inputDirectory summary { font-size: 1rem; }
