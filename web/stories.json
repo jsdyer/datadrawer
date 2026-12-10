@@ -40,7 +40,8 @@
       "petlicences",
       "grocer",
       "dayclock",
-      "wordhistory"
+      "wordhistory",
+      "usfood"
     ],
     "Music & film": [
       "radio",
@@ -81,7 +82,9 @@
       "glow",
       "ontariomonths",
       "cropmaps",
-      "terrainlines"
+      "terrainlines",
+      "worldpop",
+      "poweraccess"
     ],
     "Technology": [
       "internet",
@@ -119,12 +122,15 @@
       "usemployed",
       "fees",
       "usnotes",
-      "gdprevisions"
+      "gdprevisions",
+      "usfailures",
+      "uscomplaints"
     ],
     "Science & research": [
       "perimeter",
       "landmotion",
-      "papertitles"
+      "papertitles",
+      "euenergy"
     ]
   },
   "context": {
@@ -217,7 +223,12 @@
     "bcsnow": "Millimetres here measure the water left if the snow melted. The April survey date can vary by a few days. Open a point for the actual date.",
     "papertitles": "OpenAlex counts matching titles with at least one Canadian institutional affiliation. Its search matches related word forms. Coverage and publication volume change over time.",
     "webweight": "Each point describes the middle of the pages HTTP Archive tested in one crawl. The sample and testing methods change over time.",
-    "freezing": "We count days with air temperatures on both sides of 0 °C. A missing low or high leaves the day uncounted. Years need at least 350 paired readings."
+    "freezing": "We count days with air temperatures on both sides of 0 °C. A missing low or high leaves the day uncounted. Years need at least 350 paired readings.",
+    "usfood": "US city averages per pound, in dollars of the day. Missing months stay blank.",
+    "usfailures": "FDIC counts by year of failure, including savings institutions. Assistance cases are excluded.",
+    "euenergy": "Renewable generation divided by gross electricity use. EU rules changed in 2021. Recent values can be provisional.",
+    "worldpop": "Estimated residents at midyear. Regional totals overlap individual countries.",
+    "poweraccess": "Estimated share of people with electricity access. This measure cannot tell you how often the lights go out."
   },
   "stories": [
     {
@@ -894,7 +905,8 @@
       "note": "Find the January of 1795, then look for another winter that came close. The early regional estimates carry more uncertainty.",
       "next": "english-years",
       "style": "line",
-      "palette": "night"
+      "palette": "night",
+      "world": true
     },
     {
       "slug": "halifax-glow",
@@ -1021,7 +1033,8 @@
       "focus": "2016-01",
       "note": "Follow the two lines into 2016. That year US generators produced more electricity from natural gas than from coal.",
       "label": "US electricity generation · GWh",
-      "next": "sunspots"
+      "next": "sunspots",
+      "world": true
     },
     {
       "slug": "groundhog",
@@ -1092,7 +1105,8 @@
       "palette": "mint",
       "note": "A household could share one line and a business could have dozens. Compare these subscriptions with mobile phones and broadband in the phone comparison.",
       "label": "Fixed subscriptions per 100 people",
-      "next": "groundhog"
+      "next": "groundhog",
+      "world": true
     },
     {
       "slug": "music",
@@ -1181,7 +1195,8 @@
       "focus": "2000-01",
       "note": "The measure counts people who used the internet in the previous three months. Think back to who shared your first connection.",
       "label": "Internet users · % of population",
-      "next": "landlines"
+      "next": "landlines",
+      "world": true
     },
     {
       "slug": "cinema",
@@ -1566,6 +1581,350 @@
       "palette": "meadow",
       "next": "bread-price",
       "note": "Canadian urban averages in cents of the day. The source changes in 1960. Pick a year to check the scanned table."
+    },
+    {
+      "k": "usfailures",
+      "id": "US",
+      "slug": "bank-failures",
+      "title": "Was 2008 the biggest wave of US bank failures?",
+      "label": "Banks and savings institutions that failed each year",
+      "style": "bars",
+      "palette": "night",
+      "note": "Try the late 1980s, then move to 2008 and the years that followed. The FDIC lists assistance separately. Each institution counts once per failure, regardless of size.",
+      "world": true,
+      "focus": "2008-01",
+      "next": "india-china"
+    },
+    {
+      "k": "worldpop",
+      "id": "IND",
+      "slug": "india-china",
+      "title": "When did India pass China in population?",
+      "label": "Estimated residents at midyear",
+      "style": "line",
+      "palette": "orchid",
+      "note": "Look where the lines meet. This crossing uses the World Bank’s country definitions and midyear estimates. Other population series can give a different year.",
+      "world": true,
+      "other": "CHN",
+      "names": [
+        "India",
+        "China"
+      ],
+      "milestone": "overtake",
+      "next": "bread-bananas"
+    },
+    {
+      "k": "usfood",
+      "id": "APU0000702111",
+      "slug": "bread-bananas",
+      "title": "How far did US$10 go at the grocery store?",
+      "label": "US city averages · US dollars per pound",
+      "style": "line",
+      "palette": "meadow",
+      "note": "Try your own budget below the slider. Each price is for one pound, about 454 grams, in dollars of the day.",
+      "world": true,
+      "other": "APU0000711211",
+      "names": [
+        "White bread",
+        "Bananas"
+      ],
+      "focus": "1980-01",
+      "next": "norway-power"
+    },
+    {
+      "k": "euenergy",
+      "id": "NO",
+      "slug": "norway-power",
+      "title": "How can Norway get above 100% renewable electricity?",
+      "label": "Renewable generation as a percentage of gross electricity use",
+      "style": "line",
+      "palette": "lagoon",
+      "note": "The top of the fraction is renewable generation and the bottom is electricity used in the country. Generation can be larger. Eurostat smooths wind and hydro output. Rules changed in 2021 and recent figures can be provisional.",
+      "world": true,
+      "other": "EU27_2020",
+      "names": [
+        "Norway",
+        "EU (27)"
+      ],
+      "next": "p-a5290cd7cf7f7401"
+    },
+    {
+      "k": "lifecsv",
+      "id": "CAN",
+      "slug": "p-a5290cd7cf7f7401",
+      "title": "How far apart are Canada and the US on life expectancy?",
+      "label": "Life expectancy at birth · years",
+      "style": "line",
+      "palette": "paper",
+      "note": "Each year asks how long a newborn would live if that year’s death rates at every age continued. Try comparing 2019 with 2021.",
+      "world": true,
+      "other": "USA",
+      "names": [
+        "Canada",
+        "United States"
+      ],
+      "focus": "2021-01",
+      "next": "money-complaints"
+    },
+    {
+      "k": "uscomplaints",
+      "id": "total",
+      "slug": "money-complaints",
+      "title": "How many financial complaints made it into the US public database?",
+      "label": "Published CFPB complaints by year received",
+      "style": "bars",
+      "palette": "ice",
+      "note": "These are complaints sent to companies for a response and published by the bureau. Products covered, reporting habits and publication delays affect the count. A complaint alone cannot establish wrongdoing.",
+      "world": true,
+      "next": "kenya-electricity"
+    },
+    {
+      "k": "poweraccess",
+      "id": "KEN",
+      "slug": "kenya-electricity",
+      "title": "When did electricity reach half the people in Kenya?",
+      "label": "People with electricity access · % of population",
+      "style": "line",
+      "palette": "night",
+      "note": "Imagine 100 people. The line estimates how many have access to electricity. A connection can still have outages.",
+      "world": true,
+      "milestone": 50,
+      "next": "bacon-chicken"
+    },
+    {
+      "k": "usfood",
+      "id": "APU0000704111",
+      "slug": "bacon-chicken",
+      "title": "Did bacon and chicken prices move together?",
+      "label": "US city averages · US dollars per pound",
+      "style": "line",
+      "palette": "maple",
+      "note": "Compare sliced bacon with fresh whole chicken by weight. The pieces you can eat differ. Prices are in dollars of the day.",
+      "world": true,
+      "other": "APU0000706111",
+      "names": [
+        "Bacon",
+        "Chicken"
+      ],
+      "next": "japan-population"
+    },
+    {
+      "k": "worldpop",
+      "id": "JPN",
+      "slug": "japan-population",
+      "title": "Where did Japan’s population turn downward?",
+      "label": "Estimated residents at midyear",
+      "style": "line",
+      "palette": "ice",
+      "note": "Look for the top of the curve. A falling total can reflect births, deaths and migration together.",
+      "world": true,
+      "next": "texas-failures"
+    },
+    {
+      "k": "usfailures",
+      "id": "TX",
+      "slug": "texas-failures",
+      "title": "How different were the banking crises in Texas and Florida?",
+      "label": "FDIC failures by listed state",
+      "style": "line",
+      "palette": "paper",
+      "note": "Slide between the two waves. These counts include savings institutions. States had different numbers of institutions at risk.",
+      "world": true,
+      "other": "FL",
+      "names": [
+        "Texas",
+        "Florida"
+      ],
+      "next": "denmark-power"
+    },
+    {
+      "k": "euenergy",
+      "id": "DK",
+      "slug": "denmark-power",
+      "title": "When did Denmark cross the halfway mark for renewable electricity?",
+      "label": "Renewable generation as a percentage of gross electricity use",
+      "style": "line",
+      "palette": "mint",
+      "note": "Compare Denmark with Germany. Wind and hydro are smoothed. Accounting rules changed in 2021 and recent values can be provisional.",
+      "world": true,
+      "other": "DE",
+      "names": [
+        "Denmark",
+        "Germany"
+      ],
+      "milestone": 50,
+      "next": "canada-australia"
+    },
+    {
+      "k": "worldpop",
+      "id": "CAN",
+      "slug": "canada-australia",
+      "title": "How fast have Canada and Australia grown?",
+      "label": "Estimated residents at midyear",
+      "style": "line",
+      "palette": "lagoon",
+      "note": "Pinpoint the population in your birth year. Try another pair of places below to see their totals for that same year.",
+      "world": true,
+      "other": "AUS",
+      "names": [
+        "Canada",
+        "Australia"
+      ],
+      "next": "bangladesh-electricity"
+    },
+    {
+      "k": "poweraccess",
+      "id": "BGD",
+      "slug": "bangladesh-electricity",
+      "title": "How quickly did electricity access spread in Bangladesh?",
+      "label": "People with electricity access · % of population",
+      "style": "lollipops",
+      "palette": "meadow",
+      "note": "Move from the early years to the most recent estimate. Blank years have no reading. Access says little about affordability or reliability.",
+      "world": true,
+      "milestone": 90,
+      "next": "beef-cheddar"
+    },
+    {
+      "k": "usfood",
+      "id": "APU0000703112",
+      "slug": "beef-cheddar",
+      "title": "Which cost more by the pound, ground beef or cheddar?",
+      "label": "US city averages · US dollars per pound",
+      "style": "line",
+      "palette": "orchid",
+      "note": "Look for the lines crossing. These are prices for ground beef and natural cheddar before any adjustment for inflation.",
+      "world": true,
+      "other": "APU0000710212",
+      "names": [
+        "Ground beef",
+        "Cheddar"
+      ],
+      "next": "eight-billion"
+    },
+    {
+      "k": "worldpop",
+      "id": "WLD",
+      "slug": "eight-billion",
+      "title": "When did the world pass eight billion people?",
+      "label": "Estimated residents at midyear",
+      "style": "line",
+      "palette": "night",
+      "note": "The first year above the line depends on the estimate and the point in the year. Here we use the World Bank’s midyear series.",
+      "world": true,
+      "milestone": 8000000000,
+      "next": "p-7d72d829fa6788d3"
+    },
+    {
+      "k": "fertility",
+      "id": "KOR",
+      "slug": "p-7d72d829fa6788d3",
+      "title": "How did fertility rates change in South Korea and Canada?",
+      "label": "Total fertility rate · births per woman",
+      "style": "line",
+      "palette": "mint",
+      "note": "Imagine the birth rates at each age stayed the same throughout a lifetime. This is how many births that pattern would imply per woman on average.",
+      "world": true,
+      "other": "CAN",
+      "names": [
+        "South Korea",
+        "Canada"
+      ],
+      "next": "p-d513f73b9da0c75f"
+    },
+    {
+      "k": "renew",
+      "id": "CAN",
+      "slug": "p-d513f73b9da0c75f",
+      "title": "How much of the electricity made in Canada and France comes from renewables?",
+      "label": "Renewables including hydro · % of domestic generation",
+      "style": "line",
+      "palette": "lagoon",
+      "note": "Here the denominator is all electricity produced in each country. The European consumption charts answer a different question.",
+      "world": true,
+      "other": "FRA",
+      "names": [
+        "Canada",
+        "France"
+      ],
+      "next": "tomato-seasons"
+    },
+    {
+      "k": "usfood",
+      "id": "APU0000712311",
+      "slug": "tomato-seasons",
+      "title": "Can you spot the seasons in US tomato prices?",
+      "label": "US city averages · US dollars per pound",
+      "style": "line",
+      "palette": "maple",
+      "note": "Look for repeating peaks in the price of field-grown tomatoes. The monthly prices include seasonal swings and inflation.",
+      "world": true,
+      "next": "bank-failures"
+    },
+    {
+      "k": "internet",
+      "id": "BRA",
+      "slug": "p-73534adc4fea2123",
+      "world": true,
+      "other": "MEX",
+      "names": [
+        "Brazil",
+        "Mexico"
+      ],
+      "title": "When did internet use reach half the population in Brazil?",
+      "label": "Internet users · % of population",
+      "style": "line",
+      "palette": "meadow",
+      "milestone": 50,
+      "note": "Compare Brazil and Mexico. The estimate counts people who used the internet in the previous three months. Many people can share one connection.",
+      "next": "online"
+    },
+    {
+      "k": "mobile",
+      "id": "ZAF",
+      "slug": "p-0aa73abe637c5653",
+      "world": true,
+      "other": "CAN",
+      "names": [
+        "South Africa",
+        "Canada"
+      ],
+      "title": "How can South Africa have more mobile subscriptions than people?",
+      "label": "Mobile subscriptions per 100 residents",
+      "style": "line",
+      "palette": "orchid",
+      "note": "One person can have several subscriptions, including a separate work line. Move the slider and see which line crosses 100 subscriptions per 100 residents.",
+      "next": "landlines"
+    },
+    {
+      "k": "broadband",
+      "id": "JPN",
+      "slug": "p-7d054709a7a525c9",
+      "world": true,
+      "other": "CAN",
+      "names": [
+        "Japan",
+        "Canada"
+      ],
+      "title": "How quickly did fixed broadband spread in Japan and Canada?",
+      "label": "Fixed broadband subscriptions per 100 residents",
+      "style": "line",
+      "palette": "ice",
+      "note": "A single home connection can serve a whole household. Each business subscription also counts. This measure says little about connection speed.",
+      "next": "p-73534adc4fea2123"
+    },
+    {
+      "k": "gb",
+      "id": "6-all_motor_vehicles",
+      "slug": "p-c5a483ab4ca7ff1b",
+      "world": true,
+      "title": "How far did motor vehicles travel on London roads?",
+      "label": "Estimated vehicle miles per year · London",
+      "style": "bars",
+      "palette": "night",
+      "focus": "2020-01",
+      "note": "Ten vehicles driving a mile each add ten vehicle miles. Look for the drop in 2020, then follow the years after it.",
+      "next": "english-winters"
     }
   ],
   "publicSources": {
@@ -1664,11 +2023,55 @@
     "solarradio": "https://www.spaceweather.gc.ca/forecast-prevision/solar-solaire/solarflux/sx-5-en.php",
     "telescopeweek": "https://open.canada.ca/data/en/dataset/c5b69291-40b9-47bb-926b-46f7434b6088",
     "terrainlines": "https://open.canada.ca/data/en/dataset/7f245e4d-76c2-4caa-951a-45d1d2051333",
-    "freezing": "https://api.weather.gc.ca/collections/climate-daily"
+    "freezing": "https://api.weather.gc.ca/collections/climate-daily",
+    "usfood": "https://www.bls.gov/cpi/factsheets/average-prices.htm",
+    "usfailures": "https://banks.data.fdic.gov/bankfind-suite/failures",
+    "uscomplaints": "https://www.consumerfinance.gov/data-research/consumer-complaints/",
+    "euenergy": "https://ec.europa.eu/eurostat/databrowser/view/nrg_ind_ren/default/table?lang=en",
+    "worldpop": "https://data.worldbank.org/indicator/SP.POP.TOTL",
+    "poweraccess": "https://data.worldbank.org/indicator/EG.ELC.ACCS.ZS"
   },
   "independentSources": {
     "papertitles": "https://openalex.org/",
     "webweight": "https://httparchive.org/reports/page-weight",
     "wordhistory": "https://books.google.com/ngrams/graph?content=telephone%2Ctelegraph%2Ccomputer%2Ctypewriter%2Celectricity%2Cradio%2Ctelevision%2CInternet%2Crailroad%2Cautomobile&year_start=1800&year_end=2022&corpus=en-2020&smoothing=0"
+  },
+  "comparisons": {
+    "usfood": {
+      "default": "APU0000711211"
+    },
+    "usfailures": {
+      "default": "TX"
+    },
+    "euenergy": {
+      "default": "EU27_2020"
+    },
+    "worldpop": {
+      "default": "CAN"
+    },
+    "poweraccess": {
+      "default": "CAN"
+    },
+    "lifecsv": {
+      "default": "CAN"
+    },
+    "fertility": {
+      "default": "CAN"
+    },
+    "renew": {
+      "default": "CAN"
+    },
+    "internet": {
+      "default": "CAN"
+    },
+    "phones": {
+      "default": "CAN"
+    },
+    "mobile": {
+      "default": "CAN"
+    },
+    "broadband": {
+      "default": "CAN"
+    }
   }
 }

@@ -382,3 +382,33 @@ def check_profiles(page, url):
         card.locator(".evidence summary").click()
         expect(card.locator(".receipt a").first).to_be_visible(timeout=30000)
         assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+
+
+def check_world(page, url):
+    page.goto(url + "?stream=1&shelf=world&card=bread-bananas", timeout=90000)
+    card = page.locator(".printCard").first
+    expect(card).to_have_attribute("data-slug", "bread-bananas", timeout=45000)
+    panel = card.locator(".worldCompare")
+    panel.locator("summary").click()
+    panel.locator("input").fill("20")
+    card.locator("input[type=range]").press("Home")
+    expect(panel).to_contain_text("1980-01")
+    expect(panel).to_contain_text("39.92 lb")
+    panel.locator("select").last.select_option("APU0000712112")
+    expect(panel).to_contain_text("No reading")
+    panel.locator("select").last.select_option("APU0000711211")
+    expect(panel).not_to_contain_text("No reading")
+    assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+    page.goto(url + "?card=india-china", timeout=90000)
+    panel.locator("summary").click()
+    panel.locator("select").first.select_option("CAN")
+    panel.locator("select").last.select_option("USA")
+    expect(panel).to_contain_text("Difference")
+    panel.get_by_text("Chart this selection over time").click()
+    expect(page.locator("#series")).to_have_value("CAN", timeout=45000)
+    expect(page.locator("#other")).to_have_value("USA")
+    page.goto(url + "?card=money-complaints&at=2019-01", timeout=90000)
+    card.locator(".evidence summary").click()
+    expect(card.locator(".receipt a[href*=date_received_min]").first).to_have_attribute(
+        "href", re.compile("date_received_min=2019-01-01&date_received_max=2019-12-31")
+    )

@@ -1,0 +1,22 @@
+{
+  "id": "uscomplaints",
+  "name": "US consumer finance complaints",
+  "question": "How many complaints reached the US consumer finance database each year?",
+  "publisher": "Consumer Financial Protection Bureau · Consumer Complaint Database",
+  "url": "https://www.consumerfinance.gov/data-research/consumer-complaints/",
+  "terms": "CC0 · published complaint totals",
+  "licence": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "unit": "published complaints",
+  "default": "total",
+  "notes": "Each bar counts public database entries by the year the CFPB received the complaint. Only completed calendar years from 2012 are included. Publication takes time and totals can change. Coverage, reporting behaviour and products accepted have changed. Complaints are allegations and this count cannot tell us how common a problem is.",
+  "keywords": "international world USA United States CFPB banking credit reports debt mortgage complaints consumers",
+  "period": "year",
+  "feed": "https://www.consumerfinance.gov/data-research/consumer-complaints/search/api/v1/",
+  "adapter": "historical",
+  "reader": "international",
+  "minutes": 10080,
+  "cadence": "Checked weekly",
+  "related": "",
+  "minimum_periods": 12,
+  "first_year": 2012
+}

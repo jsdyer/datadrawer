@@ -28,6 +28,7 @@ const titles = {
   mergerdiary: "Merger Diary",
   powerreturn: "Power Return",
   bankfamily: "Bank Family",
+  obsiledger: "OBSI Ledger",
   tuitiontrail: "Tuition Trail",
   researchgrants: "Research Grants",
   processinghistory: "IRCC Processing Time History",
@@ -385,6 +386,14 @@ const guides = {
   },
   lifecsv: {
     "census-lens": "See how the share of older residents varies across Canada.",
+  },
+  worldpop: { "census-lens": "Compare populations in Canadian communities." },
+  poweraccess: { gridpulse: "Explore electricity supply in Canada." },
+  euenergy: { gridpulse: "Explore the Canadian generation mix." },
+  usfood: { yesterdaysgroceries: "Price a historical Canadian grocery basket." },
+  usfailures: { bankfamily: "Explore the institutions behind Canadian bank brands." },
+  uscomplaints: {
+    obsiledger: "Explore Canadian bank complaints. OBSI uses different reporting rules.",
   },
   renew: {
     gridpulse: "Break down the Canadian electricity mix by region and source.",

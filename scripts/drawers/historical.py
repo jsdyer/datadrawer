@@ -49,6 +49,11 @@ def statewide(directory, fetch, url, temperature):
 def records(meta, fetch):
     k = meta["id"]
     url = meta["feed"]
+    if meta.get("reader") == "international":
+        from drawers.international import records as international
+
+        yield from international(meta, fetch)
+        return
     if meta.get("reader") == "tool_exports":
         from drawers.tool_exports import records as tool_records
         yield from tool_records(meta, fetch)
@@ -305,7 +310,9 @@ def collect_source(meta, seed, index, errors):
         seen = {r["id"] for rows in groups.values() for r in rows}
         if configured != seen:
             raise ValueError("Missing configured series")
-    if meta.get("reader") in ("fields_and_books", "tool_exports"):
+    if meta.get("retain_coverage") or meta.get("reader") in (
+        "fields_and_books", "tool_exports", "international"
+    ):
         files = {}
         for t, v in index["latest"].items():
             name = v["file"]

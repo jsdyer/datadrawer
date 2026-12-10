@@ -88,6 +88,7 @@ export function match(cards, p, saved) {
           ? Number(c.end.slice(0, 4)) - Number(c.start.slice(0, 4)) < 100
           : c.group.rate !== p.period)) ||
       (p.shelf === "interactive" && !c.interactive) ||
+      (p.shelf === "world" && !c.world) ||
       (p.shelf === "saved"
         ? !saved.has(c.slug)
         : p.shelf === "stories" && !c.featured)

@@ -8,6 +8,7 @@ import { explore, landmarks, difference } from "./stream.mjs";
 import { mountStream } from "./scroll.mjs";
 import { profileView } from "./profiles.mjs";
 import { evidence } from "./trace.mjs";
+import { comparePanel } from "./world.mjs";
 
 let stopStream;
 const storage = "coolcode:datadrawer:prints",
@@ -43,6 +44,7 @@ function caption(c, d, stream) {
       new URLSearchParams({
         stream: "1",
         topic: g.topic,
+        ...(p.shelf === "world" ? { shelf: "world" } : {}),
         ...(p.via ? { via: p.via } : {}),
         ...(p.sources ? { sources: p.sources } : {}),
       })
@@ -68,6 +70,7 @@ function buildCard(host, c, d, options = {}) {
   const cardURL = stream
     ? target(c.slug) +
       "&stream=1" +
+      (p.shelf === "world" ? "&shelf=world" : "") +
       (p.via ? "&via=" + encodeURIComponent(p.via) : "") +
       (p.sources === "all" ? "&sources=all" : "")
     : target(c.slug);
@@ -131,7 +134,11 @@ function buildCard(host, c, d, options = {}) {
                 ? v
                   ? "Shadow"
                   : "No shadow"
-                : fmt(v) + suffix),
+                : c.k === "usfood"
+                  ? "US$" + v.toFixed(3) + "/lb"
+                  : fmt(v) + suffix +
+                    (d.comparison?.provisional?.[t]?.includes(j ? d.other : c.id)
+                      ? " (provisional)" : "")),
         )
         .join("    /    ")
     );
@@ -206,6 +213,7 @@ function buildCard(host, c, d, options = {}) {
     if (i === selected) return;
     selected = i;
     proof.update(i);
+    pair?.update(d.points[i][0]);
     profile?.update(i);
     if (stream) compare();
     options.select?.(d.points[i][0]);
@@ -409,6 +417,8 @@ function buildCard(host, c, d, options = {}) {
   if (c.k === "courses")
     body.append(el("small", "Pick a school year to see what changed."));
   body.append(read, slider);
+  const pair = d.comparison && comparePanel(c, d);
+  if (pair) body.append(pair.panel);
   const profile = profileView(c, d, inspect);
   if (profile) body.append(profile.panel);
   if (numbers) body.append(numbers);
@@ -651,6 +661,7 @@ function render(restore = batch) {
       ),
     });
   $("clearWall").href = stream ? "?stream=1" : "./";
+  $("exitStream").href = p.shelf === "world" ? "?shelf=world" : "./";
   filters(stream && $("filterStream").getAttribute("aria-expanded") === "true");
   observer?.disconnect();
   const matched = match(cards, p, saved);
@@ -740,7 +751,7 @@ function render(restore = batch) {
       p.q,
       p.group && group,
       p.period,
-      p.shelf === "interactive" ? "Hands-on charts" : p.shelf,
+      p.shelf === "interactive" ? "Hands-on charts" : p.shelf === "world" ? "World tour" : p.shelf,
     ]
       .filter(Boolean)
       .join(" · ");

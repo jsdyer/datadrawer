@@ -75,6 +75,29 @@ def credit(d):
 def insight(points, labels, unit, slug, legend, breaks=(), variant=0):
     # Specific comparisons are recomputed from the selected edition.
     first, last = points[0][1], points[-1][1]
+    if slug == "bank-failures" and "2008" in labels and "2010" in labels:
+        i = max(range(len(points)), key=lambda j: points[j][1])
+        counts = dict(zip(labels, (p[1] for p in points)))
+        return (f"The peak was {number(points[i][1])} failures in {labels[i]}. "
+                f"The FDIC counted {number(counts['2008'])} in 2008 and {number(counts['2010'])} in 2010.")
+    if slug == "money-complaints":
+        return (f"The database lists {number(points[-2][1])} complaints received in "
+                f"{labels[-2]} and {number(last)} in {labels[-1]}.")
+    if slug == "bread-bananas":
+        for label, (_, bread, bananas) in zip(labels, points):
+            if bread and bananas:
+                return (f"In {label}, US$10 bought about {10/bread:.1f} pounds of white bread "
+                        f"or {10/bananas:.1f} pounds of bananas at average prices.")
+    if slug == "texas-failures":
+        peaks = [max(range(len(points)), key=lambda i: points[i][j]) for j in (1, 2)]
+        return " ".join(
+            f"{legend[j-1]} peaked at {number(points[i][j])} failures in {labels[i]}."
+            for j, i in enumerate(peaks, 1)
+        )
+    if slug == "norway-power":
+        i = max(range(len(points)), key=lambda j: points[j][1])
+        return (f"In {labels[i]}, Norway counted {number(points[i][1])} units of renewable "
+                "electricity for every 100 units of electricity used.")
     if slug == "eclipses":
         five = [label for label, p in zip(labels, points) if p[1] == 5]
         if len(five) == 2:
@@ -144,6 +167,21 @@ def static_card(r):
     <small>{e(r['credit'])} · <a href="{e(r['licence'])}">{e(r['terms'])}</a></small></div></article>"""
 
 
+def milestone(points, labels, target, unit, legend):
+    """Return the first observed crossing, without interpolating missing years."""
+    if target == "overtake":
+        for i, (_, a, b) in enumerate(points):
+            if a is not None and b is not None and a > b:
+                return i, (f"{labels[i]} is the first year shown with {legend[0]} ahead "
+                           f"of {legend[1]} in the midyear estimates.")
+    elif target is not None:
+        for i, (_, a, *_) in enumerate(points):
+            if a is not None and a >= target:
+                level = f"{number(target)}%" if unit.startswith("%") else f"{number(target)} {unit}"
+                return i, f"{labels[i]} is the first year shown at or above {level}."
+    return None
+
+
 class Pictures:
     def __init__(self, stage):
         self.stage = stage
@@ -193,6 +231,24 @@ class Pictures:
         if rate == "year" and not step:
             step = 12
         stories = {r["id"]: r for r in self.cfg["stories"] if r["k"] == k}
+        comparison = self.cfg.get("comparisons", {}).get(k)
+        if comparison:
+            if changed or set(units.values()) != {d["unit"]} or comparison["default"] not in rows:
+                raise ValueError("Check comparison units or default in " + k)
+            # One optional file per collection. Bind it to this edition so that
+            # cached cards can never silently compare against a different release.
+            series = {
+                key: [names[key]["name"], {periods[i]: v for i, v in values.items()}]
+                for key, values in rows.items() if values
+            }
+            digest = sha256(json.dumps(series, sort_keys=True).encode()).hexdigest()[:20]
+            file = f"compare-{k}-{digest}.json"
+            dump(self.folder / file, series)
+            comparison = dict(**comparison, file=file)
+            if d.get("provisional"):
+                comparison["provisional"] = {
+                    t: ids for t, ids in d["provisional"].items() if ids
+                }
         for key, values in rows.items():
             story = stories.get(key, {})
             if (
@@ -252,7 +308,7 @@ class Pictures:
             )
             unit = units[key]
             name = names[key]["name"]
-            title = story.get("title", name)
+            title = story.get("title", f"{d['name']} · {name}" if comparison else name)
             note = story.get("note", self.cfg["context"].get(k, ""))
             fact_labels = labels
             if k in ("fees", "parkcounts"):
@@ -280,6 +336,10 @@ class Pictures:
             fact = story.get("takeaway", fact)
             peak = max(values, key=values.get)
             focus = story.get("focus", periods[peak])
+            crossing = milestone(points, labels, story.get("milestone"), unit, legend)
+            if crossing:
+                i, fact = crossing
+                focus = dates[i]
             if focus not in dates:
                 focus = periods[peak]
             record = (
@@ -329,6 +389,7 @@ class Pictures:
                     end=dates[-1],
                     style=style,
                     featured=bool(story),
+                    **({"world": True} if story.get("world") else {}),
                     **({"interactive": True} if profiles else {}),
                     **({"next": story["next"]} if story.get("next") else {}),
                     game=rate in ("year", "quarter", "month", "day")
@@ -370,6 +431,8 @@ class Pictures:
                 focus=focus,
                 unit=unit,
             )
+            if comparison:
+                data["comparison"] = comparison
             if d.get("adapter") == "experiments":
                 data["explore"] = True
             if profiles:

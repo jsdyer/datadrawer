@@ -1,0 +1,22 @@
+{
+  "id": "poweraccess",
+  "name": "Access to electricity",
+  "question": "How many people out of 100 have access to electricity?",
+  "publisher": "World Bank · World Development Indicators",
+  "url": "https://data.worldbank.org/indicator/EG.ELC.ACCS.ZS",
+  "terms": "CC BY 4.0 · selected and charted by CoolCode",
+  "licence": "https://creativecommons.org/licenses/by/4.0/",
+  "unit": "% of population",
+  "default": "KEN",
+  "notes": "World Bank SDG 7.1.1 estimates combining surveys, industry and national sources. Access alone tells us little about outages, affordability or how much power a household uses. Compare percentages in percentage points. Countries, territories and overlapping regional totals appear together. Estimates can be revised.",
+  "keywords": "international world global countries power grid development electricity electrification energy households lights",
+  "period": "year",
+  "feed": "https://api.worldbank.org/v2/en/indicator/EG.ELC.ACCS.ZS?downloadformat=csv",
+  "adapter": "historical",
+  "minutes": 10080,
+  "cadence": "Checked weekly",
+  "related": "",
+  "minimum_periods": 25,
+  "indicator": "EG.ELC.ACCS.ZS",
+  "retain_coverage": true
+}

@@ -1,0 +1,22 @@
+{
+  "id": "worldpop",
+  "name": "Population around the world",
+  "question": "How have populations grown or shrunk since 1960?",
+  "publisher": "World Bank · World Development Indicators",
+  "url": "https://data.worldbank.org/indicator/SP.POP.TOTL",
+  "terms": "CC BY 4.0 · selected and charted by CoolCode",
+  "licence": "https://creativecommons.org/licenses/by/4.0/",
+  "unit": "people",
+  "default": "CAN",
+  "notes": "Midyear estimates of residents from the World Bank, using UN World Population Prospects, national statistical offices and other sources. Boundaries and methods can change. Countries, territories and overlapping regional totals appear together. Estimates can be revised.",
+  "keywords": "international world global countries population demographics residents census United Nations",
+  "period": "year",
+  "feed": "https://api.worldbank.org/v2/en/indicator/SP.POP.TOTL?downloadformat=csv",
+  "adapter": "historical",
+  "minutes": 10080,
+  "cadence": "Checked weekly",
+  "related": "",
+  "minimum_periods": 60,
+  "indicator": "SP.POP.TOTL",
+  "retain_coverage": true
+}

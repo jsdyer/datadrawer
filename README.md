@@ -31,6 +31,24 @@ By Jeffrey Dyer. Free access without an account. The public interface reads save
 
 ## Expand or customize
 
+### World tour
+
+[Scroll the world tour](https://coolcode.ca/datadrawer/?stream=1&shelf=world) or [browse the grid](https://coolcode.ca/datadrawer/?shelf=world). This selection mixes international questions across subjects. Search or choose a subject inside it. The ordinary grid and archive also include the individual series.
+
+Open the comparison below a chart and move its date slider. Both bars use the exact same date, source and units. The selectors change the bars independently of the story above. Follow the chart link to plot your pair through time, or check the selected date in the archive. Missing observations stay blank. The browser loads a small comparison file from Data Drawer only when opened. It keeps the selections on the page. Following a comparison link puts the series IDs in the URL.
+
+The existing collection workflow checks these six sources weekly without API keys. A check can find unchanged data. The source status shows the actual last successful check. The collector validates each download before appending revisions and flags missing previously published readings for review.
+
+* [US groceries](https://coolcode.ca/datadrawer/?card=bread-bananas) uses monthly BLS city averages per pound in dollars of the day. The calculator divides a budget by the unrounded published price of each food separately. It ignores package sizes. A missing price leaves a gap, including the October 2025 interruption.
+* [Bank failures](https://coolcode.ca/datadrawer/?card=bank-failures) counts FDIC failure records, including savings institutions, by year and listed jurisdiction. Assistance transactions are excluded. Zeroes require the complete national file. Years run from 1934 through the year before the FDIC index date.
+* [Financial complaints](https://coolcode.ca/datadrawer/?card=money-complaints) requests only exact CFPB totals by year received, from 2012 through the last completed calendar year. No individual records are requested. Published allegations can arrive with a lag. Coverage and reporting change. Canadian complaint systems have different eligibility rules.
+* [European electricity](https://coolcode.ca/datadrawer/?card=norway-power) selects EU members, the fixed EU-27 aggregate, Norway and Iceland from Eurostat nrg_ind_ren. Eligible renewable generation divided by gross consumption can exceed 100%. Accounting rules changed in 2021. Provisional readings retain their flags. Keep this separate from the World Bank generation share.
+* [World population](https://coolcode.ca/datadrawer/?card=india-china) and [electricity access](https://coolcode.ca/datadrawer/?card=kenya-electricity) use World Development Indicators SP.POP.TOTL and EG.ELC.ACCS.ZS. Compare Canada with individual economies or regions. Regional totals overlap. Crossing years are the first qualifying observations shown and can change with revisions.
+
+For another food, check the BLS item definition and add its unadjusted national series ID and label to `foods` in `web/data/usfood/about.json`. Keep the same price unit. Review Eurostat reuse coverage before extending `areas` in `web/data/euenergy/about.json`. Reader rules live in `scripts/drawers/international.py` and the shared World Bank reader in `scripts/drawers/historical.py`. In `web/stories.json`, set `world` to true on a reviewed story, include its publisher URL under `publicSources` and choose its subject. For interchangeable series with one unit, add a default partner under `comparisons`. Preserve existing chart slugs.
+
+Run `python scripts/collect.py --force --only usfood` (substitute the changed drawer ID), inspect the archive diff and source status, then run `python -m unittest discover -s tests -v`, `node --test tests/*.test.mjs`, `python scripts/build.py` and `python tests/browser_smoke.py`. Commit the reviewed configuration, source changes and archive updates on main. Pages builds the comparison files offline. Leave `dist/` out of Git. No new schedule, service or credentials are needed.
+
 ### Explore a date inside a chart
 
 Four weekly source checks supply the same interactive views here and in The Feed. Each saved edition keeps its breakdown with the plotted number. Move the slider to change both. Open Check this number to inspect the underlying records. The weekly check does not imply a new observation every week.

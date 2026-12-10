@@ -787,3 +787,22 @@ body:has(main.stream) :is(#streamEnd, .nextPage, footer, cc-links) {
   display: none;
 }
 .wallIntro .discover a {display:block;padding:.3rem 0}.wallIntro .discover summary {cursor:pointer;font-weight:700}
+
+.printCard .worldCompare {
+  margin: .7rem 0;
+  padding: .65rem .8rem;
+  background: #edf6f4;
+  border: 1px solid #9dbdb7;
+  border-radius: .65rem;
+  color: #153b42;
+  overflow-wrap: anywhere;
+}
+.worldCompare summary {font-weight: 750; cursor: pointer}
+.worldFields {display: grid; gap: .6rem; grid-template-columns: repeat(auto-fit,minmax(min(100%,11rem),1fr)); margin: .7rem 0}
+.worldFields label {display: grid; min-width: 0; gap: .2rem}
+.worldFields :is(select,input) {width: 100%; min-width: 0; margin: 0; font-size: 1rem}
+.worldTrack {margin: .25rem 0 .65rem; height: .8rem; background: #d1e4df; border-radius: .18rem}
+.worldTrack span {display: block; height: 100%; background: #006b70; border-radius: inherit}
+.worldCompare [aria-live] > div:nth-of-type(2) span {background: #a74220}
+.worldCompare [aria-live] > strong {display: block; margin: .65rem 0}
+.worldCompare a {color: #00546b}
