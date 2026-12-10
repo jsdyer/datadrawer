@@ -61,6 +61,8 @@ def collect(seed=None, only=None, force=False):
             continue
         path = f.parent / "index.json"
         index = read(path, dict(latest={}, errors=[]))
+        if index.get("attribution"):
+            meta["attribution"] = index["attribution"]
         scheduled = (
             k in selected
             if meta.get("reader") == "fred" and selected is not None
@@ -109,6 +111,13 @@ def collect(seed=None, only=None, force=False):
         index.update(attempted=now(), errors=errors)
         if not errors:
             index["checked"] = index["attempted"]
+            if k == "waterstress":
+                release = incoming[0][2][0]["release"]
+                index["attribution"] = meta["attribution"] = (
+                    f"FAO. {release[:4]}. AQUASTAT, water stress. UN SDG release {release}. "
+                    f"Accessed {index['checked'][:10]} at {meta['url']}. "
+                    "CC BY 4.0. CoolCode selected and charted national totals."
+                )
             run = (
                 os.getenv("GITHUB_RUN_ID", "")
                 if os.getenv("GITHUB_REPOSITORY") == "jsdyer/datadrawer" and not seed

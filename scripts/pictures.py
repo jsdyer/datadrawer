@@ -75,6 +75,9 @@ def credit(d):
 def insight(points, labels, unit, slug, legend, breaks=(), variant=0):
     # Specific comparisons are recomputed from the selected edition.
     first, last = points[0][1], points[-1][1]
+    if slug == "treasury-debt":
+        i = min(range(len(points)), key=lambda j: points[j][1])
+        return f"The smallest balance shown was US${points[i][1]:,.2f} in {labels[i]}."
     if slug == "bank-failures" and "2008" in labels and "2010" in labels:
         i = max(range(len(points)), key=lambda j: points[j][1])
         counts = dict(zip(labels, (p[1] for p in points)))
@@ -208,8 +211,11 @@ class Pictures:
         )}
         g.update(rate="snapshot", credit=credit(d), incomplete=bool(d.get("errors")),
                  publicSource=self.cfg["publicSources"].get(k) == d["url"])
+        if d.get("independent"):
+            g["independent"] = self.cfg["independentSources"].get(k) == d["url"]
         self.groups[k] = g
         self.cards.append(dict(k=k, id=d["default"], slug=slug, style="interactive",
+            **({"world": True} if d.get("world") else {}),
             title=d["question"], start=t, end=t, game=False, featured=True, interactive=True, words=d["span"]))
         dump(self.folder / (slug + ".json"), dict(
             slug=slug, exhibit=k, range=d["span"], title=d["question"],
@@ -395,6 +401,7 @@ class Pictures:
                     game=rate in ("year", "quarter", "month", "day")
                     and len(points) >= 8
                     and not breaks
+                    and style != "log"
                     and not d.get("categorical")
                     and not other,
                     words=" ".join(
@@ -465,8 +472,19 @@ class Pictures:
                             f"Calendar list disagrees with chart for {key} in {period}"
                         )
                     data["numbers"][period] = codes
-            if documents and key in documents and not other:
-                data["documents"] = documents[key]
+            if documents and key in documents:
+                if not other:
+                    data["documents"] = documents[key]
+                elif k in ("inflation", "realgrowth", "treasuryrates"):
+                    # Link the shared download and credit both lines when present.
+                    docs = {}
+                    for date in dates:
+                        refs = [documents[q][date] for q in keys if date in documents.get(q, {})]
+                        if len({url for url, _ in refs}) != 1:
+                            raise ValueError("Check shared download for " + slug)
+                        details = " / ".join(dict.fromkeys(note for _, note in refs))
+                        docs[date] = [refs[0][0], details]
+                    data["documents"] = docs
             if self.cards[-1]["game"]:
                 self.shapes[slug] = fingerprint(points)
             if story:

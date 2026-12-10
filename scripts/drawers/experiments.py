@@ -178,9 +178,34 @@ def terrain(d, fetch):
     return out, len(out)
 
 
+def anchors(d, fetch):
+    profile = {}
+    for name, m in d["maps"].items():
+        annotation = json.loads(fetch(m["id"], m["data"]))
+        sheet = annotation["target"]["source"]
+        if (annotation["id"] != "https://annotations.allmaps.org/maps/" + m["id"]
+                or sheet["id"] != m["image"]):
+            raise ValueError("Review map identity")
+        points = []
+        for f in annotation["body"]["features"]:
+            x, y = f["properties"]["resourceCoords"]
+            lon, lat = f["geometry"]["coordinates"]
+            if (f["geometry"]["type"] != "Point" or
+                    not (0 <= x <= sheet["width"] and 0 <= y <= sheet["height"]
+                         and -180 <= lon <= 180 and -90 <= lat <= 90)):
+                raise ValueError("Invalid map reference point")
+            points.append([x, y, lon, lat])
+        if (len(points) < 3 or len({tuple(p[:2]) for p in points}) != len(points)
+                or len({tuple(p[2:]) for p in points}) != len(points)):
+            raise ValueError("Missing or repeated map points")
+        profile[name] = dict(points=points, page=m["page"], library=m["library"], data=m["data"])
+    return profile, len(profile)
+
+
 # A model, a geographic section and a survey day have no calendar time axis.
 # Date these by capture, reusing the unchanged edition without inventing a trend.
 SNAP = {
+    "mapanchors": anchors,
     "dayclock": clock,
     "solarplaces": municipal,
     "landmotion": velocity,

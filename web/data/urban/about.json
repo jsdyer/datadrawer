@@ -1,0 +1,22 @@
+{
+  "id": "urban",
+  "name": "Living in urban areas",
+  "question": "When did more people live in urban areas than rural ones?",
+  "publisher": "World Bank · World Development Indicators",
+  "url": "https://data.worldbank.org/indicator/SP.URB.TOTL.IN.ZS",
+  "terms": "CC BY 4.0 · charted by CoolCode",
+  "licence": "https://creativecommons.org/licenses/by/4.0/",
+  "feed": "https://api.worldbank.org/v2/en/indicator/SP.URB.TOTL.IN.ZS?downloadformat=csv",
+  "unit": "% of population",
+  "default": "CAN",
+  "notes": "The UN Population Division uses national definitions of urban areas. A community can be reclassified even if nobody moves. Compare trends with care. Country and regional estimates overlap. Earlier years can be revised.",
+  "keywords": "world international countries Canada cities towns urbanization urbanisation rural United Nations population",
+  "period": "year",
+  "minutes": 10080,
+  "cadence": "Checked weekly",
+  "adapter": "historical",
+  "minimum_periods": 55,
+  "related": "",
+  "indicator": "SP.URB.TOTL.IN.ZS",
+  "retain_coverage": true
+}

@@ -59,13 +59,18 @@ def generate(stage):
         units = {key: r.get("unit", d["unit"]) for key, r in names.items()}
         # Use the selected archived edition, so a revised document follows its own point.
         documents = {}
-        if d.get("adapter") == "reviewed" or k == "uscomplaints":
+        if d.get("adapter") == "reviewed" or k in ("uscomplaints", "usdebt", "treasuryrates", "inflation", "realgrowth", "waterstress"):
             for t, edition in versions.items():
                 for row in edition["rows"]:
                     url = row.get("document") or row.get("source") or edition["source"]
                     if not url.startswith("https://"):
                         raise ValueError("Invalid document link")
-                    documents.setdefault(row["id"], {})[t] = [url, row.get("detail", "")]
+                    detail = row.get("detail", "")
+                    if k in ("inflation", "realgrowth"):
+                        # Both countries share an edition. Keep series and country
+                        # identifiers in the archive and name the edition just once.
+                        detail = " · ".join(detail.split(" · ")[:2])
+                    documents.setdefault(row["id"], {})[t] = [url, detail]
         if k == "euenergy":
             d = dict(d, provisional={
                 t: [r["id"] for r in edition["rows"] if r["detail"] == "Provisional"]

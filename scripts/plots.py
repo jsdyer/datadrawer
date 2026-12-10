@@ -149,7 +149,13 @@ def draw(style, palette, points, clock, breaks, labels, slug, legend, *, whole=F
             lo = min(0, lo)
             hi = max(0, hi)
         scale = ticks(lo, hi)
-        if whole:
+        if style == "log":
+            if lo <= 0:
+                raise ValueError("A logarithmic chart needs positive values")
+            low, high = math.floor(math.log10(lo)), math.ceil(math.log10(hi))
+            stride = max(1, math.ceil((high - low) / 5))
+            scale = [10**n for n in range(low, high + stride, stride)]
+        elif whole:
             step = max(1, math.ceil((hi - lo) / 4))
             scale = list(
                 range(
@@ -168,6 +174,8 @@ def draw(style, palette, points, clock, breaks, labels, slug, legend, *, whole=F
         top = 49 if legend else 20
         bottom = 211
         y = lambda v: bottom - (v - scale[0]) / (scale[-1] - scale[0]) * (bottom - top)
+        if style == "log":
+            y = lambda v: bottom - math.log(v / scale[0]) / math.log(scale[-1] / scale[0]) * (bottom - top)
         for val, s in zip(scale, axis):
             rect(
                 left,

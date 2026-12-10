@@ -103,6 +103,7 @@ function buildCard(host, c, d, options = {}) {
   function describe(row) {
     const [t, ...vs] = row;
     const suffix =
+      d.comparison && d.unit?.startsWith("%") ? "%" :
       (!c.featured || g.origin || d.profiles) && !d.legend.length && d.unit
         ? c.k === "grocer"
           ? "¢ per " + d.unit.split(" per ")[1]
@@ -234,7 +235,7 @@ function buildCard(host, c, d, options = {}) {
       read.textContent =
         c.k === "courses"
           ? courseReading(t, row[1], doc[1])
-          : s + (doc[1] ? " · " + doc[1] : "");
+          : c.k === "usdebt" ? doc[1] : s + (doc[1] ? " · " + doc[1] : "");
       slider.setAttribute("aria-valuetext", read.textContent);
     }
     if (numbers) {
@@ -529,7 +530,8 @@ async function fill(node, c, options = {}) {
         body = el("div", null, "ink"),
         open = link("Link to this view", target(c.slug)),
         feed = link("Open in The Feed", "/feed/?item=chart-" + c.slug),
-        scroll = link("Keep scrolling →", "?stream=1&card=" + c.slug);
+        scroll = link("Keep scrolling →", "?stream=1&card=" + c.slug +
+          (c.group.publicSource ? "" : "&sources=all"));
       h.append(link(c.title, target(c.slug)));
       head.append(caption(c, d, !!options.next), h, el("div", c.group.name, "unit"));
       const save = button(saved.has(c.slug) ? "★ Saved" : "☆ Save", () => {

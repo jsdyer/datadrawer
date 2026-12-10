@@ -1,0 +1,22 @@
+{
+  "id": "infantmortality",
+  "name": "Infant mortality",
+  "question": "How has the chance of dying before age one changed?",
+  "publisher": "World Bank · World Development Indicators",
+  "url": "https://data.worldbank.org/indicator/SP.DYN.IMRT.IN",
+  "terms": "CC BY 4.0 · charted by CoolCode",
+  "licence": "https://creativecommons.org/licenses/by/4.0/",
+  "feed": "https://api.worldbank.org/v2/en/indicator/SP.DYN.IMRT.IN?downloadformat=csv",
+  "unit": "deaths per 1,000 live births",
+  "default": "CAN",
+  "notes": "The UN Inter-agency Group for Child Mortality Estimation combines records and surveys to estimate the probability of dying before age one, expressed per 1,000 live births. The chart uses central estimates. Uncertainty varies across places and years. Country and regional estimates overlap. Earlier years can be revised.",
+  "keywords": "world international countries Canada health children infant mortality survival babies UNICEF United Nations",
+  "period": "year",
+  "minutes": 10080,
+  "cadence": "Checked weekly",
+  "adapter": "historical",
+  "minimum_periods": 55,
+  "related": "",
+  "indicator": "SP.DYN.IMRT.IN",
+  "retain_coverage": true
+}

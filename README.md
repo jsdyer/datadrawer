@@ -33,11 +33,19 @@ By Jeffrey Dyer. Free access without an account. The public interface reads save
 
 ### World tour
 
+To expand coverage, edit the relevant `web/data/<id>/about.json`. Add IMF country codes and labels to `countries`, UN numeric area codes as strings to `areas`, or a reviewed Allmaps example and library link to `maps`. The World Bank downloads already include all supplied places. Run `python scripts/collect.py --only <id> --force`, inspect the check and changed rows, then build and test as below. Commit the configuration, archive and any new story together for the usual main deployment.
+
 [Scroll the world tour](https://coolcode.ca/datadrawer/?stream=1&shelf=world) or [browse the grid](https://coolcode.ca/datadrawer/?shelf=world). This selection mixes international questions across subjects. Search or choose a subject inside it. The ordinary grid and archive also include the individual series.
 
 Open the comparison below a chart and move its date slider. Both bars use the exact same date, source and units. The selectors change the bars independently of the story above. Follow the chart link to plot your pair through time, or check the selected date in the archive. Missing observations stay blank. The browser loads a small comparison file from Data Drawer only when opened. It keeps the selections on the page. Following a comparison link puts the series IDs in the URL.
 
-The existing collection workflow checks these six sources weekly without API keys. A check can find unchanged data. The source status shows the actual last successful check. The collector validates each download before appending revisions and flags missing previously published readings for review.
+The existing collection workflow checks the following collections weekly without API keys. A check can find unchanged data. The source status shows the actual last successful check. The collector validates each download before appending revisions and flags missing previously published readings for review.
+
+* [Federal debt since 1790](https://coolcode.ca/datadrawer/?card=treasury-debt) plots the last US Treasury Fiscal Data balance in each calendar year on a logarithmic scale. Both 1843 readings remain available. [Bills and bonds](https://coolcode.ca/datadrawer/?card=bills-bonds) tracks average interest on outstanding debt.
+* [Inflation](https://coolcode.ca/datadrawer/?card=prices-still-rising) and [economic growth](https://coolcode.ca/datadrawer/?card=growth-zero) use IMF DataMapper across 31 economies. We stop before the World Economic Outlook edition year. Historical figures can include estimates and revisions. The comparison bars share a zero line.
+* [Urban population](https://coolcode.ca/datadrawer/?card=urban-world) and [infant mortality](https://coolcode.ca/datadrawer/?card=first-birthday) use World Bank indicators with UN estimates. National urban definitions vary.
+* [Water stress](https://coolcode.ca/datadrawer/?card=water-over-100) uses the UN SDG API for FAO indicator 6.4.2. We select the national total across activities and retain the release, flags and source links.
+* In All sources, [matching old maps](https://coolcode.ca/datadrawer/?card=map-anchors&sources=all) uses two independent Allmaps examples. We check the published annotations directly. The diagrams use the matched points and link to the libraries for the original scans.
 
 * [US groceries](https://coolcode.ca/datadrawer/?card=bread-bananas) uses monthly BLS city averages per pound in dollars of the day. The calculator divides a budget by the unrounded published price of each food separately. It ignores package sizes. A missing price leaves a gap, including the October 2025 interruption.
 * [Bank failures](https://coolcode.ca/datadrawer/?card=bank-failures) counts FDIC failure records, including savings institutions, by year and listed jurisdiction. Assistance transactions are excluded. Zeroes require the complete national file. Years run from 1934 through the year before the FDIC index date.

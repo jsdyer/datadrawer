@@ -1,6 +1,7 @@
 """Keyless, aggregate public series. Validate coverage before archiving any year."""
 
-from collections import Counter
+from collections import Counter, defaultdict
+from decimal import Decimal
 from datetime import datetime, timezone
 from urllib.parse import urlencode
 import csv
@@ -119,10 +120,110 @@ def renewables(meta, payload):
             raise ValueError("Missing Eurostat area " + geo)
 
 
+def treasury(meta, payload):
+    response = json.loads(payload)
+    info, records = response["meta"], response["data"]
+    if info["total-pages"] != 1 or info["total-count"] != len(records) or not records:
+        raise ValueError("Incomplete US Treasury download")
+    if meta["id"] == "usdebt":
+        years = defaultdict(dict)
+        for r in records:
+            date = datetime.strptime(r["record_date"], "%Y-%m-%d").date()
+            amount = Decimal(r["debt_outstanding_amt"])
+            if date in years[date.year] or amount <= 0:
+                raise ValueError("Check Treasury dates and outstanding amounts")
+            years[date.year][date] = amount
+        if set(years) != set(range(1790, max(years) + 1)):
+            raise ValueError("Missing Treasury year")
+        for year, readings in years.items():
+            last = max(readings)
+            detail = " · ".join(f"{d} USD {readings[d]:,.2f}" for d in sorted(readings))
+            yield str(year), row("debt", "US federal debt outstanding",
+                                 float(readings[last]), detail,
+                                 records={str(d): str(v) for d, v in readings.items()})
+        return
+    chosen = {v: key for key, v in meta["securities"].items()}
+    months = defaultdict(set)
+    for r in records:
+        name = r["security_desc"]
+        if name not in chosen:
+            continue
+        date = datetime.strptime(r["record_date"], "%Y-%m-%d").date()
+        period = date.isoformat()[:7]
+        months[period].add(name)
+        yield period, row(chosen[name], name, float(r["avg_interest_rate_amt"]),
+                          f"{date} · {r['security_type_desc']}")
+    if not months or any(names != chosen.keys() for names in months.values()):
+        raise ValueError("Missing Treasury interest rate")
+
+
+def outlook(meta, fetch):
+    indicator = meta["series"]
+    info = json.loads(fetch("weo-indicators", meta["catalogue"]))["indicators"][indicator]
+    edition = info["source"]
+    match = re.fullmatch(r"World Economic Outlook \([A-Za-z]+ (\d{4})\)", edition)
+    if (not match or info["dataset"] != "WEO" or info["unit"] != "Annual percent change"
+            or info["label"] != meta["measure"]):
+        raise ValueError("Review IMF edition, indicator or units")
+    end = int(match[1]) - 1
+    values = json.loads(fetch(meta["id"], meta["feed"]))["values"][indicator]
+    for key, name in meta["countries"].items():
+        if str(end) not in values[key]:
+            raise ValueError("IMF history ends early for " + key)
+        for year, value in values[key].items():
+            if int(year) > end:
+                continue
+            if type(value) not in (float, int):
+                raise ValueError("Review IMF value for " + key)
+            yield year, row(key, name, value, f"IMF · {edition} · {indicator} · {key}")
+
+
+def water(meta, fetch):
+    # One country can have four activity series in the same year. Taking
+    # only TOTAL prevents double counting sector withdrawals.
+    series = meta["series"]
+    catalogue = json.loads(fetch("sdg-series", meta["catalogue"]))
+    edition = next(item["release"] for item in catalogue if item["code"] == series)
+    if not re.fullmatch(r"\d{4}\.[A-Za-z0-9.]+", edition):
+        raise ValueError("Review UN release")
+    areas = meta["areas"]
+    for offset in range(0, len(areas), 6):
+        batch = areas[offset:offset + 6]
+        url = meta["feed"] + "&" + urlencode({"areaCode": batch, "pageSize": 2000}, doseq=True)
+        result = json.loads(fetch(f"water-{offset}", url))
+        if (result["totalPages"] != 1 or result["pageNumber"] != 1
+                or result["totalElements"] != len(result["data"])):
+            raise ValueError("Incomplete UN water download")
+        found = set()
+        for r in result["data"]:
+            if r["dimensions"].get("Activity") != "TOTAL":
+                continue
+            code, at, attrs = r["geoAreaCode"], r["timePeriodStart"], r["attributes"]
+            if (code not in batch or int(at) != at or r["series"] != series
+                    or r["indicator"] != ["6.4.2"] or attrs["Units"] != "PERCENT"
+                    or r["dimensions"] != {"Reporting Type": "G", "Activity": "TOTAL"}
+                    or "(FAO)" not in r["source"]):
+                raise ValueError("Review UN water measure, units or supplier")
+            found.add(code)
+            detail = " · ".join([f"FAO · UN SDG release {edition}",
+                                 "Nature " + attrs["Nature"],
+                                 "Observation status " + attrs["Observation Status"],
+                                 *(r.get("footnotes") or [])])
+            yield str(int(at)), row(code, r["geoAreaName"], float(r["value"]),
+                                    detail, source=url, release=edition)
+        if found != set(batch):
+            raise ValueError("Missing UN water areas " + str(sorted(set(batch) - found)))
+
+
 def records(meta, fetch):
     key = meta["id"]
     if key == "uscomplaints":
         yield from complaints(meta, fetch, datetime.now(timezone.utc).year)
+    elif key in ("inflation", "realgrowth"):
+        yield from outlook(meta, fetch)
+    elif key == "waterstress":
+        yield from water(meta, fetch)
     else:
-        parse = {"usfailures": failures, "usfood": food, "euenergy": renewables}[key]
+        parse = {"usfailures": failures, "usfood": food, "euenergy": renewables,
+                 "usdebt": treasury, "treasuryrates": treasury}[key]
         yield from parse(meta, fetch(key, meta["feed"]))

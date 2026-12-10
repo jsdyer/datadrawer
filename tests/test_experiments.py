@@ -13,7 +13,7 @@ from drawers import experiments as e
 class Experiments(unittest.TestCase):
     def test_all_published_inputs(self):
         stories = read(DATA.parent / "stories.json")
-        independent = {"papertitles", "wordhistory", "webweight"}
+        independent = {"papertitles", "wordhistory", "webweight", "mapanchors"}
         for k in set(e.SNAP) | set(e.READERS):
             about = read(DATA / k / "about.json")
             self.assertEqual(

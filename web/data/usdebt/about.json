@@ -1,0 +1,21 @@
+{
+  "id": "usdebt",
+  "name": "US federal debt since 1790",
+  "question": "When did the US come closest to paying off its federal debt?",
+  "publisher": "US Treasury · Fiscal Data · Historical Debt Outstanding",
+  "url": "https://fiscaldata.treasury.gov/datasets/historical-debt-outstanding/historical-debt-outstanding",
+  "terms": "US government figures · annual selection by CoolCode",
+  "licence": "https://fiscaldata.treasury.gov/api-documentation/",
+  "feed": "https://api.fiscaldata.treasury.gov/services/api/fiscal_service/v2/accounting/od/debt_outstanding?sort=record_date&page%5Bsize%5D=1000",
+  "unit": "US dollars",
+  "default": "debt",
+  "notes": "Total outstanding federal debt in dollars of the day. This is a balance. The deficit measures a flow over time. Reporting dates changed as the fiscal year moved. Each point uses the last Treasury record dated in that calendar year. For 1843 the detail preserves both January and July. Open a point to see the original dates and cents. Inflation and economic growth affect comparisons across centuries.",
+  "keywords": "world international America USA debt national budget history fiscaldata deficit borrowing public borrowing",
+  "period": "year",
+  "minutes": 10080,
+  "cadence": "Checked weekly",
+  "adapter": "historical",
+  "reader": "international",
+  "minimum_periods": 230,
+  "related": ""
+}

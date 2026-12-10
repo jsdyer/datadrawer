@@ -555,6 +555,107 @@ function telescopeweek(host, data, state, change) {
   }
   update();
 }
+// The examples cover small areas. Scale longitude at the mean latitude for
+// the drawing, and measure on a sphere independently of the drawing scale.
+const radians = Math.PI / 180;
+export function groundMetres([,, x, y], [,, u, v]) {
+  const a = Math.sin((v - y) * radians / 2) ** 2 +
+    Math.cos(y * radians) * Math.cos(v * radians) * Math.sin((u - x) * radians / 2) ** 2;
+  return 12742000 * Math.asin(Math.min(1, Math.sqrt(a)));
+}
+
+function mapanchors(host, maps, state, change) {
+  const names = Object.keys(maps);
+  const map = pick(host, "Old map", names, names[num(state[0], 0, 0, names.length - 1)], () => setup([]));
+  line(host).textContent = "Each dot is the same landmark in both pictures. The left follows the paper. On the right, north points up. Pick two dots and watch the direction from A to B change.";
+  const controls = line(host, "div", "exButtons");
+  const ctx = canvas(host, 960, 500);
+  const read = line(host, "p");
+  read.setAttribute("aria-live", "polite");
+  const detail = line(host, "p");
+  const links = line(host);
+  let positions, a, b, next;
+  function setup(initial) {
+    const {points, page, library, data} = maps[map.value];
+    const options = points.map((_, i) => String(i + 1));
+    controls.replaceChildren();
+    a = pick(controls, "Point A", options, initial[1], () => draw(a));
+    b = pick(controls, "Point B", options, initial[2] || options.at(-1), () => draw(b));
+    links.replaceChildren(link("See the map at " + library, page), " · ", link("Allmaps coordinates", data));
+    next = a;
+    draw(a);
+  }
+  function draw(changed) {
+    const {points} = maps[map.value];
+    if (a.value === b.value) {
+      (changed === a ? b : a).selectedIndex = (changed.selectedIndex + 1) % points.length;
+    }
+    const i = a.selectedIndex, j = b.selectedIndex;
+    const p = points[i], q = points[j];
+    const c = Math.cos(radians * points.reduce((s, v) => s + v[3], 0) / points.length);
+    ctx.fillStyle = "#102b40";
+    ctx.fillRect(0, 0, 960, 500);
+    positions = [];
+    for (const side of [0, 1]) {
+      const xy = points.map(([x,y,lon,lat]) => side ? [lon*c, -lat] : [x,y]);
+      const xs = xy.map(v => v[0]), ys = xy.map(v => v[1]);
+      const dx = Math.max(...xs) - Math.min(...xs), dy = Math.max(...ys) - Math.min(...ys);
+      const scale = Math.min(370/dx, 330/dy);
+      const dots = xy.map(([x,y]) => [
+        side*480 + 240 + (x - Math.min(...xs) - dx/2)*scale,
+        275 + (y - Math.min(...ys) - dy/2)*scale,
+      ]);
+      ctx.textAlign = "center";
+      ctx.fillStyle = "#fff";
+      ctx.font = "bold 41px sans-serif";
+      ctx.fillText(side ? "North up ↑" : "On the sheet", side*480 + 240, 52);
+      ctx.strokeStyle = "#7ddadd";
+      ctx.lineWidth = 6;
+      ctx.beginPath();
+      ctx.moveTo(...dots[i]);
+      ctx.lineTo(...dots[j]);
+      ctx.stroke();
+      dots.forEach(([x,y], index) => {
+        positions.push({x,y,index});
+        ctx.fillStyle = "#99dfe8";
+        ctx.beginPath();
+        ctx.arc(x,y,10,0,2*Math.PI);
+        ctx.fill();
+      });
+      for (const index of [i,j]) {
+        const [x,y] = dots[index];
+        ctx.fillStyle = index === i ? "#ffcb70" : "#ffffff";
+        ctx.beginPath();
+        ctx.arc(x,y,14,0,2*Math.PI);
+        ctx.fill();
+        const label = index === i ? "A" : "B";
+        const above = index === i ? y <= dots[j][1] : y < dots[i][1];
+        const yText = y + (above ? -18 : 51);
+        ctx.strokeStyle = "#102b40";
+        ctx.strokeText(label,x,yText);
+        ctx.fillText(label,x,yText);
+      }
+    }
+    read.textContent = fmt(Math.hypot(p[0]-q[0],p[1]-q[1]),0) + " pixels apart on the scan · about " +
+      fmt(groundMetres(p,q),0) + " metres apart on Earth in a straight line.";
+    const direction = q[3] === p[3] ? "A and B are equally far north" : (q[3] > p[3] ? "B" : "A") + " is farther north";
+    const coords = ([,,lon,lat]) => lat + ", " + lon;
+    detail.textContent = direction + ". A (latitude, longitude) " + coords(p) + " · B " + coords(q) + ". Pick points above or tap dots to move A and B in turn.";
+    change([names.indexOf(map.value),a.value,b.value]);
+  }
+  ctx.canvas.onclick = (event) => {
+    const rect = ctx.canvas.getBoundingClientRect();
+    const x = (event.clientX-rect.left)*960/rect.width, y = (event.clientY-rect.top)*500/rect.height;
+    const distance = v => Math.hypot(v.x-x,v.y-y);
+    const hit = positions.reduce((best,v) => distance(v) < distance(best) ? v : best);
+    if (distance(hit) > 48) return;
+    next.selectedIndex = hit.index;
+    draw(next);
+    next = next === a ? b : a;
+  };
+  setup(state);
+}
+
 export async function exhibit(host, d, g, signal, initial, onChange) {
   if (!document.querySelector("link[data-exhibits]")) {
     const css = el("link");
@@ -590,6 +691,7 @@ export async function exhibit(host, d, g, signal, initial, onChange) {
     solarplaces,
     landmotion,
     terrainlines,
+    mapanchors,
     telescopeweek,
   }[d.exhibit];
   render(

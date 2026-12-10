@@ -23,7 +23,8 @@
       "ozone",
       "bcsnow",
       "solarplaces",
-      "freezing"
+      "freezing",
+      "waterstress"
     ],
     "Everyday life": [
       "maple",
@@ -84,7 +85,9 @@
       "cropmaps",
       "terrainlines",
       "worldpop",
-      "poweraccess"
+      "poweraccess",
+      "urban",
+      "infantmortality"
     ],
     "Technology": [
       "internet",
@@ -124,7 +127,11 @@
       "usnotes",
       "gdprevisions",
       "usfailures",
-      "uscomplaints"
+      "uscomplaints",
+      "usdebt",
+      "treasuryrates",
+      "inflation",
+      "realgrowth"
     ],
     "Science & research": [
       "perimeter",
@@ -228,7 +235,14 @@
     "usfailures": "FDIC counts by year of failure, including savings institutions. Assistance cases are excluded.",
     "euenergy": "Renewable generation divided by gross electricity use. EU rules changed in 2021. Recent values can be provisional.",
     "worldpop": "Estimated residents at midyear. Regional totals overlap individual countries.",
-    "poweraccess": "Estimated share of people with electricity access. This measure cannot tell you how often the lights go out."
+    "poweraccess": "Estimated share of people with electricity access. This measure cannot tell you how often the lights go out.",
+    "usdebt": "The last balance recorded in each calendar year, in dollars of the day.",
+    "treasuryrates": "Each rate averages interest on debt still outstanding that month. Older securities keep their earlier terms.",
+    "inflation": "Compare average consumer prices with the year before. Positive inflation means prices rose, even when the line heads down. IMF histories may include estimates.",
+    "realgrowth": "Above zero means the economy grew after allowing for inflation. Below zero means it shrank. IMF histories may include estimates and reporting years can differ.",
+    "urban": "Imagine 100 residents. The line estimates how many live in places classed as urban. Definitions differ across countries and can change.",
+    "infantmortality": "The UN estimates how many babies out of every 1,000 live births would die before their first birthday at that year’s death rates. Estimates have uncertainty.",
+    "waterstress": "Compare withdrawals with the renewable water available after setting aside what ecosystems need. Withdrawals can exceed that supply. A national average can hide local shortages."
   },
   "stories": [
     {
@@ -1925,6 +1939,198 @@
       "focus": "2020-01",
       "note": "Ten vehicles driving a mile each add ten vehicle miles. Look for the drop in 2020, then follow the years after it.",
       "next": "english-winters"
+    },
+    {
+      "k": "usdebt",
+      "id": "debt",
+      "slug": "treasury-debt",
+      "title": "How close did the US come to paying off its federal debt?",
+      "label": "US dollars of the day · logarithmic scale",
+      "style": "log",
+      "palette": "night",
+      "note": "Each step up the grid multiplies the balance by 100. That makes the dip in the 1830s visible alongside today’s trillions. The line uses the last reading each year. Select 1843 to see both January and July.",
+      "world": true,
+      "focus": "1835-01",
+      "next": "urban-world"
+    },
+    {
+      "k": "urban",
+      "id": "WLD",
+      "slug": "urban-world",
+      "title": "When did more than half the world live in urban areas?",
+      "label": "Share of people living in urban areas · %",
+      "style": "line",
+      "palette": "lagoon",
+      "note": "Each country defines urban areas in its own way. A town can change category even if nobody moves. Try comparing your birth year with the latest estimate.",
+      "world": true,
+      "milestone": 50,
+      "next": "prices-still-rising"
+    },
+    {
+      "k": "inflation",
+      "id": "CAN",
+      "slug": "prices-still-rising",
+      "title": "If inflation falls, do prices fall too?",
+      "label": "Annual change in average consumer prices · %",
+      "style": "line",
+      "palette": "maple",
+      "note": "Follow Canada and the US from 2022. When a line falls but stays above zero, the average price level still goes up. A particular item can get cheaper. IMF figures can be revised.",
+      "world": true,
+      "other": "USA",
+      "names": [
+        "Canada",
+        "United States"
+      ],
+      "focus": "2022-01",
+      "next": "water-over-100"
+    },
+    {
+      "k": "waterstress",
+      "id": "818",
+      "slug": "water-over-100",
+      "title": "How can a country use more than 100% of its renewable water?",
+      "label": "Withdrawals as a share of available renewable freshwater · %",
+      "style": "line",
+      "palette": "ice",
+      "note": "The denominator leaves water for ecosystems. Withdrawals can exceed that allowance or draw on stored groundwater. Some water returns after use. Compare Egypt with Canada. These are national estimates.",
+      "world": true,
+      "other": "124",
+      "names": [
+        "Egypt",
+        "Canada"
+      ],
+      "next": "growth-zero"
+    },
+    {
+      "k": "realgrowth",
+      "id": "CAN",
+      "slug": "growth-zero",
+      "title": "Which economies grew in 2020?",
+      "label": "Annual change in economic output after inflation · %",
+      "style": "line",
+      "palette": "orchid",
+      "note": "Follow Canada and China across zero. Below zero means total output shrank. Try swapping countries below. These IMF figures can change and reporting years can differ.",
+      "world": true,
+      "other": "CHN",
+      "names": [
+        "Canada",
+        "China"
+      ],
+      "focus": "2020-01",
+      "next": "first-birthday"
+    },
+    {
+      "k": "infantmortality",
+      "id": "CAN",
+      "slug": "first-birthday",
+      "title": "How has the chance of reaching a first birthday changed?",
+      "label": "Estimated deaths before age one per 1,000 live births",
+      "style": "line",
+      "palette": "meadow",
+      "note": "Lower is better here. Follow Canada and the US from 1960. The UN estimates the risk at each year’s death rates. Small gaps can fall within the uncertainty of the estimates.",
+      "world": true,
+      "other": "USA",
+      "names": [
+        "Canada",
+        "United States"
+      ],
+      "focus": "1960-01",
+      "next": "bills-bonds"
+    },
+    {
+      "k": "treasuryrates",
+      "id": "bills",
+      "slug": "bills-bonds",
+      "title": "Why do short-term US debt costs turn so quickly?",
+      "label": "Average annual interest on outstanding Treasury securities · %",
+      "style": "line",
+      "palette": "night",
+      "note": "Bills mature quickly, so new borrowing rates show up in their average sooner. Long bonds can carry older rates for decades. Slide from 2021 into 2023.",
+      "world": true,
+      "other": "bonds",
+      "names": [
+        "Bills",
+        "Bonds"
+      ],
+      "focus": "2023-01",
+      "next": "urban-china"
+    },
+    {
+      "k": "urban",
+      "id": "CHN",
+      "slug": "urban-china",
+      "title": "When did urban residents become the majority in China?",
+      "label": "Share of people living in urban areas · %",
+      "style": "line",
+      "palette": "mint",
+      "note": "Compare China and India on the same scale. Places can be reclassified as urban, and the two countries use different definitions.",
+      "world": true,
+      "other": "IND",
+      "names": [
+        "China",
+        "India"
+      ],
+      "milestone": 50,
+      "next": "prices-below-zero"
+    },
+    {
+      "k": "inflation",
+      "id": "JPN",
+      "slug": "prices-below-zero",
+      "title": "When did average prices actually fall in Japan?",
+      "label": "Annual change in average consumer prices · %",
+      "style": "balance",
+      "palette": "paper",
+      "note": "Look for bars below zero. Those years had lower average consumer prices than the year before. The IMF series can include estimates.",
+      "world": true,
+      "next": "water-desert"
+    },
+    {
+      "k": "waterstress",
+      "id": "682",
+      "slug": "water-desert",
+      "title": "How large are Saudi withdrawals compared with renewable supply?",
+      "label": "Withdrawals as a share of available renewable freshwater · %",
+      "style": "line",
+      "palette": "lagoon",
+      "note": "A reading of 500% means withdrawals were five times the renewable supply left after allowing for ecosystems. The chart alone cannot tell where the extra water came from. Some annual estimates repeat.",
+      "world": true,
+      "next": "growth-rebound"
+    },
+    {
+      "k": "realgrowth",
+      "id": "USA",
+      "slug": "growth-rebound",
+      "title": "Does a 10% rebound undo a 10% drop?",
+      "label": "Annual change in economic output after inflation · %",
+      "style": "line",
+      "palette": "ice",
+      "note": "Start at 100. A 10% drop leaves 90. A 10% rise then gives 99. Compare the US and UK falls and rebounds around 2020. The IMF adjusts for inflation and can revise these rates.",
+      "world": true,
+      "other": "GBR",
+      "names": [
+        "United States",
+        "United Kingdom"
+      ],
+      "focus": "2021-01",
+      "next": "infant-survival"
+    },
+    {
+      "k": "infantmortality",
+      "id": "BGD",
+      "slug": "infant-survival",
+      "title": "How far has infant mortality fallen in Bangladesh?",
+      "label": "Estimated deaths before age one per 1,000 live births",
+      "style": "line",
+      "palette": "orchid",
+      "note": "Compare Bangladesh and the world across decades. The UN combines surveys and records. The lines show central estimates, and uncertainty varies by place and year.",
+      "world": true,
+      "other": "WLD",
+      "names": [
+        "Bangladesh",
+        "World"
+      ],
+      "next": "treasury-debt"
     }
   ],
   "publicSources": {
@@ -2029,12 +2235,20 @@
     "uscomplaints": "https://www.consumerfinance.gov/data-research/consumer-complaints/",
     "euenergy": "https://ec.europa.eu/eurostat/databrowser/view/nrg_ind_ren/default/table?lang=en",
     "worldpop": "https://data.worldbank.org/indicator/SP.POP.TOTL",
-    "poweraccess": "https://data.worldbank.org/indicator/EG.ELC.ACCS.ZS"
+    "poweraccess": "https://data.worldbank.org/indicator/EG.ELC.ACCS.ZS",
+    "usdebt": "https://fiscaldata.treasury.gov/datasets/historical-debt-outstanding/historical-debt-outstanding",
+    "treasuryrates": "https://fiscaldata.treasury.gov/datasets/average-interest-rates/average-interest-rates-on-u-s-treasury-securities",
+    "inflation": "https://www.imf.org/external/datamapper/PCPIPCH@WEO",
+    "realgrowth": "https://www.imf.org/external/datamapper/NGDP_RPCH@WEO",
+    "urban": "https://data.worldbank.org/indicator/SP.URB.TOTL.IN.ZS",
+    "infantmortality": "https://data.worldbank.org/indicator/SP.DYN.IMRT.IN",
+    "waterstress": "https://unstats.un.org/sdgs/dataportal/database"
   },
   "independentSources": {
     "papertitles": "https://openalex.org/",
     "webweight": "https://httparchive.org/reports/page-weight",
-    "wordhistory": "https://books.google.com/ngrams/graph?content=telephone%2Ctelegraph%2Ccomputer%2Ctypewriter%2Celectricity%2Cradio%2Ctelevision%2CInternet%2Crailroad%2Cautomobile&year_start=1800&year_end=2022&corpus=en-2020&smoothing=0"
+    "wordhistory": "https://books.google.com/ngrams/graph?content=telephone%2Ctelegraph%2Ccomputer%2Ctypewriter%2Celectricity%2Cradio%2Ctelevision%2CInternet%2Crailroad%2Cautomobile&year_start=1800&year_end=2022&corpus=en-2020&smoothing=0",
+    "mapanchors": "https://github.com/allmaps/allmaps/tree/main/apps/docs"
   },
   "comparisons": {
     "usfood": {
@@ -2072,6 +2286,24 @@
     },
     "broadband": {
       "default": "CAN"
+    },
+    "treasuryrates": {
+      "default": "bonds"
+    },
+    "inflation": {
+      "default": "CAN"
+    },
+    "realgrowth": {
+      "default": "CAN"
+    },
+    "urban": {
+      "default": "CAN"
+    },
+    "infantmortality": {
+      "default": "CAN"
+    },
+    "waterstress": {
+      "default": "124"
     }
   }
 }

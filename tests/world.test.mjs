@@ -1,7 +1,22 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { snapshot } from "../web/world.mjs";
+import { snapshot, barScale } from "../web/world.mjs";
+import { groundMetres } from "../web/exhibits.mjs";
 import { match, prepare } from "../web/mix.mjs";
+
+test("opposite signs share zero and negative pairs point left", () => {
+  assert.deepEqual(barScale([{value:-2},{value:3}]), [
+    {zero:40,start:0,width:40},{zero:40,start:40,width:60},
+  ]);
+  assert.deepEqual(barScale([{value:-2},{value:-1}])[1], {zero:100,start:50,width:50});
+  assert.equal(barScale([{value:null},{value:0}])[0].width, 0);
+});
+
+test("map distance uses geographic positions independently of pixel spacing", () => {
+  const d = groundMetres([1,2,0,0],[4,5,1,0]);
+  assert.equal(Math.round(d),111195);
+  assert.equal(groundMetres([1,2,0,0],[100,200,0,0]),0);
+});
 
 test("a budget buys either item at the selected date, with no invented prices", () => {
   const series = { a: ["A", { t: 2.5 }], b: ["B", { earlier: 1, t: 0 }] };

@@ -1,0 +1,42 @@
+{
+  "id": "mapanchors",
+  "adapter": "experiments",
+  "name": "Matching old maps to the Earth",
+  "question": "Which way is north on an old map?",
+  "publisher": "Allmaps · two published examples",
+  "url": "https://github.com/allmaps/allmaps/tree/main/apps/docs",
+  "terms": "Allmaps point data · CC0 · map images have separate terms",
+  "licence": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "attribution": "Allmaps contributors matched the points. CoolCode drew these diagrams. Follow the library links for the original maps and their rights statements.",
+  "keywords": "world international maps cartography geography history georeferencing Massachusetts Vietnam Saigon France",
+  "notes": "Each dot pairs one spot on a scanned sheet with an estimated position on Earth. The two views fit the points separately. North is up on the right. Distances use a spherical Earth and depend on how accurately people matched the points. These examples can change as the annotations are edited.",
+  "unit": "maps",
+  "default": "coverage",
+  "period": "day",
+  "minimum_periods": 1,
+  "minutes": 10080,
+  "cadence": "Checked weekly",
+  "independent": true,
+  "world": true,
+  "related": "",
+  "topic": "People & places",
+  "exhibit": "map-anchors",
+  "span": "Massachusetts and Vietnam",
+  "measure": "Maps included",
+  "maps": {
+    "Easthampton, Massachusetts": {
+      "id": "654b26fa1850e5fc",
+      "data": "https://raw.githubusercontent.com/allmaps/allmaps/main/apps/docs/public/examples/annotorious/glendale.annotation.json",
+      "page": "https://www.digitalcommonwealth.org/search/commonwealth:2r36vc45n",
+      "library": "Digital Commonwealth",
+      "image": "https://iiif.digitalcommonwealth.org/iiif/2/commonwealth:2r36vc46x"
+    },
+    "Ho Chi Minh City, Vietnam": {
+      "id": "1bfb1eb4198e7240",
+      "data": "https://raw.githubusercontent.com/allmaps/allmaps/main/apps/docs/src/data/georeference-annotation-example.json",
+      "page": "https://gallica.bnf.fr/ark:/12148/btv1b530297676",
+      "library": "Bibliothèque nationale de France",
+      "image": "https://gallica.bnf.fr/iiif/ark:/12148/btv1b530297676/f1"
+    }
+  }
+}

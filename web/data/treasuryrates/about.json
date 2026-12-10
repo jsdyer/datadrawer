@@ -1,0 +1,27 @@
+{
+  "id": "treasuryrates",
+  "name": "Interest on outstanding US Treasury debt",
+  "question": "How quickly did average borrowing rates change on different types of US debt?",
+  "publisher": "US Treasury · Fiscal Data · Average Interest Rates",
+  "url": "https://fiscaldata.treasury.gov/datasets/average-interest-rates/average-interest-rates-on-u-s-treasury-securities",
+  "terms": "US government figures · selected series",
+  "licence": "https://fiscaldata.treasury.gov/api-documentation/",
+  "feed": "https://api.fiscaldata.treasury.gov/services/api/fiscal_service/v2/accounting/od/avg_interest_rates?sort=record_date&page%5Bsize%5D=10000",
+  "unit": "% annual interest",
+  "default": "bills",
+  "notes": "Monthly average interest rates on outstanding US Treasury securities. The mix of older and newer debt matters. These averages differ from the yield a buyer could get that day. Bills generally mature sooner than notes and bonds. The total includes additional securities. Differences are percentage points.",
+  "keywords": "world international America USA federal debt borrowing fiscaldata Treasury bonds bills notes interest rates government finance",
+  "period": "month",
+  "minutes": 10080,
+  "cadence": "Checked weekly",
+  "adapter": "historical",
+  "reader": "international",
+  "minimum_periods": 290,
+  "related": "",
+  "securities": {
+    "bills": "Treasury Bills",
+    "notes": "Treasury Notes",
+    "bonds": "Treasury Bonds",
+    "total": "Total Interest-bearing Debt"
+  }
+}

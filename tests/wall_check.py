@@ -385,6 +385,24 @@ def check_profiles(page, url):
 
 
 def check_world(page, url):
+    page.goto(url + "?card=treasury-debt&at=1843-01", timeout=90000)
+    first = page.locator(".printCard").first
+    expect(first.locator(".readout")).to_contain_text("1843-01-01", timeout=45000)
+    expect(first.locator(".readout")).to_contain_text("1843-07-01")
+    page.goto(url + "?card=growth-zero&at=2020-01", timeout=90000)
+    compare = first.locator(".worldCompare")
+    compare.locator("summary").click()
+    expect(compare).to_contain_text("percentage points", timeout=45000)
+    expect(compare).to_contain_text("China")
+    page.goto(url + "?card=map-anchors&sources=all", timeout=90000)
+    first.get_by_label("Old map").select_option("Ho Chi Minh City, Vietnam")
+    first.get_by_label("Point A").select_option("3")
+    expect(first).to_contain_text(re.compile(r"latitude, longitude\) 10\.\d+, 10[67]\."), timeout=45000)
+    expect(first).to_contain_text("metres apart")
+    expect(first.locator('a[href*="gallica.bnf.fr"]')).to_have_count(1)
+    assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+    first.get_by_text("Link to this view").click()
+    expect(first.get_by_label("Point A")).to_have_value("3", timeout=45000)
     page.goto(url + "?stream=1&shelf=world&card=bread-bananas", timeout=90000)
     card = page.locator(".printCard").first
     expect(card).to_have_attribute("data-slug", "bread-bananas", timeout=45000)

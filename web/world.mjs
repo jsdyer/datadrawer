@@ -13,6 +13,18 @@ export function snapshot(series, keys, date, dollars = null) {
 
 const rounded = (v) => v.toLocaleString("en-CA", { maximumFractionDigits: 2 });
 
+// A common zero keeps opposite signs on opposite sides of the baseline.
+export function barScale(rows) {
+  const values = rows.map(r => r.value ?? 0);
+  const low = Math.min(0, ...values), high = Math.max(0, ...values);
+  const span = high - low || 1;
+  return values.map(v => ({
+    zero: -100 * low / span || 0,
+    start: 100 * (Math.min(v, 0) - low) / span,
+    width: 100 * Math.abs(v) / span,
+  }));
+}
+
 export function comparePanel(c, d) {
   const { rate } = c.group;
   const { comparison } = d;
@@ -22,6 +34,8 @@ export function comparePanel(c, d) {
     ? "What could US$10 buy?"
     : c.k === "usfailures"
       ? "Compare states in the same year"
+      : c.k === "treasuryrates"
+        ? "Compare interest rates in the same month"
       : "Compare places in the same year";
   const status = el("p", "Opening saved figures…");
   panel.append(el("summary", title), status);
@@ -46,7 +60,7 @@ export function comparePanel(c, d) {
     }
     const keys = picks.map((s) => s.value);
     const rows = snapshot(series, keys, date, food ? budget.valueAsNumber : null);
-    const high = Math.max(...rows.map((r) => r.value ?? 0));
+    const bars = barScale(rows);
     const unit = food ? "pounds if you spent the whole budget on one food" : d.unit;
     results.replaceChildren(el("strong", dateText(date, rate) + " · " + unit));
     for (const [i, { name, value, raw }] of rows.entries()) {
@@ -56,7 +70,9 @@ export function comparePanel(c, d) {
       const line = el("div", name + " · " + (value === null ? "No reading" : reading + price + flag));
       const track = el("div", null, "worldTrack");
       const bar = el("span");
-      bar.style.width = (high ? (100 * (value ?? 0)) / high : 0) + "%";
+      track.style.setProperty("--zero", bars[i].zero + "%");
+      bar.style.marginLeft = bars[i].start + "%";
+      bar.style.width = bars[i].width + "%";
       track.hidden = value === null;
       track.append(bar);
       line.append(track);
@@ -92,7 +108,7 @@ export function comparePanel(c, d) {
         picker.replaceChildren(...keys.map((key) => new Option(data[key][0], key)));
         picker.value = i ? other : c.id;
         picker.onchange = render;
-        const label = el("label", (food ? "Food " : "Place ") + (i + 1));
+        const label = el("label", (food ? "Food " : c.k === "treasuryrates" ? "Security " : "Place ") + (i + 1));
         label.append(picker);
         fields.append(label);
       }
@@ -103,7 +119,7 @@ export function comparePanel(c, d) {
       }
       status.textContent = food
         ? "Move the date slider above. Prices use dollars of the day. Amounts ignore package sizes."
-        : "Move the year slider above. These bars compare the two selections below using the same source and year.";
+        : "Move the date slider above. Both bars use the same source and date.";
       panel.append(fields, results);
       series = data;
       render();
