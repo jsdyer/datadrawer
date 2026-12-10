@@ -1,6 +1,7 @@
 """Only the reviewed public-domain series. Credentials never enter archive metadata."""
 
 from drawers import row
+from archive import due, read, save
 import csv, datetime as dt, math, os, json, urllib.parse, urllib.request
 from pathlib import Path
 from collections import defaultdict
@@ -37,23 +38,18 @@ def parse(pairs):
 
 
 def download(root, output):
-    due = []
-    for k, ids in SERIES.items():
-        path = root / k / "index.json"
-        checked = json.loads(path.read_text()).get("checked") if path.exists() else None
-        if (
-            checked
-            and os.getenv("GITHUB_EVENT_NAME") != "workflow_dispatch"
-            and (
-                dt.datetime.now(dt.timezone.utc)
-                - dt.datetime.fromisoformat(checked.replace("Z", "+00:00"))
-            ).total_seconds()
-            < 86400
-        ):
-            continue
-        due += ids
+    # Record the exact selection so crossing the daily boundary between the
+    # download and collection steps cannot create a false missing-input error.
+    at = dt.datetime.now(dt.timezone.utc)
+    selected = []
     output.mkdir(parents=True, exist_ok=True)
-    for code in due:
+    for k, ids in SERIES.items():
+        for code in ids:
+            (output / code).unlink(missing_ok=True)
+        if due(read(root / k / "about.json"), read(root / k / "index.json", {}), at):
+            selected.append(k)
+    save(output / "selected.json", selected)
+    for code in dict.fromkeys(code for k in selected for code in SERIES[k]):
         try:
             key = os.environ["FRED_API_KEY"].strip()
             if not key:

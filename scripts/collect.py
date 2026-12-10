@@ -51,6 +51,9 @@ def add(folder, index, period, source, rows, observed, revision="", *, meta=None
 
 def collect(seed=None, only=None, force=False):
     old = read(DATA / "status.json", dict(drawers={}))
+    fred_dir = os.getenv("FRED_INPUT")
+    selected = read(Path(fred_dir) / "selected.json") if fred_dir else None
+    at = datetime.now(timezone.utc)
     for f in sorted(DATA.glob("*/about.json")):
         meta = read(f)
         k = f.parent.name
@@ -58,11 +61,12 @@ def collect(seed=None, only=None, force=False):
             continue
         path = f.parent / "index.json"
         index = read(path, dict(latest={}, errors=[]))
-        age = (
-            datetime.now(timezone.utc)
-            - datetime.fromisoformat(index.get("checked") or "1970-01-01T00:00:00Z")
-        ).total_seconds()
-        if not force and not (meta.get("reader") == "fred" and os.getenv("GITHUB_EVENT_NAME") == "workflow_dispatch") and not index["errors"] and age < meta["minutes"] * 60:
+        scheduled = (
+            k in selected
+            if meta.get("reader") == "fred" and selected is not None
+            else due(meta, index, at)
+        )
+        if not force and not scheduled:
             # A source note can change between checks. Keep the true check time.
             if k in old["drawers"]:
                 old["drawers"][k].update(meta)

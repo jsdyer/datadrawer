@@ -14,6 +14,15 @@ def now():
     )
 
 
+def due(meta, index, at):
+    """Both FRED stages use this rule, including watchdog dispatches."""
+    checked = index.get("checked")
+    if not checked or index.get("errors"):
+        return True
+    age = at - datetime.fromisoformat(checked.replace("Z", "+00:00"))
+    return age.total_seconds() >= meta["minutes"] * 60
+
+
 def read(p, default=None):
     p = Path(p)
     return json.loads(p.read_text()) if p.exists() else default
