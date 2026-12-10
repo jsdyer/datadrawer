@@ -100,7 +100,11 @@
       "ports",
       "rackrates",
       "dropday",
-      "webweight"
+      "webweight",
+      "websize",
+      "webprotocol",
+      "webfetch",
+      "weblanguages"
     ],
     "Money & public life": [
       "jobbank",
@@ -242,7 +246,11 @@
     "realgrowth": "Above zero means the economy grew after allowing for inflation. Below zero means it shrank. IMF histories may include estimates and reporting years can differ.",
     "urban": "Imagine 100 residents. The line estimates how many live in places classed as urban. Definitions differ across countries and can change.",
     "infantmortality": "The UN estimates how many babies out of every 1,000 live births would die before their first birthday at that year’s death rates. Estimates have uncertainty.",
-    "waterstress": "Compare withdrawals with the renewable water available after setting aside what ecosystems need. Withdrawals can exceed that supply. A national average can hide local shortages."
+    "waterstress": "Compare withdrawals with the renewable water available after setting aside what ecosystems need. Withdrawals can exceed that supply. A national average can hide local shortages.",
+    "websize": "Each year averages the published crawls. Addresses can recur. Try opening one result every second.",
+    "webprotocol": "This is the share of HTTP and HTTPS addresses in the crawls. An address can appear again in another release.",
+    "webfetch": "Each year combines recorded fetch outcomes. The crawler can skip a page or follow a redirect before ever seeing its contents.",
+    "weblanguages": "The software guesses a primary language. All captures count in the denominator, including unknowns. The sample changes and the first year starts partway through 2018."
   },
   "stories": [
     {
@@ -2131,6 +2139,103 @@
         "World"
       ],
       "next": "treasury-debt"
+    },
+    {
+      "k": "webprotocol",
+      "id": "https",
+      "slug": "https-web",
+      "title": "When did HTTPS take the lead in Common Crawl?",
+      "label": "HTTPS share of archived HTTP and HTTPS addresses · %",
+      "style": "line",
+      "palette": "night",
+      "note": "Move from 2016 to the latest year. Pick a single crawl to see how much releases within a year can differ. HTTPS encrypts the connection. It cannot tell you whether a site is trustworthy.",
+      "world": true,
+      "milestone": 50,
+      "next": "read-the-web"
+    },
+    {
+      "k": "websize",
+      "id": "page",
+      "slug": "read-the-web",
+      "title": "Could you open every page in one web crawl in a lifetime?",
+      "label": "Average page captures per Common Crawl release",
+      "style": "bars",
+      "palette": "lagoon",
+      "note": "Try one page a second, then a thousand. One address can have multiple captures. The number of captures depends on how the crawler chose and reached pages.",
+      "world": true,
+      "next": "web-english"
+    },
+    {
+      "k": "weblanguages",
+      "id": "eng",
+      "slug": "web-english",
+      "title": "How much of a web crawl looks like English?",
+      "label": "Captures labelled English · % of all captures",
+      "style": "bars",
+      "palette": "paper",
+      "note": "The detector guesses a primary language on HTML pages. Other captures still count in the denominator. English can also appear on multilingual pages with a different label. The sample says little about who reads those pages.",
+      "world": true,
+      "next": "web-redirects"
+    },
+    {
+      "k": "webfetch",
+      "id": "redirect",
+      "slug": "web-redirects",
+      "title": "How often does a crawler get sent somewhere else?",
+      "label": "Redirects · % of recorded fetch outcomes",
+      "style": "line",
+      "palette": "orchid",
+      "note": "A server can send the crawler to another address, for example after a site moves. One redirect and the next fetch can each contribute an outcome.",
+      "world": true,
+      "next": "web-french"
+    },
+    {
+      "k": "weblanguages",
+      "id": "fra",
+      "slug": "web-french",
+      "title": "How close are French and Spanish in the archive?",
+      "label": "Captures labelled French · % of all captures",
+      "style": "line",
+      "palette": "ice",
+      "note": "Open the language comparison below and select Spanish alongside French. Try different years. The software can misread short or mixed text and the sites sampled change.",
+      "world": true,
+      "next": "web-denied"
+    },
+    {
+      "k": "webfetch",
+      "id": "denied",
+      "slug": "web-denied",
+      "title": "How often does Common Crawl record access denied?",
+      "label": "Denied · % of recorded fetch outcomes",
+      "style": "bars",
+      "palette": "maple",
+      "note": "This category includes HTTP 403 responses and rules in robots.txt. A crawler can be denied access to a page that a person can still read.",
+      "world": true,
+      "next": "web-inuktitut"
+    },
+    {
+      "k": "weblanguages",
+      "id": "iku",
+      "slug": "web-inuktitut",
+      "title": "Can a language disappear when you round to 100 dots?",
+      "label": "Captures labelled Inuktitut · % of all captures",
+      "style": "bars",
+      "palette": "mint",
+      "note": "Look at the exact count below the dots. A tiny share can still represent thousands of labels. Rare languages are particularly easy to misclassify. These automatic labels cannot verify the language of any individual page.",
+      "world": true,
+      "next": "web-success"
+    },
+    {
+      "k": "webfetch",
+      "id": "success",
+      "slug": "web-success",
+      "title": "How often does a web crawler get a page back?",
+      "label": "Successful fetches · % of recorded outcomes",
+      "style": "line",
+      "palette": "night",
+      "note": "The crawler can also hit errors, get redirected or run out of time. Even a successful fetch can be left out of the published archive.",
+      "world": true,
+      "next": "https-web"
     }
   ],
   "publicSources": {
@@ -2248,7 +2353,11 @@
     "papertitles": "https://openalex.org/",
     "webweight": "https://httparchive.org/reports/page-weight",
     "wordhistory": "https://books.google.com/ngrams/graph?content=telephone%2Ctelegraph%2Ccomputer%2Ctypewriter%2Celectricity%2Cradio%2Ctelevision%2CInternet%2Crailroad%2Cautomobile&year_start=1800&year_end=2022&corpus=en-2020&smoothing=0",
-    "mapanchors": "https://github.com/allmaps/allmaps/tree/main/apps/docs"
+    "mapanchors": "https://github.com/allmaps/allmaps/tree/main/apps/docs",
+    "websize": "https://commoncrawl.github.io/cc-crawl-statistics/plots/crawlsize",
+    "webprotocol": "https://commoncrawl.github.io/cc-crawl-statistics/plots/crawlermetrics",
+    "webfetch": "https://commoncrawl.github.io/cc-crawl-statistics/plots/crawlermetrics",
+    "weblanguages": "https://commoncrawl.github.io/cc-crawl-statistics/plots/languages"
   },
   "comparisons": {
     "usfood": {
@@ -2304,6 +2413,18 @@
     },
     "waterstress": {
       "default": "124"
+    },
+    "websize": {
+      "default": "url"
+    },
+    "webprotocol": {
+      "default": "http"
+    },
+    "webfetch": {
+      "default": "redirect"
+    },
+    "weblanguages": {
+      "default": "spa"
     }
   }
 }

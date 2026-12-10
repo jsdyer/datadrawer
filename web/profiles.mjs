@@ -392,6 +392,68 @@ function moon(parent, d, select) {
           " than the comparison.");
   };
 }
+// Use counts from the exact edition behind the slider. One release can
+// contribute far more pages than another, so never average percentages.
+export function crawlReading(samples, id = "") {
+  const selected = id ? samples.filter(([name]) => name === id) : samples;
+  if (!selected.length) return null;
+  const part = selected.reduce((sum, [, n]) => sum + n, 0);
+  const total = selected.reduce((sum, [, , n]) => sum + n, 0);
+  return {part, total, ratio: part / total};
+}
+
+function crawl(host, data, select, card) {
+  const size = card.k === "websize";
+  const picker = el("select");
+  const field = el("label", "Look inside this year ");
+  field.append(picker);
+  const read = el("div");
+  read.setAttribute("aria-live", "polite");
+  const rate = el("select");
+  host.append(field);
+  if (size) {
+    const speed = el("label", "Imagine opening ");
+    for (const n of [1, 10, 100, 1000]) rate.add(new Option(num(n) + " per second", n));
+    speed.append(rate);
+    host.append(speed);
+  }
+  host.append(read, el("small", "The line or bars above use all included releases for each year. Change the year with the chart slider. The latest year may still be growing."));
+  let samples;
+  function render() {
+    const {part, total, ratio} = crawlReading(samples, picker.value);
+    if (size) {
+      const days = ratio / Number(rate.value) / 86400;
+      read.replaceChildren(
+        el("strong", num(ratio, 0) + " " + data.name.toLowerCase() + (picker.value ? "" : " per crawl on average")),
+        el("p", "At that speed, working around the clock would take about " +
+          (days >= 365.25 ? num(days / 365.25, 1) + " years." : num(days, 1) + " days.")),
+        el("small", picker.value ? "One release." : num(part, 0) + " counted across " + total + " releases. An address can appear again in a later release."),
+      );
+      return;
+    }
+    const unit = {webprotocol:"addresses", weblanguages:"page captures", webfetch:"fetch outcomes"}[card.k];
+    const grid = el("div", null, "crawlDots");
+    grid.setAttribute("aria-hidden", "true");
+    const filled = Math.round(100 * ratio);
+    for (let j = 0; j < 100; j++) grid.append(el("i", null, j < filled ? "filled" : ""));
+    const approx = ratio > 0 && ratio < 0.1 ? " About 1 in " + num(1 / ratio, 0) + "." : "";
+    const caption = data.name + " · " + num(100 * ratio, ratio < 0.001 ? 6 : 2) + "%";
+    read.replaceChildren(el("strong", caption), grid,
+      el("p", filled + " of 100 dots after rounding." + approx),
+      el("small", num(part, 0) + " of " + num(total, 0) + " " + unit + ". " +
+        (card.k === "weblanguages" ? "Language labels are automated guesses. " : "") +
+        "This sample describes what Common Crawl encountered."));
+  }
+  picker.onchange = rate.onchange = render;
+  return (i) => {
+    samples = data.profiles[i];
+    const year = data.points[i][0].slice(0, 4);
+    picker.replaceChildren(new Option(year + " · all " + samples.length + " releases", ""),
+      ...samples.map(([name]) => new Option(name, name)));
+    render();
+  };
+}
+
 export function profileView(card, data, select) {
   if (!data.profiles) return null;
   const create = {
@@ -399,6 +461,7 @@ export function profileView(card, data, select) {
     cropmaps: fields,
     freezing: freezingDays,
     gdprevisions: releases,
+    websize: crawl, webprotocol: crawl, weblanguages: crawl, webfetch: crawl,
     webweight: transfer,
     ontariomonths: monthly,
     usnotes: money,

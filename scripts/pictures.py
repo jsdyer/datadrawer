@@ -311,6 +311,7 @@ class Pictures:
                 slug,
                 legend,
                 whole=k == "courses",
+                share=k in ("webprotocol", "webfetch", "weblanguages"),
             )
             unit = units[key]
             name = names[key]["name"]

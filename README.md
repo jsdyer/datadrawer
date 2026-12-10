@@ -33,6 +33,17 @@ By Jeffrey Dyer. Free access without an account. The public interface reads save
 
 ### World tour
 
+[Explore Common Crawl](https://coolcode.ca/datadrawer/?stream=1&sources=all&q=common+crawl) in All sources. The Feed reads the same independent charts. Select a year, then inspect a single release or the combined counts. One hundred dots show a rounded share. Exact counts below the dots keep small shares visible. For archive size, try opening a page every second.
+
+Common Crawl publishes aggregate CSV tables in [cc-crawl-statistics](https://github.com/commoncrawl/cc-crawl-statistics) under [Apache 2.0](web/common-crawl-licence.txt). CoolCode selects, groups and charts these numbers. We do not copy the crawled pages. Coverage and detection change. The results describe this sample, with no measure of readership. Years come from release identifiers. The latest can be partial.
+
+* `websize` averages page captures or distinct addresses per release from 2013. The same address can appear in multiple releases.
+* `webprotocol` starts in 2016 to avoid earlier missing HTTPS cells. It divides the pooled address count for each scheme by both schemes combined.
+* `webfetch` divides each outcome by recorded fetch totals from 2016. The remainder is shown as other.
+* `weblanguages` starts at CC-MAIN-2018-34. It divides each primary language count by all captures including unknowns. The detector processes HTML and can misclassify pages. To add a language, put its published code and label in `web/data/weblanguages/about.json` under `series`. Check that all included releases have the code. Never assume a missing count is zero.
+
+The weekly reader in `scripts/drawers/crawl.py` requires no keys. For a manual update run `python scripts/collect.py --only weblanguages --force` or substitute the collection ID. Check the status, included releases and source links, run the tests and offline build below, then commit the reviewed configuration and archive for the normal main deployment. A missing previous release stops that collection and leaves the earlier edition available.
+
 To expand coverage, edit the relevant `web/data/<id>/about.json`. Add IMF country codes and labels to `countries`, UN numeric area codes as strings to `areas`, or a reviewed Allmaps example and library link to `maps`. The World Bank downloads already include all supplied places. Run `python scripts/collect.py --only <id> --force`, inspect the check and changed rows, then build and test as below. Commit the configuration, archive and any new story together for the usual main deployment.
 
 [Scroll the world tour](https://coolcode.ca/datadrawer/?stream=1&shelf=world) or [browse the grid](https://coolcode.ca/datadrawer/?shelf=world). This selection mixes international questions across subjects. Search or choose a subject inside it. The ordinary grid and archive also include the individual series.

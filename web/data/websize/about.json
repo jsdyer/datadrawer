@@ -1,0 +1,30 @@
+{
+  "id": "websize",
+  "name": "Inside a web archive",
+  "question": "How much can one crawl of the web collect?",
+  "publisher": "Common Crawl",
+  "url": "https://commoncrawl.github.io/cc-crawl-statistics/plots/crawlsize",
+  "terms": "Common Crawl statistics · Apache 2.0 · annual calculations by CoolCode",
+  "licence": "https://github.com/commoncrawl/cc-crawl-statistics/blob/master/LICENSE",
+  "attribution": "Common Crawl Foundation, CC-MAIN crawl statistics. CoolCode grouped the published counts by crawl ID year and drew these charts.",
+  "feed": "https://raw.githubusercontent.com/commoncrawl/cc-crawl-statistics/master/plots/crawlsize/monthly.csv",
+  "unit": "per crawl",
+  "default": "page",
+  "notes": "Each point averages the releases that year. A page can be captured repeatedly at the same address. Averages count distinct addresses separately in each release. Each crawl samples part of the web. Coverage and methods change. Years follow the release IDs. The newest year can be partial.",
+  "keywords": "common crawl internet archive web history world international websites pages snapshots size URL",
+  "period": "year",
+  "minutes": 10080,
+  "cadence": "Checked weekly",
+  "adapter": "historical",
+  "reader": "crawl",
+  "minimum_periods": 7,
+  "related": "",
+  "retain_coverage": true,
+  "independent": true,
+  "breakdown": true,
+  "start": "CC-MAIN-2013-20",
+  "series": {
+    "page": "Page captures",
+    "url": "Distinct web addresses"
+  }
+}

@@ -167,6 +167,10 @@ const guides = {
     skygeometry: "Explore the sky from a Canadian city.",
     sciencearcade: "Experiment with light and waves.",
   },
+  websize: { "domain-biography": "Explore the archived history of one website." },
+  webprotocol: { govtrackercensus: "Inspect the connections made by Canadian government sites." },
+  weblanguages: { wordweave: "Explore the words in your own text." },
+  webfetch: { "domain-biography": "Look for saved copies of a particular website." },
   webweight: {
     slowweb: "Experience a slow connection with illustrated postcards.",
     govtrackercensus: "See what government sites load.",

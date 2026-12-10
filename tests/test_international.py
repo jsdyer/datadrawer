@@ -170,6 +170,9 @@ class International(unittest.TestCase):
         cfg = read(DATA.parent / "stories.json")
         keys = {s["k"] for s in cfg["stories"] if s.get("world")}
         self.assertTrue({"usfood", "usfailures", "euenergy", "uscomplaints",
-                         "worldpop", "poweraccess"} <= keys <= cfg["publicSources"].keys())
+                         "worldpop", "poweraccess"} <= keys)
         for k in keys:
-            self.assertEqual(cfg["publicSources"][k], read(DATA / k / "about.json")["url"])
+            d = read(DATA / k / "about.json")
+            source = "independentSources" if d.get("independent") else "publicSources"
+            self.assertEqual(cfg[source][k], d["url"])
+            self.assertFalse(k in cfg["independentSources"] and k in cfg["publicSources"])

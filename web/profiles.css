@@ -184,3 +184,17 @@ section.dateProfile small {
   outline: 2px solid currentColor;
   outline-offset: 2px;
 }
+
+.dateProfile .crawlDots {
+  display: grid;
+  grid-template-columns: repeat(20, 1fr);
+  gap: .23rem;
+  max-width: 26rem;
+  margin: .7rem auto;
+}
+.crawlDots i { aspect-ratio: 1; border-radius: 50%; border: 1px solid #7693a2; }
+.crawlDots .filled { background: #065663; border-color: #065663; }
+.dateProfile:is(.pf-websize,.pf-webprotocol,.pf-weblanguages,.pf-webfetch) select {
+  display: block; width: 100%; max-width: 100%; margin: .3rem 0 .8rem;
+  padding: .5rem; font: inherit; color: #153044; background: white; border: 1px solid #587984;
+}

@@ -29,6 +29,7 @@ export function comparePanel(c, d) {
   const { rate } = c.group;
   const { comparison } = d;
   const food = c.k === "usfood";
+  const kind = {weblanguages: "Language", webfetch: "Outcome", webprotocol: "Protocol", websize: "Measure"}[c.k];
   const panel = el("details", null, "worldCompare");
   const title = food
     ? "What could US$10 buy?"
@@ -36,6 +37,7 @@ export function comparePanel(c, d) {
       ? "Compare states in the same year"
       : c.k === "treasuryrates"
         ? "Compare interest rates in the same month"
+      : kind ? "Compare two " + kind.toLowerCase() + "s in the same year"
       : "Compare places in the same year";
   const status = el("p", "Opening saved figures…");
   panel.append(el("summary", title), status);
@@ -108,7 +110,7 @@ export function comparePanel(c, d) {
         picker.replaceChildren(...keys.map((key) => new Option(data[key][0], key)));
         picker.value = i ? other : c.id;
         picker.onchange = render;
-        const label = el("label", (food ? "Food " : c.k === "treasuryrates" ? "Security " : "Place ") + (i + 1));
+        const label = el("label", (food ? "Food " : c.k === "treasuryrates" ? "Security " : (kind || "Place") + " ") + (i + 1));
         label.append(picker);
         fields.append(label);
       }

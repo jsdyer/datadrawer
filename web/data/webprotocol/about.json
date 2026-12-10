@@ -1,0 +1,30 @@
+{
+  "id": "webprotocol",
+  "name": "The shift to HTTPS",
+  "question": "When did HTTPS overtake HTTP in the archive?",
+  "publisher": "Common Crawl",
+  "url": "https://commoncrawl.github.io/cc-crawl-statistics/plots/crawlermetrics",
+  "terms": "Common Crawl statistics · Apache 2.0 · annual calculations by CoolCode",
+  "licence": "https://github.com/commoncrawl/cc-crawl-statistics/blob/master/LICENSE",
+  "attribution": "Common Crawl Foundation, CC-MAIN crawl statistics. CoolCode grouped the published counts by crawl ID year and drew these charts.",
+  "feed": "https://raw.githubusercontent.com/commoncrawl/cc-crawl-statistics/master/plots/crawler/url_protocols_percentage.csv",
+  "unit": "% of HTTP and HTTPS addresses",
+  "default": "https",
+  "notes": "We add the counts of addresses for each scheme across releases and divide by the combined count. An address can recur across releases. An HTTPS address alone cannot establish that a site is trustworthy. Earlier years have gaps and are excluded. Each crawl samples part of the web. Coverage and methods change. Years follow the release IDs. The newest year can be partial.",
+  "keywords": "common crawl internet archive web history world international encryption web addresses URLs security",
+  "period": "year",
+  "minutes": 10080,
+  "cadence": "Checked weekly",
+  "adapter": "historical",
+  "reader": "crawl",
+  "minimum_periods": 7,
+  "related": "",
+  "retain_coverage": true,
+  "independent": true,
+  "breakdown": true,
+  "start": "CC-MAIN-2016-01",
+  "series": {
+    "https": "HTTPS",
+    "http": "HTTP"
+  }
+}

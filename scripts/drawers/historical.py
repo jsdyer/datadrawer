@@ -49,6 +49,11 @@ def statewide(directory, fetch, url, temperature):
 def records(meta, fetch):
     k = meta["id"]
     url = meta["feed"]
+    if meta.get("reader") == "crawl":
+        from drawers.crawl import records as crawl
+
+        yield from crawl(meta, fetch)
+        return
     if meta.get("reader") == "international":
         from drawers.international import records as international
 
@@ -322,6 +327,11 @@ def collect_source(meta, seed, index, errors):
                 # Both complete rankings were validated. A name may leave the list.
                 continue
             previous = files[name][v["hash"]]["rows"]
+            if meta.get("reader") == "crawl":
+                current = {r["id"]: {x[0] for x in r["profile"]} for r in groups.get(t, [])}
+                for r in previous:
+                    if not {x[0] for x in r["profile"]} <= current.get(r["id"], set()):
+                        raise ValueError("Missing previously included crawl in " + t)
             if {r["id"] for r in previous} - {r["id"] for r in groups.get(t, [])}:
                 raise ValueError("Missing previously recorded reading in " + t)
     observed = now()

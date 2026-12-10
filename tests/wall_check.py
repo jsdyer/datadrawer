@@ -384,7 +384,31 @@ def check_profiles(page, url):
         assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
 
 
+def check_crawl(page, url):
+    page.goto(url + "?card=https-web&at=2016-01", timeout=90000)
+    card = page.locator(".printCard").first
+    panel = card.locator(".dateProfile")
+    expect(panel.locator(".crawlDots i")).to_have_count(100, timeout=45000)
+    expect(panel.locator(".filled")).to_have_count(14)
+    picker = panel.get_by_label("Look inside this year")
+    picker.select_option(index=1)
+    assert picker.input_value().startswith("CC-MAIN-2016-")
+    expect(panel.locator("strong")).not_to_contain_text("13.59%")
+    card.locator("input[type=range]").press("End")
+    expect(picker).to_have_value("")
+    expect(card.locator('a[href*="cc-crawl-statistics/master/plots"]').first).to_be_attached()
+    page.goto(url + "?card=read-the-web&at=2023-01")
+    expect(panel).to_contain_text("years.", timeout=45000)
+    panel.get_by_label("Imagine opening").select_option("1000")
+    expect(panel).to_contain_text("days.")
+    page.goto(url + "?card=web-inuktitut&at=2026-01")
+    expect(panel).to_contain_text("About 1 in", timeout=45000)
+    expect(panel.locator(".filled")).to_have_count(0)
+    assert page.evaluate("document.documentElement.scrollWidth<=innerWidth")
+
+
 def check_world(page, url):
+    check_crawl(page, url)
     page.goto(url + "?card=treasury-debt&at=1843-01", timeout=90000)
     first = page.locator(".printCard").first
     expect(first.locator(".readout")).to_contain_text("1843-01-01", timeout=45000)

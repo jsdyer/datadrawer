@@ -3,6 +3,15 @@ import assert from "node:assert/strict";
 import { snapshot, barScale } from "../web/world.mjs";
 import { groundMetres } from "../web/exhibits.mjs";
 import { match, prepare } from "../web/mix.mjs";
+import { crawlReading } from "../web/profiles.mjs";
+
+test("crawl selector uses counts from the selected year and release", () => {
+  const samples = [["A", 1, 10], ["B", 9, 9]];
+  assert.deepEqual(crawlReading(samples), {part:10, total:19, ratio:10/19});
+  assert.equal(crawlReading(samples, "B").ratio, 1);
+  assert.equal(crawlReading(samples, "absent"), null);
+  assert.equal(crawlReading([["A", 6, 1], ["B", 12, 1]]).ratio, 9);
+});
 
 test("opposite signs share zero and negative pairs point left", () => {
   assert.deepEqual(barScale([{value:-2},{value:3}]), [
