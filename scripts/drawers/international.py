@@ -42,12 +42,27 @@ def failures(meta, payload):
             yield str(year), row(key, name, counts[year, key], "FDIC failure records only")
 
 
+def response_counts(data, field, total):
+    group = data["aggregations"][field]
+    agg = group[field]
+    counts = {r["key"]: r["doc_count"] for r in agg["buckets"]}
+    if (len(counts) != len(agg["buckets"]) or agg["sum_other_doc_count"]
+            or agg["doc_count_error_upper_bound"] or group["doc_count"] != total
+            or any(type(n) is not int or n < 0 for n in counts.values())
+            or not 0 < sum(counts.values()) <= total):
+        raise ValueError("Incomplete CFPB " + field + " breakdown")
+    if sum(counts.values()) < total:
+        counts["No published label"] = total - sum(counts.values())
+    return counts
+
+
 def complaints(meta, fetch, stop):
     for year in range(meta["first_year"], stop):
-        url = meta["feed"] + "?" + urlencode(dict(
-            size=0, no_aggs="true", date_received_min=f"{year}-01-01",
-            date_received_max=f"{year}-12-31",
-        ))
+        params = {"size": 0}
+        if not meta.get("responses"):
+            params["no_aggs"] = "true"
+        params.update(date_received_min=f"{year}-01-01", date_received_max=f"{year}-12-31")
+        url = meta["feed"] + "?" + urlencode(params)
         data = json.loads(fetch(f"complaints-{year}", url))
         status = data["_meta"]
         shards = data["_shards"]
@@ -59,8 +74,22 @@ def complaints(meta, fetch, stop):
                 or not 0 < count["value"] <= status["total_record_count"]
                 or data["hits"]["hits"]):
             raise ValueError(f"Incomplete or unverified CFPB count for {year}")
-        yield str(year), row("total", "Published US financial complaints", count["value"],
-                             "Year received by CFPB", source=url)
+        n = count["value"]
+        extra = {"source": url}
+        if meta.get("responses"):
+            responses = response_counts(data, "company_response", n)
+            timely = response_counts(data, "timely", n)
+            extra["profile"] = dict(responses=responses, timely=timely)
+            money = responses["Closed with monetary relief"]
+            yield str(year), row("money", "Closed with monetary relief", money,
+                                 f"CFPB response label · {money:,} of {n:,}", **extra)
+            yield str(year), row("share", "Share labelled closed with monetary relief",
+                                 100 * money / n, f"{money:,} divided by {n:,} × 100",
+                                 unit="% of published complaints", **extra)
+            yield str(year), row("late", "Company response marked untimely",
+                                 timely["No"], "Timely response field marked No", **extra)
+        yield str(year), row("total", "Published US financial complaints", n,
+                             "Year received by CFPB", **extra)
 
 
 def food(meta, payload):

@@ -1,0 +1,23 @@
+{
+  "id": "areacodes",
+  "name": "When current area codes entered service",
+  "question": "When did Canada add the area codes still in use?",
+  "publisher": "North American Numbering Plan Administrator · NPA database",
+  "url": "https://www.nanpa.com/reports/npa-reports",
+  "feed": "https://reports.nanpa.com/public/npa_report.csv",
+  "terms": "CoolCode counts from public numbering facts · original report at NANPA",
+  "licence": "https://www.nanpa.com/reports/npa-reports",
+  "unit": "geographic area codes",
+  "default": "CA",
+  "notes": "We group geographic codes marked in service today by the year NANPA gives for entry into service. A zero means none of today’s codes carry that year. Retired codes, toll-free numbers and planned activations are excluded. Early dates can stand for the introduction of the numbering plan. A new code can cover a region that already has one.",
+  "keywords": "international world Canada US Canadian telephone dialing dialling NPA NANP overlay 604 902 phone numbers",
+  "adapter": "historical",
+  "reader": "networks",
+  "period": "year",
+  "minutes": 10080,
+  "cadence": "Checked weekly",
+  "minimum_periods": 75,
+  "retain_coverage": true,
+  "breakdown": true,
+  "independent": true
+}

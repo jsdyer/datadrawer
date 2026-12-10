@@ -29,7 +29,8 @@ export function comparePanel(c, d) {
   const { rate } = c.group;
   const { comparison } = d;
   const food = c.k === "usfood";
-  const kind = {weblanguages: "Language", webfetch: "Outcome", webprotocol: "Protocol", websize: "Measure"}[c.k];
+  const kind = {weblanguages: "Language", webfetch: "Outcome", webprotocol: "Protocol", websize: "Measure",
+    transitmodes: "Mode", releasecalendar: "Package"}[c.k];
   const panel = el("details", null, "worldCompare");
   const title = food
     ? "What could US$10 buy?"
@@ -37,7 +38,7 @@ export function comparePanel(c, d) {
       ? "Compare states in the same year"
       : c.k === "treasuryrates"
         ? "Compare interest rates in the same month"
-      : kind ? "Compare two " + kind.toLowerCase() + "s in the same year"
+      : kind ? "Compare two " + kind.toLowerCase() + "s in the same " + (rate === "month" ? "month" : "year")
       : "Compare places in the same year";
   const status = el("p", "Opening saved figures…");
   panel.append(el("summary", title), status);

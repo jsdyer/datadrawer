@@ -49,6 +49,11 @@ def statewide(directory, fetch, url, temperature):
 def records(meta, fetch):
     k = meta["id"]
     url = meta["feed"]
+    if meta.get("reader") == "networks":
+        from drawers.networks import records as network_records
+
+        yield from network_records(meta, fetch)
+        return
     if meta.get("reader") == "global_series":
         from drawers.global_series import records as global_records
 

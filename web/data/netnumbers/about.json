@@ -1,0 +1,22 @@
+{
+  "id": "netnumbers",
+  "name": "Internet network numbers by registry date",
+  "question": "How old are Canada’s registered network numbers?",
+  "publisher": "American Registry for Internet Numbers · extended delegation statistics",
+  "url": "https://www.arin.net/reference/research/statistics/nro_stats/",
+  "feed": "https://ftp.arin.net/pub/stats/arin/delegated-arin-extended-latest",
+  "terms": "CoolCode aggregate counts · ARIN extended statistics",
+  "licence": "https://www.arin.net/reference/research/statistics/nro_stats/",
+  "unit": "assigned network numbers",
+  "default": "CA",
+  "notes": "A network can use an autonomous system number (ASN) to exchange routes with others. We sum assigned AS numbers in today’s ARIN file by registration country and recorded year, from 2000 through the last complete year. We omit undated records. Transfers and returns can change past counts. One organization can hold several numbers. Registration does not show where a network operates or whether it is online.",
+  "keywords": "international world Canada United States ASN autonomous systems routing BGP ARIN internet infrastructure",
+  "adapter": "historical",
+  "reader": "networks",
+  "period": "year",
+  "minutes": 10080,
+  "cadence": "Checked weekly",
+  "minimum_periods": 23,
+  "retain_coverage": true,
+  "independent": true
+}

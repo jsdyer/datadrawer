@@ -1,0 +1,22 @@
+{
+  "id": "bankdoors",
+  "name": "US commercial banks and their offices",
+  "question": "Did bank offices disappear as fast as banks?",
+  "publisher": "Federal Deposit Insurance Corporation · BankFind annual summaries",
+  "url": "https://banks.data.fdic.gov/bankfind-suite/historical",
+  "feed": "https://api.fdic.gov/banks/summary?filters=STALP%3AUSA&fields=ID,YEAR,STALP,BANKS,OFFICES,BRANCHES&limit=1000",
+  "terms": "US federal data · CoolCode calculations",
+  "licence": "https://api.fdic.gov/banks/docs/",
+  "unit": "commercial banks",
+  "default": "banks",
+  "notes": "FDIC national commercial bank rows (CB, USA) include territories. Compare the number of institutions with offices per bank. We divide OFFICES by BANKS. The branch comparison begins in 1935 because the 1934 file lists no separate branches. Savings institutions are excluded. A merger can reduce the bank count while local offices stay open.",
+  "keywords": "international world FDIC USA banking mergers branches consolidation",
+  "adapter": "historical",
+  "reader": "networks",
+  "period": "year",
+  "minutes": 10080,
+  "cadence": "Checked weekly",
+  "minimum_periods": 90,
+  "retain_coverage": true,
+  "breakdown": true
+}

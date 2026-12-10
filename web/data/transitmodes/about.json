@@ -1,0 +1,22 @@
+{
+  "id": "transitmodes",
+  "name": "US transit boardings by month",
+  "question": "When did people ride US ferries?",
+  "publisher": "Federal Transit Administration · National Transit Database, Monthly Modal Time Series",
+  "url": "https://data.transportation.gov/d/5ti2-5uiv",
+  "feed": "https://data.transportation.gov/resource/5ti2-5uiv.json?%24select=year%2Cmonth%2Cmode%2Cmode_name%2Csum%28ridership%29+as+trips%2Ccount%28ridership%29+as+reports%2Ccount%28%2A%29+as+records&%24group=year%2Cmonth%2Cmode%2Cmode_name&%24order=year%2Cmonth%2Cmode&%24limit=10000",
+  "terms": "US federal data · CoolCode calculations",
+  "licence": "https://data.transportation.gov/d/5ti2-5uiv",
+  "unit": "reported boardings",
+  "default": "FB",
+  "notes": "One boarding counts each time someone gets on, including after a transfer. We sum ridership by month and mode among NTD full reporters in this table. Missing reports stay out of the sum. Agency coverage changes, some rail services are outside the table and recent totals can rise as reports arrive. Compare the same month across years.",
+  "keywords": "international world USA NTD buses public transport subway ferry cable car ridership trips",
+  "adapter": "historical",
+  "reader": "networks",
+  "period": "month",
+  "minutes": 10080,
+  "cadence": "Checked weekly",
+  "minimum_periods": 120,
+  "retain_coverage": true,
+  "breakdown": true
+}

@@ -59,7 +59,7 @@ def generate(stage):
         units = {key: r.get("unit", d["unit"]) for key, r in names.items()}
         # Use the selected archived edition, so a revised document follows its own point.
         documents = {}
-        if d.get("adapter") == "reviewed" or d.get("reader") in ("crawl", "global_series") or k in ("uscomplaints", "usdebt", "treasuryrates", "inflation", "realgrowth", "waterstress"):
+        if d.get("adapter") == "reviewed" or d.get("reader") in ("crawl", "global_series", "networks") or k in ("uscomplaints", "usdebt", "treasuryrates", "inflation", "realgrowth", "waterstress"):
             for t, edition in versions.items():
                 for row in edition["rows"]:
                     url = row.get("document") or row.get("source") or edition["source"]
@@ -102,7 +102,10 @@ def generate(stage):
         if d.get("adapter") == "profiles" or d.get("breakdown"):
             for t, edition in versions.items():
                 for r in edition["rows"]:
-                    profiles.setdefault(r["id"], {})[t] = r["profile"]
+                    profile = r["profile"]
+                    if k == "ukcomplaints":
+                        profile = dict(products=profile, licence=r["licence_record"])
+                    profiles.setdefault(r["id"], {})[t] = profile
             if k == "moonlight":
                 profiles["pages"] = {
                     t[:4]: edition["rows"][0]["second"] for t, edition in versions.items()

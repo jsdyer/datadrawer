@@ -1,0 +1,32 @@
+{
+  "id": "ukcomplaints",
+  "name": "UK financial complaints opened by firms",
+  "question": "Which financial products draw complaints in the UK?",
+  "publisher": "Financial Conduct Authority · UK aggregate complaints, Product Group table",
+  "url": "https://www.fca.org.uk/data/complaints-data",
+  "feed": "https://www.fca.org.uk/data/complaints-data",
+  "terms": "Contains public sector information licensed under the Open Government Licence v3.0 · © Financial Conduct Authority",
+  "licence": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
+  "unit": "complaints opened",
+  "default": "all",
+  "notes": "January and July mark the starts of six-month reporting periods. We add the five product groups in the FCA aggregate workbook. These are complaints firms opened. US CFPB entries and Canadian ombudsman cases reach different stages. Counts also depend on how many customers use a product. Each edition must have a matching UK open data licence listing.",
+  "keywords": "international world FCA United Kingdom Britain bank cards insurance pensions mortgages complaints UK financial conduct authority",
+  "adapter": "historical",
+  "reader": "networks",
+  "period": "month",
+  "minutes": 10080,
+  "cadence": "Checked weekly",
+  "minimum_periods": 8,
+  "retain_coverage": true,
+  "interval_months": 6,
+  "rolling_history": true,
+  "breakdown": true,
+  "products": {
+    "Banking and credit cards": "bank",
+    "Decumulation & pensions": "pension",
+    "Home finance": "home",
+    "Insurance & pure protection": "insurance",
+    "Investments": "invest"
+  },
+  "attribution": "Contains public sector information licensed under the Open Government Licence v3.0. © Financial Conduct Authority. CoolCode grouped the published complaint counts."
+}

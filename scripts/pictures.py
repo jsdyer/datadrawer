@@ -75,6 +75,24 @@ def credit(d):
 def insight(points, labels, unit, slug, legend, breaks=(), variant=0):
     # Specific comparisons are recomputed from the selected edition.
     first, last = points[0][1], points[-1][1]
+    if slug == "ferry-months":
+        readings = dict(points)
+        a, b = readings.get("2019-04"), readings.get("2020-04")
+        if a and b is not None:
+            return (f"US agencies reported {number(a)} ferry boardings in April 2019 "
+                    f"and {number(b)} a year later, a change of {(b/a-1)*100:+.1f}%.")
+    if slug == "routing-table":
+        return (f"By January {labels[-1]}, CAIDA saw {last/100:.2f} times as many IPv4 prefixes "
+                f"and {points[-1][2]/100:.2f} times as many network numbers as in January 2012.")
+    if slug == "area-code-years":
+        return (f"Of the {number(sum(p[1] for p in points))} Canadian geographic codes in service "
+                f"in this file, {number(first)} have a start year of {labels[0]}.")
+    if slug == "release-days":
+        i = max(range(len(points)), key=lambda j: points[j][1])
+        return f"In {labels[i]}, React had a matching release on {number(points[i][1])} separate days."
+    if slug == "money-relief":
+        return (f"For every 1,000 published complaints received in {labels[-1]}, "
+                f"about {round(last * 10)} carried the monetary relief label.")
     if slug == "treasury-debt":
         i = min(range(len(points)), key=lambda j: points[j][1])
         return f"The smallest balance shown was US${points[i][1]:,.2f} in {labels[i]}."
@@ -342,6 +360,13 @@ class Pictures:
             )
             fact = story.get("takeaway", fact)
             peak = max(values, key=values.get)
+            if slug == "bank-doors" and "1984-01" in dates:
+                old, latest = profiles[key]["1984-01"], profiles[key][dates[-1]]
+                fact = (
+                    f"In 1984, {number(old['Commercial banks'])} commercial banks had "
+                    f"{number(old['Offices'])} offices. In {dates[-1][:4]}, "
+                    f"{number(latest['Commercial banks'])} banks had {number(latest['Offices'])} offices."
+                )
             focus = story.get("focus", periods[peak])
             crossing = milestone(points, labels, story.get("milestone"), unit, legend)
             if crossing:

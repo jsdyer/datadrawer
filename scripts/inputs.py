@@ -26,7 +26,11 @@ SERVICES = {
     "NASA JPL Fireball": "fireballs",
     "Seattle Open Data (Socrata)": "seattle",
     "FCC Open Data (Socrata)": "fcc",
-    "US FDIC BankFind": "usfailures",
+    "US FDIC BankFind": "usfailures bankdoors",
+    "US National Transit Database (Socrata)": "transitmodes",
+    "US National Transit Map catalogue": "seattleroutes",
+    "CAIDA AS Rank": "routegrowth",
+    "Google Open Source Insights (deps.dev)": "releasecalendar",
     "US CFPB complaints": "uscomplaints",
     "US Treasury Fiscal Data": "usdebt treasuryrates",
     "Eurostat dissemination": "euenergy",
@@ -43,10 +47,10 @@ FILES = set(
         "pop bcmun tpl loans cards temp co2 sun ustemp usrain move cal cstation eia gb gblocal "
         "honey maple ns nsbirth drivein movies music radio sam tapes tv particles lakeice pantry "
         "hadcet islands ozone sown moonlight fremont dayclock gdprevisions solarplaces solarradio "
-        "webweight usfood mapanchors websize webprotocol webfetch weblanguages"
+        "webweight usfood mapanchors websize webprotocol webfetch weblanguages areacodes netnumbers"
     ).split()
 )
-PAGES = set("checkpointtime eclipse usnotes gaobids".split())
+PAGES = set("checkpointtime eclipse usnotes gaobids firecost ukcomplaints".split())
 COPIES = set(
     (
         "webeditions webcookies webdomains ports radar mergers outages petitions streets glow "
@@ -68,6 +72,7 @@ ALIASES = {
     "fireballs": "CNEOS",
 }
 SPECIAL = {
+    "releasecalendar": "https://docs.deps.dev/api/v3/",
     "dropday": "https://api.ca.fury.ca/api/tbr/lastSessionResults",
     "licences": "https://opendata.vancouver.ca/api/explore/v2.1/catalog/datasets/business-licences/records",
     "parkingspaces": "https://fn-dbpkdta-g5is5uz3rgyo2.azurewebsites.net/api/GetParkadesData",

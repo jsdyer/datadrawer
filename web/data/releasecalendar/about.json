@@ -1,0 +1,72 @@
+{
+  "id": "releasecalendar",
+  "name": "Release days for open-source software",
+  "question": "How often does a software project publish a numbered version?",
+  "publisher": "Google Open Source Insights · deps.dev API",
+  "url": "https://deps.dev/",
+  "feed": "https://api.deps.dev/v3/systems/",
+  "terms": "CoolCode counts from deps.dev · generated data CC BY 4.0, underlying sources retain their terms",
+  "licence": "https://docs.deps.dev/api/v3/",
+  "unit": "release days",
+  "default": "react",
+  "notes": "We count distinct UTC dates on which deps.dev lists a version with exactly three numeric parts, such as 2.4.1. Multiple versions on a day count once. Labels such as beta, canary and rc are skipped. This naming rule can miss regular releases. It cannot establish stability, quality or security. Years run from the first matching dated version to the last completed year. Removed versions or incomplete registry history can change the totals. Two NumPy versions (1.10.0 and 1.10.3) have no publication date in the checked data and are omitted.",
+  "keywords": "international world software programming open source npm PyPI Python JavaScript Google dependencies package versions release cadence",
+  "adapter": "historical",
+  "reader": "networks",
+  "period": "year",
+  "minutes": 10080,
+  "cadence": "Checked weekly",
+  "minimum_periods": 10,
+  "retain_coverage": true,
+  "independent": true,
+  "breakdown": true,
+  "packages": {
+    "react": [
+      "npm",
+      "React"
+    ],
+    "vue": [
+      "npm",
+      "Vue"
+    ],
+    "typescript": [
+      "npm",
+      "TypeScript"
+    ],
+    "express": [
+      "npm",
+      "Express"
+    ],
+    "jquery": [
+      "npm",
+      "jQuery"
+    ],
+    "webpack": [
+      "npm",
+      "webpack"
+    ],
+    "requests": [
+      "pypi",
+      "Requests"
+    ],
+    "flask": [
+      "pypi",
+      "Flask"
+    ],
+    "numpy": [
+      "pypi",
+      "NumPy"
+    ],
+    "pandas": [
+      "pypi",
+      "pandas"
+    ]
+  },
+  "undated": {
+    "numpy": [
+      "1.10.0",
+      "1.10.3"
+    ]
+  },
+  "attribution": "CoolCode calculated counts using Google Open Source Insights (deps.dev). Generated data is available under CC BY 4.0 at https://creativecommons.org/licenses/by/4.0/."
+}

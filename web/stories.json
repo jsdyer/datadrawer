@@ -28,7 +28,8 @@
       "freezing",
       "waterstress",
       "seaparks",
-      "disasterimpact"
+      "disasterimpact",
+      "firecost"
     ],
     "Everyday life": [
       "maple",
@@ -70,7 +71,9 @@
       "clocks",
       "islands",
       "parkcounts",
-      "fremont"
+      "fremont",
+      "transitmodes",
+      "seattleroutes"
     ],
     "People & places": [
       "bcmun",
@@ -96,7 +99,8 @@
       "healthyears",
       "youthwork",
       "homiciderate",
-      "dptcoverage"
+      "dptcoverage",
+      "areacodes"
     ],
     "Technology": [
       "internet",
@@ -116,7 +120,10 @@
       "weblanguages",
       "fcc",
       "signal4",
-      "signal5"
+      "signal5",
+      "netnumbers",
+      "routegrowth",
+      "releasecalendar"
     ],
     "Money & public life": [
       "jobbank",
@@ -150,7 +157,9 @@
       "realgrowth",
       "gaobids",
       "importtariffs",
-      "uniondensity"
+      "uniondensity",
+      "bankdoors",
+      "ukcomplaints"
     ],
     "Science & research": [
       "perimeter",
@@ -284,7 +293,16 @@
     "seaparks": "A designation can change a map in one year. The percentage alone says little about enforcement or how quickly wildlife responds.",
     "researchers": "Imagine a city of exactly one million people with the national mix of research jobs. Two half-time researchers count as one full-time equivalent. Try comparing Canada with Japan.",
     "uniondensity": "Collective agreements can cover people outside a union. National definitions and reporting years vary. Compare Canada with Sweden in a year both reported.",
-    "disasterimpact": "One person can appear more than once. Reporting varies and a zero can hide gaps. The annual total cannot tell you which event caused a peak."
+    "disasterimpact": "One person can appear more than once. Reporting varies and a zero can hide gaps. The annual total cannot tell you which event caused a peak.",
+    "bankdoors": "Compare the number of banks with the number of offices. A merger can leave local branches in place. The office comparison starts in 1935.",
+    "firecost": "These are reported federal suppression costs in the dollars of each year. They exclude damage and other costs.",
+    "transitmodes": "These are reported boardings for one mode. A transfer counts again. Agencies and reporting coverage can change. Try comparing the same month across years.",
+    "seattleroutes": "Each point counts distinct route IDs in one dated King County schedule file. Several agencies serve Seattle. A route record can change when a feed is reorganized. The file cannot show whether a vehicle arrived, how often it ran or how many people rode it. Months between snapshots are unobserved. We left out April 2024 because the agency licence was missing and June 2024 because the dates disagreed.",
+    "areacodes": "Try 1947 and the late 1990s. A new code can share an existing region. A zero means none of today’s geographic codes started that year. Retired codes and future plans are outside this chart.",
+    "netnumbers": "These numbers let networks identify themselves when exchanging routes. One company can hold several. Transfers and returns can reshape the history. Undated numbers are omitted. Try the US comparison.",
+    "routegrowth": "Each network can advertise many blocks of addresses, called prefixes. Both lines start at 100 so you can compare growth. A change can also reflect what CAIDA could see. This chart cannot measure traffic.",
+    "releasecalendar": "Each UTC date with a three-part numeric release counts once. Labels such as beta are skipped. Missing dates and incomplete registry history can lower the count.",
+    "ukcomplaints": "January means January through June. July means July through December. Pick a period to see the five product groups. These are complaints firms received. Publication in the US database and escalation to a Canadian ombudsman are different steps."
   },
   "stories": [
     {
@@ -1732,7 +1750,7 @@
       "palette": "ice",
       "note": "These are complaints sent to companies for a response and published by the bureau. Products covered, reporting habits and publication delays affect the count. A complaint alone cannot establish wrongdoing.",
       "world": true,
-      "next": "kenya-electricity"
+      "next": "money-relief"
     },
     {
       "k": "poweraccess",
@@ -2490,6 +2508,135 @@
       "world": true,
       "focus": "2023-01",
       "next": "protected-seas"
+    },
+    {
+      "k": "bankdoors",
+      "id": "banks",
+      "slug": "bank-doors",
+      "title": "Did fewer US banks mean fewer offices?",
+      "label": "US commercial banks at year end",
+      "style": "line",
+      "palette": "lagoon",
+      "note": "Try 1984 and the latest year. The chart counts institutions. The panel shows how many offices each bank had on average. A merger can leave the neighbourhood branch open.",
+      "world": true,
+      "focus": "1984-01",
+      "next": "bank-failures"
+    },
+    {
+      "k": "firecost",
+      "id": "forest",
+      "slug": "fire-bill",
+      "title": "What did the Forest Service spend fighting wildfires?",
+      "label": "US Forest Service suppression costs · millions of US dollars",
+      "style": "bars",
+      "palette": "maple",
+      "note": "Move through the years to split the federal figure between the Forest Service and Interior agencies. These dollars have not been adjusted for inflation. A costly season need not be the one with the most acres burned.",
+      "world": true,
+      "focus": "2021-01",
+      "next": "disaster-years"
+    },
+    {
+      "k": "transitmodes",
+      "id": "FB",
+      "slug": "ferry-months",
+      "title": "When did people ride US ferries?",
+      "label": "US ferry boardings reported to the National Transit Database each month",
+      "style": "line",
+      "palette": "lagoon",
+      "note": "Look for the summer peaks. Try April 2020, then compare ferries with another mode. A transfer counts as another boarding. Coverage changes and missing reports can lower a total. The last months can still change.",
+      "world": true,
+      "next": "seattle-routes",
+      "focus": "2020-04"
+    },
+    {
+      "k": "seattleroutes",
+      "id": "all",
+      "slug": "seattle-routes",
+      "title": "How many routes appeared in King County’s schedule file?",
+      "label": "Distinct route IDs in King County schedule snapshots",
+      "style": "dots",
+      "palette": "lagoon",
+      "note": "These dots are individual files in the US National Transit Map. Months between them have no observation. A new route ID can reflect a reorganized file. For actual boardings, try the US ridership charts. April 2024 lacked a licence and June 2024 had conflicting dates.",
+      "world": true,
+      "next": "ferry-months"
+    },
+    {
+      "k": "areacodes",
+      "id": "CA",
+      "slug": "area-code-years",
+      "title": "When did Canada add the area codes still in use?",
+      "label": "Canadian geographic area codes still in service, grouped by start year",
+      "style": "bars",
+      "palette": "lagoon",
+      "note": "Try 1947 and the late 1990s. A new code can share an existing region. A zero means none of today’s geographic codes started that year. Retired codes and future plans are outside this chart.",
+      "world": true,
+      "focus": "1947-01",
+      "next": "network-birthdays"
+    },
+    {
+      "k": "netnumbers",
+      "id": "CA",
+      "slug": "network-birthdays",
+      "title": "How old are Canada’s registered network numbers?",
+      "label": "Currently assigned Canadian network numbers by recorded year, starting in 2000",
+      "style": "bars",
+      "palette": "lagoon",
+      "note": "These numbers let networks identify themselves when exchanging routes. One company can hold several. Transfers and returns can reshape the history. Undated numbers are omitted. Try the US comparison.",
+      "world": true,
+      "next": "routing-table"
+    },
+    {
+      "k": "routegrowth",
+      "id": "prefixes",
+      "slug": "routing-table",
+      "title": "Which grew faster, internet networks or the routes they advertise?",
+      "label": "Worldwide IPv4 address blocks and network numbers · January 2012 = 100",
+      "style": "line",
+      "palette": "night",
+      "note": "Each network can advertise many blocks of addresses, called prefixes. Both lines start at 100 so you can compare growth. A change can also reflect what CAIDA could see. This chart cannot measure traffic.",
+      "world": true,
+      "next": "release-days",
+      "other": "networks",
+      "names": [
+        "IPv4 prefixes",
+        "Networks seen"
+      ]
+    },
+    {
+      "k": "releasecalendar",
+      "id": "react",
+      "slug": "release-days",
+      "title": "How often does a software project publish a numbered version?",
+      "label": "React · days with at least one numbered release",
+      "style": "bars",
+      "palette": "lagoon",
+      "note": "A developer can publish several versions before lunch. Here that still counts as one day. Pick a year, then compare React with Vue. We use UTC dates and versions written as three numbers separated by dots. This leaves out labels such as beta. Two NumPy versions lack dates.",
+      "world": true,
+      "next": "routing-table"
+    },
+    {
+      "k": "ukcomplaints",
+      "id": "all",
+      "slug": "uk-complaints",
+      "title": "Which financial products draw complaints in the UK?",
+      "label": "Complaints opened by UK financial firms in each half year",
+      "style": "bars",
+      "palette": "lagoon",
+      "note": "January means January through June. July means July through December. Pick a period to see the five product groups. These are complaints firms received. Publication in the US database and escalation to a Canadian ombudsman are different steps.",
+      "world": true,
+      "next": "money-complaints"
+    },
+    {
+      "k": "uscomplaints",
+      "id": "share",
+      "slug": "money-relief",
+      "title": "How often did a US financial complaint close with monetary relief?",
+      "label": "Share of published CFPB complaints carrying that response label (%)",
+      "style": "line",
+      "palette": "ice",
+      "note": "The denominator is every published complaint received that year. An older general relief category cannot tell us whether money changed hands. Switch to timeliness to ask a different question.",
+      "world": true,
+      "next": "uk-complaints"
     }
   ],
   "publicSources": {
@@ -2617,7 +2764,12 @@
     "seaparks": "https://data.worldbank.org/indicator/ER.MRN.PTMR.ZS",
     "researchers": "https://databrowser.uis.unesco.org/",
     "uniondensity": "https://data.un.org/",
-    "disasterimpact": "https://unstats.un.org/sdgs/metadata/files/Metadata-01-05-01.pdf"
+    "disasterimpact": "https://unstats.un.org/sdgs/metadata/files/Metadata-01-05-01.pdf",
+    "bankdoors": "https://banks.data.fdic.gov/bankfind-suite/historical",
+    "firecost": "https://www.nifc.gov/fire-information/statistics/suppression-costs",
+    "transitmodes": "https://data.transportation.gov/d/5ti2-5uiv",
+    "seattleroutes": "https://ntmcatalog.bts.gov/",
+    "ukcomplaints": "https://www.fca.org.uk/data/complaints-data"
   },
   "independentSources": {
     "papertitles": "https://openalex.org/",
@@ -2628,7 +2780,11 @@
     "webprotocol": "https://commoncrawl.github.io/cc-crawl-statistics/plots/crawlermetrics",
     "webfetch": "https://commoncrawl.github.io/cc-crawl-statistics/plots/crawlermetrics",
     "weblanguages": "https://commoncrawl.github.io/cc-crawl-statistics/plots/languages",
-    "orbitpace": "https://celestrak.org/satcat/launch-boxscore.php"
+    "orbitpace": "https://celestrak.org/satcat/launch-boxscore.php",
+    "areacodes": "https://www.nanpa.com/reports/npa-reports",
+    "netnumbers": "https://www.arin.net/reference/research/statistics/nro_stats/",
+    "routegrowth": "https://asrank.caida.org/doc",
+    "releasecalendar": "https://deps.dev/"
   },
   "comparisons": {
     "usfood": {
@@ -2732,6 +2888,15 @@
     },
     "disasterimpact": {
       "default": "USA"
+    },
+    "transitmodes": {
+      "default": "CC"
+    },
+    "netnumbers": {
+      "default": "US"
+    },
+    "releasecalendar": {
+      "default": "vue"
     }
   }
 }

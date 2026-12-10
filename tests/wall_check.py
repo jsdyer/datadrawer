@@ -471,7 +471,62 @@ def check_directory(page, url):
     expect(card.locator('a[href*="data.un.org/core/api/v2/observation"]').first).to_be_attached()
 
 
+def check_networks(page, url):
+    card = page.locator("#prints article").first
+    panel = card.locator(".dateProfile")
+
+    def open_chart(slug, date=""):
+        page.goto(url+"?card="+slug+("&at="+date if date else ""),timeout=90000)
+        panel.wait_for(timeout=60000)
+        assert page.evaluate("document.documentElement.scrollWidth <= innerWidth"),slug
+
+    open_chart("bank-doors","1984-01")
+    expect(panel).to_contain_text("56,121 offices")
+    panel.locator("button").nth(1).click()
+    expect(panel).not_to_contain_text("1984 · same scale")
+    panel.get_by_role("button",name="Show 1984").click()
+    expect(panel).to_contain_text("1984 · same scale")
+    panel.get_by_role("button",name="Banks and branches").click()
+    expect(panel).to_contain_text("41,625")
+    card.locator("input[type=range]").press("Home")
+    expect(panel).to_contain_text("1934")
+    open_chart("money-relief")
+    panel.get_by_role("button",name="Was the response timely?").click()
+    expect(panel).to_contain_text("timeliness")
+    open_chart("uk-complaints","2026-01")
+    expect(panel).to_contain_text("January to June 2026")
+    expect(panel.locator("a")).to_have_attribute("href",re.compile("https://www.data.gov.uk/dataset/"))
+    expect(panel.locator(".shareRows > div")).to_have_count(5)
+    open_chart("routing-table")
+    panel.get_by_role("button",name="Index values").click()
+    card.locator("input[type=range]").press("Home")
+    expect(panel).to_contain_text("2012")
+    expect(panel.locator(".shareRows b")).to_have_text(["100","100"])
+    open_chart("seattle-routes","2024-01")
+    expect(panel).to_contain_text("142")
+    expect(card.locator('a[href*="/transit/2024-01-13/00001/routes.json"]').first).to_be_attached()
+    open_chart("ferry-months","2020-04")
+    expect(panel).to_contain_text("Apr 2019")
+    pair=card.locator(".worldCompare")
+    pair.locator("summary").click()
+    expect(pair).to_contain_text("Cable Car",timeout=20000)
+    assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+    open_chart("release-days")
+    expect(panel.locator(".shareRows > div")).to_have_count(12)
+    pair.locator("summary").click()
+    expect(pair).to_contain_text("Vue",timeout=20000)
+    open_chart("area-code-years","1947-01")
+    expect(panel).to_contain_text("Canada")
+    open_chart("fire-bill","2021-01")
+    expect(panel).to_contain_text("Interior agencies")
+    page.goto(url+"?card=network-birthdays",timeout=90000)
+    pair.locator("summary").click(timeout=60000)
+    expect(pair).to_contain_text("United States",timeout=20000)
+    assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+
+
 def check_world(page, url):
+    check_networks(page, url)
     check_directory(page, url)
     check_crawl(page, url)
     page.goto(url + "?card=treasury-debt&at=1843-01", timeout=90000)

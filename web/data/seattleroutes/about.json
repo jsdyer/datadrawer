@@ -1,0 +1,28 @@
+{
+  "id": "seattleroutes",
+  "name": "Seattle area transit map snapshots",
+  "question": "How many routes appeared in King County’s schedule file?",
+  "publisher": "US Bureau of Transportation Statistics · National Transit Map · King County Metro",
+  "url": "https://ntmcatalog.bts.gov/",
+  "feed": "https://ntmcatalog.bts.gov/ntmdownloads",
+  "terms": "CoolCode counts from King County via BTS · check each snapshot for public domain or CC BY terms",
+  "licence": "https://ntmcatalog.bts.gov/",
+  "unit": "route records",
+  "default": "all",
+  "notes": "Each point counts distinct route IDs in one dated King County schedule file. Several agencies serve Seattle. A route record can change when a feed is reorganized. The file cannot show whether a vehicle arrived, how often it ran or how many people rode it. Months between snapshots are unobserved. We left out April 2024 because the agency licence was missing and June 2024 because the dates disagreed.",
+  "keywords": "international world Seattle Washington USA King County Metro GTFS BTS NTM maps buses schedules",
+  "adapter": "historical",
+  "reader": "networks",
+  "period": "month",
+  "minutes": 10080,
+  "cadence": "Checked weekly",
+  "minimum_periods": 6,
+  "retain_coverage": true,
+  "breakdown": true,
+  "agency": "00001",
+  "attribution": "King County Metro via the National Transit Map. CoolCode counted route records. Where CC BY 3.0 applies see https://creativecommons.org/licenses/by/3.0/.",
+  "excluded": {
+    "2024-04-04": "No licence in the agency record",
+    "2024-06-12": "Rows carry June 13, a different date from the catalogue"
+  }
+}

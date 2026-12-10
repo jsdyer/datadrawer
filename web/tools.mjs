@@ -1,5 +1,9 @@
 // Reviewed public destinations. Only carry identifiers supported by the receiving tool.
 const titles = {
+  "asn-canada": "ASN Canada",
+  backbonecompare: "Backbone Compare",
+  packagepulse: "Package Pulse",
+  dependencyxray: "Dependency X-Ray",
   violationsheet: "Violation Sheet",
   oceanobservatory: "Ocean Observatory",
   respiratoryseasons: "Respiratory Seasons",
@@ -426,6 +430,15 @@ const guides = {
   waterstress: { riverpulse: "Follow Canadian river measurements." },
   mapanchors: { halifaxtimelens: "Explore the history of Halifax." },
   usfailures: { bankfamily: "Explore the institutions behind Canadian bank brands." },
+  bankdoors: { bankfamily: "See which Canadian brands share a bank." },
+  ukcomplaints: { obsiledger: "Explore Canadian ombudsman cases under a different reporting system." },
+  firecost: { firefootprints: "Explore Canadian fire perimeters by year." },
+  areacodes: { prefixdiary: "Look up a Canadian area code and telephone exchange." },
+  netnumbers: { "asn-canada": "Explore individual Canadian networks and their address ranges." },
+  routegrowth: { backbonecompare: "Compare two networks and their connections.", "asn-canada": "Explore Canadian network registrations." },
+  transitmodes: { transitreceipt: "See observations from Canadian transit vehicles." },
+  seattleroutes: { transitreceipt: "Explore vehicle observations in Canada." },
+  releasecalendar: { packagepulse: "Compare npm releases and dependencies.", dependencyxray: "Inspect a dependency lockfile." },
   uscomplaints: {
     obsiledger: "Explore Canadian bank complaints. OBSI uses different reporting rules.",
   },

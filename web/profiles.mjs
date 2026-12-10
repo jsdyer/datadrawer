@@ -455,9 +455,9 @@ function crawl(host, data, select, card) {
 }
 
 // Keep the inset tied to the very same revision as the selected chart point.
-function distribution(values, total) {
+function distribution(values, total, scale = 1) {
   const list = el("div", null, "shareRows");
-  const high = Math.max(1, ...values.map(([, n]) => n));
+  const high = Math.max(scale, ...values.map(([, n]) => n));
   for (const [label, count] of values) {
     const item = el("div");
     const track = el("span", null, "shareTrack");
@@ -465,7 +465,7 @@ function distribution(values, total) {
     fill.style.width = (100 * count / high) + "%";
     track.append(fill);
     item.append(el("span", label), el("b", num(count) +
-      (total ? " · " + num(100 * count / total, 1) + "%" : "")), track);
+      (total ? " · " + (count > 0 && count / total < 0.001 ? "<0.1" : num(100 * count / total, 1)) + "%" : "")), track);
     list.append(item);
   }
   return list;
@@ -502,9 +502,104 @@ function annualDetails(host, data, select, card) {
   };
 }
 
+// Rebuild the explanation from the same dated observation as the chart.
+// The Feed imports this module too. Keep all labels and units here.
+function insideReading(host, data, select, card) {
+  const body = el("div");
+  body.setAttribute("aria-live", "polite");
+  let index = 0, alternate = false;
+  const choices = {
+    uscomplaints: ["How it closed", "Was the response timely?"],
+    bankdoors: ["Offices per bank", "Banks and branches"],
+    routegrowth: ["Growth since 2012", "Index values"],
+  }[card.k];
+  if (card.k === "bankdoors") {
+    const jumps = el("div", null, "pfOptions");
+    for (const i of [data.points.findIndex(([t]) => t === "1984-01"), data.points.length - 1]) {
+      if (i >= 0) jumps.append(button("Show " + data.points[i][0].slice(0,4), () => select(i)));
+    }
+    host.append(jumps);
+  }
+  if (choices) toggle(host, choices, (i) => { alternate = !!i; render(); });
+  host.append(body);
+
+  function render() {
+    const [date, value] = data.points[index];
+    const year = date.slice(0, 4);
+    const month = months[Number(date.slice(5, 7)) - 1];
+    const p = data.profiles[index];
+    const title = (s) => el("strong", s);
+    const total = (rows) => rows.reduce((sum, [, n]) => sum + n, 0);
+    const ranked = (object) => Object.entries(object).sort((a,b) => b[1] - a[1]);
+    const split = (object) => distribution(ranked(object), total(Object.entries(object)));
+    if (card.k === "uscomplaints") {
+      const counts = alternate ? p.timely : p.responses;
+      body.replaceChildren(title(num(total(Object.entries(counts))) + " published complaints received in " + year),
+        split(counts), el("small", alternate
+          ? "This is the CFPB timeliness field. A prompt response can still leave a complaint unresolved."
+          : "These are recorded company responses. Monetary relief says nothing about the amount. Older years also have a general relief category."));
+    } else if (card.k === "ukcomplaints") {
+      const half = date.endsWith("-01") ? "January to June " : "July to December ";
+      body.replaceChildren(title(half + year + " · " + num(total(Object.entries(p.products))) + " complaints opened"),
+        split(p.products), link("Check the workbook and its UK open licence", p.licence),
+        el("small", " Shares use all five groups. This counts complaints received by firms, a different stage from US CFPB publication."));
+    } else if (card.k === "bankdoors") {
+      const banks = p["Commercial banks"];
+      const scale = Math.max(...data.profiles.map((r) => r.Offices || 0));
+      body.replaceChildren(title(year + " · same scale in every year"));
+      if (!p.Offices) {
+        body.append(el("p", "The 1934 table has no separate branch count. Move forward one year for the comparison."));
+      } else if (alternate) {
+        body.append(distribution([["Banks", banks], ["Additional branches", p.Branches]], null, scale),
+          el("small", "Adding the two gives " + num(p.Offices) + " offices."));
+      } else {
+        body.append(distribution([["Commercial banks", banks], ["All their offices", p.Offices]], null, scale),
+          el("p", num(p.Offices) + " offices ÷ " + num(banks) + " banks = " +
+          num(p.Offices / banks, 1) + " offices per bank on average."),
+          el("small", "Try 1984 and the latest year. A bank can merge and keep its branches."));
+      }
+    } else if (card.k === "routegrowth") {
+      const rows = Object.entries(p).map(([label,n]) => [label, alternate ? n : n / 100]);
+      body.replaceChildren(title("January " + year + (alternate ? " · January 2012 starts at 100" : " · multiples of the 2012 count")),
+        distribution(rows),
+        el("p", alternate ? "An index of 200 means twice the original count. Each series has its own starting count."
+          : "Compared with 2012, CAIDA saw " + num(p["IPv4 prefixes"] / 100) +
+            " times as many address blocks and " + num(p["Network numbers seen"] / 100) + " times as many network numbers."));
+    } else if (card.k === "transitmodes") {
+      const n = p.reported + p.missing;
+      body.replaceChildren(title(month + " " + year + " · how much was reported?"),
+        el("p", num(p.reported) + " of " + num(n) + " reporting rows include a boarding count. " +
+          num(p.missing) + " have no figure."),
+        el("small", "One person who transfers and boards twice counts twice. Totals can change as agencies file reports."));
+      if (index > 0) {
+        const earlier = data.points.find(([t]) => t === (Number(year) - 1) + date.slice(4));
+        if (earlier) body.append(distribution([[month + " " + (Number(year) - 1), earlier[1]], [month + " " + year, value]]),
+          el("small", "Reported boardings in the same month. The mix of agencies can change."));
+      }
+    } else if (card.k === "releasecalendar") {
+      body.replaceChildren(title(year + " · " + num(value) + " release days"),
+        distribution(p.map((v,i) => [months[i], v])),
+        el("small", "A day with five releases counts once. Only versions written as three numbers separated by dots qualify."));
+    } else if (card.k === "firecost") {
+      body.replaceChildren(title(year + " · US$" + num(total(Object.entries(p))) + " combined"),
+        split(p), el("small", "Federal suppression costs in that year’s US dollars. Fire damage and prevention spending are separate."));
+    } else if (card.k === "areacodes") {
+      body.replaceChildren(title("Current geographic codes that entered service in " + year),
+        distribution(Object.entries(p)), el("small", "Retired codes drop out. The newest year can still change."));
+    } else if (card.k === "seattleroutes") {
+      body.replaceChildren(title(month + " " + year + " · King County route records"), split(p),
+        el("small", "Each route ID counts once in this schedule file. A changed ID or feed can change the count."));
+    }
+  }
+  return (i) => { index = i; render(); };
+}
+
 export function profileView(card, data, select) {
   if (!data.profiles) return null;
   const create = {
+    uscomplaints: insideReading, ukcomplaints: insideReading, bankdoors: insideReading,
+    routegrowth: insideReading, transitmodes: insideReading, releasecalendar: insideReading,
+    firecost: insideReading, areacodes: insideReading, seattleroutes: insideReading,
     fireballs: annualDetails, fcc: annualDetails, gaobids: annualDetails,
     moonlight: moon,
     cropmaps: fields,

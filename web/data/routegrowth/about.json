@@ -1,0 +1,23 @@
+{
+  "id": "routegrowth",
+  "name": "Growth in the visible IPv4 routing table",
+  "question": "Which grew faster, internet networks or the routes they advertise?",
+  "publisher": "CAIDA AS Rank · worldwide IPv4 snapshots",
+  "url": "https://asrank.caida.org/doc",
+  "feed": "https://api.asrank.caida.org/v2/restful/datasets?dateStart=1998-01-01&dateEnd=2100-01-01&first=500",
+  "terms": "CoolCode indices calculated from CAIDA AS Rank · cite CAIDA",
+  "licence": "https://asrank.caida.org/doc",
+  "unit": "index (January 2012 = 100)",
+  "default": "prefixes",
+  "notes": "A prefix is a block of addresses that can share a route. One network can announce many blocks. We take each January snapshot and divide its worldwide prefix count or observed network number count by its own January 2012 value, then multiply by 100. A reading of 200 means twice the starting count. Visibility and CAIDA’s methods can change. These figures do not measure traffic, users or speed.",
+  "keywords": "international world CAIDA AS Rank BGP routing table IPv4 autonomous systems prefixes networks internet",
+  "adapter": "historical",
+  "reader": "networks",
+  "period": "year",
+  "minutes": 10080,
+  "cadence": "Checked weekly",
+  "minimum_periods": 13,
+  "retain_coverage": true,
+  "independent": true,
+  "breakdown": true
+}

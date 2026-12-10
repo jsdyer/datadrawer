@@ -1,0 +1,22 @@
+{
+  "id": "firecost",
+  "name": "US federal wildfire suppression",
+  "question": "What did the Forest Service spend fighting wildfires?",
+  "publisher": "National Interagency Fire Center · USDA Forest Service and Interior agencies",
+  "url": "https://www.nifc.gov/fire-information/statistics/suppression-costs",
+  "feed": "https://www.nifc.gov/fire-information/statistics/suppression-costs",
+  "terms": "US federal data · CoolCode calculations",
+  "licence": "https://www.nifc.gov/fire-information/statistics/suppression-costs",
+  "unit": "million US dollars",
+  "default": "forest",
+  "notes": "Each year shows reported federal suppression costs divided by one million. Dollars are in the prices of that year. This covers the agencies listed in the table. Damage, prevention and state or local costs are outside this measure. The national acreage includes fires beyond federal lands.",
+  "keywords": "international world USA fires firefighting wildfire budgets USDA USFS forest spending burned acres NIFC",
+  "adapter": "historical",
+  "reader": "networks",
+  "period": "year",
+  "minutes": 10080,
+  "cadence": "Checked weekly",
+  "minimum_periods": 38,
+  "retain_coverage": true,
+  "breakdown": true
+}
