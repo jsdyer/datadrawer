@@ -1,0 +1,76 @@
+{
+  "id": "hotdays",
+  "name": "Days reaching 30 °C near ten cities",
+  "question": "How often does the Langley area reach 30 °C?",
+  "publisher": "Open-Meteo · Copernicus Climate Change Service ERA5",
+  "url": "https://open-meteo.com/en/docs/historical-weather-api",
+  "feed": "https://archive-api.open-meteo.com/v1/archive",
+  "terms": "Weather data by Open-Meteo (CC BY 4.0) from C3S ERA5 · CoolCode calculations",
+  "licence": "https://creativecommons.org/licenses/by/4.0/",
+  "unit": "days reaching 30 °C",
+  "default": "langley",
+  "notes": "We count UTC days with an estimated high of at least 30 °C at two metres above ground. ERA5 combines observations with a weather model. Open-Meteo selects nearby grid data and adjusts for elevation. A local thermometer or a midnight-to-midnight local day can give a different answer. Each year needs every daily high. We allow three months after December for the archive. A single hot year tells little about a long-term trend.",
+  "keywords": "international world temperature heat waves weather climate Canada British Columbia Nova Scotia England France Japan Australia Arizona heatwave summer Copernicus ERA5",
+  "adapter": "historical",
+  "reader": "world_data",
+  "period": "year",
+  "minutes": 40320,
+  "cadence": "Checked every 28 days",
+  "minimum_periods": 86,
+  "retain_coverage": true,
+  "independent": true,
+  "breakdown": true,
+  "attribution": "Weather data by Open-Meteo under CC BY 4.0. CoolCode grouped and counted daily highs. Contains modified Copernicus Climate Change Service information. Neither the European Commission nor ECMWF is responsible for any use of this information.",
+  "cities": {
+    "langley": [
+      "Langley, BC",
+      49.1,
+      -122.66
+    ],
+    "halifax": [
+      "Halifax",
+      44.65,
+      -63.57
+    ],
+    "toronto": [
+      "Toronto",
+      43.65,
+      -79.38
+    ],
+    "whitehorse": [
+      "Whitehorse",
+      60.72,
+      -135.06
+    ],
+    "london": [
+      "London, England",
+      51.51,
+      -0.13
+    ],
+    "paris": [
+      "Paris",
+      48.86,
+      2.35
+    ],
+    "phoenix": [
+      "Phoenix",
+      33.45,
+      -112.07
+    ],
+    "tokyo": [
+      "Tokyo",
+      35.68,
+      139.69
+    ],
+    "sydney": [
+      "Sydney, Australia",
+      -33.87,
+      151.21
+    ],
+    "madrid": [
+      "Madrid",
+      40.42,
+      -3.7
+    ]
+  }
+}

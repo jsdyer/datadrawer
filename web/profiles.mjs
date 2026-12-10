@@ -594,9 +594,164 @@ function insideReading(host, data, select, card) {
   return (i) => { index = i; render(); };
 }
 
+// Annual chart and comparison always use 30 °C. Keep the adjustable
+// threshold local to this panel so a shared chart never changes meaning.
+function hotMonths(host, data, select) {
+  let index = 0;
+  const pick = el("select");
+  for (const t of Object.keys(data.profiles[0].months))
+    pick.append(new Option(t + " °C", t));
+  pick.value = "30";
+  const label = el("label", "Count days reaching at least ");
+  label.append(pick);
+  const body = el("div");
+  body.setAttribute("aria-live", "polite");
+  const jump = button("", () => select(peak));
+  let peak = 0, totals, normal;
+  const credit = el("small");
+  credit.append("Daily estimates from ", link("Open-Meteo", "https://open-meteo.com/"),
+    " using Copernicus ERA5. CoolCode counted UTC days (",
+    link("CC BY 4.0", "https://creativecommons.org/licenses/by/4.0/"),
+    "). A nearby weather station may differ.");
+  host.append(el("strong", "Which months get that hot?"), label,
+    el("small", "This changes the month tiles below. The main chart stays at 30 °C."),
+    body, jump, credit);
+  function render() {
+    const p = data.profiles[index], year = data.points[index][0].slice(0, 4);
+    const grid = el("div", null, "heatMonths");
+    p.months[pick.value].forEach((v, m) => {
+      const tile = el("span", months[m]);
+      tile.className = "heat" + (v ? Math.ceil(v / 8) : 0);
+      tile.append(el("b", String(v)));
+      grid.append(tile);
+    });
+    body.replaceChildren(el("strong", data.name + " · " + year + " · " + totals[index] +
+      (totals[index] === 1 ? " day" : " days") + " at or above " + pick.value + " °C"), grid,
+      el("p", "From 1991 to 2020 this area averaged " + num(normal, 1) +
+        " such days per year. The highest temperature in " + year + " was " +
+        num(p.peak, 1) + " °C, first reached on " + p.first + " (UTC)."));
+  }
+  function change() {
+    totals = data.profiles.map(p => p.months[pick.value].reduce((a,b) => a+b, 0));
+    peak = totals.indexOf(Math.max(...totals));
+    const baseline = totals.filter((_,i) => {
+      const year = Number(data.points[i][0].slice(0,4));
+      return year >= 1991 && year <= 2020;
+    });
+    normal = baseline.reduce((a,b) => a+b, 0) / baseline.length;
+    jump.hidden = !totals[peak];
+    jump.textContent = "Show the first peak · " + totals[peak] + " days in " + data.points[peak][0].slice(0,4);
+    render();
+  }
+  pick.onchange = change;
+  change();
+  return i => { index = i; render(); };
+}
+
+function spending(host, data) {
+  const body = el("div");
+  body.setAttribute("aria-live", "polite");
+  host.append(body,
+    el("small", "Imagine an agency commits $10 million to a project and pays $2 million this year. The full $10 million counts as a commitment. Only $2 million counts as a payment this year."));
+  return i => {
+    const y = Number(data.points[i][0].slice(0,4));
+    const p = data.profiles[i];
+    body.replaceChildren(el("strong", p.agency + " · October " + (y-1) + " to September " + y),
+      el("p", "Millions of US dollars, before adjusting for inflation"),
+      distribution([["Money paid out", p.paid/1e6], ["Net commitments recorded", p.committed/1e6]]));
+  };
+}
+
+function moving(host, data) {
+  const body = el("div");
+  body.setAttribute("aria-live", "polite");
+  host.append(body, el("small", "Eurostat estimates when people leave by looking at how many still live with their parents at each age. People can move back."));
+  return i => {
+    const {ages, notes} = data.profiles[i];
+    const rows = [["T","Everyone"],["F","Women"],["M","Men"]]
+      .filter(([key]) => key in ages)
+      .map(([key,name]) => [name + (notes[key] ? " · " + notes[key] : ""), ages[key]]);
+    body.replaceChildren(el("strong", data.name + " · " + data.points[i][0].slice(0,4)),
+      el("p","Estimated age when leaving home, in years"), distribution(rows, null, 40));
+    if (rows.length < 3) body.append(el("p","Only groups with an estimate are shown."));
+    if (Object.keys(notes).length) body.append(el("p","Check the survey flags above before comparing years. A break can reflect a change in how the survey was run."));
+  };
+}
+
+function shopping(host, data, select) {
+  const body = el("div");
+  body.setAttribute("aria-live","polite");
+  const peak = leaders(data.points.map(p => p[1]))[0];
+  const jumps = el("div", null, "pfOptions");
+  for (const [name, i] of [["First month",0],["Highest share",peak],["Latest month",data.points.length-1]])
+    jumps.append(button(name, () => select(i)));
+  host.append(jumps, body);
+  return i => {
+    const [date, value] = data.points[i];
+    const earlier = data.points.find(p => p[0] === (Number(date.slice(0,4))-1) + date.slice(4));
+    const split = el("div", null, "shopSplit");
+    split.setAttribute("aria-hidden","true");
+    const online = el("span");
+    online.style.width = value + "%";
+    split.append(online);
+    body.replaceChildren(el("strong", data.profiles[i].sector + " · " + months[Number(date.slice(5))-1] + " " + date.slice(0,4)),
+      el("p", "For each £100 in sales"), split,
+      el("p","£" + value.toFixed(2) + " online (blue) and £" + (100-value).toFixed(2) + " through other channels (gold)."));
+    if (earlier) body.append(el("small","In the same month a year earlier, £" + earlier[1].toFixed(2) + " went online."));
+    body.append(el("small","Great Britain · adjusted for seasonal patterns. Each group has its own £100 total."));
+  };
+}
+
+// External investigation only. No IODA measurements enter the public archive.
+export function iodaWindow(country, day) {
+  if (!/^[A-Z]{2}$/.test(country) || !/^\d{4}-\d\d-\d\d$/.test(day)) return null;
+  const start = Date.parse(day + "T00:00:00Z");
+  if (!Number.isFinite(start) || new Date(start).toISOString().slice(0,10) !== day) return null;
+  const query = "?from=" + start/1000 + "&until=" + (start/1000 + 4*86400);
+  return {
+    chart: "https://ioda.inetintel.cc.gatech.edu/country/" + country + query,
+    api: "https://api.ioda.inetintel.cc.gatech.edu/v2/signals/raw/country/" + country + query + "&datasource=bgp",
+  };
+}
+
+function outageLinks(host, card) {
+  const box = el("details");
+  box.append(el("summary", "Explore four days of internet outages with IODA"),
+    el("p", "Try Canada starting July 7, 2022. Compare the next day’s dip in visible blocks of internet addresses with the signal from computers that answer probes. Neither line counts people offline."),
+    el("small","This separate lookup has its own dates. Coverage varies. Opening either link sends your selection to Georgia Tech."));
+  const country = el("select"), start = el("input");
+  const choices = {CA:"Canada",US:"United States",GB:"United Kingdom",FR:"France",DE:"Germany",JP:"Japan",AU:"Australia",TO:"Tonga",UA:"Ukraine",IN:"India",BR:"Brazil",ZA:"South Africa"};
+  for (const [code,name] of Object.entries(choices)) country.append(new Option(name,code));
+  country.value = card.id === "US" ? "US" : "CA";
+  start.type = "date";
+  start.value = "2022-07-07";
+  start.max = new Date().toISOString().slice(0,10);
+  for (const [text,control] of [["Country ",country],["First day (UTC) ",start]]) {
+    const label = el("label", text);
+    label.append(control);
+    box.append(label);
+  }
+  const links = el("p");
+  function update() {
+    const pair = start.validity.valid && iodaWindow(country.value, start.value);
+    if (pair) links.replaceChildren(link("Open IODA charts",pair.chart)," · ",link("Routing data (JSON)",pair.api));
+    else links.textContent = "Choose a valid start date through today.";
+  }
+  country.onchange = start.oninput = update;
+  update();
+  box.append(links);
+  host.append(box);
+}
+
 export function profileView(card, data, select) {
+  if (card.k === "netnumbers") {
+    const panel = el("section", null, "dateProfile pf-netnumbers");
+    outageLinks(panel, card);
+    return { panel, update() {} };
+  }
   if (!data.profiles) return null;
   const create = {
+    hotdays: hotMonths, usagencies: spending, leavinghome: moving, onlinesales: shopping,
     uscomplaints: insideReading, ukcomplaints: insideReading, bankdoors: insideReading,
     routegrowth: insideReading, transitmodes: insideReading, releasecalendar: insideReading,
     firecost: insideReading, areacodes: insideReading, seattleroutes: insideReading,
@@ -614,5 +769,7 @@ export function profileView(card, data, select) {
   if (!create) return null;
   const panel = el("section", null, "dateProfile pf-" + card.k);
   panel.setAttribute("aria-label", "Explore this reading");
-  return { panel, update: create(panel, data, select, card) };
+  const update = create(panel, data, select, card);
+  if (card.k === "routegrowth") outageLinks(panel, card);
+  return { panel, update };
 }

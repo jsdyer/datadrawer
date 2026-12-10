@@ -1,0 +1,32 @@
+{
+  "id": "onlinesales",
+  "name": "Online shopping in Great Britain",
+  "question": "Out of every £100 spent in British retail, how much went online?",
+  "publisher": "Office for National Statistics · Retail Sales Index (DRSI)",
+  "url": "https://www.ons.gov.uk/businessindustryandtrade/retailindustry/timeseries/ms6y/drsi",
+  "feed": "https://www.ons.gov.uk/businessindustryandtrade/retailindustry/timeseries/",
+  "terms": "Contains public sector information licensed under the Open Government Licence v3.0 · ONS",
+  "licence": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
+  "unit": "% of retail sales online",
+  "default": "MS6Y",
+  "notes": "The Office for National Statistics estimates the online share of sales value in Great Britain, excluding automotive fuel. It adjusts for regular seasonal patterns. Shops are grouped by their main business. Some groups sit inside others, so their percentages cannot be added. Each £100 split illustrates that group’s sales. It says nothing about the number of shoppers. Earlier months can change.",
+  "keywords": "international world United Kingdom UK shopping e-commerce internet retail sales shops food clothes household stores pandemic ONS",
+  "adapter": "historical",
+  "reader": "world_data",
+  "period": "month",
+  "minutes": 10080,
+  "cadence": "Checked weekly",
+  "minimum_periods": 210,
+  "retain_coverage": true,
+  "breakdown": true,
+  "sectors": {
+    "MS6Y": "All retail except motor fuel",
+    "MS6Z": "Non-specialised stores",
+    "MS72": "Mainly food stores",
+    "MS73": "Mainly non-food stores",
+    "MS74": "Other non-food stores",
+    "MS75": "Non-store retail",
+    "MS76": "Textiles, clothing and footwear",
+    "MS77": "Household goods stores"
+  }
+}

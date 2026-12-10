@@ -30,7 +30,7 @@ export function comparePanel(c, d) {
   const { comparison } = d;
   const food = c.k === "usfood";
   const kind = {weblanguages: "Language", webfetch: "Outcome", webprotocol: "Protocol", websize: "Measure",
-    transitmodes: "Mode", releasecalendar: "Package"}[c.k];
+    usagencies: "Measure", onlinesales: "Retail group", transitmodes: "Mode", releasecalendar: "Package"}[c.k];
   const panel = el("details", null, "worldCompare");
   const title = food
     ? "What could US$10 buy?"
@@ -68,7 +68,9 @@ export function comparePanel(c, d) {
     results.replaceChildren(el("strong", dateText(date, rate) + " · " + unit));
     for (const [i, { name, value, raw }] of rows.entries()) {
       const price = food && raw !== null ? " at US$" + raw.toFixed(3) + "/lb" : "";
-      const flag = comparison.provisional?.[date]?.includes(keys[i]) ? " (provisional)" : "";
+      const note = comparison.flags?.[date]?.[keys[i]] ||
+        (comparison.provisional?.[date]?.includes(keys[i]) ? "provisional" : "");
+      const flag = note ? " (" + note + ")" : "";
       const reading = food && value !== null ? rounded(value) + " lb" : fmt(value);
       const line = el("div", name + " · " + (value === null ? "No reading" : reading + price + flag));
       const track = el("div", null, "worldTrack");
@@ -83,7 +85,7 @@ export function comparePanel(c, d) {
     }
     if (rows.every((r) => r.value !== null) && keys[0] !== keys[1]) {
       const gap = Math.abs(rows[0].value - rows[1].value);
-      const units = food ? "lb" : unit.startsWith("%") ? "percentage points" : unit;
+      const units = food ? "lb" : c.k === "leavinghome" ? "years" : c.k === "hotdays" ? "days" : unit.startsWith("%") ? "percentage points" : unit;
       const amount = gap > 0 && gap < 0.01 ? "under 0.01" : rounded(gap);
       results.append(el("p", "Difference · " + amount + " " + units));
     }

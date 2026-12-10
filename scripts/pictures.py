@@ -72,6 +72,33 @@ def credit(d):
     return d.get("attribution") or d["publisher"]
 
 
+def world_fact(k, name, points, labels):
+    """Use the same observations as the selected chart, including revised months."""
+    last = points[-1][1]
+    if k == "onlinesales":
+        i = max(range(len(points)), key=lambda j: points[j][1])
+        peak = datetime.strptime(labels[i], "%Y-%m").strftime("%B %Y")
+        latest = datetime.strptime(labels[-1], "%Y-%m").strftime("%B %Y")
+        return (f"The highest online share shown was £{points[i][1]:.2f} per £100 in {peak}. "
+                f"In {latest}, £{last:.2f} of every £100 went online.")
+    if k == "usagencies":
+        if len(points[-1]) == 3:
+            return (f"In fiscal {labels[-1]}, NASA paid out US${last/1000:,.2f} billion "
+                    f"and recorded US${points[-1][2]/1000:,.2f} billion in net commitments.")
+        return (f"{name} came to US${last/1000:,.2f} billion in fiscal {labels[-1]}, "
+                f"compared with US${points[0][1]/1000:,.2f} billion in {labels[0]}. "
+                "These amounts include the effects of inflation.")
+    if k == "leavinghome":
+        return (f"{name} · Eurostat puts the average age of leaving home "
+                f"at {number(last)} years in {labels[-1]}.")
+    if k == "hotdays":
+        baseline = [v for t, v in points if "1991" <= t[:4] <= "2020"]
+        if len(baseline) == 30:
+            return (f"Near {name}, ERA5 estimates an average of {sum(baseline)/30:.1f} "
+                    f"days a year reaching 30 °C from 1991 to 2020. "
+                    f"The count in {labels[-1]} was {number(last)}.")
+
+
 def insight(points, labels, unit, slug, legend, breaks=(), variant=0):
     # Specific comparisons are recomputed from the selected edition.
     first, last = points[0][1], points[-1][1]
@@ -269,6 +296,13 @@ class Pictures:
             file = f"compare-{k}-{digest}.json"
             dump(self.folder / file, series)
             comparison = dict(**comparison, file=file)
+            if k == "leavinghome":
+                comparison["flags"] = {}
+                for key, readings in profiles.items():
+                    for t, profile in readings.items():
+                        flag = profile["notes"].get("T")
+                        if flag:
+                            comparison["flags"].setdefault(t, {})[key] = flag
             if d.get("provisional"):
                 comparison["provisional"] = {
                     t: ids for t, ids in d["provisional"].items() if ids
@@ -358,7 +392,7 @@ class Pictures:
                 breaks,
                 0 if story or rate in ("check", "irregular") else seed // 37 % 4,
             )
-            fact = story.get("takeaway", fact)
+            fact = story.get("takeaway", world_fact(k, name, points, labels) or fact)
             peak = max(values, key=values.get)
             if slug == "bank-doors" and "1984-01" in dates:
                 old, latest = profiles[key]["1984-01"], profiles[key][dates[-1]]
@@ -367,7 +401,7 @@ class Pictures:
                     f"{number(old['Offices'])} offices. In {dates[-1][:4]}, "
                     f"{number(latest['Commercial banks'])} banks had {number(latest['Offices'])} offices."
                 )
-            focus = story.get("focus", periods[peak])
+            focus = story.get("focus", dates[-1] if k in ("leavinghome", "usagencies") else periods[peak])
             crossing = milestone(points, labels, story.get("milestone"), unit, legend)
             if crossing:
                 i, fact = crossing
@@ -438,6 +472,7 @@ class Pictures:
                                 if other
                                 else [name] if story else []
                             ),
+                            *(["IODA Georgia Tech internet outages routing signals"] if k in ("netnumbers","routegrowth") else []),
                             *legend,
                             note if story else "",
                         ]
@@ -501,7 +536,7 @@ class Pictures:
             if documents and key in documents:
                 if not other:
                     data["documents"] = documents[key]
-                elif k in ("inflation", "realgrowth", "treasuryrates"):
+                elif k in ("inflation", "realgrowth", "treasuryrates", "usagencies"):
                     # Link the shared download and credit both lines when present.
                     docs = {}
                     for date in dates:

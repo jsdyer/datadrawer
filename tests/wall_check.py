@@ -534,7 +534,62 @@ def check_networks(page, url):
     assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
 
 
+def check_world_data(page, url):
+    card = page.locator("#prints article").first
+    panel = card.locator(".dateProfile")
+    pair = card.locator(".worldCompare")
+
+    def open_chart(slug, date=""):
+        page.goto(url + "?card=" + slug + ("&at=" + date if date else ""), timeout=90000)
+        panel.wait_for(timeout=60000)
+        assert page.evaluate("document.documentElement.scrollWidth <= innerWidth"), slug
+
+    open_chart("langley-heat", "2021-01")
+    expect(panel.locator(".heatMonths > span")).to_have_count(12)
+    card.locator(".evidence summary").click()
+    proof = card.locator(".evidence .receipt")
+    expect(proof).to_contain_text("ERA5 estimate near Langley", timeout=20000)
+    expect(proof.locator('a[href*="archive-api.open-meteo.com"]')).to_have_attribute(
+        "href", re.compile("start_date=2021-01-01&end_date=2021-12-31")
+    )
+    panel.locator("select").select_option("35")
+    expect(panel).to_contain_text("at or above 35 °C")
+    panel.get_by_role("button", name=re.compile("first peak")).click()
+    pair.locator("summary").click()
+    expect(pair).to_contain_text("Halifax", timeout=20000)
+    expect(pair).to_contain_text("30 °C")
+    assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+
+    open_chart("shopping-online", "2008-01")
+    expect(panel).to_contain_text("£4.20 online")
+    panel.get_by_role("button", name="Highest share").click()
+    expect(panel).to_contain_text("a year earlier")
+    pair.locator("summary").click()
+    expect(pair).to_contain_text("Mainly food stores", timeout=20000)
+    open_chart("nasa-spending", "2025-01")
+    expect(panel).to_contain_text("October 2024 to September 2025")
+    expect(card.locator('a[href*="/agency/080/budgetary_resources/"]').first).to_be_attached()
+    card.locator("input[type=range]").press("Home")
+    expect(panel).to_contain_text("October 2016")
+    open_chart("leaving-home", "2025-01")
+    expect(panel).to_contain_text("Finland")
+    expect(panel.locator(".shareRows > div")).to_have_count(3)
+    pair.locator("summary").click()
+    expect(pair).to_contain_text("Croatia", timeout=20000)
+
+    open_chart("routing-table")
+    panel.locator("summary").click()
+    chart = panel.get_by_role("link", name="Open IODA charts")
+    expect(chart).to_have_attribute("href", "https://ioda.inetintel.cc.gatech.edu/country/CA?from=1657152000&until=1657497600")
+    panel.locator("select").select_option("US")
+    expect(chart).to_have_attribute("href", re.compile("/country/US"))
+    panel.locator("input[type=date]").fill("")
+    expect(chart).to_have_count(0)
+    assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+
+
 def check_world(page, url):
+    check_world_data(page, url)
     check_networks(page, url)
     check_directory(page, url)
     check_crawl(page, url)

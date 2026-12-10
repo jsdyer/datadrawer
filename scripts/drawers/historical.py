@@ -46,9 +46,14 @@ def statewide(directory, fetch, url, temperature):
         raise ValueError("Missing NOAA states")
 
 
-def records(meta, fetch):
+def records(meta, fetch, *, offline=False):
     k = meta["id"]
     url = meta["feed"]
+    if meta.get("reader") == "world_data":
+        from drawers.world_data import records as world_records
+
+        yield from world_records(meta, fetch, offline=offline)
+        return
     if meta.get("reader") == "networks":
         from drawers.networks import records as network_records
 
@@ -311,7 +316,7 @@ def collect_source(meta, seed, index, errors):
         return (seed / ("src-" + key)).read_bytes() if seed else get(url, 120000000)
 
     groups = defaultdict(list)
-    for t, r in records(meta, fetch):
+    for t, r in records(meta, fetch, offline=seed is not None):
         if meta["period"] == "year":
             t += "-01"
         groups[t].append(r)

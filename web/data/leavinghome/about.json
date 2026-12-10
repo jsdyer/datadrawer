@@ -1,0 +1,22 @@
+{
+  "id": "leavinghome",
+  "name": "Leaving the parental home in Europe",
+  "question": "At what age do young adults leave home in Europe?",
+  "publisher": "Eurostat · EU Labour Force Survey, yth_demo_030",
+  "url": "https://ec.europa.eu/eurostat/databrowser/view/yth_demo_030/default/table?lang=en",
+  "feed": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/yth_demo_030",
+  "terms": "© European Union · Eurostat estimates selected and charted by CoolCode",
+  "licence": "https://ec.europa.eu/eurostat/help/copyright-notice",
+  "unit": "years of age",
+  "default": "FI",
+  "notes": "Eurostat estimates a typical leaving age from the share living with parents at different ages. Someone can move back. The estimate cannot tell us why people move or the exact age of an individual’s first move. The EU figure uses the same 27 members throughout. A survey break means a change in method may affect comparisons over time. Missing estimates stay blank.",
+  "keywords": "international world housing moving out family young adults independence Europe parents age men women Eurostat survey",
+  "adapter": "historical",
+  "reader": "world_data",
+  "period": "year",
+  "minutes": 10080,
+  "cadence": "Checked weekly",
+  "minimum_periods": 24,
+  "retain_coverage": true,
+  "breakdown": true
+}

@@ -29,7 +29,8 @@
       "waterstress",
       "seaparks",
       "disasterimpact",
-      "firecost"
+      "firecost",
+      "hotdays"
     ],
     "Everyday life": [
       "maple",
@@ -47,7 +48,8 @@
       "grocer",
       "dayclock",
       "wordhistory",
-      "usfood"
+      "usfood",
+      "onlinesales"
     ],
     "Music & film": [
       "radio",
@@ -100,7 +102,8 @@
       "youthwork",
       "homiciderate",
       "dptcoverage",
-      "areacodes"
+      "areacodes",
+      "leavinghome"
     ],
     "Technology": [
       "internet",
@@ -159,7 +162,8 @@
       "importtariffs",
       "uniondensity",
       "bankdoors",
-      "ukcomplaints"
+      "ukcomplaints",
+      "usagencies"
     ],
     "Science & research": [
       "perimeter",
@@ -302,7 +306,11 @@
     "netnumbers": "These numbers let networks identify themselves when exchanging routes. One company can hold several. Transfers and returns can reshape the history. Undated numbers are omitted. Try the US comparison.",
     "routegrowth": "Each network can advertise many blocks of addresses, called prefixes. Both lines start at 100 so you can compare growth. A change can also reflect what CAIDA could see. This chart cannot measure traffic.",
     "releasecalendar": "Each UTC date with a three-part numeric release counts once. Labels such as beta are skipped. Missing dates and incomplete registry history can lower the count.",
-    "ukcomplaints": "January means January through June. July means July through December. Pick a period to see the five product groups. These are complaints firms received. Publication in the US database and escalation to a Canadian ombudsman are different steps."
+    "ukcomplaints": "January means January through June. July means July through December. Pick a period to see the five product groups. These are complaints firms received. Publication in the US database and escalation to a Canadian ombudsman are different steps.",
+    "hotdays": "The main chart counts days reaching 30 °C. Try a different threshold in the month tiles. These are model estimates for a nearby grid cell, grouped by UTC day.",
+    "usagencies": "Payments can follow a commitment by years. Compare the size of those two flows, or pick another agency. Each year ends in September. Figures use the dollars of the time.",
+    "leavinghome": "Compare two places in the same survey year. Gaps mean an estimate is missing. A survey break can affect changes over time.",
+    "onlinesales": "Compare the online share of sales for different kinds of shops. The groups overlap and each has its own total. Great Britain excludes Northern Ireland."
   },
   "stories": [
     {
@@ -2637,6 +2645,60 @@
       "note": "The denominator is every published complaint received that year. An older general relief category cannot tell us whether money changed hands. Switch to timeliness to ask a different question.",
       "world": true,
       "next": "uk-complaints"
+    },
+    {
+      "k": "hotdays",
+      "id": "langley",
+      "slug": "langley-heat",
+      "title": "How often does the Langley area reach 30 °C?",
+      "label": "Estimated days reaching 30 °C near Langley, British Columbia · ERA5",
+      "style": "bars",
+      "palette": "maple",
+      "note": "Try 2021, then switch the month tiles to 35 °C. Compare two places at 30 °C above the tiles. These are model estimates for nearby grid cells, grouped by UTC day.",
+      "world": true,
+      "focus": "2021-01",
+      "next": "halifax-freezing"
+    },
+    {
+      "k": "usagencies",
+      "id": "080-paid",
+      "slug": "nasa-spending",
+      "title": "How much money did NASA pay out each year?",
+      "label": "NASA · millions of US dollars per fiscal year",
+      "style": "line",
+      "palette": "night",
+      "note": "Payments can follow a commitment by years. Compare the size of those two flows, or pick another agency. Each year ends in September. Figures use the dollars of the time.",
+      "world": true,
+      "next": "treasury-debt",
+      "other": "080-committed",
+      "names": [
+        "Payments",
+        "Commitments"
+      ]
+    },
+    {
+      "k": "leavinghome",
+      "id": "FI",
+      "slug": "leaving-home",
+      "title": "At what age do young adults leave home in Europe?",
+      "label": "Finland · estimated average age in years",
+      "style": "line",
+      "palette": "lagoon",
+      "note": "Compare Finland with Croatia in the same year. Move through the survey to see the estimates for women and men. A break in the survey can affect comparisons over time.",
+      "world": true,
+      "next": "norway-power"
+    },
+    {
+      "k": "onlinesales",
+      "id": "MS6Y",
+      "slug": "shopping-online",
+      "title": "Out of every £100 spent in British retail, how much went online?",
+      "label": "Great Britain · online share of retail spending, excluding motor fuel (%)",
+      "style": "line",
+      "palette": "orchid",
+      "note": "Try the peak month and the latest month. Compare shops that mainly sell food with clothing stores. The percentages measure money spent and account for seasonal patterns.",
+      "world": true,
+      "next": "bread-bananas"
     }
   ],
   "publicSources": {
@@ -2769,7 +2831,10 @@
     "firecost": "https://www.nifc.gov/fire-information/statistics/suppression-costs",
     "transitmodes": "https://data.transportation.gov/d/5ti2-5uiv",
     "seattleroutes": "https://ntmcatalog.bts.gov/",
-    "ukcomplaints": "https://www.fca.org.uk/data/complaints-data"
+    "ukcomplaints": "https://www.fca.org.uk/data/complaints-data",
+    "usagencies": "https://www.usaspending.gov/agency/national-aeronautics-and-space-administration",
+    "leavinghome": "https://ec.europa.eu/eurostat/databrowser/view/yth_demo_030/default/table?lang=en",
+    "onlinesales": "https://www.ons.gov.uk/businessindustryandtrade/retailindustry/timeseries/ms6y/drsi"
   },
   "independentSources": {
     "papertitles": "https://openalex.org/",
@@ -2784,7 +2849,8 @@
     "areacodes": "https://www.nanpa.com/reports/npa-reports",
     "netnumbers": "https://www.arin.net/reference/research/statistics/nro_stats/",
     "routegrowth": "https://asrank.caida.org/doc",
-    "releasecalendar": "https://deps.dev/"
+    "releasecalendar": "https://deps.dev/",
+    "hotdays": "https://open-meteo.com/en/docs/historical-weather-api"
   },
   "comparisons": {
     "usfood": {
@@ -2897,6 +2963,18 @@
     },
     "releasecalendar": {
       "default": "vue"
+    },
+    "hotdays": {
+      "default": "halifax"
+    },
+    "usagencies": {
+      "default": "049-paid"
+    },
+    "leavinghome": {
+      "default": "HR"
+    },
+    "onlinesales": {
+      "default": "MS72"
     }
   }
 }

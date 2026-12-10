@@ -1,0 +1,32 @@
+{
+  "id": "usagencies",
+  "name": "US agency spending",
+  "question": "How much money did NASA pay out each year?",
+  "publisher": "US Treasury · USAspending agency accounts",
+  "url": "https://www.usaspending.gov/agency/national-aeronautics-and-space-administration",
+  "feed": "https://api.usaspending.gov/api/v2/agency/",
+  "terms": "US federal data · CoolCode calculations",
+  "licence": "https://api.usaspending.gov/docs/endpoints",
+  "unit": "million US dollars",
+  "default": "080-paid",
+  "notes": "A US fiscal year ends on September 30. We use only years with a September report. Outlays are payments. Obligations are commitments recorded in the year, including adjustments. Payments can settle earlier commitments, so subtracting the two will not tell you how much is left. Figures cover whole agencies, in dollars of the time. The selection covers eight agencies. For a specific contract, check the award separately.",
+  "keywords": "international world NASA spending space budget obligations outlays federal government money US Treasury science research EPA NSF SBA transportation",
+  "adapter": "historical",
+  "reader": "world_data",
+  "period": "year",
+  "minutes": 10080,
+  "cadence": "Checked weekly",
+  "minimum_periods": 9,
+  "retain_coverage": true,
+  "breakdown": true,
+  "agencies": {
+    "080": "NASA",
+    "049": "National Science Foundation",
+    "068": "Environmental Protection Agency",
+    "073": "Small Business Administration",
+    "013": "Commerce",
+    "014": "Interior",
+    "069": "Transportation",
+    "020": "Treasury"
+  }
+}

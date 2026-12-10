@@ -59,13 +59,21 @@ def generate(stage):
         units = {key: r.get("unit", d["unit"]) for key, r in names.items()}
         # Use the selected archived edition, so a revised document follows its own point.
         documents = {}
-        if d.get("adapter") == "reviewed" or d.get("reader") in ("crawl", "global_series", "networks") or k in ("uscomplaints", "usdebt", "treasuryrates", "inflation", "realgrowth", "waterstress"):
+        if d.get("adapter") == "reviewed" or d.get("reader") in ("crawl", "global_series", "networks", "world_data") or k in ("uscomplaints", "usdebt", "treasuryrates", "inflation", "realgrowth", "waterstress"):
             for t, edition in versions.items():
                 for row in edition["rows"]:
                     url = row.get("document") or row.get("source") or edition["source"]
                     if not url.startswith("https://"):
                         raise ValueError("Invalid document link")
                     detail = row.get("detail", "")
+                    # Keep full precision, grid location and definitions in the
+                    # archive receipt. The slider already shows the value.
+                    if k in ("hotdays", "onlinesales"):
+                        detail = ""
+                    if k == "usagencies":
+                        detail = "Fiscal year ending in September"
+                    if k == "leavinghome":
+                        detail = row["profile"]["notes"].get("T", "")
                     if k in ("inflation", "realgrowth"):
                         # Both countries share an edition. Keep series and country
                         # identifiers in the archive and name the edition just once.

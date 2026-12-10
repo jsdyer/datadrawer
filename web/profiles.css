@@ -217,3 +217,40 @@ section.dateProfile small {
   background: #006862;
   border-radius: inherit;
 }
+
+.dateProfile .heatMonths {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: .25rem;
+  margin: .7rem 0;
+}
+@media (min-width: 700px) {
+  .dateProfile .heatMonths { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+}
+.heatMonths > span {
+  padding: .35rem .15rem;
+  border-radius: .4rem;
+  text-align: center;
+  font-size: .85rem;
+  background: #fff;
+  color: #412307;
+}
+.heatMonths b { display: block; font-size: 1.15rem; }
+.heatMonths .heat1 { background: #ffdf93; }
+.heatMonths .heat2 { background: #ffac5c; }
+.heatMonths .heat3 { background: #b84519; color: #fff; }
+.heatMonths .heat4 { background: #812547; color: #fff; }
+.pf-hotdays button { margin-bottom: .6rem; }
+.dateProfile .shopSplit {
+  height: 1.6rem;
+  background: #f8bf4c;
+  border-radius: .35rem;
+  overflow: hidden;
+}
+.shopSplit > span { display: block; height: 100%; background: #08548a; }
+.dateProfile:is(.pf-netnumbers,.pf-routegrowth) summary {
+  color: #12475b;
+  cursor: pointer;
+  font-weight: 700;
+  margin-top: .6rem;
+}

@@ -2,6 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import {
   changedMonths,
+  iodaWindow,
   weekdayPeaks,
   monthValues,
   sunlitPath,
@@ -54,4 +55,14 @@ test("weekday peak frequency includes tied hours and ignores weekend counts", ()
     count: 2,
     peaks: [[1, 2], [2], [0]],
   });
+});
+
+test("IODA links use the same four UTC days and country, even over a leap day", () => {
+  const { chart, api } = iodaWindow("CA", "2022-07-07");
+  assert.equal(chart, "https://ioda.inetintel.cc.gatech.edu/country/CA?from=1657152000&until=1657497600");
+  assert.equal(api, "https://api.ioda.inetintel.cc.gatech.edu/v2/signals/raw/country/CA?from=1657152000&until=1657497600&datasource=bgp");
+  const q = new URL(iodaWindow("US", "2024-02-28").api).searchParams;
+  assert.equal(Number(q.get("until")) * 1000, Date.parse("2024-03-03T00:00:00Z"));
+  assert.equal(iodaWindow("CA", "2025-02-29"), null);
+  assert.equal(iodaWindow("../", "2025-01-01"), null);
 });

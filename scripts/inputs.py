@@ -33,7 +33,10 @@ SERVICES = {
     "Google Open Source Insights (deps.dev)": "releasecalendar",
     "US CFPB complaints": "uscomplaints",
     "US Treasury Fiscal Data": "usdebt treasuryrates",
-    "Eurostat dissemination": "euenergy",
+    "Eurostat dissemination": "euenergy leavinghome",
+    "US Treasury USAspending": "usagencies",
+    "UK Office for National Statistics time series": "onlinesales",
+    "Open-Meteo Historical Weather": "hotdays",
     "IMF DataMapper": "inflation realgrowth",
     "UN Statistics Division SDG API": "waterstress researchshare youthwork signal4 signal5",
     "UN System Data Commons": "researchers uniondensity disasterimpact",
@@ -72,6 +75,9 @@ ALIASES = {
     "fireballs": "CNEOS",
 }
 SPECIAL = {
+    "hotdays": "https://open-meteo.com/en/docs/historical-weather-api",
+    "usagencies": "https://api.usaspending.gov/api/v2/agency/080/budgetary_resources/",
+    "onlinesales": "https://www.ons.gov.uk/businessindustryandtrade/retailindustry/timeseries/ms6y/drsi/data",
     "releasecalendar": "https://docs.deps.dev/api/v3/",
     "dropday": "https://api.ca.fury.ca/api/tbr/lastSessionResults",
     "licences": "https://opendata.vancouver.ca/api/explore/v2.1/catalog/datasets/business-licences/records",
