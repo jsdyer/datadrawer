@@ -37,15 +37,24 @@ def check_wall(page, url):
     expect(related).to_be_hidden()
     card.get_by_text("Source, context & more links").click()
     expect(related).to_be_visible()
-    page.goto(url + "?q=FRED")
-    # Search shuffles matching charts. Check the full result set regardless
-    # of which batch happens to include eggs.
-    card.wait_for(timeout=60000)
-    more = page.locator("#loadMore")
-    while more.is_visible():
-        shown = page.locator("#prints article").count()
-        more.click()
-        assert page.locator("#prints article").count() > shown
+    # Seed 4 puts eggs beyond the first batch in the current collection.
+    # Wait for the actual tally. An instantaneous visibility check on the
+    # paging button can run before layout or while auto-loading another batch.
+    page.goto(url + "?q=FRED&seed=4")
+    tally = page.locator("#tally")
+    expect(tally).to_have_text(re.compile(r"^[0-9,]+ charts"), timeout=60000)
+    count = int(tally.inner_text().split()[0].replace(",", ""))
+    results = page.locator("#prints > article")
+    page.wait_for_function(
+        """count => {
+          if (document.querySelectorAll('#prints > article').length >= count) return true;
+          const next = document.getElementById('loadMore');
+          next.scrollIntoView({block: 'center'});
+          if (!next.hidden && next.getBoundingClientRect().height) next.click();
+          return false;
+        }""", arg=count, timeout=30000
+    )
+    expect(results).to_have_count(count)
     expect(page.locator("[data-slug=eggs-dozen] .readout")).to_be_visible(timeout=20000)
     expect(page.locator("[data-slug=eclipses]")).to_have_count(0)
     page.goto(url + "?card=p-a433d9bc758ce505&at=2017-01")
