@@ -38,7 +38,15 @@ def check_wall(page, url):
     card.get_by_text("Source, context & more links").click()
     expect(related).to_be_visible()
     page.goto(url + "?q=FRED")
-    expect(page.locator("[data-slug=eggs-dozen]")).to_be_visible(timeout=20000)
+    # Search shuffles matching charts. Check the full result set regardless
+    # of which batch happens to include eggs.
+    card.wait_for(timeout=60000)
+    more = page.locator("#loadMore")
+    while more.is_visible():
+        shown = page.locator("#prints article").count()
+        more.click()
+        assert page.locator("#prints article").count() > shown
+    expect(page.locator("[data-slug=eggs-dozen] .readout")).to_be_visible(timeout=20000)
     expect(page.locator("[data-slug=eclipses]")).to_have_count(0)
     page.goto(url + "?card=p-a433d9bc758ce505&at=2017-01")
     expect(card.locator(".readout")).to_contain_text("2017–18 · 41 listed")
