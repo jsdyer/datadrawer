@@ -45,6 +45,7 @@ export function verification(d) {
       ),
     );
   else if (d.checked_method) box.append(" · " + d.checked_method);
+  if (d.checked_access) box.append(" · " + d.checked_access);
   if (d.errors?.length)
     box.append(
       el(

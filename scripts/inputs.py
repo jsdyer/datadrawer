@@ -246,6 +246,8 @@ def inventory(drawers, cards):
             archive="?drawer=" + k + "#explore",
             pictures="?group=" + k,
         )
+        if d.get("checked_access"):
+            result[k]["checked_access"] = d["checked_access"]
         if "request" in d:
             spec = d["request"]
             if spec["service"] not in links or spec["method"] not in {"GET", "POST"}:
@@ -291,7 +293,7 @@ def api_register(directory, guides):
                               source=item["source"], terms=item["terms"], licence=item["licence"])
             if item.get("request", {}).get("service") == name:
                 collection["request"] = item["request"]
-            for field in ("additional_requests", "connections", "federal_agencies"):
+            for field in ("additional_requests", "connections", "federal_agencies", "checked_access", "checked", "first", "last", "archive"):
                 if item.get(field):
                     collection[field] = item[field]
             if item.get("request") and not item.get("first"):

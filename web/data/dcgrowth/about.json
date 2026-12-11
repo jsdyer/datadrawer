@@ -35,7 +35,7 @@
     "documentation": "https://docs.datacommons.org/api/rest/v2/observation",
     "format": "JSON",
     "access": "Repository credential",
-    "selection": "Request all annual Count_Person observations for the four countries. Select the single WorldDevelopmentIndicators source per country and keep its facet ID with each calculated change."
+    "selection": "Read all dates for each country using the documented World Bank WDI facet. If its identifier changes, locate the annual World Bank source by provenance. Record the selected facet and both populations."
   },
   "connections": [
     {
@@ -54,5 +54,6 @@
   ],
   "credential_provider": "datacommons",
   "start_year": 2000,
-  "signed": true
+  "signed": true,
+  "documented_facet": "3981252704"
 }

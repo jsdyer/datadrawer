@@ -49,7 +49,7 @@ class ProviderSeries(unittest.TestCase):
         rows = list(series.datacommons(meta, get))
         self.assertEqual([(y, r["value"], r["previous_population"]) for y,r in rows], [("2003",-20.0,100)])
         value["facets"][facet]["importName"]="OtherSource"
-        with self.assertRaisesRegex(ValueError, "provenance"):
+        with self.assertRaisesRegex(ValueError, "World Bank"):
             list(series.datacommons(meta, get))
 
     def test_census_keeps_margin_and_rejects_suppression(self):

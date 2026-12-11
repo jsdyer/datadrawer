@@ -60,10 +60,12 @@ def collect(seed=None, only=None, force=False, initialize=False):
             continue
         path = f.parent / "index.json"
         index = read(path, dict(latest={}, errors=[]))
-        first_keyed_openalex = (k == "papertitles" and bool(os.getenv("OPENALEX_API_KEY"))
-                               and index.get("checked_access") != "Repository credential")
+        configured_openalex = "Repository credential" if os.getenv("OPENALEX_API_KEY") else "Anonymous"
+        first_keyed_openalex = k == "papertitles" and not seed and index.get("checked_access") != configured_openalex
         first_provider_capture = meta.get("reader") == "provider_series" and not index.get("latest")
         if initialize and not (first_provider_capture or first_keyed_openalex):
+            continue
+        if not force and index.get("retry_after") and at < datetime.fromisoformat(index["retry_after"]):
             continue
         processed = True
         if index.get("attribution"):
@@ -77,6 +79,7 @@ def collect(seed=None, only=None, force=False, initialize=False):
         if meta.get("adapter") == "reviewed" and index.get("checked") == meta["reviewed"] and not force:
             continue
         errors = []
+        index.pop("retry_after", None)
         try:
             module = import_module("drawers." + meta.get("adapter", k))
             incoming = (
@@ -107,6 +110,8 @@ def collect(seed=None, only=None, force=False, initialize=False):
             if not index["latest"]:
                 raise ValueError("No usable observations")
         except Exception as exc:
+            if getattr(exc, "retry_after", None):
+                index["retry_after"] = exc.retry_after
             errors.append(str(exc)[:220])
         index.update(attempted=now(), errors=errors)
         if not errors:

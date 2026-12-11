@@ -789,14 +789,13 @@
     "title": "Australian Health Workforce Data Tool API",
     "url": "https://www.hwd.health.gov.au/datatool/",
     "kind": "API reference",
-    "use": "Use the account’s public NHWDS profession-by-year table when its database and field IDs are confirmed. Keep suppressed cells distinct from zero and headcount distinct from full-time equivalents.",
+    "use": "The general site copyright notice covers personal and internal reproduction. Check the public reuse licence for the specific NHWDS profession-by-year table, then use its exported Open Data API query. Preserve suppression and distinguish headcount from full-time equivalents.",
     "collections": [
       "healthyears"
     ],
     "integration": "Documented for future use",
     "candidate_api": {
-      "access": "Account API key and a public table definition",
-      "method": "See provider documentation"
+      "access": "Account API key, an exported public table definition and its public reuse licence"
     }
   },
   {
@@ -819,8 +818,7 @@
     ],
     "integration": "Documented for future use",
     "candidate_api": {
-      "access": "Product-specific subscription and archive terms",
-      "method": "See provider documentation"
+      "access": "Product-specific subscription and archive terms"
     }
   }
 ]

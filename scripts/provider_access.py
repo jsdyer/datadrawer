@@ -1,4 +1,6 @@
 """Attach repository credentials only to a named provider's HTTPS endpoint."""
+from datetime import datetime, timedelta, timezone
+from email.utils import parsedate_to_datetime
 import json
 import os
 import time
@@ -25,6 +27,12 @@ ACCESS = {
 }
 
 
+class QuotaWait(ValueError):
+    def __init__(self, provider, seconds):
+        self.retry_after = (datetime.now(timezone.utc) + timedelta(seconds=max(1, seconds))).isoformat(timespec="seconds")
+        super().__init__(f"{provider} quota reached. Retry after {self.retry_after}")
+
+
 class NoCredentialRedirect(HTTPRedirectHandler):
     def redirect_request(self, req, fp, code, msg, headers, newurl):
         return None
@@ -35,7 +43,7 @@ def fetch(provider, url, body=None):
     parts = urlsplit(url)
     if (parts.scheme, parts.netloc) != ("https", host) or parts.fragment:
         raise ValueError("Unexpected destination for " + provider)
-    fields = {name: os.getenv(binding) for name, binding in bindings.items()}
+    fields = {name: os.getenv(binding, "").strip() for name, binding in bindings.items()}
     if not all(fields.values()):
         raise ValueError("Missing repository credential for " + provider)
     headers = {"Accept": "application/json", "User-Agent": "CoolCode.ca Data Drawer (+https://coolcode.ca/about/)"}
@@ -51,15 +59,31 @@ def fetch(provider, url, body=None):
     if body is not None:
         payload = json.dumps(body).encode()
         headers["Content-Type"] = "application/json"
-    if provider == "epa":
-        time.sleep(5)
-    try:
-        with build_opener(NoCredentialRedirect()).open(Request(url, data=payload, headers=headers), timeout=35) as response:
-            data = response.read(8_000_001)
-    except HTTPError as exc:
-        raise ValueError(f"{provider} returned HTTP {exc.code}") from None
-    except (OSError, URLError):
-        raise ValueError(provider + " request did not complete") from None
+    if provider in ("epa", "comtrade"):
+        time.sleep(5 if provider == "epa" else 2)
+    opener = build_opener(NoCredentialRedirect())
+    request = Request(url, data=payload, headers=headers)
+    for attempt in range(2):
+        try:
+            with opener.open(request, timeout=35) as response:
+                data = response.read(8_000_001)
+            break
+        except HTTPError as exc:
+            if provider != "comtrade" or exc.code != 429:
+                raise ValueError(f"{provider} returned HTTP {exc.code}") from None
+            after = exc.headers.get("Retry-After", "30")
+            if after.isdecimal():
+                delay = int(after)
+            else:
+                try:
+                    delay = max(1, int((parsedate_to_datetime(after) - datetime.now(timezone.utc)).total_seconds())+1)
+                except (TypeError, ValueError, OverflowError):
+                    delay = 30
+            if attempt or delay > 90:
+                raise QuotaWait("Comtrade", delay) from None
+            time.sleep(max(2, delay))
+        except (OSError, URLError):
+            raise ValueError(provider + " request did not complete") from None
     if not 0 < len(data) <= 8_000_000:
         raise ValueError(provider + " returned an empty or oversized response")
     return data

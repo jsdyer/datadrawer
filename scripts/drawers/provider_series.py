@@ -6,7 +6,7 @@ import io
 import json
 import math
 import re
-from urllib.parse import urlencode
+from urllib.parse import urlencode, urlsplit
 
 from drawers import row
 
@@ -53,17 +53,31 @@ def census(meta, fetch):
 
 
 def datacommons(meta, fetch):
-    params = {"variable.dcids": "Count_Person", "entity.dcids": ["country/" + k for k in meta["labels"]],
-              "select": ["entity", "variable", "date", "value", "facet"]}
-    data = response(meta, fetch, "population-change", query(meta["feed"], params))
-    require(not data.get("nextPageToken") and data.get("facets"), "Data Commons returned no population provenance")
-    source_facets = {key for key, item in data["facets"].items() if
-                     item.get("importName") == "WorldDevelopmentIndicators" and item.get("observationPeriod", "P1Y") == "P1Y"}
-    require(source_facets, "Review Data Commons population provenance")
     for code in meta["labels"]:
-        ordered = data["byVariable"]["Count_Person"]["byEntity"]["country/" + code]["orderedFacets"]
-        matches = [entry for entry in ordered if entry["facetId"] in source_facets]
-        require(len(matches) == 1, "Ambiguous or missing World Development Indicators series for " + code)
+        params = {"variable.dcids": "Count_Person", "entity.dcids": "country/" + code,
+                  "select": ["date", "value"], "filter.facet_ids": meta["documented_facet"]}
+        data = response(meta, fetch, "population-change-" + code, query(meta["feed"], params))
+        def world_bank(source):
+            if source.get("observationPeriod", "P1Y") != "P1Y":
+                return False
+            host = urlsplit(source.get("provenanceUrl", "")).hostname or ""
+            name = re.sub(r"[^a-z0-9]", "", source.get("importName", "").lower())
+            return (name in {"worlddevelopmentindicators","worldbankwdi","worldbankworlddevelopmentindicators"}
+                    or host == "worldbank.org" or host.endswith(".worldbank.org"))
+        def matching(result):
+            require(not result.get("nextPageToken"), "Incomplete Data Commons population response")
+            facets = result.get("facets", {})
+            groups = result.get("byVariable", {}).get("Count_Person", {}).get("byEntity", {})
+            return [entry for entry in groups.get("country/" + code, {}).get("orderedFacets", [])
+                    if world_bank(facets.get(entry["facetId"], {}))]
+        matches = matching(data)
+        if not matches:
+            # A new import can change the identifier. Look up the published World Bank provenance.
+            params.pop("filter.facet_ids")
+            params["filter.domains"] = "datacatalog.worldbank.org"
+            data = response(meta, fetch, "population-domain-" + code, query(meta["feed"], params))
+            matches = matching(data)
+        require(len(matches) == 1, "No unique annual World Bank population facet in Data Commons for " + code)
         selected, = matches
         facet = selected["facetId"]
         observations = selected["observations"]
@@ -146,6 +160,8 @@ def bls(meta, fetch):
                 continue
             require(re.fullmatch(r"M(0[1-9]|1[0-2])", item["period"]) and year <= int(item["year"]) <= min(end, year+9),
                     "Unexpected BLS reporting period")
+            if str(item["value"]).strip() in ("-", "–", "--", "", "N/A"):
+                continue
             value = float(item["value"])
             require(0 <= value <= 100, "Invalid participation percentage")
             footnotes = [n["text"] for n in item.get("footnotes", []) if n.get("text")]
@@ -286,33 +302,37 @@ def dol(meta, fetch):
 def comtrade(meta, fetch):
     current = datetime.now(timezone.utc).year
     partners = {"0", *meta["labels"]}
-    for year in range(meta["start_year"], current):
-        params = {"reporterCode": 124, "period": year, "cmdCode": "TOTAL", "flowCode": "X",
+    # A single registered call can select several reporting periods, in addition to partners.
+    for start in range(meta["start_year"], current, 5):
+        years = list(range(start, min(start + 5, current)))
+        params = {"reporterCode": 124, "period": ",".join(map(str, years)), "cmdCode": "TOTAL", "flowCode": "X",
                   "partnerCode": ",".join(sorted(partners, key=int)), "partner2Code": 0,
-                  "customsCode": "C00", "motCode": 0, "maxRecords": len(partners)+1}
-        data = response(meta, fetch, "comtrade-" + str(year), query(meta["feed"], params))
-        if not data.get("error") and not data["data"] and year == current-1:
-            continue
-        require(not data.get("error") and len(data["data"]) == int(data["count"]) == len(partners),
+                  "customsCode": "C00", "motCode": 0, "maxRecords": len(partners)*len(years)+1}
+        data = response(meta, fetch, "comtrade-" + str(start), query(meta["feed"], params))
+        require(not data.get("error") and len(data["data"]) == int(data["count"]) < params["maxRecords"],
                 "Incomplete Comtrade partner selection")
-        values = {}
-        revisions = set()
+        grouped = {year: {} for year in years}
         for entry in data["data"]:
-            partner = str(entry["partnerCode"])
-            require(int(entry["reporterCode"]) == 124 and str(entry["period"]) == str(year)
-                    and entry["cmdCode"] == "TOTAL" and entry["flowCode"] == "X" and int(entry["partner2Code"]) == 0
-                    and entry["customsCode"] == "C00" and int(entry["motCode"]) == 0 and partner not in values,
+            year, partner = int(entry["period"]), str(entry["partnerCode"])
+            require(year in grouped and partner in partners and partner not in grouped[year] and
+                    int(entry["reporterCode"]) == 124 and entry["cmdCode"] == "TOTAL" and entry["flowCode"] == "X"
+                    and int(entry["partner2Code"]) == 0 and entry["customsCode"] == "C00" and int(entry["motCode"]) == 0,
                     "Unexpected Comtrade dimensions")
-            values[partner] = Decimal(str(entry["primaryValue"]))
-            revisions.add(entry["classificationCode"])
-        require(values.keys() == partners and len(revisions) == 1 and values["0"] > 0
-                and all(0 <= v <= values["0"] for v in values.values()), "Invalid trade denominator or release")
-        revision, = revisions
-        for partner in meta["labels"]:
-            pct = round(100 * values[partner] / values["0"], 4)
-            yield str(year), reading(meta, partner, float(pct),
-                                     f"Canadian merchandise exports · partner {partner} / world total · HS {revision}",
-                                     hs_revision=revision, reporter_m49="124", partner_m49=partner)
+            grouped[year][partner] = (Decimal(str(entry["primaryValue"])), entry["classificationCode"])
+        for year, entries in grouped.items():
+            if not entries and year == current-1:
+                continue
+            require(entries.keys() == partners, "Incomplete Comtrade partner selection")
+            world = entries["0"][0]
+            revisions = {rev for _, rev in entries.values()}
+            require(world > 0 and all(0 <= v <= world for v,_ in entries.values()) and len(revisions) == 1,
+                    "Invalid trade denominator or release")
+            revision, = revisions
+            for partner in meta["labels"]:
+                pct = round(100 * entries[partner][0] / world, 4)
+                yield str(year), reading(meta, partner, float(pct),
+                                         f"Canadian merchandise exports · partner {partner} / world total · HS {revision}",
+                                         hs_revision=revision, reporter_m49="124", partner_m49=partner)
 
 
 READERS = {"comtrade": comtrade, "unpopulation": unpopulation, "epa": aqs, "dol": dol, "census": census, "datacommons": datacommons, "openaq": openaq, "bls": bls, "eia": eia,
