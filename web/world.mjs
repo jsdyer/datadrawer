@@ -29,7 +29,7 @@ export function comparePanel(c, d) {
   const { rate } = c.group;
   const { comparison } = d;
   const food = c.k === "usfood";
-  const kind = {medicare: "Enrollment measure", oshainspections: "Inspection count", uspatents: "Patent type", weblanguages: "Language", webfetch: "Outcome", webprotocol: "Protocol", websize: "Measure",
+  const kind = comparison.kind || {medicare: "Enrollment measure", oshainspections: "Inspection count", uspatents: "Patent type", weblanguages: "Language", webfetch: "Outcome", webprotocol: "Protocol", websize: "Measure",
     usagencies: "Measure", onlinesales: "Retail group", transitmodes: "Mode", releasecalendar: "Package"}[c.k];
   const panel = el("details", null, "worldCompare");
   const title = food
@@ -41,7 +41,7 @@ export function comparePanel(c, d) {
       : kind ? "Compare two " + kind.toLowerCase() + "s in the same " + (rate === "month" ? "month" : "year")
       : "Compare places in the same year";
   const status = el("p", "Opening saved figures…");
-  panel.append(el("summary", title), status);
+  panel.append(el("summary", comparison.heading || title), status);
   const fields = el("div", null, "worldFields");
   const picks = [el("select"), el("select")];
   const results = el("div");
@@ -87,7 +87,7 @@ export function comparePanel(c, d) {
       const gap = Math.abs(rows[0].value - rows[1].value);
       const units = food ? "lb" : c.k === "leavinghome" ? "years" : c.k === "hotdays" ? "days" : unit.startsWith("%") ? "percentage points" : unit;
       const amount = gap > 0 && gap < 0.01 ? "under 0.01" : rounded(gap);
-      results.append(el("p", "Difference · " + amount + " " + units));
+      results.append(el("p", "Difference · " + amount + " " + (comparison.differenceUnit || units)));
     }
     const params = new URLSearchParams({ drawer: c.k, id: keys[0] });
     if (keys[1] !== keys[0]) params.set("compare", keys[1]);

@@ -1,0 +1,41 @@
+{
+  "id": "eurohicp",
+  "name": "Euro area headline and energy inflation",
+  "question": "How did energy inflation compare with overall inflation in the euro area?",
+  "publisher": "Eurostat via the European Central Bank",
+  "url": "https://data.ecb.europa.eu/data/datasets/HICP/HICP.M.U2.N.000000.4D0.ANR",
+  "region": "Europe",
+  "period": "month",
+  "unit": "% change from a year earlier",
+  "default": "headline",
+  "labels": {
+    "headline": "All items",
+    "energy": "Energy"
+  },
+  "notes": "Monthly change from the same month a year earlier in the Harmonised Index of Consumer Prices (HICP). The euro area follows its changing membership. Both series are unadjusted for seasonality. Releases may revise flash estimates. A negative reading means prices were below the same month a year earlier.",
+  "terms": "Eurostat statistics · ECB Data Portal",
+  "licence": "https://ec.europa.eu/eurostat/help/copyright-notice",
+  "attribution": "Eurostat, via the ECB Data Portal. CoolCode selected the all-items and energy series.",
+  "keywords": "international Europe Euro area headline and energy inflation Eurostat via the European Central Bank",
+  "signed": true,
+  "series": {
+    "000000": "headline",
+    "NRGY00": "energy"
+  },
+  "adapter": "historical",
+  "reader": "regulatory_series",
+  "feed": "https://data-api.ecb.europa.eu/service/data/HICP/M.U2.N.000000+NRGY00.4D0.ANR?format=csvdata",
+  "minutes": 10080,
+  "cadence": "Checked weekly",
+  "minimum_periods": 340,
+  "retain_coverage": true,
+  "request": {
+    "service": "ECB Data Portal SDMX",
+    "method": "GET",
+    "url": "https://data-api.ecb.europa.eu/service/data/HICP/M.U2.N.000000+NRGY00.4D0.ANR?format=csvdata",
+    "documentation": "https://data.ecb.europa.eu/help/api/overview",
+    "format": "SDMX-CSV",
+    "access": "No key",
+    "selection": "HICP dataflow. M.U2.N selects monthly unadjusted euro area data. 000000 and NRGY00 select all items and energy. 4D0.ANR selects the annual percentage change. OBS_STATUS marks estimates."
+  }
+}

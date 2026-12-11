@@ -1,0 +1,47 @@
+{
+  "id": "fdicbalance",
+  "name": "US commercial-bank balance sheets",
+  "question": "How much do US commercial banks hold in deposits and net loans?",
+  "publisher": "Federal Deposit Insurance Corporation (FDIC)",
+  "url": "https://banks.data.fdic.gov/bankfind-suite/historical",
+  "region": "United States",
+  "period": "year",
+  "unit": "billion nominal US dollars",
+  "default": "deposits",
+  "labels": {
+    "deposits": "Deposits",
+    "assets": "Total assets",
+    "loans": "Net loans and leases",
+    "ratio": "Net loans and leases as a share of deposits"
+  },
+  "notes": "FDIC year-end national summaries for commercial banks, including US territories. Savings institutions have their own reporting class. Amounts are converted from thousands of current US dollars to billions. The ratio divides total net loans and leases by total deposits across the reporting banks. Historical reporting definitions can change.",
+  "terms": "FDIC historical banking data · CoolCode calculations",
+  "licence": "https://api.fdic.gov/banks/docs/",
+  "attribution": "Federal Deposit Insurance Corporation (FDIC) · US commercial-bank balance sheets.",
+  "keywords": "international United States US commercial-bank balance sheets Federal Deposit Insurance Corporation (FDIC)",
+  "fields": {
+    "deposits": "DEP",
+    "assets": "ASSET",
+    "loans": "LNLSNET",
+    "ratio": "100 × LNLSNET / DEP"
+  },
+  "units": {
+    "ratio": "% of deposits"
+  },
+  "adapter": "historical",
+  "reader": "regulatory_series",
+  "feed": "https://api.fdic.gov/banks/summary?filters=STALP%3AUSA&fields=ID,YEAR,STALP,ASSET,DEP,LNLSNET&limit=1000",
+  "minutes": 10080,
+  "cadence": "Checked weekly",
+  "minimum_periods": 90,
+  "retain_coverage": true,
+  "request": {
+    "service": "US FDIC BankFind",
+    "method": "GET",
+    "url": "https://api.fdic.gov/banks/summary?filters=STALP%3AUSA&fields=ID,YEAR,STALP,ASSET,DEP,LNLSNET&limit=1000",
+    "documentation": "https://api.fdic.gov/banks/docs/",
+    "format": "JSON",
+    "access": "No key",
+    "selection": "National summary rows, STALP=USA. Select CB_{year}_USA for commercial banks. ASSET, DEP and LNLSNET are in thousands of US dollars."
+  }
+}

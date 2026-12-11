@@ -122,6 +122,11 @@ function buildCard(host, c, d, options = {}) {
     }
     if (c.k === "petlicences" && +t.slice(0, 4) >= new Date().getUTCFullYear())
       period += " · year in progress";
+    function flagText(key) {
+      const flag = d.comparison?.flags?.[t]?.[key] ||
+        (d.comparison?.provisional?.[t]?.includes(key) ? "provisional" : "");
+      return flag ? " (" + flag + ")" : "";
+    }
     return (
       period +
       "   ·   " +
@@ -137,9 +142,7 @@ function buildCard(host, c, d, options = {}) {
                   : "No shadow"
                 : c.k === "usfood"
                   ? "US$" + v.toFixed(3) + "/lb"
-                  : fmt(v) + suffix +
-                    (d.comparison?.provisional?.[t]?.includes(j ? d.other : c.id)
-                      ? " (provisional)" : "")),
+                  : fmt(v) + suffix + flagText(j ? d.other : c.id)),
         )
         .join("    /    ")
     );

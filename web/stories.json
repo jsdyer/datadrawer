@@ -30,7 +30,8 @@
       "seaparks",
       "disasterimpact",
       "firecost",
-      "hotdays"
+      "hotdays",
+      "eeaindustry"
     ],
     "Everyday life": [
       "maple",
@@ -110,7 +111,8 @@
       "leavinghome",
       "medicare",
       "nhsrtt",
-      "oecdhours"
+      "oecdhours",
+      "wdtkmilestones"
     ],
     "Technology": [
       "internet",
@@ -183,7 +185,13 @@
       "tednotices",
       "eucouncil",
       "ukspending",
-      "ukgamingduty"
+      "ukgamingduty",
+      "fdicbalance",
+      "eurohicp",
+      "eucncodes",
+      "ukfos",
+      "uklobbyists",
+      "eucrashares"
     ],
     "Science & research": [
       "perimeter",
@@ -191,7 +199,8 @@
       "papertitles",
       "euenergy",
       "researchshare",
-      "researchers"
+      "researchers",
+      "bgsquakes"
     ]
   },
   "context": {
@@ -350,7 +359,16 @@
     "eusafety": "Annual Safety Gate alerts for dangerous non-food products. One product can generate follow-up actions in several countries. This series counts the initial validated alerts. Reporting participation and rules changed over time.",
     "eucouncil": "Annual reports on public access under Regulation 1049/2001. An initial request may identify multiple documents. Later appeals and web searches of the public register are outside these two counts.",
     "ukspending": "July 2025 edition of Public Spending Statistics, table 4.3. The fiscal year ends in March. Amounts are outturn in billions of pounds at 2024–25 prices using GDP deflators. The accounting treatment of education and student loans changed during the series.",
-    "ukgamingduty": "Tax receipts for UK betting and gaming duties by financial year ending in March. Source figures are nominal thousands of pounds. Remote Gaming Duty is one component of total receipts. The mix of duties and their rates changed over time. HMRC uses a missing marker for periods before a duty applied."
+    "ukgamingduty": "Tax receipts for UK betting and gaming duties by financial year ending in March. Source figures are nominal thousands of pounds. Remote Gaming Duty is one component of total receipts. The mix of duties and their rates changed over time. HMRC uses a missing marker for periods before a duty applied.",
+    "fdicbalance": "FDIC year-end national summaries for commercial banks, including US territories. Savings institutions have their own reporting class. Amounts are converted from thousands of current US dollars to billions. The ratio divides total net loans and leases by total deposits across the reporting banks. Historical reporting definitions can change.",
+    "eurohicp": "Monthly change from the same month a year earlier in the Harmonised Index of Consumer Prices (HICP). The euro area follows its changing membership. Both series are unadjusted for seasonality. Releases may revise flash estimates. A negative reading means prices were below the same month a year earlier.",
+    "eeaindustry": "Each pollutant is indexed separately to its own 2010 level. The EEA aggregates reported air releases from industrial facilities in the EU-27 under the European Pollutant Release and Transfer Register. Reporting is subject to activity and pollutant thresholds. A value of 20 means one fifth of that pollutant’s reported 2010 level.",
+    "bgsquakes": "Daily UTC counts from the BGS recent UK earthquake feed, including nearby waters. A zero is a day between listed events with no entries. We omit the first and last event dates in each download because they can be partial, and retain earlier archived days. Monitoring coverage affects the detection of small events.",
+    "eucncodes": "Counts distinct eight-digit codes in each annual EU Combined Nomenclature structure workbook published by the Spanish Tax Agency. Shorter headings are excluded. Chapter 85 covers electrical machinery and equipment, and Chapter 87 covers vehicles other than railway or tramway stock and their parts. The CN provides the first eight digits of TARIC. To look up duties or measures, use the Commission’s TARIC consultation.",
+    "ukfos": "Service-wide complaints across financial products in each financial year ending 31 March. A case resolved in one year may have been opened earlier. Enquiries and complaints reported directly to firms are separate measures. The 2021–22 resolution count excludes 16,000 Amigo Loans cases closed in June 2022.",
+    "uklobbyists": "Year-end snapshots from the Registrar’s statutory accounts. The UK register covers people or organisations within the statutory definition of consultant lobbying. The number of registrants measures neither clients represented nor meetings held.",
+    "eucrashares": "Each point uses the current share in Table 1 of that year’s ESMA market share report. ESMA uses the preceding calendar year’s turnover from credit ratings and ancillary services. Percentages refer to the full market covered by ESMA, with three groups shown here. Reporting coverage and group composition can change, including around UK withdrawal.",
+    "wdtkmilestones": "Four cumulative milestones announced by mySociety for WhatDoTheyKnow’s public request archive. Only the publication month of each confirmed milestone has a point. The latest point is the millionth request announcement in December 2023. Later requests and private correspondence are outside this series."
   },
   "stories": [
     {
@@ -3319,6 +3337,255 @@
       "style": "line",
       "palette": "ice",
       "next": "uk-gambling-duty"
+    },
+    {
+      "k": "fdicbalance",
+      "id": "deposits",
+      "slug": "us-bank-deposits",
+      "title": "How much did US commercial banks hold in deposits?",
+      "label": "Deposits · billion nominal US dollars",
+      "note": "FDIC year-end national summaries for commercial banks, including US territories. Savings institutions have their own reporting class. Amounts are converted from thousands of current US dollars to billions. The ratio divides total net loans and leases by total deposits across the reporting banks. Historical reporting definitions can change.",
+      "style": "line",
+      "palette": "ice",
+      "next": "us-bank-assets"
+    },
+    {
+      "k": "fdicbalance",
+      "id": "assets",
+      "slug": "us-bank-assets",
+      "title": "How large were US commercial-bank balance sheets?",
+      "label": "Total assets · billion nominal US dollars",
+      "note": "FDIC year-end national summaries for commercial banks, including US territories. Savings institutions have their own reporting class. Amounts are converted from thousands of current US dollars to billions. The ratio divides total net loans and leases by total deposits across the reporting banks. Historical reporting definitions can change.",
+      "style": "line",
+      "palette": "ice",
+      "next": "us-bank-net-loans"
+    },
+    {
+      "k": "fdicbalance",
+      "id": "loans",
+      "slug": "us-bank-net-loans",
+      "title": "How much did US commercial banks hold in net loans and leases?",
+      "label": "Net loans and leases · billion nominal US dollars",
+      "note": "FDIC year-end national summaries for commercial banks, including US territories. Savings institutions have their own reporting class. Amounts are converted from thousands of current US dollars to billions. The ratio divides total net loans and leases by total deposits across the reporting banks. Historical reporting definitions can change.",
+      "style": "line",
+      "palette": "ice",
+      "next": "us-loans-to-deposits"
+    },
+    {
+      "k": "fdicbalance",
+      "id": "ratio",
+      "slug": "us-loans-to-deposits",
+      "title": "How much did US banks lend for every dollar of deposits?",
+      "label": "Net loans and leases as a share of deposits · % of deposits",
+      "note": "FDIC year-end national summaries for commercial banks, including US territories. Savings institutions have their own reporting class. Amounts are converted from thousands of current US dollars to billions. The ratio divides total net loans and leases by total deposits across the reporting banks. Historical reporting definitions can change.",
+      "style": "line",
+      "palette": "ice",
+      "next": "us-bank-deposits"
+    },
+    {
+      "k": "eurohicp",
+      "id": "headline",
+      "slug": "euro-area-inflation",
+      "title": "How quickly did prices rise in the euro area?",
+      "label": "All items · % change from a year earlier",
+      "note": "Monthly change from the same month a year earlier in the Harmonised Index of Consumer Prices (HICP). The euro area follows its changing membership. Both series are unadjusted for seasonality. Releases may revise flash estimates. A negative reading means prices were below the same month a year earlier.",
+      "style": "line",
+      "palette": "maple",
+      "next": "euro-area-energy-inflation"
+    },
+    {
+      "k": "eurohicp",
+      "id": "energy",
+      "slug": "euro-area-energy-inflation",
+      "title": "How sharply did euro area energy prices rise and fall?",
+      "label": "Energy · % change from a year earlier",
+      "note": "Monthly change from the same month a year earlier in the Harmonised Index of Consumer Prices (HICP). The euro area follows its changing membership. Both series are unadjusted for seasonality. Releases may revise flash estimates. A negative reading means prices were below the same month a year earlier.",
+      "style": "line",
+      "palette": "maple",
+      "next": "euro-area-inflation"
+    },
+    {
+      "k": "eeaindustry",
+      "id": "sox",
+      "slug": "eu-industrial-sulphur",
+      "title": "How far did EU industrial sulphur oxide releases fall?",
+      "label": "Sulphur oxides · index (2010 = 100)",
+      "note": "Each pollutant is indexed separately to its own 2010 level. The EEA aggregates reported air releases from industrial facilities in the EU-27 under the European Pollutant Release and Transfer Register. Reporting is subject to activity and pollutant thresholds. A value of 20 means one fifth of that pollutant’s reported 2010 level.",
+      "style": "line",
+      "palette": "mint",
+      "next": "eu-industrial-nitrogen"
+    },
+    {
+      "k": "eeaindustry",
+      "id": "nox",
+      "slug": "eu-industrial-nitrogen",
+      "title": "How have reported EU industrial nitrogen oxides changed?",
+      "label": "Nitrogen oxides · index (2010 = 100)",
+      "note": "Each pollutant is indexed separately to its own 2010 level. The EEA aggregates reported air releases from industrial facilities in the EU-27 under the European Pollutant Release and Transfer Register. Reporting is subject to activity and pollutant thresholds. A value of 20 means one fifth of that pollutant’s reported 2010 level.",
+      "style": "line",
+      "palette": "mint",
+      "next": "eu-industrial-pm10"
+    },
+    {
+      "k": "eeaindustry",
+      "id": "pm10",
+      "slug": "eu-industrial-pm10",
+      "title": "How much has industrial PM10 changed in the EU?",
+      "label": "Particulate matter (PM10) · index (2010 = 100)",
+      "note": "Each pollutant is indexed separately to its own 2010 level. The EEA aggregates reported air releases from industrial facilities in the EU-27 under the European Pollutant Release and Transfer Register. Reporting is subject to activity and pollutant thresholds. A value of 20 means one fifth of that pollutant’s reported 2010 level.",
+      "style": "line",
+      "palette": "mint",
+      "next": "eu-industrial-carbon"
+    },
+    {
+      "k": "eeaindustry",
+      "id": "co2",
+      "slug": "eu-industrial-carbon",
+      "title": "How have EU industrial carbon dioxide releases changed since 2010?",
+      "label": "Carbon dioxide · index (2010 = 100)",
+      "note": "Each pollutant is indexed separately to its own 2010 level. The EEA aggregates reported air releases from industrial facilities in the EU-27 under the European Pollutant Release and Transfer Register. Reporting is subject to activity and pollutant thresholds. A value of 20 means one fifth of that pollutant’s reported 2010 level.",
+      "style": "line",
+      "palette": "mint",
+      "next": "eu-industrial-sulphur"
+    },
+    {
+      "k": "bgsquakes",
+      "id": "events",
+      "slug": "british-earthquakes",
+      "title": "How many earthquakes did BGS list around Britain each day?",
+      "label": "All listed earthquakes · listed earthquakes",
+      "note": "Daily UTC counts from the BGS recent UK earthquake feed, including nearby waters. A zero is a day between listed events with no entries. We omit the first and last event dates in each download because they can be partial, and retain earlier archived days. Monitoring coverage affects the detection of small events.",
+      "style": "bars",
+      "palette": "orchid",
+      "next": "british-earthquakes-magnitude-two"
+    },
+    {
+      "k": "bgsquakes",
+      "id": "m2",
+      "slug": "british-earthquakes-magnitude-two",
+      "title": "On which days did BGS list earthquakes of magnitude 2 or higher?",
+      "label": "Magnitude 2.0 or higher · listed earthquakes",
+      "note": "Daily UTC counts from the BGS recent UK earthquake feed, including nearby waters. A zero is a day between listed events with no entries. We omit the first and last event dates in each download because they can be partial, and retain earlier archived days. Monitoring coverage affects the detection of small events.",
+      "style": "bars",
+      "palette": "orchid",
+      "next": "british-earthquakes"
+    },
+    {
+      "k": "eucncodes",
+      "id": "all",
+      "slug": "eu-customs-commodity-codes",
+      "title": "How many eight-digit commodity codes does the EU use?",
+      "label": "All eight-digit codes · eight-digit codes",
+      "note": "Counts distinct eight-digit codes in each annual EU Combined Nomenclature structure workbook published by the Spanish Tax Agency. Shorter headings are excluded. Chapter 85 covers electrical machinery and equipment, and Chapter 87 covers vehicles other than railway or tramway stock and their parts. The CN provides the first eight digits of TARIC. To look up duties or measures, use the Commission’s TARIC consultation.",
+      "style": "line",
+      "palette": "lagoon",
+      "next": "eu-electrical-commodity-codes"
+    },
+    {
+      "k": "eucncodes",
+      "id": "electrical",
+      "slug": "eu-electrical-commodity-codes",
+      "title": "How many EU commodity codes classify electrical machinery and equipment?",
+      "label": "Chapter 85 · electrical machinery and equipment · eight-digit codes",
+      "note": "Counts distinct eight-digit codes in each annual EU Combined Nomenclature structure workbook published by the Spanish Tax Agency. Shorter headings are excluded. Chapter 85 covers electrical machinery and equipment, and Chapter 87 covers vehicles other than railway or tramway stock and their parts. The CN provides the first eight digits of TARIC. To look up duties or measures, use the Commission’s TARIC consultation.",
+      "style": "line",
+      "palette": "lagoon",
+      "next": "eu-vehicle-commodity-codes"
+    },
+    {
+      "k": "eucncodes",
+      "id": "vehicles",
+      "slug": "eu-vehicle-commodity-codes",
+      "title": "How many EU commodity codes cover road vehicles and their parts?",
+      "label": "Chapter 87 · vehicles other than railway or tramway stock · eight-digit codes",
+      "note": "Counts distinct eight-digit codes in each annual EU Combined Nomenclature structure workbook published by the Spanish Tax Agency. Shorter headings are excluded. Chapter 85 covers electrical machinery and equipment, and Chapter 87 covers vehicles other than railway or tramway stock and their parts. The CN provides the first eight digits of TARIC. To look up duties or measures, use the Commission’s TARIC consultation.",
+      "style": "line",
+      "palette": "lagoon",
+      "next": "eu-customs-commodity-codes"
+    },
+    {
+      "k": "ukfos",
+      "id": "new",
+      "slug": "uk-ombudsman-new-cases",
+      "title": "How many new cases reached the UK Financial Ombudsman?",
+      "label": "New cases · cases",
+      "note": "Service-wide complaints across financial products in each financial year ending 31 March. A case resolved in one year may have been opened earlier. Enquiries and complaints reported directly to firms are separate measures. The 2021–22 resolution count excludes 16,000 Amigo Loans cases closed in June 2022.",
+      "style": "bars",
+      "palette": "lagoon",
+      "next": "uk-ombudsman-cases-resolved",
+      "focus": "2026-03"
+    },
+    {
+      "k": "ukfos",
+      "id": "resolved",
+      "slug": "uk-ombudsman-cases-resolved",
+      "title": "How many cases did the UK Financial Ombudsman resolve?",
+      "label": "Cases resolved · cases",
+      "note": "Service-wide complaints across financial products in each financial year ending 31 March. A case resolved in one year may have been opened earlier. Enquiries and complaints reported directly to firms are separate measures. The 2021–22 resolution count excludes 16,000 Amigo Loans cases closed in June 2022.",
+      "style": "bars",
+      "palette": "lagoon",
+      "next": "uk-ombudsman-new-cases",
+      "focus": "2026-03"
+    },
+    {
+      "k": "uklobbyists",
+      "id": "registered",
+      "slug": "uk-consultant-lobbyists",
+      "title": "How many registrants were on the UK consultant lobbying register?",
+      "label": "Registrants on 31 March · registrants",
+      "note": "Year-end snapshots from the Registrar’s statutory accounts. The UK register covers people or organisations within the statutory definition of consultant lobbying. The number of registrants measures neither clients represented nor meetings held.",
+      "style": "lollipops",
+      "palette": "orchid",
+      "next": "australian-government-bodies",
+      "focus": "2026-03"
+    },
+    {
+      "k": "eucrashares",
+      "id": "sp",
+      "slug": "esma-rating-agency-share",
+      "title": "How much of Europe’s rating-agency turnover went to S&P?",
+      "label": "S&P Global Ratings · % of reported market turnover",
+      "note": "Each point uses the current share in Table 1 of that year’s ESMA market share report. ESMA uses the preceding calendar year’s turnover from credit ratings and ancillary services. Percentages refer to the full market covered by ESMA, with three groups shown here. Reporting coverage and group composition can change, including around UK withdrawal.",
+      "style": "line",
+      "palette": "night",
+      "next": "esma-moodys-share",
+      "focus": "2025-01"
+    },
+    {
+      "k": "eucrashares",
+      "id": "moodys",
+      "slug": "esma-moodys-share",
+      "title": "What turnover share did ESMA report for Moody’s?",
+      "label": "Moody’s · % of reported market turnover",
+      "note": "Each point uses the current share in Table 1 of that year’s ESMA market share report. ESMA uses the preceding calendar year’s turnover from credit ratings and ancillary services. Percentages refer to the full market covered by ESMA, with three groups shown here. Reporting coverage and group composition can change, including around UK withdrawal.",
+      "style": "line",
+      "palette": "night",
+      "next": "esma-fitch-share",
+      "focus": "2025-01"
+    },
+    {
+      "k": "eucrashares",
+      "id": "fitch",
+      "slug": "esma-fitch-share",
+      "title": "What turnover share did ESMA report for Fitch?",
+      "label": "Fitch Ratings · % of reported market turnover",
+      "note": "Each point uses the current share in Table 1 of that year’s ESMA market share report. ESMA uses the preceding calendar year’s turnover from credit ratings and ancillary services. Percentages refer to the full market covered by ESMA, with three groups shown here. Reporting coverage and group composition can change, including around UK withdrawal.",
+      "style": "line",
+      "palette": "night",
+      "next": "esma-rating-agency-share",
+      "focus": "2025-01"
+    },
+    {
+      "k": "wdtkmilestones",
+      "id": "requests",
+      "slug": "whatdotheyknow-milestones",
+      "title": "When did the UK’s WhatDoTheyKnow archive reach one million public requests?",
+      "label": "Public requests at announced milestone · public requests",
+      "note": "Four cumulative milestones announced by mySociety for WhatDoTheyKnow’s public request archive. Only the publication month of each confirmed milestone has a point. The latest point is the millionth request announcement in December 2023. Later requests and private correspondence are outside this series.",
+      "style": "dots",
+      "palette": "maple",
+      "next": "australian-foi-requests",
+      "focus": "2023-12"
     }
   ],
   "publicSources": {
@@ -3474,7 +3741,15 @@
     "eusafety": "https://op.europa.eu/webpub/just/safety-gate-2025-report/en/",
     "eucouncil": "https://www.consilium.europa.eu/en/documents/public-register/",
     "ukspending": "https://www.gov.uk/government/statistics/public-spending-statistics-release-july-2025/public-spending-statistics-july-2025",
-    "ukgamingduty": "https://www.gov.uk/government/statistics/uk-betting-and-gaming-statistics"
+    "ukgamingduty": "https://www.gov.uk/government/statistics/uk-betting-and-gaming-statistics",
+    "fdicbalance": "https://banks.data.fdic.gov/bankfind-suite/historical",
+    "eurohicp": "https://data.ecb.europa.eu/data/datasets/HICP/HICP.M.U2.N.000000.4D0.ANR",
+    "eeaindustry": "https://www.eea.europa.eu/en/analysis/indicators/industrial-pollutant-releases-to-air/industrial-releases-of-pollutants",
+    "bgsquakes": "https://www.earthquakes.bgs.ac.uk/feeds/feeds.html",
+    "eucncodes": "https://sede.agenciatributaria.gob.es/Sede/en_gb/estadisticas/estadisticas-comercio-exterior/nomenclatura-combinada-ano.html",
+    "ukfos": "https://www.gov.uk/government/collections/financial-ombudsman-service-annual-reports",
+    "uklobbyists": "https://www.gov.uk/government/publications/registrar-of-consultant-lobbyists-statement-of-accounts-2025-to-2026",
+    "eucrashares": "https://www.esma.europa.eu/esmas-activities/investors-and-issuers/credit-rating-agencies"
   },
   "independentSources": {
     "papertitles": "https://openalex.org/",
@@ -3490,7 +3765,8 @@
     "netnumbers": "https://www.arin.net/reference/research/statistics/nro_stats/",
     "routegrowth": "https://asrank.caida.org/doc",
     "releasecalendar": "https://deps.dev/",
-    "hotdays": "https://open-meteo.com/en/docs/historical-weather-api"
+    "hotdays": "https://open-meteo.com/en/docs/historical-weather-api",
+    "wdtkmilestones": "https://www.mysociety.org/category/whatdotheyknow/"
   },
   "comparisons": {
     "usfood": {
@@ -3624,6 +3900,37 @@
     },
     "oshainspections": {
       "default": "unprogrammed"
+    },
+    "eurohicp": {
+      "default": "energy",
+      "kind": "Price group",
+      "heading": "Compare headline and energy inflation in the same month"
+    },
+    "eeaindustry": {
+      "default": "nox",
+      "kind": "Pollutant",
+      "heading": "Compare two pollutants against their 2010 baselines",
+      "differenceUnit": "index points"
+    },
+    "bgsquakes": {
+      "default": "m2",
+      "kind": "Event count",
+      "heading": "Compare all events with magnitude 2 or higher on the same day"
+    },
+    "eucncodes": {
+      "default": "electrical",
+      "kind": "Code group",
+      "heading": "Compare commodity code counts in the same edition"
+    },
+    "ukfos": {
+      "default": "resolved",
+      "kind": "Case measure",
+      "heading": "Compare new and resolved cases in the same financial year"
+    },
+    "eucrashares": {
+      "default": "moodys",
+      "kind": "Rating agency",
+      "heading": "Compare two agencies in the same ESMA report"
     }
   }
 }

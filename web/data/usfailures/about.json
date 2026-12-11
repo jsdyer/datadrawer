@@ -73,5 +73,14 @@
     "PR": "Puerto Rico",
     "VI": "US Virgin Islands",
     "GU": "Guam"
+  },
+  "request": {
+    "service": "US FDIC BankFind",
+    "method": "GET",
+    "url": "https://api.fdic.gov/banks/failures?fields=ID,FAILYR,RESTYPE,FAILDATE,PSTALP&limit=10000",
+    "documentation": "https://api.fdic.gov/banks/docs/",
+    "format": "JSON",
+    "access": "No key",
+    "selection": "Download the failure records with no geographic filter. The collector counts failures by jurisdiction and by complete year and excludes assistance transactions."
   }
 }

@@ -1,0 +1,88 @@
+{
+  "id": "eucrashares",
+  "name": "Credit rating agency market shares in Europe",
+  "question": "What share of European rating-agency turnover did ESMA attribute to each group?",
+  "publisher": "European Securities and Markets Authority (ESMA)",
+  "url": "https://www.esma.europa.eu/esmas-activities/investors-and-issuers/credit-rating-agencies",
+  "region": "Europe",
+  "period": "year",
+  "unit": "% of reported market turnover",
+  "default": "sp",
+  "labels": {
+    "sp": "S&P Global Ratings",
+    "moodys": "Moody’s",
+    "fitch": "Fitch Ratings"
+  },
+  "notes": "Each point uses the current share in Table 1 of that year’s ESMA market share report. ESMA uses the preceding calendar year’s turnover from credit ratings and ancillary services. Percentages refer to the full market covered by ESMA, with three groups shown here. Reporting coverage and group composition can change, including around UK withdrawal.",
+  "terms": "ESMA · reproduction with acknowledgement",
+  "licence": "https://www.esma.europa.eu/legal-notice",
+  "attribution": "Source: European Securities and Markets Authority (ESMA), CRA Market Share Calculation, annual Table 1.",
+  "keywords": "international Europe Credit rating agency market shares in Europe European Securities and Markets Authority (ESMA)",
+  "adapter": "reviewed",
+  "minutes": 262800,
+  "cadence": "Reviewed annual reports",
+  "reviewed": "2026-12-11T06:02:32Z",
+  "feed": "https://www.esma.europa.eu/esmas-activities/investors-and-issuers/credit-rating-agencies",
+  "figures": [
+    [
+      "2020-01",
+      "https://www.esma.europa.eu/sites/default/files/library/esma_33-9-383_cra_market_share_calculation_2020_0.pdf#page=7",
+      {
+        "sp": 40.4,
+        "moodys": 33.12,
+        "fitch": 17.55
+      },
+      "ESMA 2020 publication · Table 1 · reporting turnover for 2019"
+    ],
+    [
+      "2021-01",
+      "https://www.esma.europa.eu/sites/default/files/library/esma80-416-197_report_on_cra_market_share_calculation.pdf#page=7",
+      {
+        "sp": 51.77,
+        "moodys": 30.12,
+        "fitch": 10.3
+      },
+      "ESMA 2021 publication · Table 1 · reporting turnover for 2020"
+    ],
+    [
+      "2022-01",
+      "https://www.esma.europa.eu/sites/default/files/library/esma80-416-1564_report_on_cra_market_share_calculation_2022.pdf#page=7",
+      {
+        "sp": 50.13,
+        "moodys": 32.79,
+        "fitch": 10.05
+      },
+      "ESMA 2022 publication · Table 1 · reporting turnover for 2021"
+    ],
+    [
+      "2023-01",
+      "https://www.esma.europa.eu/sites/default/files/2023-12/ESMA84-2037069784-2106_2023_CRA_Market_Share_Calculation.pdf#page=8",
+      {
+        "sp": 48.63,
+        "moodys": 31.45,
+        "fitch": 10.26
+      },
+      "ESMA 2023 publication · Table 1 · reporting turnover for 2022"
+    ],
+    [
+      "2024-01",
+      "https://www.esma.europa.eu/sites/default/files/2024-12/ESMA84-2037069784-2228_CRA_Market_Share_Calculation_2024.pdf#page=8",
+      {
+        "sp": 47.81,
+        "moodys": 30.59,
+        "fitch": 11.86
+      },
+      "ESMA 2024 publication · Table 1 · reporting turnover for 2023"
+    ],
+    [
+      "2025-01",
+      "https://www.esma.europa.eu/sites/default/files/2025-12/ESMA84-900617762-2652_CRA_Market_Share_Calculation_2025.pdf#page=8",
+      {
+        "sp": 50.42,
+        "moodys": 29.63,
+        "fitch": 11.82
+      },
+      "ESMA 2025 publication · Table 1 · reporting turnover for 2024"
+    ]
+  ]
+}

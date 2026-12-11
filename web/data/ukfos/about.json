@@ -1,0 +1,81 @@
+{
+  "id": "ukfos",
+  "name": "UK Financial Ombudsman complaints",
+  "question": "How many new cases did the UK Financial Ombudsman Service receive and resolve?",
+  "publisher": "Financial Ombudsman Service",
+  "url": "https://www.gov.uk/government/collections/financial-ombudsman-service-annual-reports",
+  "region": "United Kingdom",
+  "period": "year",
+  "unit": "cases",
+  "default": "new",
+  "labels": {
+    "new": "New cases",
+    "resolved": "Cases resolved"
+  },
+  "notes": "Service-wide complaints across financial products in each financial year ending 31 March. A case resolved in one year may have been opened earlier. Enquiries and complaints reported directly to firms are separate measures. The 2021–22 resolution count excludes 16,000 Amigo Loans cases closed in June 2022.",
+  "terms": "Annual reports · Open Government Licence v3.0",
+  "licence": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
+  "attribution": "Financial Ombudsman Service, annual reports and accounts. Contains public sector information licensed under the Open Government Licence v3.0.",
+  "keywords": "international United Kingdom UK Financial Ombudsman complaints Financial Ombudsman Service",
+  "adapter": "reviewed",
+  "minutes": 262800,
+  "cadence": "Reviewed annual reports",
+  "reviewed": "2026-12-11T06:02:32Z",
+  "feed": "https://www.gov.uk/government/collections/financial-ombudsman-service-annual-reports",
+  "figures": [
+    [
+      "2021-03",
+      "https://assets.publishing.service.gov.uk/media/61782ed58fa8f52985dd7660/Financial_Ombudsman_Service_Annual_Report_and_Accounts_2020-21_Web_version.pdf#page=33",
+      {
+        "new": 279146,
+        "resolved": 249144
+      },
+      "Annual report 2020–21 · financial year ending 31 March 2021"
+    ],
+    [
+      "2022-03",
+      "https://assets.publishing.service.gov.uk/media/65706a6a809bc3001330816e/Financial-Ombudsman-Service-Annual-Report-and-Accounts-2021-22.pdf#page=7",
+      {
+        "new": 165263,
+        "resolved": 218740
+      },
+      "Annual report 2021–22 · financial year ending 31 March 2022"
+    ],
+    [
+      "2023-03",
+      "https://assets.publishing.service.gov.uk/media/67570c1bd89258d2868daebe/Financial_Ombudsman_Service_Annual_Report_and_Accounts_2023-24_ACC.pdf#page=11",
+      {
+        "new": 165149,
+        "resolved": 209471
+      },
+      "Annual report 2023–24 · financial year ending 31 March 2023"
+    ],
+    [
+      "2024-03",
+      "https://assets.publishing.service.gov.uk/media/6867f9af2557debd867cbcf2/P0455_Annual_Report_2024-25_v11_ACC_v3.pdf#page=22",
+      {
+        "new": 199025,
+        "resolved": 192077
+      },
+      "Annual report 2024–25 · financial year ending 31 March 2024"
+    ],
+    [
+      "2025-03",
+      "https://assets.publishing.service.gov.uk/media/6867f9af2557debd867cbcf2/P0455_Annual_Report_2024-25_v11_ACC_v3.pdf#page=22",
+      {
+        "new": 305918,
+        "resolved": 227445
+      },
+      "Annual report 2024–25 · financial year ending 31 March 2025"
+    ],
+    [
+      "2026-03",
+      "https://assets.publishing.service.gov.uk/media/6a4e55ae06e7256c331df7cb/FOS_Annual_Report_2025-26.pdf#page=19",
+      {
+        "new": 214872,
+        "resolved": 224261
+      },
+      "Annual report 2025–26 · financial year ending 31 March 2026"
+    ]
+  ]
+}

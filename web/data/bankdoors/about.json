@@ -18,5 +18,14 @@
   "cadence": "Checked weekly",
   "minimum_periods": 90,
   "retain_coverage": true,
-  "breakdown": true
+  "breakdown": true,
+  "request": {
+    "service": "US FDIC BankFind",
+    "method": "GET",
+    "url": "https://api.fdic.gov/banks/summary?filters=STALP%3AUSA&fields=ID,YEAR,STALP,BANKS,OFFICES,BRANCHES&limit=1000",
+    "documentation": "https://api.fdic.gov/banks/docs/",
+    "format": "JSON",
+    "access": "No key",
+    "selection": "National summary rows (STALP=USA). Select the commercial bank row for each year and read BANKS, OFFICES and BRANCHES."
+  }
 }

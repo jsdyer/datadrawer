@@ -1,0 +1,90 @@
+{
+  "id": "uklobbyists",
+  "name": "UK consultant lobbying register",
+  "question": "How many registrants were on the UK consultant lobbying register each March?",
+  "publisher": "Office of the Registrar of Consultant Lobbyists",
+  "url": "https://www.gov.uk/government/publications/registrar-of-consultant-lobbyists-statement-of-accounts-2025-to-2026",
+  "region": "United Kingdom",
+  "period": "year",
+  "unit": "registrants",
+  "default": "registered",
+  "labels": {
+    "registered": "Registrants on 31 March"
+  },
+  "notes": "Year-end snapshots from the Registrar’s statutory accounts. The UK register covers people or organisations within the statutory definition of consultant lobbying. The number of registrants measures neither clients represented nor meetings held.",
+  "terms": "Crown copyright · Open Government Licence v3.0",
+  "licence": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
+  "attribution": "Office of the Registrar of Consultant Lobbyists. Contains public sector information licensed under the Open Government Licence v3.0.",
+  "keywords": "international United Kingdom UK consultant lobbying register Office of the Registrar of Consultant Lobbyists",
+  "adapter": "reviewed",
+  "minutes": 262800,
+  "cadence": "Reviewed annual reports",
+  "reviewed": "2026-12-11T06:02:32Z",
+  "feed": "https://www.gov.uk/government/publications/registrar-of-consultant-lobbyists-statement-of-accounts-2025-to-2026",
+  "figures": [
+    [
+      "2019-03",
+      "https://assets.publishing.service.gov.uk/media/5d42d3e8e5274a0a195ba7d1/Statement-of-Accounts-ORCL-2018-19-as-laid.pdf#page=8",
+      {
+        "registered": 140
+      },
+      "Registrar’s annual accounts · register at 31 March 2019"
+    ],
+    [
+      "2020-03",
+      "https://assets.publishing.service.gov.uk/media/63529c7de90e07768a8cf8ab/CCS207_CCS0221089028-001_RoCL-Statement-of-Accounts-2020-21_Web-Accessible-2.pdf#page=7",
+      {
+        "registered": 143
+      },
+      "Registrar’s annual accounts · register at 31 March 2020"
+    ],
+    [
+      "2021-03",
+      "https://assets.publishing.service.gov.uk/media/63529c7de90e07768a8cf8ab/CCS207_CCS0221089028-001_RoCL-Statement-of-Accounts-2020-21_Web-Accessible-2.pdf#page=7",
+      {
+        "registered": 152
+      },
+      "Registrar’s annual accounts · register at 31 March 2021"
+    ],
+    [
+      "2022-03",
+      "https://assets.publishing.service.gov.uk/media/63529cfe8fa8f554c876f7fa/CCS207_CCS0221089028-001_RoCL-Statement-of-Accounts-2021-22_Web-Accessible-2.pdf#page=7",
+      {
+        "registered": 194
+      },
+      "Registrar’s annual accounts · register at 31 March 2022"
+    ],
+    [
+      "2023-03",
+      "https://assets.publishing.service.gov.uk/media/64cb642647915a00142a9193/Statement_of_Accounts_2022-2023.pdf#page=4",
+      {
+        "registered": 209
+      },
+      "Registrar’s annual accounts · register at 31 March 2023"
+    ],
+    [
+      "2024-03",
+      "https://assets.publishing.service.gov.uk/media/66ab4186ce1fd0da7b59313a/2024-07-29_-_Office_of_the_Registrar_of_Consultant_Lobbyists_Statement_of_Accounts_HC_17_-_laid_version_with_front_cover.pdf#page=6",
+      {
+        "registered": 213
+      },
+      "Registrar’s annual accounts · register at 31 March 2024"
+    ],
+    [
+      "2025-03",
+      "https://assets.publishing.service.gov.uk/media/68906b2e25ba7325501b0987/E03296633_-_Office_of_the_Registrar_of_Consultant_Lobbyists_ARA_2024-25_Accessible.pdf#page=5",
+      {
+        "registered": 240
+      },
+      "Registrar’s annual accounts · register at 31 March 2025"
+    ],
+    [
+      "2026-03",
+      "https://assets.publishing.service.gov.uk/media/6a58e5753ae256c99b702f48/Certificate_of_the_Comptroller_and_Auditor_General_on_Office_of_the_Registrar_of_Consultant_Lobbyists_Statement_of_Accounts_Annual_Report_and_Accounts_2025-26_HC_506.pdf#page=6",
+      {
+        "registered": 247
+      },
+      "Registrar’s annual accounts · register at 31 March 2026"
+    ]
+  ]
+}

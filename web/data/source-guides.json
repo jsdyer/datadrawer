@@ -82,5 +82,124 @@
     "url": "https://www.gamblingcommission.gov.uk/about-us/page/terms-of-use",
     "use": "The Commission permits direct links and asks for approval before copying its material.",
     "kind": "Reuse terms"
+  },
+  {
+    "title": "ESMA credit rating agencies",
+    "url": "https://www.esma.europa.eu/esmas-activities/investors-and-issuers/credit-rating-agencies",
+    "kind": "Official register and reports",
+    "use": "Find registered agencies and annual market share reports. Chart values use the current-year column of each report’s Table 1.",
+    "collections": [
+      "eucrashares"
+    ]
+  },
+  {
+    "title": "UK Financial Ombudsman Service annual complaints data",
+    "url": "https://www.financial-ombudsman.org.uk/businesses/resolving-complaint/our-insight/annual-complaints-data-and-insight-2025-26",
+    "kind": "Official statistics",
+    "use": "Explore complaints by product and business. The Data Drawer time series uses service-wide new and resolved cases from the annual reports and accounts.",
+    "collections": [
+      "ukfos"
+    ]
+  },
+  {
+    "title": "Financial Ombudsman Service reuse policy",
+    "url": "https://www.financial-ombudsman.org.uk/legal-policy",
+    "kind": "Reuse terms",
+    "use": "The service’s website has its own reuse policy. The annual reports linked from each chart point carry the Open Government Licence.",
+    "collections": [
+      "ukfos"
+    ]
+  },
+  {
+    "title": "FDIC BankFind Suite API",
+    "url": "https://api.fdic.gov/banks/docs/",
+    "kind": "API documentation",
+    "use": "Look up supported FDIC fields and filters. Data Drawer records the exact anonymous requests for balance sheets, banks and offices, and bank failures.",
+    "collections": [
+      "fdicbalance"
+    ]
+  },
+  {
+    "title": "European Industrial Emissions Portal",
+    "url": "https://industry.eea.europa.eu/industrial-emissions",
+    "kind": "Official portal",
+    "use": "Explore facilities and pollutant releases. The EU-wide chart uses the EEA indicator’s downloadable Figure 1 data.",
+    "collections": [
+      "eeaindustry"
+    ]
+  },
+  {
+    "title": "British Geological Survey open data",
+    "url": "https://www.bgs.ac.uk/geological-data/opengeoscience/",
+    "kind": "Official catalogue",
+    "use": "Explore BGS geological maps and datasets. The earthquake charts use the separately licensed recent UK earthquake GeoRSS feed.",
+    "collections": [
+      "bgsquakes"
+    ]
+  },
+  {
+    "title": "EU customs tariff (TARIC)",
+    "url": "https://taxation-customs.ec.europa.eu/online-services/online-services-and-databases-customs/eu-customs-tariff-taric_en",
+    "kind": "Official guide",
+    "use": "The Commission describes the ten-digit tariff, measures, consultation and bulk distribution. Data Drawer counts eight-digit Combined Nomenclature codes. A machine import of live TARIC duties has not been verified.",
+    "collections": [
+      "eucncodes"
+    ]
+  },
+  {
+    "title": "TARIC tariff consultation",
+    "url": "https://ec.europa.eu/taxation_customs/dds2/taric/taric_consultation.jsp",
+    "kind": "Official lookup",
+    "use": "Look up tariff measures by goods code, origin and date.",
+    "collections": [
+      "eucncodes"
+    ]
+  },
+  {
+    "title": "ECB guide to the Harmonised Index of Consumer Prices",
+    "url": "https://www.ecb.europa.eu/stats/macroeconomic_and_sectoral/hicp/more/html/index.en.html",
+    "kind": "Methodology",
+    "use": "Check how euro area HICP is constructed. The chart uses Eurostat’s annual growth rates downloaded through the ECB Data Portal.",
+    "collections": [
+      "eurohicp"
+    ]
+  },
+  {
+    "title": "UK Register of Consultant Lobbyists",
+    "url": "https://registrarofconsultantlobbyists.org.uk/",
+    "kind": "Official register",
+    "use": "Search individual registrants and returns. Data Drawer shows counts from the Registrar’s annual accounts at 31 March.",
+    "collections": [
+      "uklobbyists"
+    ]
+  },
+  {
+    "title": "WhatDoTheyKnow",
+    "url": "https://www.whatdotheyknow.com/",
+    "kind": "Independent archive",
+    "use": "Search published UK freedom-of-information requests. The milestones chart contains four archive totals announced by mySociety.",
+    "collections": [
+      "wdtkmilestones"
+    ]
+  },
+  {
+    "title": "WhatDoTheyKnow public API",
+    "url": "https://data.mysociety.org/datasets/whatdotheyknow-api/",
+    "kind": "API reference",
+    "use": "mySociety documents Alaveteli access to public requests and authorities. The milestones chart reads mySociety’s public announcements through its WordPress API.",
+    "collections": [
+      "wdtkmilestones"
+    ],
+    "documentation": "https://www.whatdotheyknow.com/help/api",
+    "integration": "Documented for future use"
+  },
+  {
+    "title": "WhatDoTheyKnow public authorities dataset",
+    "url": "https://pages.mysociety.org/wdtk_authorities_list/datasets/whatdotheyknow_authorities_dataset/latest",
+    "kind": "Data download",
+    "use": "mySociety lists versioned CSV and Parquet files for its public authority directory, with field definitions and dataset-specific terms.",
+    "collections": [
+      "wdtkmilestones"
+    ]
   }
 ]

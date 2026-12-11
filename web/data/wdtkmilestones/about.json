@@ -1,0 +1,53 @@
+{
+  "id": "wdtkmilestones",
+  "name": "WhatDoTheyKnow public request milestones",
+  "question": "When did WhatDoTheyKnow reach a million public UK information requests?",
+  "publisher": "mySociety",
+  "url": "https://www.mysociety.org/category/whatdotheyknow/",
+  "region": "United Kingdom",
+  "period": "month",
+  "unit": "public requests",
+  "default": "requests",
+  "labels": {
+    "requests": "Public requests at announced milestone"
+  },
+  "notes": "Four cumulative milestones announced by mySociety for WhatDoTheyKnow’s public request archive. Only the publication month of each confirmed milestone has a point. The latest point is the millionth request announcement in December 2023. Later requests and private correspondence are outside this series.",
+  "terms": "Dates and counts from mySociety announcements",
+  "licence": "https://www.mysociety.org/2023/12/04/a-million-public-requests-on-whatdotheyknow/",
+  "attribution": "Milestone dates and totals from mySociety’s WhatDoTheyKnow announcements. CoolCode charts the four published thresholds.",
+  "keywords": "international United Kingdom WhatDoTheyKnow public request milestones mySociety",
+  "milestones": {
+    "whatdotheyknow-coms-public-archive-now-contains-100000-freedom-of-information-requests": {
+      "count": 100000,
+      "match": "100,000th"
+    },
+    "we-know-a-lot-more-a-quarter-of-a-million-pieces-of-information-since-2008": {
+      "count": 250000,
+      "match": "250,000"
+    },
+    "we-know-half-a-million-things": {
+      "count": 500000,
+      "match": "500,000"
+    },
+    "a-million-public-requests-on-whatdotheyknow": {
+      "count": 1000000,
+      "match": "one million"
+    }
+  },
+  "adapter": "historical",
+  "reader": "regulatory_series",
+  "feed": "https://www.mysociety.org/wp-json/wp/v2/posts?slug=whatdotheyknow-coms-public-archive-now-contains-100000-freedom-of-information-requests%2Cwe-know-a-lot-more-a-quarter-of-a-million-pieces-of-information-since-2008%2Cwe-know-half-a-million-things%2Ca-million-public-requests-on-whatdotheyknow&_fields=slug%2Cdate%2Clink%2Ctitle%2Ccontent&per_page=10",
+  "minutes": 129600,
+  "cadence": "Selected milestone articles checked every 90 days",
+  "minimum_periods": 4,
+  "retain_coverage": true,
+  "request": {
+    "service": "mySociety publications (WordPress REST)",
+    "method": "GET",
+    "url": "https://www.mysociety.org/wp-json/wp/v2/posts?slug=whatdotheyknow-coms-public-archive-now-contains-100000-freedom-of-information-requests%2Cwe-know-a-lot-more-a-quarter-of-a-million-pieces-of-information-since-2008%2Cwe-know-half-a-million-things%2Ca-million-public-requests-on-whatdotheyknow&_fields=slug%2Cdate%2Clink%2Ctitle%2Ccontent&per_page=10",
+    "documentation": "https://developer.wordpress.org/rest-api/reference/posts/",
+    "format": "JSON",
+    "access": "No key",
+    "selection": "GET the selected mySociety publication slugs and read their dates and the announced totals. This request retrieves four public editorial posts. WhatDoTheyKnow’s separate Alaveteli API is documented in the source guides."
+  }
+}

@@ -29,7 +29,10 @@ SERVICES = {
     "NASA JPL Fireball": "fireballs",
     "Seattle Open Data (Socrata)": "seattle",
     "FCC Open Data (Socrata)": "fcc",
-    "US FDIC BankFind": "usfailures bankdoors",
+    "US FDIC BankFind": "usfailures bankdoors fdicbalance",
+    "ECB Data Portal SDMX": "eurohicp",
+    "BGS earthquake GeoRSS": "bgsquakes",
+    "mySociety publications (WordPress REST)": "wdtkmilestones",
     "US National Transit Database (Socrata)": "transitmodes",
     "US National Transit Map catalogue": "seattleroutes",
     "CAIDA AS Rank": "routegrowth",
@@ -56,7 +59,7 @@ FILES = set(
         "pop bcmun tpl loans cards temp co2 sun ustemp usrain move cal cstation eia gb gblocal "
         "honey maple ns nsbirth drivein movies music radio sam tapes tv particles lakeice pantry "
         "hadcet islands ozone sown moonlight fremont dayclock gdprevisions solarplaces solarradio "
-        "webweight usfood mapanchors websize webprotocol webfetch weblanguages areacodes netnumbers gbroaddeaths gbvehicles ukgamingduty"
+        "webweight usfood mapanchors websize webprotocol webfetch weblanguages areacodes netnumbers gbroaddeaths gbvehicles ukgamingduty eeaindustry eucncodes"
     ).split()
 )
 PAGES = set("checkpointtime eclipse usnotes gaobids firecost ukcomplaints oshainspections".split())
@@ -177,6 +180,8 @@ def classify(k, d):
     if k in PAGES:
         return "page", {"Publisher page": url}
     if k in FILES:
+        if k == "eucncodes":
+            url = d["editions"][max(d["editions"])]
         return "file", {"Published file": url}
     raise ValueError(f"Classify the actual collection method for {k} in scripts/inputs.py")
 

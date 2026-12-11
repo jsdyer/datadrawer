@@ -1,5 +1,7 @@
 // Reviewed public destinations. Only carry identifiers supported by the receiving tool.
 const titles = {
+  marketshadows: "Market Shadows",
+  "inflation-basket": "Inflation Basket",
   gamblingregulatorwatch: "Gambling Regulator Watch",
   budgetmirror: "Budget Mirror",
   recallradar: "Recall Radar",
@@ -405,6 +407,15 @@ const guides = {
   eucouncil: { atipmetrics: "Explore Canadian federal access-to-information statistics." },
   ukspending: { budgetmirror: "Explore Canadian public spending and its sources." },
   ukgamingduty: { gamblingregulatorwatch: "Explore Canadian gambling regulators and their published records." },
+  fdicbalance: { bankfamily: "Explore the institutions behind Canadian banking brands." },
+  eurohicp: { "inflation-basket": "Compare how price changes affect a Canadian shopping basket." },
+  eeaindustry: { pollutantledger: "Explore pollutant releases reported by Canadian facilities." },
+  bgsquakes: { quakeecho: "Explore how shaking varied with distance in a Canadian earthquake." },
+  eucncodes: { importtrail: "Explore which goods Canada imports and where they come from." },
+  ukfos: { obsiledger: "Compare banking complaints reported by Canada’s OBSI and check its coverage notes." },
+  uklobbyists: { lobbytrail: "Explore federal and Toronto lobbying disclosures under Canadian registration rules." },
+  eucrashares: { marketshadows: "Explore another securities regulator’s published market statistics in Canada." },
+  wdtkmilestones: { atip: "Search released summaries of Canadian federal access requests." },
   medicare: { doctorcompass: "Find the official route to primary care in a Canadian province or territory." },
   nhsrtt: { waitatlas: "Explore published Canadian surgery waits and the coverage of each provincial series." },
   openpayments: { researchgrants: "Trace public research funding in Canada by project or university." },

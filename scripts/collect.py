@@ -104,6 +104,10 @@ def collect(seed=None, only=None, force=False):
         index.update(attempted=now(), errors=errors)
         if not errors:
             index["checked"] = index["attempted"]
+            if k == "bgsquakes":
+                years = sorted({t[:4] for t in index["latest"]})
+                span = years[0] if len(years) == 1 else f"{years[0]}–{years[-1]}"
+                index["attribution"] = meta["attribution"] = f"Contains British Geological Survey materials © UKRI {span}."
             if k == "waterstress":
                 release = incoming[0][2][0]["release"]
                 index["attribution"] = meta["attribution"] = (

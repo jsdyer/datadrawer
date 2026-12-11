@@ -1,0 +1,35 @@
+{
+  "id": "eeaindustry",
+  "name": "Industrial releases to air in the EU",
+  "question": "How far have reported industrial air emissions fallen since 2010?",
+  "publisher": "European Environment Agency",
+  "url": "https://www.eea.europa.eu/en/analysis/indicators/industrial-pollutant-releases-to-air/industrial-releases-of-pollutants",
+  "region": "Europe",
+  "period": "year",
+  "unit": "index (2010 = 100)",
+  "default": "sox",
+  "labels": {
+    "sox": "Sulphur oxides",
+    "nox": "Nitrogen oxides",
+    "pm10": "Particulate matter (PM10)",
+    "co2": "Carbon dioxide"
+  },
+  "notes": "Each pollutant is indexed separately to its own 2010 level. The EEA aggregates reported air releases from industrial facilities in the EU-27 under the European Pollutant Release and Transfer Register. Reporting is subject to activity and pollutant thresholds. A value of 20 means one fifth of that pollutant’s reported 2010 level.",
+  "terms": "EEA indicator · reuse with acknowledgement",
+  "licence": "https://www.eea.europa.eu/en/legal-notice",
+  "attribution": "European Environment Agency, Industrial pollutant releases to air in Europe, Figure 1. CoolCode selected four pollutant indices.",
+  "keywords": "international Europe Industrial releases to air in the EU European Environment Agency",
+  "fields": {
+    "sox": "SOx",
+    "nox": "NOx",
+    "pm10": "PM10",
+    "co2": "CO2"
+  },
+  "adapter": "historical",
+  "reader": "regulatory_series",
+  "feed": "https://www.eea.europa.eu/en/analysis/indicators/industrial-pollutant-releases-to-air/industrial-releases-of-pollutants/@@download/file",
+  "minutes": 43200,
+  "cadence": "Checked every 30 days",
+  "minimum_periods": 14,
+  "retain_coverage": true
+}

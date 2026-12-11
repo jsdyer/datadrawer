@@ -1,0 +1,43 @@
+{
+  "id": "eucncodes",
+  "name": "EU customs commodity codes by year",
+  "question": "How many eight-digit commodity codes are in the EU Combined Nomenclature?",
+  "publisher": "European Union · Spanish Tax Agency (Agencia Tributaria)",
+  "url": "https://sede.agenciatributaria.gob.es/Sede/en_gb/estadisticas/estadisticas-comercio-exterior/nomenclatura-combinada-ano.html",
+  "region": "Europe",
+  "period": "year",
+  "unit": "eight-digit codes",
+  "default": "all",
+  "labels": {
+    "all": "All eight-digit codes",
+    "electrical": "Chapter 85 · electrical machinery and equipment",
+    "vehicles": "Chapter 87 · vehicles other than railway or tramway stock"
+  },
+  "notes": "Counts distinct eight-digit codes in each annual EU Combined Nomenclature structure workbook published by the Spanish Tax Agency. Shorter headings are excluded. Chapter 85 covers electrical machinery and equipment, and Chapter 87 covers vehicles other than railway or tramway stock and their parts. The CN provides the first eight digits of TARIC. To look up duties or measures, use the Commission’s TARIC consultation.",
+  "terms": "Agencia Tributaria · public information reuse",
+  "licence": "https://sede.agenciatributaria.gob.es/Sede/gobierno-abierto/reutilizacion-informacion/condiciones-reutilizacion.html",
+  "attribution": "European Union Combined Nomenclature, annual structure files published by Agencia Tributaria. Counts calculated by CoolCode.",
+  "keywords": "international Europe EU customs commodity codes by year European Union · Spanish Tax Agency (Agencia Tributaria)",
+  "editions": {
+    "2019": "https://sede.agenciatributaria.gob.es/static_files/Sede/Tema/Aduanas/Comercio_exterior/Copia%20de%20NC_2019.xlsx",
+    "2020": "https://sede.agenciatributaria.gob.es/static_files/AEAT/Aduanas/Contenidos_Privados/Estadisticas_Comercio_Exterior/Tabla_codigos/Nomenclatura_Combinada_2020/NC_20.xlsx",
+    "2021": "https://sede.agenciatributaria.gob.es/static_files/Sede/Tema/Aduanas/Comercio_exterior/Nom_combi/2021/NC2021_estruc.xlsx",
+    "2022": "https://sede.agenciatributaria.gob.es/static_files/Sede/Tema/Aduanas/Comercio_exterior/Nomenclaturas/2022/Estruc_NC2022.xlsx",
+    "2023": "https://sede.agenciatributaria.gob.es/static_files/Sede/Tema/Aduanas/Comercio_exterior/Nomenclaturas/2023/EstructuraNC_2023.xlsx",
+    "2024": "https://sede.agenciatributaria.gob.es/static_files/Sede/Tema/Aduanas/Comercio_exterior/Nomenclaturas/2024/CN2024_Structure.xlsx",
+    "2025": "https://sede.agenciatributaria.gob.es/static_files/Sede/Tema/Aduanas/Comercio_exterior/Nomenclaturas/2025/Estructura_NC2025.xlsx",
+    "2026": "https://sede.agenciatributaria.gob.es/static_files/Sede/Tema/Aduanas/Comercio_exterior/Nomenclaturas/2026/CN2026_Structure.xlsx"
+  },
+  "prefixes": {
+    "all": "",
+    "electrical": "85",
+    "vehicles": "87"
+  },
+  "adapter": "historical",
+  "reader": "regulatory_series",
+  "feed": "https://sede.agenciatributaria.gob.es/Sede/en_gb/estadisticas/estadisticas-comercio-exterior/nomenclatura-combinada-ano.html",
+  "minutes": 129600,
+  "cadence": "Configured annual workbooks checked every 90 days",
+  "minimum_periods": 8,
+  "retain_coverage": true
+}

@@ -1,0 +1,38 @@
+{
+  "id": "bgsquakes",
+  "name": "Earthquakes around the British Isles",
+  "question": "How many earthquakes did BGS list around the British Isles each day?",
+  "publisher": "British Geological Survey",
+  "url": "https://www.earthquakes.bgs.ac.uk/feeds/feeds.html",
+  "region": "United Kingdom",
+  "period": "day",
+  "unit": "listed earthquakes",
+  "default": "events",
+  "labels": {
+    "events": "All listed earthquakes",
+    "m2": "Magnitude 2.0 or higher"
+  },
+  "notes": "Daily UTC counts from the BGS recent UK earthquake feed, including nearby waters. A zero is a day between listed events with no entries. We omit the first and last event dates in each download because they can be partial, and retain earlier archived days. Monitoring coverage affects the detection of small events.",
+  "terms": "British Geological Survey · Open Government Licence",
+  "licence": "https://www.earthquakes.bgs.ac.uk/feeds/feeds.html",
+  "attribution": "Contains British Geological Survey materials © UKRI 2026.",
+  "keywords": "international United Kingdom Earthquakes around the British Isles British Geological Survey",
+  "channel": "Recent earthquakes around the UK",
+  "adapter": "historical",
+  "reader": "regulatory_series",
+  "feed": "https://quakes.bgs.ac.uk/feeds/MhSeismology.xml",
+  "minutes": 1440,
+  "cadence": "Checked daily",
+  "minimum_periods": 2,
+  "retain_coverage": false,
+  "rolling_history": true,
+  "request": {
+    "service": "BGS earthquake GeoRSS",
+    "method": "GET",
+    "url": "https://quakes.bgs.ac.uk/feeds/MhSeismology.xml",
+    "documentation": "https://www.earthquakes.bgs.ac.uk/feeds/feeds.html",
+    "format": "GeoRSS (XML)",
+    "access": "No key",
+    "selection": "Use items in the recent UK channel. Count unique UK event links by UTC date. Read the magnitude in each description. Only dates strictly between the earliest and latest listed event are complete enough to include."
+  }
+}

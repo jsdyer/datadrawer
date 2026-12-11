@@ -296,6 +296,8 @@ class Pictures:
             file = f"compare-{k}-{digest}.json"
             dump(self.folder / file, series)
             comparison = dict(**comparison, file=file)
+            if d.get("flags"):
+                comparison["flags"] = d["flags"]
             if k == "leavinghome":
                 comparison["flags"] = {}
                 for key, readings in profiles.items():
