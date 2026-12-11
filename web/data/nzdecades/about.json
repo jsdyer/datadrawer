@@ -1,0 +1,60 @@
+{
+  "id": "nzdecades",
+  "name": "New Zealand images and newspapers by decade",
+  "question": "Which decades are most represented in DigitalNZ’s catalogue?",
+  "publisher": "DigitalNZ, National Library of New Zealand",
+  "region": "Oceania",
+  "unit": "catalogue records in decade",
+  "labels": {
+    "images": "Images",
+    "newspapers": "Newspapers"
+  },
+  "default": "images",
+  "notes": "Each date marks a whole decade. DigitalNZ supplies counts for records tagged with that decade and category. A record can have multiple dates or categories. Digitisation and cataloguing affect what appears. The collection includes aggregate counts only.",
+  "keywords": "New Zealand images and newspapers by decade DigitalNZ, National Library of New Zealand Oceania",
+  "related": "",
+  "terms": "DigitalNZ API terms for metadata and contributing institutions’ item rights",
+  "licence": "https://digitalnz.org/about/terms-of-use/developer-api-terms-of-use",
+  "attribution": "DigitalNZ, National Library of New Zealand · DigitalNZ API terms for metadata and contributing institutions’ item rights",
+  "adapter": "historical",
+  "reader": "catalogue_decades",
+  "minutes": 43200,
+  "cadence": "Checked every 30 days",
+  "period": "year",
+  "minimum_periods": 17,
+  "retain_coverage": true,
+  "url": "https://digitalnz.org/",
+  "feed": "https://api.digitalnz.org/v3/records.json",
+  "api_access": "open",
+  "request": {
+    "service": "DigitalNZ, National Library of New Zealand",
+    "method": "GET",
+    "url": "https://api.digitalnz.org/v3/records.json",
+    "documentation": "https://digitalnz.org/developers/api-docs-v3",
+    "format": "JSON",
+    "access": "No key",
+    "selection": "Search the Images and Newspapers categories separately with a decade facet and zero item records. Retain the 1850s through the 2010s."
+  },
+  "connections": [
+    {
+      "tool": "ephemeraatlas",
+      "title": "Ephemera Atlas",
+      "url": "https://coolcode.ca/ephemeraatlas/",
+      "fields": [
+        "catalogue category",
+        "source decade",
+        "holding institution"
+      ],
+      "status": "Proposed use",
+      "use": "Compare catalogue coverage with the dates of archive items in Ephemera Atlas.",
+      "limit": "A catalogue record count is not a count of unique physical objects."
+    }
+  ],
+  "interval_months": 120,
+  "first_decade": 1850,
+  "last_decade": 2010,
+  "categories": {
+    "images": "Images",
+    "newspapers": "Newspapers"
+  }
+}

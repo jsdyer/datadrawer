@@ -192,6 +192,9 @@ def safe(url):
 
 
 def classify(k, d):
+    if d.get("api_access") in {"open", "key"}:
+        request = d["request"]
+        return d["api_access"], {request["service"]: request["url"]}
     services = [name for name, keys in SERVICES.items() if k in keys.split()]
     url = SPECIAL.get(k, d.get("feed") or d["url"])
     if k in ("jobbank", "provincialland", "standards", "publicjobs"):

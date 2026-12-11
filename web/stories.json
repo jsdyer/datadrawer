@@ -149,7 +149,9 @@
       "ipedsheadcounts",
       "studyenrol",
       "chinmuseums",
-      "chinclasses"
+      "chinclasses",
+      "nzdecades",
+      "anneeditions"
     ],
     "Technology": [
       "internet",
@@ -481,7 +483,9 @@
     "acmatv": "ACMA reports network averages for Australian programs on metropolitan primary channels between 6 am and midnight. Figures are calendar-year percentages from the 2025 compliance report. They describe broadcast airtime. Audience share and regional and non-primary channels are separate measures.",
     "jmasakura": "Choose a station to compare springs since 1953. Each point subtracts the first flowering date from the full bloom date for the same station and year. Both observations must be present. The historical CSVs identify regular specimens with remarks 8 and 9. The latest historical tables supply newer paired dates.",
     "capedams": "The last dated row available in each month gives the percentage of gross capacity in storage. The six-dam total is the combined percentage published by the City. Blank fields indicate missing readings, and reservoirs can exceed nominal capacity. The selected point shows the exact date in the historical file. The City also publishes current weekly dam reports.",
-    "brazilpix": "Banco Central do Brasil reports individuals and legal entities registered in the Pix identifier directory (DICT) on the last day of each month. Each total equals the two groups combined. A user can hold several Pix keys. Registration alone says nothing about payment volume or recent use."
+    "brazilpix": "Banco Central do Brasil reports individuals and legal entities registered in the Pix identifier directory (DICT) on the last day of each month. Each total equals the two groups combined. A user can hold several Pix keys. Registration alone says nothing about payment volume or recent use.",
+    "nzdecades": "Each date marks a whole decade. DigitalNZ supplies counts for records tagged with that decade and category. A record can have multiple dates or categories. Digitisation and cataloguing affect what appears. The collection includes aggregate counts only.",
+    "anneeditions": "A point counts distinct publication years listed for a selected work in a complete decade. Several editions in the same year count once. Years before first publication are excluded. Works split across catalogue records, undated editions and the current incomplete decade are outside this comparison."
   },
   "stories": [
     {
@@ -5309,6 +5313,28 @@
       "style": "line",
       "palette": "maple",
       "next": "brazil-pix-registered-users"
+    },
+    {
+      "k": "nzdecades",
+      "id": "images",
+      "slug": "new-zealand-catalogue-decades",
+      "title": "Which decades are most represented in DigitalNZ’s catalogue?",
+      "label": "DigitalNZ images · records per decade",
+      "note": "Each date marks a whole decade. DigitalNZ supplies counts for records tagged with that decade and category. A record can have multiple dates or categories. Digitisation and cataloguing affect what appears. The collection includes aggregate counts only.",
+      "style": "bars",
+      "palette": "lagoon",
+      "next": "anne-edition-years"
+    },
+    {
+      "k": "anneeditions",
+      "id": "OL77746W",
+      "slug": "anne-edition-years",
+      "title": "In how many years of each decade did these books have a recorded edition?",
+      "label": "Anne of Green Gables · distinct edition years in each decade",
+      "note": "A point counts distinct publication years listed for a selected work in a complete decade. Several editions in the same year count once. Years before first publication are excluded. Works split across catalogue records, undated editions and the current incomplete decade are outside this comparison.",
+      "style": "bars",
+      "palette": "lagoon",
+      "next": "new-zealand-catalogue-decades"
     }
   ],
   "publicSources": {
@@ -5524,7 +5550,8 @@
     "acmatv": "https://www.acma.gov.au/annual-compliance-results-australian-content-commercial-television",
     "jmasakura": "https://www.data.jma.go.jp/sakura/data/index.html",
     "capedams": "https://odp-cctegis.opendata.arcgis.com/datasets/7a1dbdfa8d744c3691ce2539883bff05_13",
-    "brazilpix": "https://dadosabertos.bcb.gov.br/dataset/pix"
+    "brazilpix": "https://dadosabertos.bcb.gov.br/dataset/pix",
+    "nzdecades": "https://digitalnz.org/"
   },
   "independentSources": {
     "papertitles": "https://openalex.org/",
@@ -5545,7 +5572,8 @@
     "leiregistrations": "https://www.gleif.org/en/lei-data/gleif-api",
     "gmcentrants": "https://www.gmc-uk.org/about/what-we-do-and-why/data-and-research/the-state-of-medical-education-and-practice-in-the-uk/workforce-report",
     "crossrefjournals": "https://www.crossref.org/documentation/retrieve-metadata/rest-api/",
-    "oonivolume": "https://ooni.org/data/"
+    "oonivolume": "https://ooni.org/data/",
+    "anneeditions": "https://openlibrary.org/works/OL77746W"
   },
   "comparisons": {
     "usfood": {

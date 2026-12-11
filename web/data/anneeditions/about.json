@@ -1,0 +1,62 @@
+{
+  "id": "anneeditions",
+  "name": "A century of L. M. Montgomery editions",
+  "question": "In how many years of each decade did these books have a recorded edition?",
+  "publisher": "Open Library, Internet Archive",
+  "region": "Canada",
+  "unit": "distinct edition years in decade",
+  "labels": {
+    "OL77746W": "Anne of Green Gables",
+    "OL77744W": "Anne of Avonlea",
+    "OL77781W": "Emily of New Moon"
+  },
+  "default": "OL77746W",
+  "notes": "A point counts distinct publication years listed for a selected work in a complete decade. Several editions in the same year count once. Years before first publication are excluded. Works split across catalogue records, undated editions and the current incomplete decade are outside this comparison.",
+  "keywords": "A century of L. M. Montgomery editions Open Library, Internet Archive Canada",
+  "related": "",
+  "terms": "Open Library catalogue metadata",
+  "licence": "https://openlibrary.org/developers/licensing",
+  "attribution": "Open Library, Internet Archive · Open Library catalogue metadata",
+  "adapter": "historical",
+  "reader": "catalogue_decades",
+  "minutes": 43200,
+  "cadence": "Checked every 30 days",
+  "period": "year",
+  "minimum_periods": 12,
+  "retain_coverage": true,
+  "url": "https://openlibrary.org/works/OL77746W",
+  "feed": "https://openlibrary.org/search.json",
+  "api_access": "open",
+  "request": {
+    "service": "Open Library, Internet Archive",
+    "method": "GET",
+    "url": "https://openlibrary.org/search.json",
+    "documentation": "https://openlibrary.org/dev/docs/api/search",
+    "format": "JSON",
+    "access": "No key",
+    "selection": "One monthly search for three work IDs requests only the key, title and distinct edition years. No book text, cover images or bulk edition harvest."
+  },
+  "connections": [
+    {
+      "tool": "bookgraveyard",
+      "title": "Book Graveyard",
+      "url": "https://coolcode.ca/bookgraveyard/",
+      "fields": [
+        "Open Library work ID",
+        "publication year",
+        "decade"
+      ],
+      "status": "Proposed use",
+      "use": "Open the same catalogue record from a dated reading shelf.",
+      "limit": "Work IDs group editions. Counts measure coverage of recorded years, not copies sold or edition totals."
+    }
+  ],
+  "interval_months": 120,
+  "independent": true,
+  "last_decade": 2010,
+  "works": {
+    "OL77746W": 1908,
+    "OL77744W": 1909,
+    "OL77781W": 1923
+  }
+}
