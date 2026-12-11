@@ -1,0 +1,91 @@
+{
+  "id": "cacsi",
+  "name": "Police-reported crime severity in Canadian metro areas",
+  "question": "How has police-reported crime severity changed in Vancouver, Abbotsford–Mission and Halifax?",
+  "publisher": "Statistics Canada",
+  "url": "https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=3510002601",
+  "region": "Canada",
+  "period": "year",
+  "unit": "index (Canada 2006 = 100)",
+  "labels": {
+    "canada": "Canada",
+    "vancouver": "Vancouver CMA",
+    "abbotsford": "Abbotsford–Mission CMA",
+    "halifax": "Halifax CMA"
+  },
+  "default": "canada",
+  "notes": "The Crime Severity Index weights police-reported offences by their relative seriousness. Canada in 2006 is the reference value of 100. Metropolitan areas follow the table’s police-service-based CMA coverage. Reporting practices, coverage and revisions can affect comparisons.",
+  "terms": "Statistics Canada Open Licence",
+  "licence": "https://www.statcan.gc.ca/en/reference/licence",
+  "attribution": "Statistics Canada · Police-reported crime severity in Canadian metro areas.",
+  "keywords": "Police-reported crime severity in Canadian metro areas Statistics Canada Canada",
+  "stat_product": "Table 35-10-0026-01, Crime severity index and weighted clearance rates",
+  "product": 35100026,
+  "scalar": 0,
+  "vectors": {
+    "canada": 44312461,
+    "vancouver": 44312677,
+    "abbotsford": 44312689,
+    "halifax": 44312491
+  },
+  "adapter": "historical",
+  "reader": "civic_files",
+  "feed": "https://www150.statcan.gc.ca/t1/wds/rest/getDataFromVectorsAndLatestNPeriods",
+  "minimum_periods": 25,
+  "minutes": 43200,
+  "cadence": "Checked every 30 days",
+  "retain_coverage": true,
+  "request": {
+    "service": "Statistics Canada Web Data Service",
+    "url": "https://www150.statcan.gc.ca/t1/wds/rest/getDataFromVectorsAndLatestNPeriods",
+    "method": "POST",
+    "documentation": "https://www.statcan.gc.ca/en/developers/wds/user-guide",
+    "format": "JSON",
+    "access": "No key",
+    "selection": "One request returns the latest 100 annual observations available for each listed vector. Keep the table ID, vector, reference period, release date and scale.",
+    "body": [
+      {
+        "vectorId": 44312461,
+        "latestN": 100
+      },
+      {
+        "vectorId": 44312677,
+        "latestN": 100
+      },
+      {
+        "vectorId": 44312689,
+        "latestN": 100
+      },
+      {
+        "vectorId": 44312491,
+        "latestN": 100
+      }
+    ]
+  },
+  "connections": [
+    {
+      "tool": "dispatchledger",
+      "title": "Dispatch Ledger",
+      "url": "https://coolcode.ca/dispatchledger/",
+      "status": "Proposed use",
+      "fields": [
+        "CMA or service area",
+        "reference year"
+      ],
+      "use": "Show the Halifax index beside a yearly view of Halifax police reports.",
+      "limit": "The CMA and Halifax Regional Police cover different areas. Dispatch counts, offences and a weighted severity index have different denominators."
+    },
+    {
+      "tool": "census-lens",
+      "title": "Census Lens",
+      "url": "https://coolcode.ca/census-lens/",
+      "status": "Proposed use",
+      "fields": [
+        "Statistics Canada geography identifier",
+        "census geography vintage"
+      ],
+      "use": "Add a population profile for the selected metro area.",
+      "limit": "Check the geographic boundary and census vintage before comparing rates."
+    }
+  ]
+}

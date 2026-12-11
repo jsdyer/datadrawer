@@ -1,0 +1,66 @@
+{
+  "id": "uksearches",
+  "name": "City of London Police stop and search",
+  "question": "How many stop and search records did City of London Police publish each month?",
+  "publisher": "City of London Police via data.police.uk",
+  "url": "https://data.police.uk/docs/method/stops-force/",
+  "region": "United Kingdom",
+  "period": "month",
+  "unit": "search records",
+  "labels": {
+    "searches": "All published stop and searches",
+    "arrests": "Searches with an arrest outcome"
+  },
+  "default": "searches",
+  "notes": "Monthly summaries of searches reported by City of London Police. This force serves the City of London, a small part of Greater London. Arrests use outcome code bu-arrest. One person can appear in multiple searches. Months must be listed as available for this force. The archive retains only counts.",
+  "terms": "UK Open Government Licence v3.0",
+  "licence": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
+  "attribution": "City of London Police via data.police.uk · City of London Police stop and search.",
+  "keywords": "City of London Police stop and search City of London Police via data.police.uk United Kingdom",
+  "force": "city-of-london",
+  "window": 18,
+  "endpoint": "https://data.police.uk/api/stops-force",
+  "adapter": "historical",
+  "reader": "civic_queries",
+  "feed": "https://data.police.uk/api/crimes-street-dates",
+  "minimum_periods": 8,
+  "minutes": 43200,
+  "cadence": "Checked every 30 days",
+  "retain_coverage": false,
+  "rolling_history": true,
+  "request": {
+    "service": "UK Police Data API",
+    "url": "https://data.police.uk/api/stops-force?force=city-of-london&date=2026-10",
+    "method": "GET",
+    "documentation": "https://data.police.uk/docs/method/stops-force/",
+    "format": "JSON",
+    "access": "No key",
+    "selection": "Set force and YYYY-MM. Count returned searches and the bu-arrest outcome. The collector uses the latest 18 published months for this force and preserves previous captures."
+  },
+  "additional_requests": [
+    {
+      "name": "Published force months",
+      "url": "https://data.police.uk/api/crimes-street-dates",
+      "documentation": "https://data.police.uk/docs/method/crimes-street-dates/",
+      "method": "GET",
+      "format": "JSON",
+      "access": "No key",
+      "selection": "Choose months where city-of-london appears in stop-and-search. An unlisted month is unknown."
+    }
+  ],
+  "connections": [
+    {
+      "tool": "dispatchledger",
+      "title": "Dispatch Ledger",
+      "url": "https://coolcode.ca/dispatchledger/",
+      "status": "Proposed use",
+      "fields": [
+        "force or police service",
+        "local calendar month",
+        "measure"
+      ],
+      "use": "Connect published policing activity at the month level for jurisdiction-specific views.",
+      "limit": "Recorded searches and dispatch calls measure different activities. Keep the service boundary and counting unit visible."
+    }
+  ]
+}

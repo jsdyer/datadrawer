@@ -1,0 +1,74 @@
+{
+  "id": "cahealthspend",
+  "name": "Government health spending by province",
+  "question": "How much did governments in B.C., Ontario and Nova Scotia spend on health?",
+  "publisher": "Statistics Canada",
+  "url": "https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=1010000501",
+  "region": "Canada",
+  "period": "year",
+  "unit": "million current Canadian dollars",
+  "labels": {
+    "bc": "British Columbia",
+    "ontario": "Ontario",
+    "ns": "Nova Scotia"
+  },
+  "default": "bc",
+  "notes": "Consolidated provincial, territorial and local government spending classified to health (CCOFOG 707). Transfers within this government sector are consolidated. The series gives current dollars by reference year. Province sizes and inflation affect comparisons of the amounts.",
+  "terms": "Statistics Canada Open Licence",
+  "licence": "https://www.statcan.gc.ca/en/reference/licence",
+  "attribution": "Statistics Canada · Government health spending by province.",
+  "keywords": "Government health spending by province Statistics Canada Canada",
+  "stat_product": "Table 10-10-0005-01, Canadian Classification of Functions of Government by consolidated government component",
+  "product": 10100005,
+  "scalar": 6,
+  "vectors": {
+    "bc": 107022268,
+    "ontario": 107022228,
+    "ns": 107022198
+  },
+  "adapter": "historical",
+  "reader": "civic_files",
+  "feed": "https://www150.statcan.gc.ca/t1/wds/rest/getDataFromVectorsAndLatestNPeriods",
+  "minimum_periods": 16,
+  "minutes": 43200,
+  "cadence": "Checked every 30 days",
+  "retain_coverage": true,
+  "request": {
+    "service": "Statistics Canada Web Data Service",
+    "url": "https://www150.statcan.gc.ca/t1/wds/rest/getDataFromVectorsAndLatestNPeriods",
+    "method": "POST",
+    "documentation": "https://www.statcan.gc.ca/en/developers/wds/user-guide",
+    "format": "JSON",
+    "access": "No key",
+    "selection": "One request returns the latest 100 annual observations available for each listed vector. Keep the table ID, vector, reference period, release date and scale.",
+    "body": [
+      {
+        "vectorId": 107022268,
+        "latestN": 100
+      },
+      {
+        "vectorId": 107022228,
+        "latestN": 100
+      },
+      {
+        "vectorId": 107022198,
+        "latestN": 100
+      }
+    ]
+  },
+  "connections": [
+    {
+      "tool": "waitatlas",
+      "title": "Wait Atlas",
+      "url": "https://coolcode.ca/waitatlas/",
+      "status": "Proposed use",
+      "fields": [
+        "province",
+        "reference year",
+        "health function 707"
+      ],
+      "use": "Show provincial spending beside the province’s published surgical wait series.",
+      "limit": "A province-wide spending total cannot be allocated to a procedure or used to infer an effect on waiting time."
+    }
+  ]
+}

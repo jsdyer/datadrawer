@@ -13,9 +13,16 @@ SERVICES = {
     "CMS Medicare Data API": "medicare",
     "CMS Open Payments catalogue": "openpayments",
     "NHS England statistics publication directory": "nhsrtt",
-    "Canada Open Government (CKAN)": "jobbank provincialland standards publicjobs cropmaps",
+    "Canada Open Government (CKAN)": "jobbank provincialland standards publicjobs cropmaps castudypermits chsareas",
     "Agriculture Canada crop imagery (ArcGIS)": "cropmaps",
-    "BC Data Catalogue (CKAN)": "bcsnow",
+    "BC Data Catalogue (CKAN)": "bcsnow bclibvisits",
+    "Statistics Canada Web Data Service": "cacsi cahealthspend",
+    "Toronto Police Open Data (ArcGIS)": "torontocsi",
+    "UK Police Data API": "uksearches",
+    "CMS Medicaid data catalogue": "wamedicaid",
+    "NOAA ENC Direct to GIS (ArcGIS)": "encsource",
+    "NOAA Historical Chart Catalogue search": "noaacharts",
+    "GLEIF LEI API": "leiregistrations",
     "Ontario Data Catalogue (CKAN)": "ontariomonths",
     "CIRA dropped domains": "dropday",
     "Vancouver Open Data Explore": "licences vanpermits",
@@ -59,7 +66,7 @@ FILES = set(
         "pop bcmun tpl loans cards temp co2 sun ustemp usrain move cal cstation eia gb gblocal "
         "honey maple ns nsbirth drivein movies music radio sam tapes tv particles lakeice pantry "
         "hadcet islands ozone sown moonlight fremont dayclock gdprevisions solarplaces solarradio "
-        "webweight usfood mapanchors websize webprotocol webfetch weblanguages areacodes netnumbers gbroaddeaths gbvehicles ukgamingduty eeaindustry eucncodes"
+        "webweight usfood mapanchors websize webprotocol webfetch weblanguages areacodes netnumbers gbroaddeaths gbvehicles ukgamingduty eeaindustry eucncodes imlsvisits"
     ).split()
 )
 PAGES = set("checkpointtime eclipse usnotes gaobids firecost ukcomplaints oshainspections".split())
@@ -216,6 +223,23 @@ def inventory(drawers, cards):
             if spec["service"] not in links or spec["method"] not in {"GET", "POST"}:
                 raise ValueError(f"Request does not match the registered service for {k}")
             result[k]["request"] = dict(spec, url=safe(spec["url"]), documentation=safe(spec["documentation"]))
+            result[k]["links"][spec["service"]] = safe(spec["url"])
+        if d.get("additional_requests"):
+            steps = []
+            for spec in d["additional_requests"]:
+                if spec["method"] not in {"GET", "POST"} or not spec["name"] or not spec["selection"]:
+                    raise ValueError(f"Incomplete request step for {k}")
+                steps.append(dict(spec, url=safe(spec["url"]), documentation=safe(spec["documentation"])))
+            result[k]["additional_requests"] = steps
+        if d.get("connections"):
+            connections = []
+            for c in d["connections"]:
+                url = safe(c["url"])
+                if (url != "https://coolcode.ca/" + c["tool"] + "/" or not c["fields"]
+                        or not all(c.get(field) for field in ("title", "status", "use", "limit"))):
+                    raise ValueError(f"Incomplete tool connection for {k}")
+                connections.append(dict(c, url=url))
+            result[k]["connections"] = connections
     return result
 
 
@@ -226,7 +250,8 @@ def generate(stage):
         drawers = read(status)["drawers"]
         directory = inventory(drawers, cards)
         for key, d in drawers.items():
-            if d.get("reader") == "overseas" and d.get("table"):
+            if (d.get("reader") == "overseas" and d.get("table")) or key in (
+                    "bclibvisits", "castudypermits", "chsareas", "imlsvisits", "wamedicaid"):
                 folder = stage / "data" / key
                 latest = read(folder / "index.json")["latest"][d["last"]]
                 edition, = [e for e in read(folder / latest["file"]) if e["hash"] == latest["hash"]]

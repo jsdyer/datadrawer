@@ -1,0 +1,88 @@
+{
+  "id": "uscismedians",
+  "name": "US immigration form processing times",
+  "question": "How long did USCIS take to complete naturalization and green-card replacement cases?",
+  "publisher": "U.S. Citizenship and Immigration Services",
+  "url": "https://egov.uscis.gov/processing-times/historic-pt",
+  "region": "United States",
+  "period": "year",
+  "unit": "months (median)",
+  "labels": {
+    "naturalization": "N-400 · all other naturalization applications",
+    "greencard": "I-90 · replacement or renewal of Form I-551"
+  },
+  "default": "naturalization",
+  "notes": "USCIS national historical medians for selected filing classifications, by US fiscal year ending 30 September. The median is the time by which half the completed cases in the reporting population were processed. The separate current form and field-office lookup uses its own measure. This reviewed series covers FY2021–25.",
+  "terms": "US federal government statistics · USCIS",
+  "licence": "https://www.usa.gov/government-works",
+  "attribution": "U.S. Citizenship and Immigration Services · US immigration form processing times.",
+  "keywords": "US immigration form processing times U.S. Citizenship and Immigration Services United States",
+  "adapter": "reviewed",
+  "cadence": "Reviewed national historical table",
+  "minutes": 262800,
+  "reviewed": "2026-12-11T06:39:46Z",
+  "feed": "https://egov.uscis.gov/processing-times/historic-pt",
+  "figures": [
+    [
+      "2021-09",
+      "https://egov.uscis.gov/processing-times/historic-pt",
+      {
+        "naturalization": 11.5,
+        "greencard": 5.2
+      },
+      "Historical National Median Processing Time table · FY 2021 · N-400 all other and I-90 replacement/renewal"
+    ],
+    [
+      "2022-09",
+      "https://egov.uscis.gov/processing-times/historic-pt",
+      {
+        "naturalization": 10.5,
+        "greencard": 1.2
+      },
+      "Historical National Median Processing Time table · FY 2022 · N-400 all other and I-90 replacement/renewal"
+    ],
+    [
+      "2023-09",
+      "https://egov.uscis.gov/processing-times/historic-pt",
+      {
+        "naturalization": 6.0,
+        "greencard": 9.1
+      },
+      "Historical National Median Processing Time table · FY 2023 · N-400 all other and I-90 replacement/renewal"
+    ],
+    [
+      "2024-09",
+      "https://egov.uscis.gov/processing-times/historic-pt",
+      {
+        "naturalization": 5.0,
+        "greencard": 1.1
+      },
+      "Historical National Median Processing Time table · FY 2024 · N-400 all other and I-90 replacement/renewal"
+    ],
+    [
+      "2025-09",
+      "https://egov.uscis.gov/processing-times/historic-pt",
+      {
+        "naturalization": 5.6,
+        "greencard": 4.1
+      },
+      "Historical National Median Processing Time table · FY 2025 · N-400 all other and I-90 replacement/renewal"
+    ]
+  ],
+  "connections": [
+    {
+      "tool": "processinghistory",
+      "title": "IRCC Processing Time History",
+      "url": "https://coolcode.ca/processinghistory/",
+      "status": "Proposed use",
+      "fields": [
+        "program or form classification",
+        "jurisdiction",
+        "fiscal year or observation date",
+        "statistic"
+      ],
+      "use": "Place the US national median alongside the separate IRCC historical estimate series with its own definition.",
+      "limit": "The two agencies report different measures and populations. Do not use the series to rank offices or estimate an individual case."
+    }
+  ]
+}

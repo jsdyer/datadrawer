@@ -1,0 +1,73 @@
+{
+  "id": "chsareas",
+  "name": "Years behind Canadian hydrographic survey areas",
+  "question": "How old are the survey areas in the Canadian Hydrographic Service index?",
+  "publisher": "Fisheries and Oceans Canada · Canadian Hydrographic Service",
+  "url": "https://open.canada.ca/data/en/dataset/665935f8-9d8e-475f-9c8a-760f27b5db00",
+  "region": "Canada",
+  "period": "year",
+  "unit": "survey-index area records",
+  "labels": {
+    "pacific": "Pacific region",
+    "atlantic": "Atlantic region",
+    "central": "Central region",
+    "quebec": "Quebec region"
+  },
+  "default": "pacific",
+  "notes": "Counts Survey Index area records by the year a survey ended (SUREND) and the index’s region code. Areas can overlap or describe the same survey. A zero means this index contains no matching area for that year. Coverage ends with the surveys present in the published file. This historical index is intended for research.",
+  "terms": "Open Government Licence – Canada",
+  "licence": "https://open.canada.ca/en/open-government-licence-canada",
+  "attribution": "Fisheries and Oceans Canada · Canadian Hydrographic Service · Years behind Canadian hydrographic survey areas.",
+  "keywords": "Years behind Canadian hydrographic survey areas Fisheries and Oceans Canada · Canadian Hydrographic Service Canada",
+  "regions": {
+    "pacific": "PAC",
+    "atlantic": "ATL",
+    "central": "CEN",
+    "quebec": "QUE"
+  },
+  "package": "665935f8-9d8e-475f-9c8a-760f27b5db00",
+  "resource": "6d2d2715-a1d2-4650-9236-58c4007cc264",
+  "download_host": "api-proxy.edh-cde.dfo-mpo.gc.ca",
+  "adapter": "historical",
+  "reader": "civic_files",
+  "feed": "https://open.canada.ca/data/api/3/action/package_show?id=665935f8-9d8e-475f-9c8a-760f27b5db00",
+  "minimum_periods": 100,
+  "minutes": 129600,
+  "cadence": "Checked every 90 days",
+  "retain_coverage": true,
+  "request": {
+    "service": "Canada Open Government (CKAN)",
+    "url": "https://open.canada.ca/data/api/3/action/package_show?id=665935f8-9d8e-475f-9c8a-760f27b5db00",
+    "method": "GET",
+    "documentation": "https://open.canada.ca/data/en/dataset/665935f8-9d8e-475f-9c8a-760f27b5db00",
+    "format": "CKAN JSON",
+    "access": "No key",
+    "selection": "Resolve the Survey Index CSV resource by UUID. The catalogue also lists an ArcGIS service."
+  },
+  "additional_requests": [
+    {
+      "name": "DFO Survey Index file",
+      "url": "https://api-proxy.edh-cde.dfo-mpo.gc.ca/catalogue/records/665935f8-9d8e-475f-9c8a-760f27b5db00/attachments/survey%20index.csv",
+      "documentation": "https://open.canada.ca/data/en/dataset/665935f8-9d8e-475f-9c8a-760f27b5db00",
+      "method": "GET",
+      "format": "CSV",
+      "access": "No key",
+      "selection": "Count unique OBJECTID area rows by SUREND year and REGION. Download and chart only aggregate counts."
+    }
+  ],
+  "connections": [
+    {
+      "tool": "shipwrecks",
+      "title": "Shipwreck Explorer",
+      "url": "https://coolcode.ca/shipwrecks/",
+      "status": "Proposed use",
+      "fields": [
+        "survey region or footprint",
+        "SUREND",
+        "wreck location"
+      ],
+      "use": "Use survey coverage as geographical context for a selected historical wreck.",
+      "limit": "One survey area may cover several wrecks. Survey completion dates and vessel loss dates have different meanings."
+    }
+  ]
+}

@@ -1,0 +1,72 @@
+{
+  "id": "bclibvisits",
+  "name": "Library visits in the Lower Mainland",
+  "question": "How did visits change at Fraser Valley, Surrey and Vancouver public library systems?",
+  "publisher": "Province of British Columbia · Public Libraries Branch",
+  "url": "https://catalogue.data.gov.bc.ca/dataset/bc-public-libraries-statistics-2002-present",
+  "region": "Canada",
+  "period": "year",
+  "unit": "in-person visits",
+  "labels": {
+    "fraser": "Fraser Valley Regional Library",
+    "surrey": "Surrey Public Library",
+    "vancouver": "Vancouver Public Library"
+  },
+  "default": "fraser",
+  "notes": "Annual Public Library Statistics survey, field 775. Figures count system-wide in-person visits, including repeat visits. Missing reports remain gaps. Fraser Valley Regional Library serves several municipalities, including Langley. Each system’s reporting and estimation practices can change.",
+  "terms": "Open Government Licence – British Columbia",
+  "licence": "https://www2.gov.bc.ca/gov/content?id=A519A56BC2BF44E4A008B33FCF527F61",
+  "attribution": "Province of British Columbia · Public Libraries Branch · Library visits in the Lower Mainland.",
+  "keywords": "Library visits in the Lower Mainland Province of British Columbia · Public Libraries Branch Canada",
+  "package": "d03007d6-d6c7-44d7-b2f8-710ba9433617",
+  "resource": "f4e06e52-6072-4123-b3cf-52d2f9782040",
+  "download_host": "catalogue.data.gov.bc.ca",
+  "symbols": {
+    "fraser": "BABF",
+    "surrey": "BSUR",
+    "vancouver": "BVA"
+  },
+  "column": "775 In-person visits.",
+  "adapter": "historical",
+  "reader": "civic_files",
+  "feed": "https://catalogue.data.gov.bc.ca/api/3/action/package_show?id=d03007d6-d6c7-44d7-b2f8-710ba9433617",
+  "minimum_periods": 20,
+  "minutes": 43200,
+  "cadence": "Checked every 30 days",
+  "retain_coverage": true,
+  "request": {
+    "service": "BC Data Catalogue (CKAN)",
+    "url": "https://catalogue.data.gov.bc.ca/api/3/action/package_show?id=d03007d6-d6c7-44d7-b2f8-710ba9433617",
+    "method": "GET",
+    "documentation": "https://catalogue.data.gov.bc.ca/dataset/bc-public-libraries-statistics-2002-present",
+    "format": "CKAN JSON",
+    "access": "No key",
+    "selection": "Resolve the English CSV survey resource by its UUID. Source field 101 identifies the library system. Field 775 counts in-person visits."
+  },
+  "additional_requests": [
+    {
+      "name": "Annual survey CSV",
+      "url": "https://catalogue.data.gov.bc.ca/dataset/d03007d6-d6c7-44d7-b2f8-710ba9433617/resource/f4e06e52-6072-4123-b3cf-52d2f9782040/download/2002-2025-bc-public-libraries-open-data-csv-v25.0.csv",
+      "documentation": "https://catalogue.data.gov.bc.ca/dataset/bc-public-libraries-statistics-2002-present",
+      "method": "GET",
+      "format": "CSV",
+      "access": "No key",
+      "selection": "Download the catalogue’s current resource URL. Select Period and library symbols BABF, BSUR and BVA."
+    }
+  ],
+  "connections": [
+    {
+      "tool": "libraryworkbench",
+      "title": "Library Workbench",
+      "url": "https://coolcode.ca/libraryworkbench/",
+      "status": "Proposed use",
+      "fields": [
+        "library system symbol",
+        "survey year",
+        "system name"
+      ],
+      "use": "Add annual usage context for a library system alongside its equipment and services.",
+      "limit": "A system-wide visit count cannot be assigned to one branch, machine or program."
+    }
+  ]
+}

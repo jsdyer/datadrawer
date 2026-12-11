@@ -59,7 +59,7 @@ def generate(stage):
         units = {key: r.get("unit", d["unit"]) for key, r in names.items()}
         # Use the selected archived edition, so a revised document follows its own point.
         documents = {}
-        if d.get("adapter") == "reviewed" or d.get("reader") in ("regulatory_series", "overseas", "agency_series", "crawl", "global_series", "networks", "world_data") or k in ("uscomplaints", "usdebt", "treasuryrates", "inflation", "realgrowth", "waterstress"):
+        if d.get("adapter") == "reviewed" or d.get("reader") in ("civic_files", "civic_queries", "regulatory_series", "overseas", "agency_series", "crawl", "global_series", "networks", "world_data") or k in ("uscomplaints", "usdebt", "treasuryrates", "inflation", "realgrowth", "waterstress"):
             for t, edition in versions.items():
                 for row in edition["rows"]:
                     url = row.get("document") or row.get("source") or edition["source"]
@@ -88,7 +88,7 @@ def generate(stage):
                     url = (f"https://api.worldbank.org/v2/country/{code}/indicator/"
                            f"{d['indicator']}?date={t[:4]}&format=json")
                     documents.setdefault(code, {})[t] = [url, row["detail"]]
-        if k == "eurohicp":
+        if k in ("eurohicp", "cacsi", "cahealthspend"):
             flags = {t: {r["id"]: r["observation_flag"] for r in edition["rows"] if r.get("observation_flag")}
                      for t, edition in versions.items()}
             d = dict(d, flags={t: values for t, values in flags.items() if values})

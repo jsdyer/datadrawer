@@ -1,0 +1,65 @@
+{
+  "id": "castudypermits",
+  "name": "New study permit applications processed in Canada",
+  "question": "How many people were covered by new study permit applications IRCC processed each month?",
+  "publisher": "Immigration, Refugees and Citizenship Canada",
+  "url": "https://open.canada.ca/data/en/dataset/9b34e712-513f-44e9-babf-9df4f7256550",
+  "region": "Canada",
+  "period": "month",
+  "unit": "persons",
+  "labels": {
+    "processed": "Persons in new study permit applications processed"
+  },
+  "default": "processed",
+  "notes": "IRCC’s monthly operational workbook reports people covered by processed new study permit applications. The national Total is supplied by IRCC and counts are rounded under its privacy rules. This is a volume measure. Time estimates, extensions and approvals have separate definitions.",
+  "terms": "Open Government Licence – Canada",
+  "licence": "https://open.canada.ca/en/open-government-licence-canada",
+  "attribution": "Immigration, Refugees and Citizenship Canada · New study permit applications processed in Canada.",
+  "keywords": "New study permit applications processed in Canada Immigration, Refugees and Citizenship Canada Canada",
+  "package": "9b34e712-513f-44e9-babf-9df4f7256550",
+  "resource": "c294b584-bee1-4fc2-b02e-cef8601816ab",
+  "download_host": "www.ircc.canada.ca",
+  "adapter": "historical",
+  "reader": "civic_files",
+  "feed": "https://open.canada.ca/data/api/3/action/package_show?id=9b34e712-513f-44e9-babf-9df4f7256550",
+  "minimum_periods": 30,
+  "minutes": 43200,
+  "cadence": "Checked every 30 days",
+  "retain_coverage": false,
+  "rolling_history": true,
+  "request": {
+    "service": "Canada Open Government (CKAN)",
+    "url": "https://open.canada.ca/data/api/3/action/package_show?id=9b34e712-513f-44e9-babf-9df4f7256550",
+    "method": "GET",
+    "documentation": "https://open.canada.ca/data/en/dataset/9b34e712-513f-44e9-babf-9df4f7256550",
+    "format": "CKAN JSON",
+    "access": "No key",
+    "selection": "Resolve the English new study permit applications processed resource by UUID. The release’s reporting window can move forward."
+  },
+  "additional_requests": [
+    {
+      "name": "IRCC workbook",
+      "url": "https://www.ircc.canada.ca/opendata-donneesouvertes/data/Open%20Data%20-%20OPS%20SP%20Processed%20en.xlsx",
+      "documentation": "https://open.canada.ca/data/en/dataset/9b34e712-513f-44e9-babf-9df4f7256550",
+      "method": "GET",
+      "format": "XLSX",
+      "access": "No key",
+      "selection": "Read the Total row under the year and month headers. Exclude annual subtotals and retain the published national total."
+    }
+  ],
+  "connections": [
+    {
+      "tool": "processinghistory",
+      "title": "IRCC Processing Time History",
+      "url": "https://coolcode.ca/processinghistory/",
+      "status": "Proposed use",
+      "fields": [
+        "IRCC program: study permits",
+        "reporting month",
+        "estimate observation date"
+      ],
+      "use": "Put monthly processing volume beside dated Canadian study permit estimates.",
+      "limit": "The volume counts persons nationally. A country-specific wait estimate describes a different population and clock."
+    }
+  ]
+}

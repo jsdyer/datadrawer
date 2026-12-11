@@ -34,5 +34,40 @@
   "feed": "https://openpaymentsdata.cms.gov/api/1/metastore/schemas/dataset/items",
   "minimum_periods": 7,
   "minutes": 43200,
-  "cadence": "Source checked every 30 days"
+  "cadence": "Source checked every 30 days",
+  "request": {
+    "service": "CMS Open Payments catalogue",
+    "method": "GET",
+    "url": "https://openpaymentsdata.cms.gov/api/1/metastore/schemas/dataset/items",
+    "documentation": "https://openpaymentsdata.cms.gov/summary",
+    "format": "JSON",
+    "access": "No key",
+    "selection": "Select Summary Dashboard - all years and follow its text/csv download distribution."
+  },
+  "additional_requests": [
+    {
+      "name": "Download the published dashboard totals",
+      "method": "GET",
+      "url": "https://download.cms.gov/openpayments/SMRY_RPTS_P06302026_06032026/PBLCTN_DSHBRD_P06302026_06032026.csv",
+      "documentation": "https://openpaymentsdata.cms.gov/summary",
+      "format": "CSV",
+      "access": "No key",
+      "selection": "Example edition. Resolve the latest CSV from the catalogue and read the national totals by program year and payment category."
+    }
+  ],
+  "connections": [
+    {
+      "tool": "doctorcompass",
+      "title": "Doctor Compass",
+      "url": "https://coolcode.ca/doctorcompass/",
+      "status": "Proposed use",
+      "fields": [
+        "program year",
+        "jurisdiction",
+        "payment category"
+      ],
+      "use": "Link to the US national disclosures when explaining payment reporting in a health-system guide.",
+      "limit": "These national amounts cannot identify payments received by an individual doctor or measure access to care."
+    }
+  ]
 }

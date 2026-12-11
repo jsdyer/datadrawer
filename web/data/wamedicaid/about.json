@@ -1,0 +1,71 @@
+{
+  "id": "wamedicaid",
+  "name": "Medicaid and CHIP enrollment in Washington State",
+  "question": "How many Washington residents were enrolled in Medicaid and CHIP each month?",
+  "publisher": "Centers for Medicare & Medicaid Services (CMS)",
+  "url": "https://data.medicaid.gov/dataset/6165f45b-ca93-5bb5-9d06-db29c692a360",
+  "region": "United States",
+  "period": "month",
+  "unit": "enrollees",
+  "labels": {
+    "medicaid": "Medicaid enrollment",
+    "chip": "CHIP enrollment",
+    "total": "Combined Medicaid and CHIP enrollment"
+  },
+  "default": "medicaid",
+  "notes": "Washington State’s updated final monthly reports. CMS publishes combined enrollment and separate Medicaid and Children’s Health Insurance Program (CHIP) counts. The series begins in June 2017 when all three fields are available together for Washington. Policy changes and eligibility redeterminations affect enrollment.",
+  "terms": "US federal government statistics · CMS",
+  "licence": "https://www.usa.gov/government-works",
+  "attribution": "Centers for Medicare & Medicaid Services (CMS) · Medicaid and CHIP enrollment in Washington State.",
+  "keywords": "Medicaid and CHIP enrollment in Washington State Centers for Medicare & Medicaid Services (CMS) United States",
+  "state": "WA",
+  "first_month": "2017-06",
+  "dataset_title": "State Medicaid and CHIP Applications, Eligibility Determinations, and Enrollment Data",
+  "columns": {
+    "medicaid": "Total Medicaid Enrollment",
+    "chip": "Total CHIP Enrollment",
+    "total": "Total Medicaid and CHIP Enrollment"
+  },
+  "adapter": "historical",
+  "reader": "civic_files",
+  "feed": "https://data.medicaid.gov/data.json",
+  "minimum_periods": 90,
+  "minutes": 43200,
+  "cadence": "Checked every 30 days",
+  "retain_coverage": true,
+  "request": {
+    "service": "CMS Medicaid data catalogue",
+    "url": "https://data.medicaid.gov/data.json",
+    "method": "GET",
+    "documentation": "https://data.medicaid.gov/dataset/6165f45b-ca93-5bb5-9d06-db29c692a360",
+    "format": "DCAT JSON",
+    "access": "No key",
+    "selection": "Select the State Medicaid and CHIP Applications, Eligibility Determinations, and Enrollment Data CSV distribution by title and media type."
+  },
+  "additional_requests": [
+    {
+      "name": "CMS monthly enrollment extract",
+      "url": "https://download.medicaid.gov/data/pi-dataset-november-2026-release.csv",
+      "documentation": "https://www.medicaid.gov/medicaid/national-medicaid-chip-program-information/medicaid-chip-enrollment-data/methodology-about-medicaid-chip-enrollment-report",
+      "method": "GET",
+      "format": "CSV",
+      "access": "No key",
+      "selection": "Use the current release downloadURL. Filter State Abbreviation=WA, Preliminary or Updated=U and Final Report=Y. Verify program totals reconcile."
+    }
+  ],
+  "connections": [
+    {
+      "tool": "doctorcompass",
+      "title": "Doctor Compass",
+      "url": "https://coolcode.ca/doctorcompass/",
+      "status": "Proposed use",
+      "fields": [
+        "program",
+        "jurisdiction",
+        "reporting month"
+      ],
+      "use": "Provide a US state coverage reference near Canadian primary-care access guides.",
+      "limit": "Enrollment is distinct from finding a doctor. Medicare and Medicaid also have different eligibility rules."
+    }
+  ]
+}

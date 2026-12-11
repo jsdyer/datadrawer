@@ -29,5 +29,40 @@
   "feed": "https://data.cms.gov/data.json",
   "minimum_periods": 164,
   "minutes": 10080,
-  "cadence": "Source checked weekly"
+  "cadence": "Source checked weekly",
+  "request": {
+    "service": "CMS Medicare Data API",
+    "method": "GET",
+    "url": "https://data.cms.gov/data-api/v1/dataset/d7fabe1e-d19b-4333-9eff-e80e0643f2fd/data?filter%5BBENE_GEO_LVL%5D=National&size=1000",
+    "documentation": "https://data.cms.gov/summary-statistics-on-beneficiary-enrollment/medicare-and-medicaid-reports/medicare-monthly-enrollment",
+    "format": "JSON",
+    "access": "No key",
+    "selection": "Filter BENE_GEO_LVL to National, confirm the US geography, omit the Year summary row, and retain the monthly count for each enrollment category."
+  },
+  "additional_requests": [
+    {
+      "name": "Discover the latest enrollment release",
+      "method": "GET",
+      "url": "https://data.cms.gov/data.json",
+      "documentation": "https://data.cms.gov/summary-statistics-on-beneficiary-enrollment/medicare-and-medicaid-reports/medicare-monthly-enrollment",
+      "format": "DCAT JSON",
+      "access": "No key",
+      "selection": "Choose the latest API distribution for Medicare Monthly Enrollment before querying the national rows."
+    }
+  ],
+  "connections": [
+    {
+      "tool": "doctorcompass",
+      "title": "Doctor Compass",
+      "url": "https://coolcode.ca/doctorcompass/",
+      "status": "Proposed use",
+      "fields": [
+        "program",
+        "jurisdiction",
+        "reporting month"
+      ],
+      "use": "Show US national Medicare enrollment as context for a coverage or access guide.",
+      "limit": "A national enrollment count cannot identify whether a local clinician is accepting patients. The Medicaid collection here covers Washington State."
+    }
+  ]
 }

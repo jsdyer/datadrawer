@@ -1,0 +1,53 @@
+{
+  "id": "leiregistrations",
+  "name": "Legal entity identifier registrations in Canada and the US",
+  "question": "How many current LEI records for Canada and the US were first registered each year?",
+  "publisher": "Global Legal Entity Identifier Foundation (GLEIF)",
+  "url": "https://www.gleif.org/en/lei-data/gleif-api",
+  "region": "Cross-country / worldwide",
+  "period": "year",
+  "unit": "LEI records",
+  "labels": {
+    "CA": "Canadian legal address",
+    "US": "United States legal address"
+  },
+  "default": "CA",
+  "notes": "GLEIF Golden Copy counts all registration statuses, grouped by initial registration year and current legal-address country. The series includes completed years from 2013. Moves, corrections and duplicate handling can revise older counts. LEIs identify entities and some funds. They cover a different population from company incorporations.",
+  "terms": "GLEIF LEI data · CC0",
+  "licence": "https://www.gleif.org/en/meta/lei-data-terms-of-use",
+  "attribution": "Global Legal Entity Identifier Foundation (GLEIF) · Legal entity identifier registrations in Canada and the US.",
+  "keywords": "Legal entity identifier registrations in Canada and the US Global Legal Entity Identifier Foundation (GLEIF) Cross-country / worldwide",
+  "start_year": 2013,
+  "endpoint": "https://api.gleif.org/api/v1/lei-records",
+  "adapter": "historical",
+  "reader": "civic_queries",
+  "feed": "https://api.gleif.org/api/v1/lei-records",
+  "minimum_periods": 10,
+  "minutes": 43200,
+  "cadence": "Checked every 30 days",
+  "retain_coverage": true,
+  "request": {
+    "service": "GLEIF LEI API",
+    "url": "https://api.gleif.org/api/v1/lei-records?filter%5Bentity.legalAddress.country%5D=CA&filter%5Bregistration.initialRegistrationDate%5D=2025-01-01T00%3A00%3A00Z..2025-12-31T23%3A59%3A59Z&page%5Bsize%5D=1",
+    "method": "GET",
+    "documentation": "https://www.gleif.org/en/lei-data/gleif-api",
+    "format": "JSON:API",
+    "access": "No key",
+    "selection": "Substitute CA or US and a complete UTC calendar year. Read meta.pagination.total, verify the legal-address country and registration year on one sample, and check the Golden Copy edition."
+  },
+  "connections": [
+    {
+      "tool": "corporateghosts",
+      "title": "Corporate Ghosts",
+      "url": "https://coolcode.ca/corporateghosts/",
+      "status": "Proposed use",
+      "fields": [
+        "entity.registeredAt.id",
+        "entity.registeredAs",
+        "LEI"
+      ],
+      "use": "Resolve a future entity-level lookup using the GLEIF registration authority and its local register identifier, then attach the LEI.",
+      "limit": "The chart publishes totals. A record match requires the underlying LEI record and the corresponding register. A name or Canadian address alone is insufficient."
+    }
+  ]
+}

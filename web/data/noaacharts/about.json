@@ -1,0 +1,53 @@
+{
+  "id": "noaacharts",
+  "name": "Historical nautical charts of Washington State",
+  "question": "Which publication years are represented in NOAA’s Washington nautical chart archive?",
+  "publisher": "NOAA Office of Coast Survey",
+  "url": "https://historicalcharts.noaa.gov/",
+  "region": "United States",
+  "period": "year",
+  "unit": "catalogue images",
+  "labels": {
+    "charts": "Distinct dated chart images"
+  },
+  "default": "charts",
+  "notes": "NOAA Historical Map & Chart Collection search for Washington (WA) and the exact Nautical Chart type. Counts distinct catalogue image IDs by printed publication year. An edition or sheet can have its own image. Undated records are excluded. A zero means no matching dated image appears in the collection for that year.",
+  "terms": "NOAA historical collection · counts from catalogue metadata",
+  "licence": "https://www.nauticalcharts.noaa.gov/data/data-licensing.html",
+  "attribution": "NOAA Office of Coast Survey · Historical nautical charts of Washington State.",
+  "keywords": "Historical nautical charts of Washington State NOAA Office of Coast Survey United States",
+  "state": "WA",
+  "chart_type": "Nautical Chart",
+  "minimum_images": 1000,
+  "adapter": "historical",
+  "reader": "civic_queries",
+  "feed": "https://historicalcharts.noaa.gov/includes/imageDBDT.php?title=&chart=&yearMin=&yearMax=&singleYear=&type=Nautical+Chart&state=WA&scale=All+Scales&latitude=&longitude=&js=yes",
+  "minimum_periods": 100,
+  "minutes": 129600,
+  "cadence": "Checked every 90 days",
+  "retain_coverage": true,
+  "request": {
+    "service": "NOAA Historical Chart Catalogue search",
+    "url": "https://historicalcharts.noaa.gov/includes/imageDBDT.php?title=&chart=&yearMin=&yearMax=&singleYear=&type=Nautical+Chart&state=WA&scale=All+Scales&latitude=&longitude=&js=yes",
+    "method": "GET",
+    "documentation": "https://historicalcharts.noaa.gov/",
+    "format": "HTML results table",
+    "access": "No key",
+    "selection": "Read the public catalogue’s Washington/Nautical Chart search. Deduplicate its image identifiers and group by Year Published. This is the search interface used by the catalogue."
+  },
+  "connections": [
+    {
+      "tool": "shipwrecks",
+      "title": "Shipwreck Explorer",
+      "url": "https://coolcode.ca/shipwrecks/",
+      "status": "Proposed use",
+      "fields": [
+        "publication year",
+        "region",
+        "chart or catalogue ID"
+      ],
+      "use": "Use a dated chart as a historical regional source for a wreck dossier.",
+      "limit": "An image’s publication date establishes the age of the map. It does not establish the loss date of any vessel."
+    }
+  ]
+}

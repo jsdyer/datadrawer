@@ -1,0 +1,58 @@
+{
+  "id": "imlsvisits",
+  "name": "Seattle and Boston public library visits",
+  "question": "How did visits to the Seattle and Boston public library systems change?",
+  "publisher": "Institute of Museum and Library Services (IMLS)",
+  "url": "https://www.imls.gov/research-evaluation/surveys/public-libraries-survey-pls",
+  "region": "United States",
+  "period": "year",
+  "unit": "in-person visits",
+  "labels": {
+    "seattle": "Seattle Public Library",
+    "boston": "Boston Public Library"
+  },
+  "default": "seattle",
+  "notes": "Public Libraries Survey administrative-entity records. VISITS counts visits to the whole system. The plotted survey fiscal year ends in December for Seattle and June for Boston. Each source receipt gives the system ID, fiscal-year end and the publisher’s reported or imputed flag. Missing values are omitted.",
+  "terms": "US federal government statistics · IMLS",
+  "licence": "https://www.usa.gov/government-works",
+  "attribution": "Institute of Museum and Library Services (IMLS) · Seattle and Boston public library visits.",
+  "keywords": "Seattle and Boston public library visits Institute of Museum and Library Services (IMLS) United States",
+  "systems": {
+    "WA0064": "seattle",
+    "MA0035": "boston"
+  },
+  "start_year": 2018,
+  "adapter": "historical",
+  "reader": "civic_files",
+  "feed": "https://www.imls.gov/research-evaluation/surveys/public-libraries-survey-pls",
+  "minimum_periods": 6,
+  "minutes": 129600,
+  "cadence": "Checked every 90 days",
+  "retain_coverage": true,
+  "additional_requests": [
+    {
+      "name": "IMLS annual public-use files",
+      "url": "https://www.imls.gov/sites/default/files/2026-06/pls_fy2024_csv.zip",
+      "documentation": "https://www.imls.gov/research-evaluation/surveys/public-libraries-survey-pls",
+      "method": "GET",
+      "format": "ZIP containing CSV",
+      "access": "No key",
+      "selection": "Find each fiscal year’s CSV ZIP in the survey release directory and read the AE table by FSCSKEY. Branch/outlet files describe another reporting level."
+    }
+  ],
+  "connections": [
+    {
+      "tool": "libraryworkbench",
+      "title": "Library Workbench",
+      "url": "https://coolcode.ca/libraryworkbench/",
+      "status": "Proposed use",
+      "fields": [
+        "FSCSKEY",
+        "system name",
+        "fiscal-year end"
+      ],
+      "use": "Link US library system totals with the B.C. library series for a service-use comparison.",
+      "limit": "US system identifiers and B.C. library symbols use different registries. Match systems explicitly and compare their reporting windows."
+    }
+  ]
+}

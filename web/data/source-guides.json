@@ -201,5 +201,79 @@
     "collections": [
       "wdtkmilestones"
     ]
+  },
+  {
+    "title": "USCIS current case processing times",
+    "url": "https://egov.uscis.gov/processing-times/",
+    "kind": "Official lookup",
+    "use": "Choose a form, category and office for the current estimate. The archived series uses the separate national historical median table.",
+    "collections": [
+      "uscismedians"
+    ]
+  },
+  {
+    "title": "USCIS historical processing time factsheet",
+    "url": "https://www.uscis.gov/sites/default/files/document/fact-sheets/historical_pt_factsheet_fy16_to_fy24.pdf",
+    "kind": "Historical publication",
+    "use": "Earlier reporting periods and filing categories are described in this factsheet. Check its stated as-of date before comparing editions.",
+    "collections": [
+      "uscismedians"
+    ]
+  },
+  {
+    "title": "NOAA wrecks and obstructions",
+    "url": "https://www.nauticalcharts.noaa.gov/data/wrecks-and-obstructions.html",
+    "kind": "Retired database and successor",
+    "use": "NOAA retired AWOIS and directs users to ENC Direct to GIS. The wreck and obstruction series queries those ENC layers.",
+    "collections": [
+      "encsource"
+    ]
+  },
+  {
+    "title": "NOAA historical nautical charts in the Registry of Open Data",
+    "url": "https://registry.opendata.aws/noaa-historicalcharts/",
+    "kind": "Image archive",
+    "use": "Find image downloads for a historical chart. The archived Washington counts use unique identifiers in the NOAA historical catalogue.",
+    "collections": [
+      "noaacharts"
+    ]
+  },
+  {
+    "title": "Canadian Hydrographic Service chart index",
+    "url": "https://www.chs.gc.ca/charts-cartes/chart-index-carte-eng.html",
+    "kind": "Official chart catalogue",
+    "use": "Look up Canadian charts by number and region. The survey-area charts use separate Survey Index records and survey end dates.",
+    "collections": [
+      "chsareas"
+    ]
+  },
+  {
+    "title": "Corporations Canada federal data services",
+    "url": "https://ised-isde.canada.ca/site/corporations-canada/en/data-services",
+    "kind": "Canadian registry and API guide",
+    "use": "Use the registration authority and federal corporation number to check a proposed Canadian LEI match. Provincial corporations have their own registries.",
+    "collections": [
+      "leiregistrations"
+    ],
+    "integration": "Documented for future use"
+  },
+  {
+    "title": "US public library system survey files",
+    "url": "https://www.imls.gov/research-evaluation/surveys/public-libraries-survey-pls",
+    "kind": "Survey editions",
+    "use": "Get administrative entity files and codebooks for more systems. FSCSKEY identifies a library system across annual releases.",
+    "collections": [
+      "imlsvisits"
+    ]
+  },
+  {
+    "title": "Statistics Canada Web Data Service",
+    "url": "https://www.statcan.gc.ca/en/developers/wds/user-guide",
+    "kind": "API documentation",
+    "use": "Find vector identifiers, scalar factors and observation status codes. Both statistical collections include their POST bodies in the source directory.",
+    "collections": [
+      "cacsi",
+      "cahealthspend"
+    ]
   }
 ]

@@ -16,5 +16,40 @@
   "feed": "https://ckan0.cf.opendata.inter.prod-toronto.ca/dataset/21385cdf-25dc-48f5-84f9-442f5115f2ec/resource/e6930f18-ce6d-46ba-a7e2-39724cc5fb7f/download/tpl-card-registrations-annual-by-branch.csv",
   "adapter": "historical",
   "related": "",
-  "lookup": "https://ckan0.cf.opendata.inter.prod-toronto.ca/dataset/f5aa9b07-da35-45e6-b31f-d6790eb9bd9b/resource/1c9e7b16-c8fc-4925-9639-1253b6e02422/download/tpl-branch-general-information-2023.csv"
+  "lookup": "https://ckan0.cf.opendata.inter.prod-toronto.ca/dataset/f5aa9b07-da35-45e6-b31f-d6790eb9bd9b/resource/1c9e7b16-c8fc-4925-9639-1253b6e02422/download/tpl-branch-general-information-2023.csv",
+  "additional_requests": [
+    {
+      "name": "Download branch observations",
+      "method": "GET",
+      "url": "https://ckan0.cf.opendata.inter.prod-toronto.ca/dataset/21385cdf-25dc-48f5-84f9-442f5115f2ec/resource/e6930f18-ce6d-46ba-a7e2-39724cc5fb7f/download/tpl-card-registrations-annual-by-branch.csv",
+      "documentation": "https://open.toronto.ca/dataset/library-card-registrations/",
+      "format": "CSV",
+      "access": "No key",
+      "selection": "Read the published annual branch measure and preserve its branch identifier."
+    },
+    {
+      "name": "Resolve branch names",
+      "method": "GET",
+      "url": "https://ckan0.cf.opendata.inter.prod-toronto.ca/dataset/f5aa9b07-da35-45e6-b31f-d6790eb9bd9b/resource/1c9e7b16-c8fc-4925-9639-1253b6e02422/download/tpl-branch-general-information-2023.csv",
+      "documentation": "https://open.toronto.ca/dataset/library-branch-general-information/",
+      "format": "CSV",
+      "access": "No key",
+      "selection": "Match the Toronto Public Library branch code to the name in the branch directory."
+    }
+  ],
+  "connections": [
+    {
+      "tool": "libraryworkbench",
+      "title": "Library Workbench",
+      "url": "https://coolcode.ca/libraryworkbench/",
+      "status": "Proposed use",
+      "fields": [
+        "Toronto Public Library branch code",
+        "reporting year",
+        "measure"
+      ],
+      "use": "Link Toronto branch activity to its library system and annual survey.",
+      "limit": "A Toronto branch code is local to Toronto. Compare visits, loans and registrations as separate measures."
+    }
+  ]
 }

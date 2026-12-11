@@ -1,0 +1,73 @@
+{
+  "id": "torontocsi",
+  "name": "Toronto Police community safety indicators",
+  "question": "How many auto theft, robbery, break-and-enter and assault records did Toronto Police publish?",
+  "publisher": "Toronto Police Service",
+  "url": "https://open.toronto.ca/dataset/major-crime-indicators/",
+  "region": "Canada",
+  "period": "year",
+  "unit": "offence or victim records",
+  "labels": {
+    "autotheft": "Auto theft",
+    "assault": "Assault",
+    "burglary": "Break and enter",
+    "robbery": "Robbery"
+  },
+  "default": "autotheft",
+  "notes": "Selected Toronto Police Community Safety Indicator records, grouped by reported calendar year. The service publishes offence- or victim-level rows. Multiple rows can share one occurrence number. Sexual violations are outside these selected categories. Only years with December reports are included.",
+  "terms": "Open Government Licence – Ontario",
+  "licence": "https://www.tps.ca/data-maps/resources/licence/",
+  "attribution": "Source: Toronto Police Service, Community Safety Indicators. Contains information licensed under the Open Government Licence – Ontario.",
+  "keywords": "Toronto Police community safety indicators Toronto Police Service Canada",
+  "categories": {
+    "autotheft": "Auto Theft",
+    "assault": "Assault",
+    "burglary": "Break and Enter",
+    "robbery": "Robbery"
+  },
+  "statistics": [
+    {
+      "statisticType": "count",
+      "onStatisticField": "OBJECTID",
+      "outStatisticFieldName": "records"
+    },
+    {
+      "statisticType": "max",
+      "onStatisticField": "REPORT_DATE",
+      "outStatisticFieldName": "last_report"
+    }
+  ],
+  "endpoint": "https://services.arcgis.com/S9th0jAJ7bqgIRjw/ArcGIS/rest/services/Major_Crime_Indicators_Open_Data/FeatureServer/0/query",
+  "start_year": 2014,
+  "adapter": "historical",
+  "reader": "civic_queries",
+  "feed": "https://services.arcgis.com/S9th0jAJ7bqgIRjw/ArcGIS/rest/services/Major_Crime_Indicators_Open_Data/FeatureServer/0/query",
+  "minimum_periods": 10,
+  "minutes": 43200,
+  "cadence": "Checked every 30 days",
+  "retain_coverage": true,
+  "request": {
+    "service": "Toronto Police Open Data (ArcGIS)",
+    "url": "https://services.arcgis.com/S9th0jAJ7bqgIRjw/ArcGIS/rest/services/Major_Crime_Indicators_Open_Data/FeatureServer/0/query?where=REPORT_YEAR%3D2025&groupByFieldsForStatistics=CSI_CATEGORY&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22OBJECTID%22%2C%22outStatisticFieldName%22%3A%22records%22%7D%2C%7B%22statisticType%22%3A%22max%22%2C%22onStatisticField%22%3A%22REPORT_DATE%22%2C%22outStatisticFieldName%22%3A%22last_report%22%7D%5D&returnGeometry=false&f=json",
+    "method": "GET",
+    "documentation": "https://services.arcgis.com/S9th0jAJ7bqgIRjw/ArcGIS/rest/services/Major_Crime_Indicators_Open_Data/FeatureServer/0",
+    "format": "ArcGIS JSON",
+    "access": "No key",
+    "selection": "Repeat the REPORT_YEAR filter per completed year. Group by CSI_CATEGORY, count OBJECTID and check the last report date. No location or individual rows are requested."
+  },
+  "connections": [
+    {
+      "tool": "dispatchledger",
+      "title": "Dispatch Ledger",
+      "url": "https://coolcode.ca/dispatchledger/",
+      "status": "Proposed use",
+      "fields": [
+        "police service",
+        "REPORT_YEAR",
+        "CSI_CATEGORY"
+      ],
+      "use": "Provide a Toronto annual context alongside Halifax’s daily dispatch reporting.",
+      "limit": "Toronto rows can represent offences or victims. Halifax dispatches have a different unit."
+    }
+  ]
+}

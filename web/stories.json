@@ -80,7 +80,8 @@
       "seattleroutes",
       "gbroaddeaths",
       "gbvehicles",
-      "euaviation"
+      "euaviation",
+      "noaacharts"
     ],
     "People & places": [
       "bcmun",
@@ -112,7 +113,15 @@
       "medicare",
       "nhsrtt",
       "oecdhours",
-      "wdtkmilestones"
+      "wdtkmilestones",
+      "cacsi",
+      "bclibvisits",
+      "castudypermits",
+      "torontocsi",
+      "uksearches",
+      "wamedicaid",
+      "imlsvisits",
+      "uscismedians"
     ],
     "Technology": [
       "internet",
@@ -191,7 +200,9 @@
       "eucncodes",
       "ukfos",
       "uklobbyists",
-      "eucrashares"
+      "eucrashares",
+      "cahealthspend",
+      "leiregistrations"
     ],
     "Science & research": [
       "perimeter",
@@ -200,7 +211,9 @@
       "euenergy",
       "researchshare",
       "researchers",
-      "bgsquakes"
+      "bgsquakes",
+      "chsareas",
+      "encsource"
     ]
   },
   "context": {
@@ -368,7 +381,20 @@
     "ukfos": "Service-wide complaints across financial products in each financial year ending 31 March. A case resolved in one year may have been opened earlier. Enquiries and complaints reported directly to firms are separate measures. The 2021–22 resolution count excludes 16,000 Amigo Loans cases closed in June 2022.",
     "uklobbyists": "Year-end snapshots from the Registrar’s statutory accounts. The UK register covers people or organisations within the statutory definition of consultant lobbying. The number of registrants measures neither clients represented nor meetings held.",
     "eucrashares": "Each point uses the current share in Table 1 of that year’s ESMA market share report. ESMA uses the preceding calendar year’s turnover from credit ratings and ancillary services. Percentages refer to the full market covered by ESMA, with three groups shown here. Reporting coverage and group composition can change, including around UK withdrawal.",
-    "wdtkmilestones": "Four cumulative milestones announced by mySociety for WhatDoTheyKnow’s public request archive. Only the publication month of each confirmed milestone has a point. The latest point is the millionth request announcement in December 2023. Later requests and private correspondence are outside this series."
+    "wdtkmilestones": "Four cumulative milestones announced by mySociety for WhatDoTheyKnow’s public request archive. Only the publication month of each confirmed milestone has a point. The latest point is the millionth request announcement in December 2023. Later requests and private correspondence are outside this series.",
+    "cacsi": "The Crime Severity Index weights police-reported offences by their relative seriousness. Canada in 2006 is the reference value of 100. Metropolitan areas follow the table’s police-service-based CMA coverage. Reporting practices, coverage and revisions can affect comparisons.",
+    "cahealthspend": "Consolidated provincial, territorial and local government spending classified to health (CCOFOG 707). Transfers within this government sector are consolidated. The series gives current dollars by reference year. Province sizes and inflation affect comparisons of the amounts.",
+    "bclibvisits": "Annual Public Library Statistics survey, field 775. Figures count system-wide in-person visits, including repeat visits. Missing reports remain gaps. Fraser Valley Regional Library serves several municipalities, including Langley. Each system’s reporting and estimation practices can change.",
+    "castudypermits": "IRCC’s monthly operational workbook reports people covered by processed new study permit applications. The national Total is supplied by IRCC and counts are rounded under its privacy rules. This is a volume measure. Time estimates, extensions and approvals have separate definitions.",
+    "chsareas": "Counts Survey Index area records by the year a survey ended (SUREND) and the index’s region code. Areas can overlap or describe the same survey. A zero means this index contains no matching area for that year. Coverage ends with the surveys present in the published file. This historical index is intended for research.",
+    "torontocsi": "Selected Toronto Police Community Safety Indicator records, grouped by reported calendar year. The service publishes offence- or victim-level rows. Multiple rows can share one occurrence number. Sexual violations are outside these selected categories. Only years with December reports are included.",
+    "uksearches": "Monthly summaries of searches reported by City of London Police. This force serves the City of London, a small part of Greater London. Arrests use outcome code bu-arrest. One person can appear in multiple searches. Months must be listed as available for this force. The archive retains only counts.",
+    "wamedicaid": "Washington State’s updated final monthly reports. CMS publishes combined enrollment and separate Medicaid and Children’s Health Insurance Program (CHIP) counts. The series begins in June 2017 when all three fields are available together for Washington. Policy changes and eligibility redeterminations affect enrollment.",
+    "imlsvisits": "Public Libraries Survey administrative-entity records. VISITS counts visits to the whole system. The plotted survey fiscal year ends in December for Seattle and June for Boston. Each source receipt gives the system ID, fiscal-year end and the publisher’s reported or imputed flag. Missing values are omitted.",
+    "encsource": "A current ENC Direct to GIS inventory grouped by the decade of SORDAT, the chart feature’s source date. Only point layers in the harbour usage band and completed source decades from 1900 are counted. Undated features, lines and areas are outside the selection. Points can repeat across chart coverage. The decade dates the source material. A vessel’s loss or discovery date requires a separate historical record.",
+    "noaacharts": "NOAA Historical Map & Chart Collection search for Washington (WA) and the exact Nautical Chart type. Counts distinct catalogue image IDs by printed publication year. An edition or sheet can have its own image. Undated records are excluded. A zero means no matching dated image appears in the collection for that year.",
+    "leiregistrations": "GLEIF Golden Copy counts all registration statuses, grouped by initial registration year and current legal-address country. The series includes completed years from 2013. Moves, corrections and duplicate handling can revise older counts. LEIs identify entities and some funds. They cover a different population from company incorporations.",
+    "uscismedians": "USCIS national historical medians for selected filing classifications, by US fiscal year ending 30 September. The median is the time by which half the completed cases in the reporting population were processed. The separate current form and field-office lookup uses its own measure. This reviewed series covers FY2021–25."
   },
   "stories": [
     {
@@ -3586,6 +3612,371 @@
       "palette": "maple",
       "next": "australian-foi-requests",
       "focus": "2023-12"
+    },
+    {
+      "k": "cacsi",
+      "id": "vancouver",
+      "slug": "vancouver-crime-severity",
+      "title": "How has police-reported crime severity changed in Metro Vancouver?",
+      "label": "Vancouver CMA · index (Canada 2006 = 100)",
+      "note": "The Crime Severity Index weights police-reported offences by their relative seriousness. Canada in 2006 is the reference value of 100. Metropolitan areas follow the table’s police-service-based CMA coverage. Reporting practices, coverage and revisions can affect comparisons.",
+      "style": "line",
+      "palette": "ice",
+      "next": "abbotsford-crime-severity"
+    },
+    {
+      "k": "cacsi",
+      "id": "abbotsford",
+      "slug": "abbotsford-crime-severity",
+      "title": "How has crime severity changed in Abbotsford–Mission?",
+      "label": "Abbotsford–Mission CMA · index (Canada 2006 = 100)",
+      "note": "The Crime Severity Index weights police-reported offences by their relative seriousness. Canada in 2006 is the reference value of 100. Metropolitan areas follow the table’s police-service-based CMA coverage. Reporting practices, coverage and revisions can affect comparisons.",
+      "style": "line",
+      "palette": "ice",
+      "next": "halifax-crime-severity"
+    },
+    {
+      "k": "cacsi",
+      "id": "halifax",
+      "slug": "halifax-crime-severity",
+      "title": "How has police-reported crime severity changed in Halifax?",
+      "label": "Halifax CMA · index (Canada 2006 = 100)",
+      "note": "The Crime Severity Index weights police-reported offences by their relative seriousness. Canada in 2006 is the reference value of 100. Metropolitan areas follow the table’s police-service-based CMA coverage. Reporting practices, coverage and revisions can affect comparisons.",
+      "style": "line",
+      "palette": "ice",
+      "next": "canada-crime-severity"
+    },
+    {
+      "k": "cacsi",
+      "id": "canada",
+      "slug": "canada-crime-severity",
+      "title": "How does Canada’s crime severity compare with its 2006 baseline?",
+      "label": "Canada · index (Canada 2006 = 100)",
+      "note": "The Crime Severity Index weights police-reported offences by their relative seriousness. Canada in 2006 is the reference value of 100. Metropolitan areas follow the table’s police-service-based CMA coverage. Reporting practices, coverage and revisions can affect comparisons.",
+      "style": "line",
+      "palette": "ice",
+      "next": "vancouver-crime-severity"
+    },
+    {
+      "k": "cahealthspend",
+      "id": "bc",
+      "slug": "bc-government-health-spending",
+      "title": "How much did governments in B.C. spend on health?",
+      "label": "British Columbia · million current Canadian dollars",
+      "note": "Consolidated provincial, territorial and local government spending classified to health (CCOFOG 707). Transfers within this government sector are consolidated. The series gives current dollars by reference year. Province sizes and inflation affect comparisons of the amounts.",
+      "style": "line",
+      "palette": "mint",
+      "next": "ontario-government-health-spending"
+    },
+    {
+      "k": "cahealthspend",
+      "id": "ontario",
+      "slug": "ontario-government-health-spending",
+      "title": "How much did governments in Ontario spend on health?",
+      "label": "Ontario · million current Canadian dollars",
+      "note": "Consolidated provincial, territorial and local government spending classified to health (CCOFOG 707). Transfers within this government sector are consolidated. The series gives current dollars by reference year. Province sizes and inflation affect comparisons of the amounts.",
+      "style": "line",
+      "palette": "mint",
+      "next": "ns-government-health-spending"
+    },
+    {
+      "k": "cahealthspend",
+      "id": "ns",
+      "slug": "ns-government-health-spending",
+      "title": "How much did governments in Nova Scotia spend on health?",
+      "label": "Nova Scotia · million current Canadian dollars",
+      "note": "Consolidated provincial, territorial and local government spending classified to health (CCOFOG 707). Transfers within this government sector are consolidated. The series gives current dollars by reference year. Province sizes and inflation affect comparisons of the amounts.",
+      "style": "line",
+      "palette": "mint",
+      "next": "bc-government-health-spending"
+    },
+    {
+      "k": "bclibvisits",
+      "id": "fraser",
+      "slug": "fraser-valley-library-visits",
+      "title": "How many in-person visits did Fraser Valley Regional Library record?",
+      "label": "Fraser Valley Regional Library · in-person visits",
+      "note": "Annual Public Library Statistics survey, field 775. Figures count system-wide in-person visits, including repeat visits. Missing reports remain gaps. Fraser Valley Regional Library serves several municipalities, including Langley. Each system’s reporting and estimation practices can change.",
+      "style": "line",
+      "palette": "orchid",
+      "next": "surrey-library-visits"
+    },
+    {
+      "k": "bclibvisits",
+      "id": "surrey",
+      "slug": "surrey-library-visits",
+      "title": "How many visits did Surrey Public Library record?",
+      "label": "Surrey Public Library · in-person visits",
+      "note": "Annual Public Library Statistics survey, field 775. Figures count system-wide in-person visits, including repeat visits. Missing reports remain gaps. Fraser Valley Regional Library serves several municipalities, including Langley. Each system’s reporting and estimation practices can change.",
+      "style": "line",
+      "palette": "orchid",
+      "next": "vancouver-library-visits"
+    },
+    {
+      "k": "bclibvisits",
+      "id": "vancouver",
+      "slug": "vancouver-library-visits",
+      "title": "How many visits did Vancouver Public Library record?",
+      "label": "Vancouver Public Library · in-person visits",
+      "note": "Annual Public Library Statistics survey, field 775. Figures count system-wide in-person visits, including repeat visits. Missing reports remain gaps. Fraser Valley Regional Library serves several municipalities, including Langley. Each system’s reporting and estimation practices can change.",
+      "style": "line",
+      "palette": "orchid",
+      "next": "fraser-valley-library-visits"
+    },
+    {
+      "k": "castudypermits",
+      "id": "processed",
+      "slug": "canadian-study-permits-processed",
+      "title": "How many people were covered by new study permit applications processed each month?",
+      "label": "Persons in new study permit applications processed · persons",
+      "note": "IRCC’s monthly operational workbook reports people covered by processed new study permit applications. The national Total is supplied by IRCC and counts are rounded under its privacy rules. This is a volume measure. Time estimates, extensions and approvals have separate definitions.",
+      "style": "bars",
+      "palette": "maple",
+      "next": "uscis-naturalization-time"
+    },
+    {
+      "k": "chsareas",
+      "id": "pacific",
+      "slug": "canadian-pacific-survey-areas",
+      "title": "When were the Pacific survey areas in Canada’s hydrographic index last surveyed?",
+      "label": "Pacific region · survey-index area records",
+      "note": "Counts Survey Index area records by the year a survey ended (SUREND) and the index’s region code. Areas can overlap or describe the same survey. A zero means this index contains no matching area for that year. Coverage ends with the surveys present in the published file. This historical index is intended for research.",
+      "style": "bars",
+      "palette": "lagoon",
+      "next": "canadian-atlantic-survey-areas"
+    },
+    {
+      "k": "chsareas",
+      "id": "atlantic",
+      "slug": "canadian-atlantic-survey-areas",
+      "title": "When did surveys end for the Canadian Hydrographic Service’s Atlantic areas?",
+      "label": "Atlantic region · survey-index area records",
+      "note": "Counts Survey Index area records by the year a survey ended (SUREND) and the index’s region code. Areas can overlap or describe the same survey. A zero means this index contains no matching area for that year. Coverage ends with the surveys present in the published file. This historical index is intended for research.",
+      "style": "bars",
+      "palette": "lagoon",
+      "next": "canadian-central-survey-areas"
+    },
+    {
+      "k": "chsareas",
+      "id": "central",
+      "slug": "canadian-central-survey-areas",
+      "title": "Which years appear in Canada’s central hydrographic survey index?",
+      "label": "Central region · survey-index area records",
+      "note": "Counts Survey Index area records by the year a survey ended (SUREND) and the index’s region code. Areas can overlap or describe the same survey. A zero means this index contains no matching area for that year. Coverage ends with the surveys present in the published file. This historical index is intended for research.",
+      "style": "bars",
+      "palette": "lagoon",
+      "next": "quebec-survey-areas"
+    },
+    {
+      "k": "chsareas",
+      "id": "quebec",
+      "slug": "quebec-survey-areas",
+      "title": "When were the Quebec survey areas in Canada’s hydrographic index last surveyed?",
+      "label": "Quebec region · survey-index area records",
+      "note": "Counts Survey Index area records by the year a survey ended (SUREND) and the index’s region code. Areas can overlap or describe the same survey. A zero means this index contains no matching area for that year. Coverage ends with the surveys present in the published file. This historical index is intended for research.",
+      "style": "bars",
+      "palette": "lagoon",
+      "next": "canadian-pacific-survey-areas"
+    },
+    {
+      "k": "torontocsi",
+      "id": "autotheft",
+      "slug": "toronto-auto-theft",
+      "title": "How many auto theft records did Toronto Police publish each year?",
+      "label": "Auto theft · offence or victim records",
+      "note": "Selected Toronto Police Community Safety Indicator records, grouped by reported calendar year. The service publishes offence- or victim-level rows. Multiple rows can share one occurrence number. Sexual violations are outside these selected categories. Only years with December reports are included.",
+      "style": "bars",
+      "palette": "ice",
+      "next": "toronto-assault-records"
+    },
+    {
+      "k": "torontocsi",
+      "id": "assault",
+      "slug": "toronto-assault-records",
+      "title": "How many assault records did Toronto Police publish?",
+      "label": "Assault · offence or victim records",
+      "note": "Selected Toronto Police Community Safety Indicator records, grouped by reported calendar year. The service publishes offence- or victim-level rows. Multiple rows can share one occurrence number. Sexual violations are outside these selected categories. Only years with December reports are included.",
+      "style": "bars",
+      "palette": "ice",
+      "next": "toronto-break-and-enter"
+    },
+    {
+      "k": "torontocsi",
+      "id": "burglary",
+      "slug": "toronto-break-and-enter",
+      "title": "How many break-and-enter records did Toronto Police publish?",
+      "label": "Break and enter · offence or victim records",
+      "note": "Selected Toronto Police Community Safety Indicator records, grouped by reported calendar year. The service publishes offence- or victim-level rows. Multiple rows can share one occurrence number. Sexual violations are outside these selected categories. Only years with December reports are included.",
+      "style": "bars",
+      "palette": "ice",
+      "next": "toronto-robbery-records"
+    },
+    {
+      "k": "torontocsi",
+      "id": "robbery",
+      "slug": "toronto-robbery-records",
+      "title": "How many robbery records did Toronto Police publish?",
+      "label": "Robbery · offence or victim records",
+      "note": "Selected Toronto Police Community Safety Indicator records, grouped by reported calendar year. The service publishes offence- or victim-level rows. Multiple rows can share one occurrence number. Sexual violations are outside these selected categories. Only years with December reports are included.",
+      "style": "bars",
+      "palette": "ice",
+      "next": "toronto-auto-theft"
+    },
+    {
+      "k": "uksearches",
+      "id": "searches",
+      "slug": "city-of-london-stop-searches",
+      "title": "How many stop and searches did City of London Police record each month?",
+      "label": "All published stop and searches · search records",
+      "note": "Monthly summaries of searches reported by City of London Police. This force serves the City of London, a small part of Greater London. Arrests use outcome code bu-arrest. One person can appear in multiple searches. Months must be listed as available for this force. The archive retains only counts.",
+      "style": "bars",
+      "palette": "maple",
+      "next": "city-of-london-search-arrests"
+    },
+    {
+      "k": "uksearches",
+      "id": "arrests",
+      "slug": "city-of-london-search-arrests",
+      "title": "How often did City of London Police record an arrest after a stop and search?",
+      "label": "Searches with an arrest outcome · search records",
+      "note": "Monthly summaries of searches reported by City of London Police. This force serves the City of London, a small part of Greater London. Arrests use outcome code bu-arrest. One person can appear in multiple searches. Months must be listed as available for this force. The archive retains only counts.",
+      "style": "bars",
+      "palette": "maple",
+      "next": "city-of-london-stop-searches"
+    },
+    {
+      "k": "wamedicaid",
+      "id": "medicaid",
+      "slug": "washington-medicaid-enrollment",
+      "title": "How many Washington residents were enrolled in Medicaid?",
+      "label": "Medicaid enrollment · enrollees",
+      "note": "Washington State’s updated final monthly reports. CMS publishes combined enrollment and separate Medicaid and Children’s Health Insurance Program (CHIP) counts. The series begins in June 2017 when all three fields are available together for Washington. Policy changes and eligibility redeterminations affect enrollment.",
+      "style": "line",
+      "palette": "mint",
+      "next": "washington-chip-enrollment"
+    },
+    {
+      "k": "wamedicaid",
+      "id": "chip",
+      "slug": "washington-chip-enrollment",
+      "title": "How many Washington residents were enrolled in the Children’s Health Insurance Program?",
+      "label": "CHIP enrollment · enrollees",
+      "note": "Washington State’s updated final monthly reports. CMS publishes combined enrollment and separate Medicaid and Children’s Health Insurance Program (CHIP) counts. The series begins in June 2017 when all three fields are available together for Washington. Policy changes and eligibility redeterminations affect enrollment.",
+      "style": "line",
+      "palette": "mint",
+      "next": "washington-medicaid-and-chip"
+    },
+    {
+      "k": "wamedicaid",
+      "id": "total",
+      "slug": "washington-medicaid-and-chip",
+      "title": "How many Washington residents had coverage through Medicaid or CHIP?",
+      "label": "Combined Medicaid and CHIP enrollment · enrollees",
+      "note": "Washington State’s updated final monthly reports. CMS publishes combined enrollment and separate Medicaid and Children’s Health Insurance Program (CHIP) counts. The series begins in June 2017 when all three fields are available together for Washington. Policy changes and eligibility redeterminations affect enrollment.",
+      "style": "line",
+      "palette": "mint",
+      "next": "washington-medicaid-enrollment"
+    },
+    {
+      "k": "imlsvisits",
+      "id": "seattle",
+      "slug": "seattle-public-library-visits",
+      "title": "How many in-person visits did Seattle Public Library report?",
+      "label": "Seattle Public Library · in-person visits",
+      "note": "Public Libraries Survey administrative-entity records. VISITS counts visits to the whole system. The plotted survey fiscal year ends in December for Seattle and June for Boston. Each source receipt gives the system ID, fiscal-year end and the publisher’s reported or imputed flag. Missing values are omitted.",
+      "style": "bars",
+      "palette": "orchid",
+      "next": "boston-public-library-visits"
+    },
+    {
+      "k": "imlsvisits",
+      "id": "boston",
+      "slug": "boston-public-library-visits",
+      "title": "How many in-person visits did Boston Public Library report?",
+      "label": "Boston Public Library · in-person visits",
+      "note": "Public Libraries Survey administrative-entity records. VISITS counts visits to the whole system. The plotted survey fiscal year ends in December for Seattle and June for Boston. Each source receipt gives the system ID, fiscal-year end and the publisher’s reported or imputed flag. Missing values are omitted.",
+      "style": "bars",
+      "palette": "orchid",
+      "next": "seattle-public-library-visits"
+    },
+    {
+      "k": "encsource",
+      "id": "wrecks",
+      "slug": "noaa-wreck-source-decades",
+      "title": "Which source decades appear on NOAA’s harbour-scale wreck points?",
+      "label": "Wreck points · charted point features",
+      "note": "A current ENC Direct to GIS inventory grouped by the decade of SORDAT, the chart feature’s source date. Only point layers in the harbour usage band and completed source decades from 1900 are counted. Undated features, lines and areas are outside the selection. Points can repeat across chart coverage. The decade dates the source material. A vessel’s loss or discovery date requires a separate historical record.",
+      "style": "bars",
+      "palette": "lagoon",
+      "next": "noaa-obstruction-source-decades"
+    },
+    {
+      "k": "encsource",
+      "id": "obstructions",
+      "slug": "noaa-obstruction-source-decades",
+      "title": "Which source decades appear on NOAA’s harbour-scale obstruction points?",
+      "label": "Obstruction points · charted point features",
+      "note": "A current ENC Direct to GIS inventory grouped by the decade of SORDAT, the chart feature’s source date. Only point layers in the harbour usage band and completed source decades from 1900 are counted. Undated features, lines and areas are outside the selection. Points can repeat across chart coverage. The decade dates the source material. A vessel’s loss or discovery date requires a separate historical record.",
+      "style": "bars",
+      "palette": "lagoon",
+      "next": "noaa-wreck-source-decades"
+    },
+    {
+      "k": "noaacharts",
+      "id": "charts",
+      "slug": "washington-historical-charts",
+      "title": "When were NOAA’s Washington-tagged historical nautical charts published?",
+      "label": "Distinct dated chart images · catalogue images",
+      "note": "NOAA Historical Map & Chart Collection search for Washington (WA) and the exact Nautical Chart type. Counts distinct catalogue image IDs by printed publication year. An edition or sheet can have its own image. Undated records are excluded. A zero means no matching dated image appears in the collection for that year.",
+      "style": "bars",
+      "palette": "lagoon",
+      "next": "canadian-pacific-survey-areas"
+    },
+    {
+      "k": "leiregistrations",
+      "id": "CA",
+      "slug": "canadian-lei-registrations",
+      "title": "When did entities with Canadian legal addresses first register an LEI?",
+      "label": "Canadian legal address · LEI records",
+      "note": "GLEIF Golden Copy counts all registration statuses, grouped by initial registration year and current legal-address country. The series includes completed years from 2013. Moves, corrections and duplicate handling can revise older counts. LEIs identify entities and some funds. They cover a different population from company incorporations.",
+      "style": "bars",
+      "palette": "night",
+      "next": "us-lei-registrations"
+    },
+    {
+      "k": "leiregistrations",
+      "id": "US",
+      "slug": "us-lei-registrations",
+      "title": "When did entities with US legal addresses first register an LEI?",
+      "label": "United States legal address · LEI records",
+      "note": "GLEIF Golden Copy counts all registration statuses, grouped by initial registration year and current legal-address country. The series includes completed years from 2013. Moves, corrections and duplicate handling can revise older counts. LEIs identify entities and some funds. They cover a different population from company incorporations.",
+      "style": "bars",
+      "palette": "night",
+      "next": "canadian-lei-registrations"
+    },
+    {
+      "k": "uscismedians",
+      "id": "naturalization",
+      "slug": "uscis-naturalization-time",
+      "title": "How long did USCIS take to process naturalization cases?",
+      "label": "N-400 · all other naturalization applications · months (median)",
+      "note": "USCIS national historical medians for selected filing classifications, by US fiscal year ending 30 September. The median is the time by which half the completed cases in the reporting population were processed. The separate current form and field-office lookup uses its own measure. This reviewed series covers FY2021–25.",
+      "style": "dots",
+      "palette": "ice",
+      "next": "uscis-greencard-renewal-time",
+      "focus": "2025-09"
+    },
+    {
+      "k": "uscismedians",
+      "id": "greencard",
+      "slug": "uscis-greencard-renewal-time",
+      "title": "How long did USCIS take to replace or renew permanent resident cards?",
+      "label": "I-90 · replacement or renewal of Form I-551 · months (median)",
+      "note": "USCIS national historical medians for selected filing classifications, by US fiscal year ending 30 September. The median is the time by which half the completed cases in the reporting population were processed. The separate current form and field-office lookup uses its own measure. This reviewed series covers FY2021–25.",
+      "style": "dots",
+      "palette": "ice",
+      "next": "uscis-naturalization-time",
+      "focus": "2025-09"
     }
   ],
   "publicSources": {
@@ -3749,7 +4140,19 @@
     "eucncodes": "https://sede.agenciatributaria.gob.es/Sede/en_gb/estadisticas/estadisticas-comercio-exterior/nomenclatura-combinada-ano.html",
     "ukfos": "https://www.gov.uk/government/collections/financial-ombudsman-service-annual-reports",
     "uklobbyists": "https://www.gov.uk/government/publications/registrar-of-consultant-lobbyists-statement-of-accounts-2025-to-2026",
-    "eucrashares": "https://www.esma.europa.eu/esmas-activities/investors-and-issuers/credit-rating-agencies"
+    "eucrashares": "https://www.esma.europa.eu/esmas-activities/investors-and-issuers/credit-rating-agencies",
+    "cacsi": "https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=3510002601",
+    "cahealthspend": "https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=1010000501",
+    "bclibvisits": "https://catalogue.data.gov.bc.ca/dataset/bc-public-libraries-statistics-2002-present",
+    "castudypermits": "https://open.canada.ca/data/en/dataset/9b34e712-513f-44e9-babf-9df4f7256550",
+    "chsareas": "https://open.canada.ca/data/en/dataset/665935f8-9d8e-475f-9c8a-760f27b5db00",
+    "torontocsi": "https://open.toronto.ca/dataset/major-crime-indicators/",
+    "uksearches": "https://data.police.uk/docs/method/stops-force/",
+    "wamedicaid": "https://data.medicaid.gov/dataset/6165f45b-ca93-5bb5-9d06-db29c692a360",
+    "imlsvisits": "https://www.imls.gov/research-evaluation/surveys/public-libraries-survey-pls",
+    "encsource": "https://www.nauticalcharts.noaa.gov/learn/encdirect/",
+    "noaacharts": "https://historicalcharts.noaa.gov/",
+    "uscismedians": "https://egov.uscis.gov/processing-times/historic-pt"
   },
   "independentSources": {
     "papertitles": "https://openalex.org/",
@@ -3766,7 +4169,8 @@
     "routegrowth": "https://asrank.caida.org/doc",
     "releasecalendar": "https://deps.dev/",
     "hotdays": "https://open-meteo.com/en/docs/historical-weather-api",
-    "wdtkmilestones": "https://www.mysociety.org/category/whatdotheyknow/"
+    "wdtkmilestones": "https://www.mysociety.org/category/whatdotheyknow/",
+    "leiregistrations": "https://www.gleif.org/en/lei-data/gleif-api"
   },
   "comparisons": {
     "usfood": {
@@ -3931,6 +4335,61 @@
       "default": "moodys",
       "kind": "Rating agency",
       "heading": "Compare two agencies in the same ESMA report"
+    },
+    "cacsi": {
+      "default": "canada",
+      "kind": "Geography",
+      "heading": "Compare two crime severity index values in the same year"
+    },
+    "cahealthspend": {
+      "default": "ontario",
+      "kind": "Province",
+      "heading": "Compare government health spending in two provinces in the same year"
+    },
+    "bclibvisits": {
+      "default": "vancouver",
+      "kind": "Library system",
+      "heading": "Compare visits at two B.C. library systems in the same reporting year"
+    },
+    "chsareas": {
+      "default": "atlantic",
+      "kind": "Survey region",
+      "heading": "Compare indexed survey areas by survey end year"
+    },
+    "torontocsi": {
+      "default": "robbery",
+      "kind": "Offence category",
+      "heading": "Compare two Toronto offence categories by reported year"
+    },
+    "uksearches": {
+      "default": "arrests",
+      "kind": "Search measure",
+      "heading": "Compare searches and searches with an arrest outcome in the same month"
+    },
+    "wamedicaid": {
+      "default": "chip",
+      "kind": "Coverage program",
+      "heading": "Compare Washington enrollment in the same reporting month"
+    },
+    "imlsvisits": {
+      "default": "boston",
+      "kind": "Library system",
+      "heading": "Compare US library systems by survey fiscal year"
+    },
+    "encsource": {
+      "default": "obstructions",
+      "kind": "Feature type",
+      "heading": "Compare two harbour-scale chart features in the same source decade"
+    },
+    "leiregistrations": {
+      "default": "US",
+      "kind": "Legal address",
+      "heading": "Compare Canadian and US legal addresses by year of first registration"
+    },
+    "uscismedians": {
+      "default": "greencard",
+      "kind": "USCIS filing class",
+      "heading": "Compare national medians in the same US fiscal year"
     }
   }
 }

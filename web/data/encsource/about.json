@@ -1,0 +1,70 @@
+{
+  "id": "encsource",
+  "name": "Source decades for NOAA charted wrecks and obstructions",
+  "question": "Which source decades appear on NOAA’s harbour-scale wreck and obstruction points?",
+  "publisher": "NOAA Office of Coast Survey",
+  "url": "https://www.nauticalcharts.noaa.gov/learn/encdirect/",
+  "region": "United States",
+  "period": "year",
+  "unit": "charted point features",
+  "labels": {
+    "wrecks": "Wreck points",
+    "obstructions": "Obstruction points"
+  },
+  "default": "wrecks",
+  "notes": "A current ENC Direct to GIS inventory grouped by the decade of SORDAT, the chart feature’s source date. Only point layers in the harbour usage band and completed source decades from 1900 are counted. Undated features, lines and areas are outside the selection. Points can repeat across chart coverage. The decade dates the source material. A vessel’s loss or discovery date requires a separate historical record.",
+  "terms": "NOAA Office of Coast Survey data licensing",
+  "licence": "https://www.nauticalcharts.noaa.gov/data/data-licensing.html",
+  "attribution": "NOAA Office of Coast Survey · Source decades for NOAA charted wrecks and obstructions.",
+  "keywords": "Source decades for NOAA charted wrecks and obstructions NOAA Office of Coast Survey United States",
+  "first_decade": 1900,
+  "layers": {
+    "wrecks": 36,
+    "obstructions": 33
+  },
+  "endpoint": "https://gis.charttools.noaa.gov/arcgis/rest/services/encdirect/enc_harbour/MapServer",
+  "adapter": "historical",
+  "reader": "civic_queries",
+  "feed": "https://gis.charttools.noaa.gov/arcgis/rest/services/encdirect/enc_harbour/MapServer",
+  "minimum_periods": 10,
+  "minutes": 129600,
+  "cadence": "Checked every 90 days",
+  "retain_coverage": true,
+  "request": {
+    "service": "NOAA ENC Direct to GIS (ArcGIS)",
+    "url": "https://gis.charttools.noaa.gov/arcgis/rest/services/encdirect/enc_harbour/MapServer/36/query?where=SORDAT+LIKE+%27201%25%27&returnCountOnly=true&f=json",
+    "method": "GET",
+    "documentation": "https://www.nauticalcharts.noaa.gov/learn/encdirect/",
+    "format": "ArcGIS JSON",
+    "access": "No key",
+    "selection": "Use returnCountOnly on layer 36 (wreck points). Substitute the first three digits of each source decade in SORDAT LIKE. No features or coordinates are downloaded."
+  },
+  "additional_requests": [
+    {
+      "name": "Harbour obstruction points",
+      "url": "https://gis.charttools.noaa.gov/arcgis/rest/services/encdirect/enc_harbour/MapServer/33/query?where=SORDAT+LIKE+%27201%25%27&returnCountOnly=true&f=json",
+      "documentation": "https://gis.charttools.noaa.gov/arcgis/rest/services/encdirect/enc_harbour/MapServer/33",
+      "method": "GET",
+      "format": "ArcGIS JSON",
+      "access": "No key",
+      "selection": "Apply the same decade filter to layer 33. Keep the two feature classes separate."
+    }
+  ],
+  "connections": [
+    {
+      "tool": "shipwrecks",
+      "title": "Shipwreck Explorer",
+      "url": "https://coolcode.ca/shipwrecks/",
+      "status": "Proposed use",
+      "fields": [
+        "chart usage band",
+        "feature class",
+        "source decade",
+        "maritime region"
+      ],
+      "use": "Compare chart-source coverage with the evidence attached to historical wreck records.",
+      "limit": "These aggregate counts cannot identify a vessel. A position and independent archival evidence would be needed for an individual match."
+    }
+  ],
+  "interval_months": 120
+}

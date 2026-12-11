@@ -63,7 +63,7 @@ export function updates(data) {
     list = $("updateList"),
     q = $("updateFilter");
   const method = $("inputMethod"), service = $("inputService"), health = $("inputHealth");
-  const region = $("inputRegion");
+  const region = $("inputRegion"), tool = $("inputTool");
   const params = new URLSearchParams(location.search);
   const isInternational = (area) => Boolean(area) && area !== "Canada" && area !== "Space / other non-geographic";
   const matchesRegion = (item) => !region.value || (region.value === "international"
@@ -141,13 +141,15 @@ export function updates(data) {
     const words = fold(q.value).trim().split(/\s+/);
     const selected = new URLSearchParams({view:"archive"});
     for (const [k,v] of Object.entries({inputs:method.value, service:service.value,
-        region:region.value, health:health.value, sourceQuery:q.value.trim()})) if (v) selected.set(k,v);
+        region:region.value, health:health.value, tool:tool.value, sourceQuery:q.value.trim()})) if (v) selected.set(k,v);
     $("inputShare").href = "?" + selected + "#updates";
     if (location.hash === "#updates" && Object.keys(directory).length && params.get("view") === "archive")
       history.replaceState(null, "", $("inputShare").href);
     list.replaceChildren();
     for (const [k, d] of entries) {
       const item = directory[k];
+      const connections = item?.connections || [];
+      if (tool.value === "all" ? !connections.length : tool.value && !connections.some(c => c.tool === tool.value)) continue;
       if (!matchesRegion(item) || (method.value && item?.method !== method.value)) continue;
       if (service.value && !names(item).includes(service.value)) continue;
       if (health.value && Boolean(d.errors.length) !== (health.value === "errors")) continue;
@@ -157,8 +159,9 @@ export function updates(data) {
         !words.every((w) =>
           fold(
             [
-              d.name,
+              d.name, d.question, ...Object.values(d.labels || {}),
               item?.aliases, item?.region, methods.get(item?.method), ...names(item),
+              ...connections.map(c => [c.title, c.fields.join(" "), c.use, c.limit].join(" ")),
               d.publisher,
               d.terms,
               d.keywords,
@@ -206,14 +209,14 @@ export function updates(data) {
           else line.append(link(name, item.links[name]));
         });
         card.append(line);
-        if (item.file) card.append(link("Open the published spreadsheet", item.file));
-        if (item.request) {
-          const req = item.request, details = el("details"), code = el("code");
+        if (item.file) card.append(link("Open the published data file", item.file));
+        for (const req of [item.request, ...(item.additional_requests || [])].filter(Boolean)) {
+          const details = el("details"), code = el("code");
           code.textContent = req.method + " " + req.url;
           const endpoint = el("p");
           endpoint.style.overflowWrap = "anywhere";
           endpoint.append(code);
-          details.append(el("summary", "API request for reuse"), endpoint,
+          details.append(el("summary", req.name || "API request for reuse"), endpoint,
             el("p", req.format + " · " + req.access + ". " + req.selection));
           if (req.body) {
             const body = el("pre", JSON.stringify(req.body, null, 2));
@@ -221,6 +224,16 @@ export function updates(data) {
             details.append(el("p", "Content-Type: application/json"), body);
           }
           details.append(link("Publisher documentation", req.documentation));
+          card.append(details);
+        }
+        if (connections.length) {
+          const details = el("details");
+          details.append(el("summary", "Potential tool connections"));
+          for (const c of connections) {
+            const heading = el("p");
+            heading.append(link(c.title, c.url), " · " + c.status);
+            details.append(heading, el("p", c.use), el("p", "Matching fields · " + c.fields.join(", ")), el("p", c.limit));
+          }
           card.append(details);
         }
         if (item.charts) card.append(link("Browse " + item.charts.toLocaleString("en-CA") +
@@ -235,13 +248,20 @@ export function updates(data) {
   }
   q.oninput = render;
   region.onchange = method.onchange = () => { services(); render(); };
-  service.onchange = health.onchange = render;
+  tool.onchange = service.onchange = health.onchange = render;
   get("./data/inputs.json").then((rows) => {
     if (entries.some(([k]) => !rows[k]) || Object.keys(rows).length !== entries.length)
       throw Error("Directory update in progress");
     directory = rows;
     const regions = new Map();
     const rowsByScope = Object.values(directory);
+    const relatedTools = new Map();
+    for (const item of rowsByScope)
+      for (const c of item.connections || []) relatedTools.set(c.tool, c.title);
+    for (const [id, title] of [...relatedTools].sort((a,b) => a[1].localeCompare(b[1])))
+      tool.add(new Option(title, id));
+    if ([...tool.options].some(o => o.value === params.get("tool"))) tool.value = params.get("tool");
+    tool.disabled = false;
     const internationalCount = rowsByScope.filter(item => isInternational(item.region)).length;
     for (const item of rowsByScope) regions.set(item.region, (regions.get(item.region) || 0) + 1);
     region.add(new Option("International (" + internationalCount + ")", "international"));
