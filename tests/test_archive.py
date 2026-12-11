@@ -171,6 +171,42 @@ class Archive(unittest.TestCase):
             [("2025-06", "trips"), ("2025-06", "boardings")],
         )
 
+    def test_bls_registration_retry_after_public_capture(self):
+        import os
+        from unittest.mock import patch
+        import archive
+        from drawers import historical
+
+        binding = {"BLS_REGISTRATION_KEY": "test-binding", "GITHUB_EVENT_NAME": "schedule", "GITHUB_OUTPUT": ""}
+        meta = c.read(c.DATA / "workshareus/about.json")
+
+        def capture(access):
+            observation = row(meta["default"], "Participation", 61.5, access=access)
+            return [("2025-01", meta["url"], [observation], c.now())]
+
+        with tempfile.TemporaryDirectory() as tmp:
+            folder = pathlib.Path(tmp)
+            c.save(folder / "workshareus/about.json", meta)
+            with (
+                patch.object(c, "DATA", folder),
+                patch.object(archive, "DATA", folder),
+                patch.object(historical, "collect_source") as reader,
+                patch.dict(os.environ, binding),
+            ):
+                reader.return_value = capture("Public API after BLS declined the registered request")
+                c.collect(force=True)
+                reader.reset_mock()
+                c.collect()
+                reader.assert_not_called()
+                reader.return_value = capture("Repository credential")
+                c.collect(initialize=True)
+                reader.assert_called_once()
+                saved = c.read(folder / "workshareus/index.json")
+                self.assertEqual(saved["checked_access"], "Repository credential")
+                reader.reset_mock()
+                c.collect(initialize=True)
+                reader.assert_not_called()
+
     def test_rolling_year_keeps_history_and_last_successful_run(self):
         import io, os
         from contextlib import redirect_stdout

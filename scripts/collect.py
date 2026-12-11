@@ -53,6 +53,7 @@ def collect(seed=None, only=None, force=False, initialize=False):
     old = read(DATA / "status.json", dict(drawers={}))
     at = datetime.now(timezone.utc)
     processed = False
+    recheck_registration = initialize or os.getenv("GITHUB_EVENT_NAME") == "workflow_dispatch"
     for f in sorted(DATA.glob("*/about.json")):
         meta = read(f)
         k = f.parent.name
@@ -61,16 +62,22 @@ def collect(seed=None, only=None, force=False, initialize=False):
         path = f.parent / "index.json"
         index = read(path, dict(latest={}, errors=[]))
         configured_openalex = "Repository credential" if os.getenv("OPENALEX_API_KEY") else "Anonymous"
-        first_keyed_openalex = k == "papertitles" and not seed and index.get("checked_access") != configured_openalex
+        openalex_access_changed = k == "papertitles" and index.get("checked_access") != configured_openalex
+        bls_registration_pending = (
+            recheck_registration and meta.get("credential_provider") == "bls"
+            and bool(os.getenv("BLS_REGISTRATION_KEY", "").strip())
+            and index.get("checked_access") != "Repository credential"
+        )
+        verify_access = not seed and (openalex_access_changed or bls_registration_pending)
         first_provider_capture = meta.get("reader") == "provider_series" and not index.get("latest")
-        if initialize and not (first_provider_capture or first_keyed_openalex):
+        if initialize and not (first_provider_capture or verify_access):
             continue
         if not force and index.get("retry_after") and at < datetime.fromisoformat(index["retry_after"]):
             continue
         processed = True
         if index.get("attribution"):
             meta["attribution"] = index["attribution"]
-        if not force and not first_keyed_openalex and not due(meta, index, at):
+        if not force and not verify_access and not due(meta, index, at):
             # A source note can change between checks. Keep the true check time.
             if k in old["drawers"]:
                 old["drawers"][k].update(meta)
@@ -175,5 +182,5 @@ if __name__ == "__main__":
     p.add_argument("--seed", type=Path)
     p.add_argument("--only")
     p.add_argument("--force", action="store_true")
-    p.add_argument("--initialize", action="store_true", help="Collect only credentialed sources without any saved observations")
+    p.add_argument("--initialize", action="store_true", help="Initialize empty provider collections and recheck changed or unverified access")
     collect(**vars(p.parse_args()))
