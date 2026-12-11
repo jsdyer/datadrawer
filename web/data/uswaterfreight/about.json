@@ -1,0 +1,67 @@
+{
+  "id": "uswaterfreight",
+  "name": "US waterborne freight tonnage",
+  "question": "How much freight moved on US waterways?",
+  "publisher": "US Army Corps of Engineers · Bureau of Transportation Statistics",
+  "url": "https://www.bts.gov/content/us-waterborne-freight",
+  "region": "United States",
+  "unit": "million US short tons",
+  "labels": {
+    "total": "Total freight",
+    "foreign": "Foreign freight",
+    "imports": "Imports",
+    "exports": "Exports",
+    "domestic": "Domestic freight",
+    "lakes": "Great Lakes domestic freight"
+  },
+  "default": "total",
+  "related": "",
+  "notes": "USACE waterborne commerce, as published in BTS National Transportation Statistics Table 1-56. Earlier observations are five years apart and coverage is annual from 1990. Great Lakes freight is a domestic component. Beginning in 1996 certain domestic fish shipments are excluded.",
+  "keywords": "US waterborne freight tonnage US Army Corps of Engineers · Bureau of Transportation Statistics",
+  "terms": "U.S. federal government work",
+  "licence": "https://www.usa.gov/government-copyright",
+  "attribution": "US Army Corps of Engineers · Bureau of Transportation Statistics · US waterborne freight tonnage. Figures compiled by CoolCode.",
+  "adapter": "historical",
+  "reader": "agency_statistics",
+  "feed": "https://www.bts.gov/content/us-waterborne-freight",
+  "period": "year",
+  "minutes": 129600,
+  "cadence": "Checked every 90 days",
+  "minimum_periods": 40,
+  "retain_coverage": true,
+  "fields": {
+    "total": "TOTAL freight",
+    "foreign": "Foreign",
+    "imports": "Imports",
+    "exports": "Exports",
+    "domestic": "Domestic",
+    "lakes": "Great Lakes"
+  },
+  "additional_requests": [
+    {
+      "name": "BTS National Transportation Statistics workbook",
+      "method": "GET",
+      "url": "https://www.bts.gov/sites/bts.dot.gov/files/2025-05/table_01_56_052825.xlsx",
+      "documentation": "https://www.bts.gov/content/us-waterborne-freight",
+      "format": "XLSX",
+      "access": "No key",
+      "selection": "Read Table 1-56 in millions of US short tons and verify the lines for total, domestic, imports and exports reconcile."
+    }
+  ],
+  "connections": [
+    {
+      "tool": "harbournow",
+      "title": "Harbour Now",
+      "url": "https://coolcode.ca/harbournow/",
+      "fields": [
+        "waterway",
+        "country",
+        "calendar year",
+        "tonnage unit"
+      ],
+      "status": "Proposed use",
+      "use": "Provide a Great Lakes freight series alongside Canadian port activity.",
+      "limit": "Annual cargo weight and ship calls measure different things. Great Lakes here is a US domestic category."
+    }
+  ]
+}

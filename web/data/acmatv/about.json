@@ -1,0 +1,215 @@
+{
+  "id": "acmatv",
+  "name": "Australian content on metropolitan commercial television",
+  "question": "What share of primary-channel airtime did Seven, Nine and Ten report as Australian content?",
+  "publisher": "Australian Communications and Media Authority (ACMA)",
+  "url": "https://www.acma.gov.au/annual-compliance-results-australian-content-commercial-television",
+  "region": "Australia",
+  "unit": "%",
+  "labels": {
+    "seven": "Seven",
+    "nine": "Nine",
+    "ten": "Ten"
+  },
+  "default": "seven",
+  "related": "",
+  "notes": "ACMA reports network averages for Australian programs on metropolitan primary channels between 6 am and midnight. Figures are calendar-year percentages from the 2025 compliance report. They describe broadcast airtime. Audience share and regional and non-primary channels are separate measures.",
+  "keywords": "Australian content on metropolitan commercial television Australian Communications and Media Authority (ACMA)",
+  "terms": "CC BY 4.0 · Australian Communications and Media Authority",
+  "licence": "https://www.acma.gov.au/copyright-notice",
+  "attribution": "© Commonwealth of Australia (Australian Communications and Media Authority) 2026. CoolCode charted Table 4 of the 2025 commercial television compliance report.",
+  "adapter": "reviewed",
+  "feed": "https://www.acma.gov.au/annual-compliance-results-australian-content-commercial-television",
+  "period": "year",
+  "minutes": 0,
+  "cadence": "Reviewed with new publisher editions",
+  "minimum_periods": 2,
+  "retain_coverage": true,
+  "reviewed": "2026-12-11T10:11:04Z",
+  "figures": [
+    [
+      "2015-01",
+      "https://www.acma.gov.au/sites/default/files/2026-09/2025%20Australian%20content%20results%20for%20metropolitan%20and%20regional%20commercial%20TV%20licensees.pdf",
+      {
+        "seven": 69.77,
+        "nine": 71.63,
+        "ten": 63.28
+      },
+      "ACMA 2025 Australian content results · Table 4 · metropolitan primary-channel transmission percentages · 2015"
+    ],
+    [
+      "2016-01",
+      "https://www.acma.gov.au/sites/default/files/2026-09/2025%20Australian%20content%20results%20for%20metropolitan%20and%20regional%20commercial%20TV%20licensees.pdf",
+      {
+        "seven": 72.55,
+        "nine": 71.98,
+        "ten": 64.99
+      },
+      "ACMA 2025 Australian content results · Table 4 · metropolitan primary-channel transmission percentages · 2016"
+    ],
+    [
+      "2017-01",
+      "https://www.acma.gov.au/sites/default/files/2026-09/2025%20Australian%20content%20results%20for%20metropolitan%20and%20regional%20commercial%20TV%20licensees.pdf",
+      {
+        "seven": 73.41,
+        "nine": 74.77,
+        "ten": 68.43
+      },
+      "ACMA 2025 Australian content results · Table 4 · metropolitan primary-channel transmission percentages · 2017"
+    ],
+    [
+      "2018-01",
+      "https://www.acma.gov.au/sites/default/files/2026-09/2025%20Australian%20content%20results%20for%20metropolitan%20and%20regional%20commercial%20TV%20licensees.pdf",
+      {
+        "seven": 77.33,
+        "nine": 73.81,
+        "ten": 68.7
+      },
+      "ACMA 2025 Australian content results · Table 4 · metropolitan primary-channel transmission percentages · 2018"
+    ],
+    [
+      "2019-01",
+      "https://www.acma.gov.au/sites/default/files/2026-09/2025%20Australian%20content%20results%20for%20metropolitan%20and%20regional%20commercial%20TV%20licensees.pdf",
+      {
+        "seven": 77.15,
+        "nine": 74.93,
+        "ten": 69.94
+      },
+      "ACMA 2025 Australian content results · Table 4 · metropolitan primary-channel transmission percentages · 2019"
+    ],
+    [
+      "2020-01",
+      "https://www.acma.gov.au/sites/default/files/2026-09/2025%20Australian%20content%20results%20for%20metropolitan%20and%20regional%20commercial%20TV%20licensees.pdf",
+      {
+        "seven": 72.14,
+        "nine": 73.18,
+        "ten": 66.76
+      },
+      "ACMA 2025 Australian content results · Table 4 · metropolitan primary-channel transmission percentages · 2020"
+    ],
+    [
+      "2021-01",
+      "https://www.acma.gov.au/sites/default/files/2026-09/2025%20Australian%20content%20results%20for%20metropolitan%20and%20regional%20commercial%20TV%20licensees.pdf",
+      {
+        "seven": 73.73,
+        "nine": 77.1,
+        "ten": 67.85
+      },
+      "ACMA 2025 Australian content results · Table 4 · metropolitan primary-channel transmission percentages · 2021"
+    ],
+    [
+      "2022-01",
+      "https://www.acma.gov.au/sites/default/files/2026-09/2025%20Australian%20content%20results%20for%20metropolitan%20and%20regional%20commercial%20TV%20licensees.pdf",
+      {
+        "seven": 75.88,
+        "nine": 79.46,
+        "ten": 70.54
+      },
+      "ACMA 2025 Australian content results · Table 4 · metropolitan primary-channel transmission percentages · 2022"
+    ],
+    [
+      "2023-01",
+      "https://www.acma.gov.au/sites/default/files/2026-09/2025%20Australian%20content%20results%20for%20metropolitan%20and%20regional%20commercial%20TV%20licensees.pdf",
+      {
+        "seven": 76.42,
+        "nine": 78.35,
+        "ten": 69.61
+      },
+      "ACMA 2025 Australian content results · Table 4 · metropolitan primary-channel transmission percentages · 2023"
+    ],
+    [
+      "2024-01",
+      "https://www.acma.gov.au/sites/default/files/2026-09/2025%20Australian%20content%20results%20for%20metropolitan%20and%20regional%20commercial%20TV%20licensees.pdf",
+      {
+        "seven": 76.71,
+        "nine": 81.45,
+        "ten": 63.93
+      },
+      "ACMA 2025 Australian content results · Table 4 · metropolitan primary-channel transmission percentages · 2024"
+    ],
+    [
+      "2025-01",
+      "https://www.acma.gov.au/sites/default/files/2026-09/2025%20Australian%20content%20results%20for%20metropolitan%20and%20regional%20commercial%20TV%20licensees.pdf",
+      {
+        "seven": 77.01,
+        "nine": 79.32,
+        "ten": 65.59
+      },
+      "ACMA 2025 Australian content results · Table 4 · metropolitan primary-channel transmission percentages · 2025"
+    ]
+  ],
+  "pages": {
+    "2015-01": {
+      "seven": 14,
+      "nine": 14,
+      "ten": 14
+    },
+    "2016-01": {
+      "seven": 14,
+      "nine": 14,
+      "ten": 14
+    },
+    "2017-01": {
+      "seven": 14,
+      "nine": 14,
+      "ten": 14
+    },
+    "2018-01": {
+      "seven": 14,
+      "nine": 14,
+      "ten": 14
+    },
+    "2019-01": {
+      "seven": 14,
+      "nine": 14,
+      "ten": 14
+    },
+    "2020-01": {
+      "seven": 14,
+      "nine": 14,
+      "ten": 14
+    },
+    "2021-01": {
+      "seven": 14,
+      "nine": 14,
+      "ten": 14
+    },
+    "2022-01": {
+      "seven": 14,
+      "nine": 14,
+      "ten": 14
+    },
+    "2023-01": {
+      "seven": 14,
+      "nine": 14,
+      "ten": 14
+    },
+    "2024-01": {
+      "seven": 14,
+      "nine": 14,
+      "ten": 14
+    },
+    "2025-01": {
+      "seven": 14,
+      "nine": 14,
+      "ten": 14
+    }
+  },
+  "connections": [
+    {
+      "tool": "cancon-atlas",
+      "title": "CanCon Atlas",
+      "url": "https://coolcode.ca/cancon-atlas/",
+      "fields": [
+        "country",
+        "broadcast year",
+        "radio or television",
+        "transmission window",
+        "content definition"
+      ],
+      "status": "Proposed use",
+      "use": "Show how two broadcast regulators define and report domestic content.",
+      "limit": "Australian television airtime and Canadian music content measures cover different media, windows and rules."
+    }
+  ]
+}

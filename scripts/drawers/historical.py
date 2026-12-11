@@ -49,6 +49,15 @@ def statewide(directory, fetch, url, temperature):
 def records(meta, fetch, *, offline=False):
     k = meta["id"]
     url = meta["feed"]
+    if meta.get("reader") == "agency_statistics":
+        from drawers.agency_statistics import emergency_activity, short_positions, tri_releases
+        from drawers.aviation_reports import intake
+        from drawers.transport_records import model_recalls, recall_campaigns, waterborne
+        readers = {"englandae": emergency_activity, "tristates": tri_releases, "asicshorts": short_positions,
+                   "asrsintake": intake, "usrecallcamp": recall_campaigns, "usmodelrecalls": model_recalls,
+                   "uswaterfreight": waterborne}
+        yield from readers[k](meta, fetch)
+        return
     if meta.get("reader") == "federal_series":
         from drawers.federal_series import records as federal_records
 
@@ -384,7 +393,10 @@ def collect_source(meta, seed, index, errors):
         "fields_and_books", "tool_exports", "international"
     ):
         files = {}
+        first = min(groups) if groups and meta.get("rolling_history") else ""
         for t, v in index["latest"].items():
+            if t < first:
+                continue
             name = v["file"]
             if name not in files:
                 files[name] = {x["hash"]: x for x in read(DATA / meta["id"] / name)}

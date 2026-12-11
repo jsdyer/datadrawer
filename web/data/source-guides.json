@@ -508,7 +508,9 @@
     "use": "Use the same pollutant, unit, medium and reporting edition for cross-province comparisons.",
     "collections": [
       "npriprovince",
-      "echowater"
+      "echowater",
+      "canmethanol",
+      "tristates"
     ]
   },
   {
@@ -578,6 +580,109 @@
     "collections": [
       "chsareas",
       "noaacharts"
+    ]
+  },
+  {
+    "title": "Services Australia public statistical data",
+    "url": "https://www.servicesaustralia.gov.au/statistical-information-and-data?context=22",
+    "kind": "Australian public statistics directory",
+    "use": "Find Medicare Benefits Schedule item reports and other program publications. Each published measure has its own counting rules.",
+    "collections": [
+      "ausmedicare"
+    ]
+  },
+  {
+    "title": "Medicare Benefits Schedule item reports",
+    "url": "https://medicarestatistics.humanservices.gov.au/VEA0032/SAS.Web/statistics/mbs_item.html",
+    "kind": "Public query interface",
+    "use": "Choose a Medicare item, geography and time period for more detailed utilization figures. The annual charts use published reports.",
+    "collections": [
+      "ausmedicare"
+    ]
+  },
+  {
+    "title": "NHTSA recall flat-file dictionary",
+    "url": "https://static.nhtsa.gov/odi/ffdd/rcl/RCL.txt",
+    "kind": "US file layout and date definitions",
+    "use": "Use CAMPNO, RCDATE and COMPDESC or component information as appropriate. Model rows can repeat one campaign.",
+    "collections": [
+      "usrecallcamp",
+      "usmodelrecalls"
+    ]
+  },
+  {
+    "title": "NHTSA recall campaign lookup",
+    "url": "https://api.nhtsa.gov/recalls/campaignNumber?campaignNumber=12V176000",
+    "kind": "Companion endpoint on the NHTSA recalls service",
+    "use": "Retrieve a campaign by its published US campaign number after finding it in the flat file or a model lookup.",
+    "collections": [
+      "usrecallcamp",
+      "usmodelrecalls"
+    ]
+  },
+  {
+    "title": "NHTSA vPIC vehicle type lookup",
+    "url": "https://vpic.nhtsa.dot.gov/api/",
+    "kind": "US vehicle make and type identifiers",
+    "use": "A public make lookup returns make and vehicle type identifiers. A partial name can match multiple manufacturers. Use the exact make ID before connecting to a vehicle tool.",
+    "collections": [
+      "usmodelrecalls",
+      "tcvehiclefile"
+    ],
+    "integration": "Documented for future use",
+    "candidate_api": {
+      "access": "No key on the verified public lookup",
+      "method": "GET",
+      "url": "https://vpic.nhtsa.dot.gov/api/vehicles/GetVehicleTypesForMake/Honda?format=json"
+    }
+  },
+  {
+    "title": "NASA ASRS public database search and exports",
+    "url": "https://asrs.arc.nasa.gov/search/database.html",
+    "kind": "Public database search",
+    "use": "Search de-identified reports by aviation subject and download a query result. NASA documents a 10,000-record export limit. Its preselected report sets and monthly intake have different populations.",
+    "collections": [
+      "asrssamples",
+      "asrsintake"
+    ]
+  },
+  {
+    "title": "USACE Waterborne Commerce Statistics Center publications",
+    "url": "https://ndc.ops.usace.army.mil/wcsc/webpub/",
+    "kind": "US navigation statistical files",
+    "use": "Use the waterway and port publications for finer geography. The national historical series uses USACE data published by BTS.",
+    "collections": [
+      "uswaterfreight",
+      "chsareas"
+    ]
+  },
+  {
+    "title": "EPA TRI basic file data dictionary",
+    "url": "https://www.epa.gov/system/files/documents/2025-09/basic_data_files_documentation_august_2024.pdf",
+    "kind": "US reporting definitions and units",
+    "use": "Fields 5.1 and 5.2 cover fugitive and stack air releases. Match CAS, air medium, year and metric tonnes when comparing these figures with NPRI.",
+    "collections": [
+      "tristates",
+      "canmethanol"
+    ]
+  },
+  {
+    "title": "ASIC weekly and monthly insolvency statistics",
+    "url": "https://www.asic.gov.au/about-asic/corporate-publications/statistics/insolvency-statistics",
+    "kind": "Australian insolvency workbook directory",
+    "use": "Series 1 counts first entries to external administration. Series 2 follows appointments. The historical liquidation charts use the narrower proceedings and denominator in REP 843 Table 22.",
+    "collections": [
+      "ausliquidations"
+    ]
+  },
+  {
+    "title": "ACMA public broadcasting transmitter files",
+    "url": "https://www.acma.gov.au/list-transmitters-licence-broadcast",
+    "kind": "Australian station and transmitter directory",
+    "use": "The directory lists downloadable broadcasting transmitter specifications for future comparisons with Canadian station records. The airtime charts use the separate annual content report.",
+    "collections": [
+      "acmatv",
+      "crtcradio"
     ]
   }
 ]

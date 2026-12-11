@@ -1,0 +1,54 @@
+{
+  "id": "asrsintake",
+  "name": "NASA voluntary aviation report intake",
+  "question": "How many voluntary reports did NASA ASRS receive each month?",
+  "publisher": "NASA · Aviation Safety Reporting System",
+  "url": "https://asrs.arc.nasa.gov/publications/callback.html",
+  "region": "United States",
+  "unit": "reports received",
+  "labels": {
+    "total": "All reports received",
+    "carrier": "Air carrier and air taxi pilots",
+    "cabin": "Flight attendants",
+    "ga": "General aviation pilots"
+  },
+  "default": "total",
+  "related": "",
+  "notes": "CALLBACK’s intake table counts voluntary reports by the month received and the reporter group. Several reports may concern one occurrence. Reporting volume cannot measure the rate of aviation incidents. The latest 26 monthly issues are checked and earlier captures are retained.",
+  "keywords": "NASA voluntary aviation report intake NASA · Aviation Safety Reporting System",
+  "terms": "U.S. federal government work",
+  "licence": "https://www.usa.gov/government-copyright",
+  "attribution": "NASA · Aviation Safety Reporting System · NASA voluntary aviation report intake. Figures compiled by CoolCode.",
+  "adapter": "historical",
+  "reader": "agency_statistics",
+  "feed": "https://asrs.arc.nasa.gov/publications/callback.html",
+  "period": "month",
+  "minutes": 20160,
+  "cadence": "Checked every 14 days",
+  "minimum_periods": 26,
+  "retain_coverage": true,
+  "issues": 26,
+  "rolling_history": true,
+  "fields": {
+    "total": "TOTAL",
+    "carrier": "Air Carrier/Air Taxi Pilots",
+    "cabin": "Flight Attendants",
+    "ga": "General Aviation Pilots"
+  },
+  "connections": [
+    {
+      "tool": "strangeskies",
+      "title": "Strange Skies Canada",
+      "url": "https://coolcode.ca/strangeskies/",
+      "fields": [
+        "country",
+        "voluntary or mandatory reporting",
+        "reporting month",
+        "reporter group"
+      ],
+      "status": "Proposed use",
+      "use": "Browse Canadian civil aviation occurrences alongside a separately labelled US voluntary reporting series.",
+      "limit": "Reporter counts are not occurrence counts. One flight may generate multiple reports."
+    }
+  ]
+}

@@ -1,0 +1,54 @@
+{
+  "id": "usrecallcamp",
+  "name": "US road safety recall campaigns",
+  "question": "How many distinct US road safety recall campaigns did NHTSA receive each year?",
+  "publisher": "National Highway Traffic Safety Administration (NHTSA)",
+  "url": "https://www.nhtsa.gov/nhtsa-datasets-and-apis",
+  "region": "United States",
+  "unit": "recall campaigns",
+  "labels": {
+    "all": "All campaigns",
+    "vehicle": "Vehicle campaigns",
+    "equipment": "Equipment campaigns",
+    "child": "Child seat campaigns",
+    "tire": "Tire campaigns"
+  },
+  "default": "all",
+  "related": "",
+  "notes": "The annual count uses the date NHTSA received the Part 573 report and counts each campaign number once across all affected models. Vehicle, equipment, child seat and tire campaigns use the publisher’s type codes. Only complete calendar years appear.",
+  "keywords": "US road safety recall campaigns National Highway Traffic Safety Administration (NHTSA)",
+  "terms": "NHTSA public data · website policies",
+  "licence": "https://www.nhtsa.gov/about-nhtsa/web-policies-and-notices",
+  "attribution": "NHTSA, Recall Flat File, campaigns received since 2010. CoolCode counted distinct campaign numbers.",
+  "adapter": "historical",
+  "reader": "agency_statistics",
+  "feed": "https://static.nhtsa.gov/odi/ffdd/rcl/FLAT_RCL_POST_2010.zip",
+  "period": "year",
+  "minutes": 43200,
+  "cadence": "Checked every 30 days",
+  "minimum_periods": 15,
+  "retain_coverage": true,
+  "start_year": 2011,
+  "types": {
+    "V": "vehicle",
+    "E": "equipment",
+    "C": "child",
+    "T": "tire"
+  },
+  "connections": [
+    {
+      "tool": "recallradar",
+      "title": "Recall Radar",
+      "url": "https://coolcode.ca/recallradar/",
+      "fields": [
+        "jurisdiction",
+        "campaign number",
+        "equipment type",
+        "report received date"
+      ],
+      "status": "Proposed use",
+      "use": "Look up the corresponding Canadian campaign when an official notice supplies a cross-reference.",
+      "limit": "US and Canadian campaign numbers and announcement dates can differ."
+    }
+  ]
+}

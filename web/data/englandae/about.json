@@ -1,0 +1,72 @@
+{
+  "id": "englandae",
+  "name": "England A&E attendances and emergency admissions",
+  "question": "How many attendances, emergency admissions and long waits did England’s A&E departments report?",
+  "publisher": "NHS England",
+  "url": "https://www.england.nhs.uk/statistics/statistical-work-areas/ae-waiting-times-and-activity/",
+  "region": "United Kingdom",
+  "unit": "reported episodes",
+  "labels": {
+    "attendances": "Total A&E attendances",
+    "admissions": "Emergency admissions via A&E",
+    "over4": "Waits over four hours after decision to admit",
+    "over12": "Waits over 12 hours after decision to admit"
+  },
+  "default": "attendances",
+  "related": "",
+  "notes": "Monthly activity across A&E department types in England. Admissions cover admissions via A&E. The long-wait clock starts at the decision to admit and ends at admission. Over-12-hour waits are included in over-four-hour waits. NHS England apportioned weekly activity for some early months. Values are rounded to whole counts.",
+  "keywords": "England A&E attendances and emergency admissions NHS England",
+  "terms": "UK Open Government Licence v3.0 · NHS England",
+  "licence": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
+  "attribution": "NHS England, A&E attendances and emergency admissions, national monthly time series. Contains public sector information licensed under the Open Government Licence v3.0.",
+  "adapter": "historical",
+  "reader": "agency_statistics",
+  "feed": "https://www.england.nhs.uk/statistics/wp-json/wp/v2/pages?slug=ae-waiting-times-and-activity&_fields=link,modified,content",
+  "period": "month",
+  "minutes": 10080,
+  "cadence": "Checked every 7 days",
+  "minimum_periods": 190,
+  "retain_coverage": true,
+  "fields": {
+    "attendances": "Total Attendances",
+    "admissions": "Total Emergency Admissions via A&E",
+    "over4": "Number of patients spending >4 hours from decision to admit to admission",
+    "over12": "Number of patients spending >12 hours from decision to admit to admission"
+  },
+  "request": {
+    "service": "NHS England statistics publication directory",
+    "method": "GET",
+    "url": "https://www.england.nhs.uk/statistics/wp-json/wp/v2/pages?slug=ae-waiting-times-and-activity&_fields=link,modified,content",
+    "documentation": "https://www.england.nhs.uk/statistics/statistical-work-areas/ae-waiting-times-and-activity/",
+    "format": "WordPress JSON",
+    "access": "No key",
+    "selection": "Read the statistical work area and follow its latest national Monthly A&E Time Series workbook."
+  },
+  "additional_requests": [
+    {
+      "name": "National A&E workbook",
+      "method": "GET",
+      "url": "https://www.england.nhs.uk/statistics/wp-content/uploads/sites/2/2026/12/Monthly-AE-Time-Series-November-2026-GR37dc.xls",
+      "documentation": "https://www.england.nhs.uk/statistics/statistical-work-areas/ae-waiting-times-and-activity/",
+      "format": "XLS",
+      "access": "No key",
+      "selection": "Use the Activity sheet and the named columns for attendances, admissions via A&E and waits after the decision to admit."
+    }
+  ],
+  "connections": [
+    {
+      "tool": "waitatlas",
+      "title": "Wait Atlas",
+      "url": "https://coolcode.ca/waitatlas/",
+      "fields": [
+        "jurisdiction",
+        "reporting month",
+        "care pathway",
+        "start and end of wait"
+      ],
+      "status": "Proposed use",
+      "use": "Distinguish emergency admission waits from elective referral-to-treatment pathways when browsing waiting-time sources.",
+      "limit": "A&E counts and Canadian elective wait durations have different clocks and denominators."
+    }
+  ]
+}

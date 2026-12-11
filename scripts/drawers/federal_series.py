@@ -263,5 +263,5 @@ def federal_elections(meta, fetch):
 def records(meta, fetch):
     readers = {"canrecallupdates": recall_updates, "dinmarketdates": medicine_market, "federalworkforce": workforce,
                "cafcreports": fraud_reports, "pspchistory": contract_history, "crtcradio": radio,
-               "npriprovince": pollutant, "federalturnout": federal_elections}
+               "npriprovince": pollutant, "canmethanol": pollutant, "federalturnout": federal_elections}
     yield from readers[meta["id"]](meta, fetch)

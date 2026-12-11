@@ -1,0 +1,68 @@
+{
+  "id": "asicshorts",
+  "name": "Australian reported short positions at month-end",
+  "question": "How many Australian-traded product codes appeared with a positive reported short position at month-end?",
+  "publisher": "Australian Securities and Investments Commission (ASIC)",
+  "url": "https://www.asic.gov.au/regulatory-resources/markets/short-selling/short-position-reports-table",
+  "region": "Australia",
+  "unit": "product codes",
+  "labels": {
+    "positive": "Product codes with a positive position",
+    "threshold": "At least 5% of product in issue reported short"
+  },
+  "default": "positive",
+  "related": "",
+  "notes": "Use the last published ASIC position date and highest version in each completed calendar month. Count unique product codes with positive reported short positions. The 5% series uses the published percentage of product in issue. These are outstanding reported positions on a date. A positive position with no published percentage contributes only to the positive-position count.",
+  "keywords": "Australian reported short positions at month-end Australian Securities and Investments Commission (ASIC)",
+  "terms": "CC BY 4.0 · ASIC short selling position reporting data",
+  "licence": "https://www.asic.gov.au/copyright/",
+  "attribution": "© Australian Securities & Investments Commission: Reproduced with permission. CoolCode selected month-end reports and calculated product-code counts.",
+  "adapter": "historical",
+  "reader": "agency_statistics",
+  "feed": "https://download.asic.gov.au/short-selling/short-selling-data.json",
+  "period": "month",
+  "minutes": 10080,
+  "cadence": "Checked every 7 days",
+  "minimum_periods": 24,
+  "retain_coverage": true,
+  "months": 24,
+  "threshold_percent": 5,
+  "rolling_history": true,
+  "additional_requests": [
+    {
+      "name": "ASIC report date and version directory",
+      "method": "GET",
+      "url": "https://download.asic.gov.au/short-selling/short-selling-data.json",
+      "documentation": "https://www.asic.gov.au/regulatory-resources/markets/short-selling/short-position-reports-table",
+      "format": "Published JSON file",
+      "access": "No key",
+      "selection": "Resolve the position date and latest published version in each complete month."
+    },
+    {
+      "name": "ASIC daily aggregate short position report",
+      "method": "GET",
+      "url": "https://download.asic.gov.au/short-selling/RR20261130-001-SSDailyAggShortPos.csv",
+      "documentation": "https://www.asic.gov.au/regulatory-resources/markets/short-selling/short-position-reports-table",
+      "format": "CSV",
+      "access": "No key",
+      "selection": "For the date and version in the file name, read product code, reported position and its percentage of total product in issue."
+    }
+  ],
+  "connections": [
+    {
+      "tool": "marketshadows",
+      "title": "Market Shadows",
+      "url": "https://coolcode.ca/marketshadows/",
+      "fields": [
+        "jurisdiction",
+        "position date",
+        "product code",
+        "percentage of issue",
+        "report version"
+      ],
+      "status": "Proposed use",
+      "use": "Show the Australian position file beside Canadian CIRO short-interest observations.",
+      "limit": "Keep market, security identifier, reporting dates and the denominator attached. Position counts do not measure daily short sale volume."
+    }
+  ]
+}

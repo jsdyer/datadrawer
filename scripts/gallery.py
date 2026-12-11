@@ -59,7 +59,7 @@ def generate(stage):
         units = {key: r.get("unit", d["unit"]) for key, r in names.items()}
         # Use the selected archived edition, so a revised document follows its own point.
         documents = {}
-        if d.get("adapter") == "reviewed" or d.get("reader") in ("public_catalogues", "federal_series", "public_programmes", "marine_safety", "civic_files", "civic_queries", "regulatory_series", "overseas", "agency_series", "crawl", "global_series", "networks", "world_data") or k in ("uscomplaints", "usdebt", "treasuryrates", "inflation", "realgrowth", "waterstress"):
+        if d.get("adapter") == "reviewed" or d.get("reader") in ("agency_statistics", "public_catalogues", "federal_series", "public_programmes", "marine_safety", "civic_files", "civic_queries", "regulatory_series", "overseas", "agency_series", "crawl", "global_series", "networks", "world_data") or k in ("uscomplaints", "usdebt", "treasuryrates", "inflation", "realgrowth", "waterstress"):
             for t, edition in versions.items():
                 for row in edition["rows"]:
                     url = row.get("document") or row.get("source") or edition["source"]

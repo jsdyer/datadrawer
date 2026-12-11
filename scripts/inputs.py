@@ -12,8 +12,10 @@ SERVICES = {
     "Bank of Canada Valet": "boc",
     "CMS Medicare Data API": "medicare",
     "CMS Open Payments catalogue": "openpayments",
-    "NHS England statistics publication directory": "nhsrtt",
-    "Canada Open Government (CKAN)": "jobbank provincialland standards publicjobs cropmaps castudypermits chsareas cerincidents canrecallupdates federalworkforce cafcreports pspchistory crtcradio npriprovince chinmuseums tcvehiclefile",
+    "NHS England statistics publication directory": "nhsrtt englandae",
+    "NHTSA Vehicle Recalls API": "usmodelrecalls",
+    "EPA Envirofacts TRI basic data downloads": "tristates",
+    "Canada Open Government (CKAN)": "jobbank provincialland standards publicjobs cropmaps castudypermits chsareas cerincidents canrecallupdates federalworkforce cafcreports pspchistory crtcradio npriprovince chinmuseums tcvehiclefile canmethanol",
     "Health Canada Drug Product Database": "dinmarketdates",
     "CHIN and AASLH Nomenclature SPARQL": "chinclasses",
     "Crossref REST API": "crossrefjournals",
@@ -73,13 +75,13 @@ SERVICES = {
 }
 FILES = set(
     (
-        "npideactivations pop bcmun tpl loans cards temp co2 sun ustemp usrain move cal cstation eia gb gblocal "
+        "usrecallcamp asicshorts npideactivations pop bcmun tpl loans cards temp co2 sun ustemp usrain move cal cstation eia gb gblocal "
         "honey maple ns nsbirth drivein movies music radio sam tapes tv particles lakeice pantry "
         "hadcet islands ozone sown moonlight fremont dayclock gdprevisions solarplaces solarradio phmsaincidents atlanticseasons ipedsheadcounts "
         "webweight usfood mapanchors websize webprotocol webfetch weblanguages areacodes netnumbers gbroaddeaths gbvehicles ukgamingduty eeaindustry eucncodes imlsvisits"
     ).split()
 )
-PAGES = set("checkpointtime eclipse usnotes gaobids firecost ukcomplaints oshainspections federalturnout".split())
+PAGES = set("uswaterfreight asrsintake asrssamples checkpointtime eclipse usnotes gaobids firecost ukcomplaints oshainspections federalturnout".split())
 COPIES = set(
     (
         "webeditions webcookies webdomains ports radar mergers outages petitions streets glow "
@@ -313,7 +315,7 @@ def generate(stage):
                     "bclibvisits", "castudypermits", "chsareas", "imlsvisits", "wamedicaid",
                     "phmsaincidents", "cerincidents", "atlanticseasons", "ipedsheadcounts",
                     "canrecallupdates", "federalworkforce", "cafcreports", "pspchistory", "crtcradio",
-                    "npriprovince", "npideactivations"):
+                    "npriprovince", "canmethanol", "npideactivations", "englandae", "uswaterfreight", "asicshorts"):
                 folder = stage / "data" / key
                 latest = read(folder / "index.json")["latest"][d["last"]]
                 edition, = [e for e in read(folder / latest["file"]) if e["hash"] == latest["hash"]]

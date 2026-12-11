@@ -1,0 +1,56 @@
+{
+  "id": "asrssamples",
+  "name": "NASA public aviation report sets",
+  "question": "Which incident years appear in NASA’s selected bird-strike and inflight-weather reports?",
+  "publisher": "NASA · Aviation Safety Reporting System",
+  "url": "https://asrs.arc.nasa.gov/search/reportsets.html",
+  "region": "United States",
+  "unit": "selected reports",
+  "labels": {
+    "coverage": "Distinct selected reports"
+  },
+  "default": "coverage",
+  "related": "",
+  "notes": "NASA’s de-identified database report sets feature selected voluntary reports. Choose a subject to see the reported incident years and the date NASA last updated the set. Reports can be unverified and the samples cannot support an incident rate.",
+  "keywords": "NASA public aviation report sets NASA · Aviation Safety Reporting System",
+  "terms": "U.S. federal government work",
+  "licence": "https://www.usa.gov/government-copyright",
+  "attribution": "NASA · Aviation Safety Reporting System · NASA public aviation report sets. Figures compiled by CoolCode.",
+  "adapter": "experiments",
+  "feed": "https://asrs.arc.nasa.gov/search/reportsets.html",
+  "period": "day",
+  "minutes": 129600,
+  "cadence": "Checked every 90 days",
+  "minimum_periods": 1,
+  "retain_coverage": true,
+  "exhibit": "nasa-aviation-report-samples",
+  "span": "NASA public database report sets",
+  "measure": "Distinct selected reports across both subject sets",
+  "sets": {
+    "animal": {
+      "title": "Bird or Animal Strike Reports",
+      "url": "https://asrs.arc.nasa.gov/docs/rpsts/animal.pdf"
+    },
+    "wx": {
+      "title": "Inflight Weather Encounters",
+      "url": "https://asrs.arc.nasa.gov/docs/rpsts/wx.pdf"
+    }
+  },
+  "topic": "Travel",
+  "connections": [
+    {
+      "tool": "strangeskies",
+      "title": "Strange Skies Canada",
+      "url": "https://coolcode.ca/strangeskies/",
+      "fields": [
+        "report set",
+        "incident year",
+        "publisher update date",
+        "reporting system"
+      ],
+      "status": "Proposed use",
+      "use": "Compare the coverage of NASA subject sets with topics in Canada’s occurrence archive.",
+      "limit": "The NASA sets are selected reports. A year with no sample entry gives no estimate of incident frequency."
+    }
+  ]
+}

@@ -1,0 +1,65 @@
+{
+  "id": "usmodelrecalls",
+  "name": "US recalls by vehicle model year",
+  "question": "How many distinct NHTSA campaigns list each model year of the Honda Civic and Ford F-150?",
+  "publisher": "National Highway Traffic Safety Administration (NHTSA)",
+  "url": "https://www.nhtsa.gov/nhtsa-datasets-and-apis",
+  "region": "United States",
+  "unit": "distinct recall campaigns",
+  "labels": {
+    "civic": "Honda Civic",
+    "f150": "Ford F-150"
+  },
+  "default": "civic",
+  "related": "",
+  "notes": "The lookup returns US campaigns listing the specified make, model and model year. A campaign can appear under several model years. The newest lookup can change historical totals. Vehicle population and VIN-specific recall status are outside this measure.",
+  "keywords": "US recalls by vehicle model year National Highway Traffic Safety Administration (NHTSA)",
+  "terms": "NHTSA public data · website policies",
+  "licence": "https://www.nhtsa.gov/about-nhtsa/web-policies-and-notices",
+  "attribution": "NHTSA Vehicle Recalls API. CoolCode counted distinct campaigns for the selected make, model and model year.",
+  "adapter": "historical",
+  "reader": "agency_statistics",
+  "feed": "https://api.nhtsa.gov/recalls/recallsByVehicle",
+  "period": "year",
+  "minutes": 43200,
+  "cadence": "Checked every 30 days",
+  "minimum_periods": 10,
+  "retain_coverage": true,
+  "models": {
+    "civic": [
+      "Honda",
+      "Civic"
+    ],
+    "f150": [
+      "Ford",
+      "F-150"
+    ]
+  },
+  "start_year": 2016,
+  "end_year": 2025,
+  "request": {
+    "service": "NHTSA Vehicle Recalls API",
+    "method": "GET",
+    "url": "https://api.nhtsa.gov/recalls/recallsByVehicle?make=Honda&model=Civic&modelYear=2025",
+    "documentation": "https://www.nhtsa.gov/nhtsa-datasets-and-apis",
+    "format": "JSON",
+    "access": "No key",
+    "selection": "Pass make, model and modelYear. Count distinct NHTSACampaignNumber values after checking the returned vehicle fields."
+  },
+  "connections": [
+    {
+      "tool": "maplegarage",
+      "title": "Maple Garage",
+      "url": "https://coolcode.ca/maplegarage/",
+      "fields": [
+        "make",
+        "model",
+        "model year",
+        "US campaign number"
+      ],
+      "status": "Proposed use",
+      "use": "Link a selected vehicle cohort to the corresponding public US campaign lookup.",
+      "limit": "Verify model variants and market coverage. A model-year match does not establish an individual vehicle’s recall status."
+    }
+  ]
+}

@@ -10,6 +10,7 @@ from drawers.profiles import unique
 from drawers.marine_safety import route_layers
 from drawers.heritage_catalogues import museum_survey, museum_vocabulary
 from drawers.federal_series import vehicle_recall_file
+from drawers.aviation_reports import report_sets
 
 
 def table(raw, number):
@@ -208,6 +209,7 @@ def anchors(d, fetch):
 # A model, a geographic section and a survey day have no calendar time axis.
 # Date these by capture, reusing the unchanged edition without inventing a trend.
 SNAP = {
+    "asrssamples": report_sets,
     "tcvehiclefile": vehicle_recall_file,
     "chinmuseums": museum_survey,
     "chinclasses": museum_vocabulary,

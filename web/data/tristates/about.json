@@ -1,0 +1,60 @@
+{
+  "id": "tristates",
+  "name": "Washington and Oregon methanol releases to air",
+  "question": "How much methanol did facilities report releasing to air in Washington and Oregon?",
+  "publisher": "US Environmental Protection Agency · Toxics Release Inventory",
+  "url": "https://www.epa.gov/toxics-release-inventory-tri-program/tri-basic-data-files-calendar-years-1987-present",
+  "region": "United States",
+  "unit": "metric tonnes",
+  "labels": {
+    "wa": "Washington",
+    "or": "Oregon"
+  },
+  "default": "wa",
+  "related": "",
+  "notes": "For methanol (CAS 67-56-1), add fugitive and stack air releases on quantified Form R submissions. Convert published pounds to metric tonnes using 0.00045359237 tonnes per pound. Form A certifications carry no quantified amount. Reporting thresholds and facility coverage differ from Canada’s NPRI. Releases measure reported mass, not ambient concentration.",
+  "keywords": "Washington and Oregon methanol releases to air US Environmental Protection Agency · Toxics Release Inventory",
+  "terms": "U.S. federal government work",
+  "licence": "https://www.usa.gov/government-copyright",
+  "attribution": "US Environmental Protection Agency · Toxics Release Inventory · Washington and Oregon methanol releases to air. Figures compiled by CoolCode.",
+  "adapter": "historical",
+  "reader": "agency_statistics",
+  "feed": "https://data.epa.gov/efservice/downloads/tri/mv_tri_basic_download",
+  "period": "year",
+  "minutes": 129600,
+  "cadence": "Checked every 90 days",
+  "minimum_periods": 11,
+  "retain_coverage": true,
+  "start_year": 2014,
+  "cas": "67-56-1",
+  "states": {
+    "WA": "wa",
+    "OR": "or"
+  },
+  "request": {
+    "service": "EPA Envirofacts TRI basic data downloads",
+    "method": "GET",
+    "url": "https://data.epa.gov/efservice/downloads/tri/mv_tri_basic_download/2024_WA/csv",
+    "documentation": "https://www.epa.gov/toxics-release-inventory-tri-program/tri-basic-data-files-calendar-years-1987-present",
+    "format": "CSV",
+    "access": "No key",
+    "selection": "Change the reporting year and two-letter state in the published download URL. Select methanol by CAS, check form and unit, then sum fugitive and stack air releases."
+  },
+  "connections": [
+    {
+      "tool": "pollutantledger",
+      "title": "Pollutant Ledger",
+      "url": "https://coolcode.ca/pollutantledger/",
+      "fields": [
+        "CAS 67-56-1",
+        "release to air",
+        "reporting year",
+        "state or province",
+        "metric tonnes"
+      ],
+      "status": "Proposed use",
+      "use": "Place Washington and Oregon alongside British Columbia for the same chemical, release medium and unit.",
+      "limit": "TRI and NPRI have different thresholds, facility universes and reporting calendars. Keep jurisdiction and inventory on every figure."
+    }
+  ]
+}

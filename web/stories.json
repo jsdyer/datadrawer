@@ -34,7 +34,9 @@
       "eeaindustry",
       "atlanticseasons",
       "npriprovince",
-      "echowater"
+      "echowater",
+      "tristates",
+      "canmethanol"
     ],
     "Everyday life": [
       "maple",
@@ -58,7 +60,9 @@
       "cpscrecalls",
       "canrecallupdates",
       "dinmarketdates",
-      "npideactivations"
+      "npideactivations",
+      "ausmedicare",
+      "englandae"
     ],
     "Music & film": [
       "radio",
@@ -67,7 +71,8 @@
       "movies",
       "music",
       "tapes",
-      "crtcradio"
+      "crtcradio",
+      "acmatv"
     ],
     "Travel": [
       "halifax",
@@ -92,7 +97,12 @@
       "noaacharts",
       "ukrouteing",
       "canroadcasualties",
-      "tcvehiclefile"
+      "tcvehiclefile",
+      "usrecallcamp",
+      "usmodelrecalls",
+      "asrsintake",
+      "asrssamples",
+      "uswaterfreight"
     ],
     "People & places": [
       "bcmun",
@@ -227,7 +237,9 @@
       "cafcreports",
       "pspchistory",
       "federalturnout",
-      "cfpbnorthwest"
+      "cfpbnorthwest",
+      "asicshorts",
+      "ausliquidations"
     ],
     "Science & research": [
       "perimeter",
@@ -451,7 +463,19 @@
     "echowater": "EPA ECHO State Statistics reports counts for individual NPDES permits by calendar year. These series select major permits with pollutant loadings in the state table. A permit with a reported loading does not establish an enforcement action or a violation.",
     "cfpbnorthwest": "Group published complaint entries by consumer state and the calendar year the CFPB received them. The aggregate requests return exact totals. Publication rules, awareness and reporting volumes change. The figures cannot measure the prevalence or merits of complaints.",
     "uscomplaints": "Each bar counts public database entries by the year the CFPB received the complaint. Only completed calendar years from 2012 are included. Publication takes time and totals can change. Coverage, reporting behaviour and products accepted have changed. Complaints are allegations and this count cannot tell us how common a problem is. The response breakdown uses the company response labels in this edition. Monetary relief is a category, not an amount. Earlier records also used a general relief category. Timeliness is a separate field. Neither measure tells us whether the consumer was satisfied.",
-    "tcvehiclefile": "Transport Canada’s rolling 60-day file includes updated campaigns, including recalls originally issued in earlier years. Each campaign counts once per product category. A campaign can cover several categories or model years. Grouping by original issue year counts each recall number once."
+    "tcvehiclefile": "Transport Canada’s rolling 60-day file includes updated campaigns, including recalls originally issued in earlier years. Each campaign counts once per product category. A campaign can cover several categories or model years. Grouping by original issue year counts each recall number once.",
+    "ausmedicare": "Financial year ending in June. Services Australia counts accepted services processed, including Child Dental Benefits Schedule services. One person may receive several services. Published totals and claiming channels are rounded independently.",
+    "englandae": "Monthly activity across A&E department types in England. Admissions cover admissions via A&E. The long-wait clock starts at the decision to admit and ends at admission. Over-12-hour waits are included in over-four-hour waits. NHS England apportioned weekly activity for some early months. Values are rounded to whole counts.",
+    "usrecallcamp": "The annual count uses the date NHTSA received the Part 573 report and counts each campaign number once across all affected models. Vehicle, equipment, child seat and tire campaigns use the publisher’s type codes. Only complete calendar years appear.",
+    "usmodelrecalls": "The lookup returns US campaigns listing the specified make, model and model year. A campaign can appear under several model years. The newest lookup can change historical totals. Vehicle population and VIN-specific recall status are outside this measure.",
+    "asrsintake": "CALLBACK’s intake table counts voluntary reports by the month received and the reporter group. Several reports may concern one occurrence. Reporting volume cannot measure the rate of aviation incidents. The latest 26 monthly issues are checked and earlier captures are retained.",
+    "asrssamples": "NASA’s de-identified database report sets feature selected voluntary reports. Choose a subject to see the reported incident years and the date NASA last updated the set. Reports can be unverified and the samples cannot support an incident rate.",
+    "uswaterfreight": "USACE waterborne commerce, as published in BTS National Transportation Statistics Table 1-56. Earlier observations are five years apart and coverage is annual from 1990. Great Lakes freight is a domestic component. Beginning in 1996 certain domestic fish shipments are excluded.",
+    "tristates": "For methanol (CAS 67-56-1), add fugitive and stack air releases on quantified Form R submissions. Convert published pounds to metric tonnes using 0.00045359237 tonnes per pound. Form A certifications carry no quantified amount. Reporting thresholds and facility coverage differ from Canada’s NPRI. Releases measure reported mass, not ambient concentration.",
+    "canmethanol": "Canada’s National Pollutant Release Inventory publishes provincial releases to air in tonnes. The charts select methanol (CAS 67-56-1). The ten-year file may revise earlier totals. Compare with US TRI in overlapping years and retain each inventory’s facility coverage and reporting rules.",
+    "asicshorts": "Use the last published ASIC position date and highest version in each completed calendar month. Count unique product codes with positive reported short positions. The 5% series uses the published percentage of product in issue. These are outstanding reported positions on a date. A positive position with no published percentage contributes only to the positive-position count.",
+    "ausliquidations": "ASIC’s Table 22 records companies entering court or creditors’ voluntary liquidation and the registered-company population. Financial years end in June. The reported liquidation rate is rounded to two decimal places. The table has fiscal 2026 counts, while the report’s review of case outcomes ends earlier.",
+    "acmatv": "ACMA reports network averages for Australian programs on metropolitan primary channels between 6 am and midnight. Figures are calendar-year percentages from the 2025 compliance report. They describe broadcast airtime. Audience share and regional and non-primary channels are separate measures."
   },
   "stories": [
     {
@@ -4740,6 +4764,424 @@
       "style": "bars",
       "palette": "maple",
       "next": "washington-consumer-complaints"
+    },
+    {
+      "k": "ausmedicare",
+      "id": "total",
+      "slug": "australian-medicare-services",
+      "title": "How many Medicare services did Australia process?",
+      "label": "All services processed · million services",
+      "note": "Financial year ending in June. Services Australia counts accepted services processed, including Child Dental Benefits Schedule services. One person may receive several services. Published totals and claiming channels are rounded independently.",
+      "style": "bars",
+      "palette": "orchid",
+      "next": "australian-medicare-bulk-billing"
+    },
+    {
+      "k": "ausmedicare",
+      "id": "bulk",
+      "slug": "australian-medicare-bulk-billing",
+      "title": "How many Australian Medicare services were bulk-billed?",
+      "label": "Bulk-billed services · million services",
+      "note": "Financial year ending in June. Services Australia counts accepted services processed, including Child Dental Benefits Schedule services. One person may receive several services. Published totals and claiming channels are rounded independently.",
+      "style": "bars",
+      "palette": "orchid",
+      "next": "australian-medicare-patient-claims"
+    },
+    {
+      "k": "ausmedicare",
+      "id": "patient",
+      "slug": "australian-medicare-patient-claims",
+      "title": "How many Australian Medicare services used patient claiming?",
+      "label": "Patient claiming · million services",
+      "note": "Financial year ending in June. Services Australia counts accepted services processed, including Child Dental Benefits Schedule services. One person may receive several services. Published totals and claiming channels are rounded independently.",
+      "style": "bars",
+      "palette": "orchid",
+      "next": "australian-medicare-simplified-billing"
+    },
+    {
+      "k": "ausmedicare",
+      "id": "simplified",
+      "slug": "australian-medicare-simplified-billing",
+      "title": "How many Australian Medicare services used simplified billing?",
+      "label": "Simplified billing · million services",
+      "note": "Financial year ending in June. Services Australia counts accepted services processed, including Child Dental Benefits Schedule services. One person may receive several services. Published totals and claiming channels are rounded independently.",
+      "style": "bars",
+      "palette": "orchid",
+      "next": "australian-medicare-services"
+    },
+    {
+      "k": "englandae",
+      "id": "attendances",
+      "slug": "england-emergency-attendances",
+      "title": "How many attendances did England’s A&E departments record?",
+      "label": "Total A&E attendances · reported episodes",
+      "note": "Monthly activity across A&E department types in England. Admissions cover admissions via A&E. The long-wait clock starts at the decision to admit and ends at admission. Over-12-hour waits are included in over-four-hour waits. NHS England apportioned weekly activity for some early months. Values are rounded to whole counts.",
+      "style": "line",
+      "palette": "orchid",
+      "next": "england-ae-admissions"
+    },
+    {
+      "k": "englandae",
+      "id": "admissions",
+      "slug": "england-ae-admissions",
+      "title": "How many emergency admissions came through A&E in England?",
+      "label": "Emergency admissions via A&E · reported episodes",
+      "note": "Monthly activity across A&E department types in England. Admissions cover admissions via A&E. The long-wait clock starts at the decision to admit and ends at admission. Over-12-hour waits are included in over-four-hour waits. NHS England apportioned weekly activity for some early months. Values are rounded to whole counts.",
+      "style": "line",
+      "palette": "orchid",
+      "next": "england-admission-waits-four-hours"
+    },
+    {
+      "k": "englandae",
+      "id": "over4",
+      "slug": "england-admission-waits-four-hours",
+      "title": "How many A&E patients waited over four hours after a decision to admit?",
+      "label": "Waits over four hours after decision to admit · reported episodes",
+      "note": "Monthly activity across A&E department types in England. Admissions cover admissions via A&E. The long-wait clock starts at the decision to admit and ends at admission. Over-12-hour waits are included in over-four-hour waits. NHS England apportioned weekly activity for some early months. Values are rounded to whole counts.",
+      "style": "line",
+      "palette": "orchid",
+      "next": "england-admission-waits-twelve-hours"
+    },
+    {
+      "k": "englandae",
+      "id": "over12",
+      "slug": "england-admission-waits-twelve-hours",
+      "title": "How many A&E patients waited over 12 hours after a decision to admit?",
+      "label": "Waits over 12 hours after decision to admit · reported episodes",
+      "note": "Monthly activity across A&E department types in England. Admissions cover admissions via A&E. The long-wait clock starts at the decision to admit and ends at admission. Over-12-hour waits are included in over-four-hour waits. NHS England apportioned weekly activity for some early months. Values are rounded to whole counts.",
+      "style": "line",
+      "palette": "orchid",
+      "next": "england-emergency-attendances"
+    },
+    {
+      "k": "usrecallcamp",
+      "id": "all",
+      "slug": "us-road-recall-campaigns",
+      "title": "How many US road safety recall campaigns did NHTSA receive?",
+      "label": "All campaigns · recall campaigns",
+      "note": "The annual count uses the date NHTSA received the Part 573 report and counts each campaign number once across all affected models. Vehicle, equipment, child seat and tire campaigns use the publisher’s type codes. Only complete calendar years appear.",
+      "style": "bars",
+      "palette": "ice",
+      "next": "us-vehicle-recall-campaigns"
+    },
+    {
+      "k": "usrecallcamp",
+      "id": "vehicle",
+      "slug": "us-vehicle-recall-campaigns",
+      "title": "How many US vehicle recall campaigns did NHTSA receive?",
+      "label": "Vehicle campaigns · recall campaigns",
+      "note": "The annual count uses the date NHTSA received the Part 573 report and counts each campaign number once across all affected models. Vehicle, equipment, child seat and tire campaigns use the publisher’s type codes. Only complete calendar years appear.",
+      "style": "bars",
+      "palette": "ice",
+      "next": "us-equipment-recall-campaigns"
+    },
+    {
+      "k": "usrecallcamp",
+      "id": "equipment",
+      "slug": "us-equipment-recall-campaigns",
+      "title": "How many US motor vehicle equipment recall campaigns did NHTSA receive?",
+      "label": "Equipment campaigns · recall campaigns",
+      "note": "The annual count uses the date NHTSA received the Part 573 report and counts each campaign number once across all affected models. Vehicle, equipment, child seat and tire campaigns use the publisher’s type codes. Only complete calendar years appear.",
+      "style": "bars",
+      "palette": "ice",
+      "next": "us-child-seat-recall-campaigns"
+    },
+    {
+      "k": "usrecallcamp",
+      "id": "child",
+      "slug": "us-child-seat-recall-campaigns",
+      "title": "How many US child seat recall campaigns did NHTSA receive?",
+      "label": "Child seat campaigns · recall campaigns",
+      "note": "The annual count uses the date NHTSA received the Part 573 report and counts each campaign number once across all affected models. Vehicle, equipment, child seat and tire campaigns use the publisher’s type codes. Only complete calendar years appear.",
+      "style": "bars",
+      "palette": "ice",
+      "next": "us-tire-recall-campaigns"
+    },
+    {
+      "k": "usrecallcamp",
+      "id": "tire",
+      "slug": "us-tire-recall-campaigns",
+      "title": "How many US tire recall campaigns did NHTSA receive?",
+      "label": "Tire campaigns · recall campaigns",
+      "note": "The annual count uses the date NHTSA received the Part 573 report and counts each campaign number once across all affected models. Vehicle, equipment, child seat and tire campaigns use the publisher’s type codes. Only complete calendar years appear.",
+      "style": "bars",
+      "palette": "ice",
+      "next": "us-road-recall-campaigns"
+    },
+    {
+      "k": "usmodelrecalls",
+      "id": "civic",
+      "slug": "honda-civic-us-recalls",
+      "title": "How many US campaigns list each Honda Civic model year?",
+      "label": "Honda Civic · distinct recall campaigns",
+      "note": "The lookup returns US campaigns listing the specified make, model and model year. A campaign can appear under several model years. The newest lookup can change historical totals. Vehicle population and VIN-specific recall status are outside this measure.",
+      "style": "bars",
+      "palette": "ice",
+      "next": "ford-f150-us-recalls"
+    },
+    {
+      "k": "usmodelrecalls",
+      "id": "f150",
+      "slug": "ford-f150-us-recalls",
+      "title": "How many US campaigns list each Ford F-150 model year?",
+      "label": "Ford F-150 · distinct recall campaigns",
+      "note": "The lookup returns US campaigns listing the specified make, model and model year. A campaign can appear under several model years. The newest lookup can change historical totals. Vehicle population and VIN-specific recall status are outside this measure.",
+      "style": "bars",
+      "palette": "ice",
+      "next": "honda-civic-us-recalls"
+    },
+    {
+      "k": "asrsintake",
+      "id": "total",
+      "slug": "nasa-voluntary-aviation-reports",
+      "title": "How many voluntary aviation reports did NASA receive each month?",
+      "label": "All reports received · reports received",
+      "note": "CALLBACK’s intake table counts voluntary reports by the month received and the reporter group. Several reports may concern one occurrence. Reporting volume cannot measure the rate of aviation incidents. The latest 26 monthly issues are checked and earlier captures are retained.",
+      "style": "line",
+      "palette": "ice",
+      "next": "nasa-air-carrier-pilot-reports"
+    },
+    {
+      "k": "asrsintake",
+      "id": "carrier",
+      "slug": "nasa-air-carrier-pilot-reports",
+      "title": "How many voluntary reports came from air carrier and air taxi pilots?",
+      "label": "Air carrier and air taxi pilots · reports received",
+      "note": "CALLBACK’s intake table counts voluntary reports by the month received and the reporter group. Several reports may concern one occurrence. Reporting volume cannot measure the rate of aviation incidents. The latest 26 monthly issues are checked and earlier captures are retained.",
+      "style": "line",
+      "palette": "ice",
+      "next": "nasa-flight-attendant-reports"
+    },
+    {
+      "k": "asrsintake",
+      "id": "cabin",
+      "slug": "nasa-flight-attendant-reports",
+      "title": "How many voluntary ASRS reports came from flight attendants?",
+      "label": "Flight attendants · reports received",
+      "note": "CALLBACK’s intake table counts voluntary reports by the month received and the reporter group. Several reports may concern one occurrence. Reporting volume cannot measure the rate of aviation incidents. The latest 26 monthly issues are checked and earlier captures are retained.",
+      "style": "line",
+      "palette": "ice",
+      "next": "nasa-general-aviation-pilot-reports"
+    },
+    {
+      "k": "asrsintake",
+      "id": "ga",
+      "slug": "nasa-general-aviation-pilot-reports",
+      "title": "How many voluntary reports came from general aviation pilots?",
+      "label": "General aviation pilots · reports received",
+      "note": "CALLBACK’s intake table counts voluntary reports by the month received and the reporter group. Several reports may concern one occurrence. Reporting volume cannot measure the rate of aviation incidents. The latest 26 monthly issues are checked and earlier captures are retained.",
+      "style": "line",
+      "palette": "ice",
+      "next": "nasa-voluntary-aviation-reports"
+    },
+    {
+      "k": "uswaterfreight",
+      "id": "total",
+      "slug": "us-waterborne-freight",
+      "title": "How much freight moved on US waterways?",
+      "label": "Total freight · million US short tons",
+      "note": "USACE waterborne commerce, as published in BTS National Transportation Statistics Table 1-56. Earlier observations are five years apart and coverage is annual from 1990. Great Lakes freight is a domestic component. Beginning in 1996 certain domestic fish shipments are excluded.",
+      "style": "bars",
+      "palette": "ice",
+      "next": "us-waterborne-foreign-freight"
+    },
+    {
+      "k": "uswaterfreight",
+      "id": "foreign",
+      "slug": "us-waterborne-foreign-freight",
+      "title": "How much US waterborne freight was international?",
+      "label": "Foreign freight · million US short tons",
+      "note": "USACE waterborne commerce, as published in BTS National Transportation Statistics Table 1-56. Earlier observations are five years apart and coverage is annual from 1990. Great Lakes freight is a domestic component. Beginning in 1996 certain domestic fish shipments are excluded.",
+      "style": "bars",
+      "palette": "ice",
+      "next": "us-waterborne-imports"
+    },
+    {
+      "k": "uswaterfreight",
+      "id": "imports",
+      "slug": "us-waterborne-imports",
+      "title": "How much freight entered the US by water?",
+      "label": "Imports · million US short tons",
+      "note": "USACE waterborne commerce, as published in BTS National Transportation Statistics Table 1-56. Earlier observations are five years apart and coverage is annual from 1990. Great Lakes freight is a domestic component. Beginning in 1996 certain domestic fish shipments are excluded.",
+      "style": "bars",
+      "palette": "ice",
+      "next": "us-waterborne-exports"
+    },
+    {
+      "k": "uswaterfreight",
+      "id": "exports",
+      "slug": "us-waterborne-exports",
+      "title": "How much freight left the US by water?",
+      "label": "Exports · million US short tons",
+      "note": "USACE waterborne commerce, as published in BTS National Transportation Statistics Table 1-56. Earlier observations are five years apart and coverage is annual from 1990. Great Lakes freight is a domestic component. Beginning in 1996 certain domestic fish shipments are excluded.",
+      "style": "bars",
+      "palette": "ice",
+      "next": "us-domestic-waterborne-freight"
+    },
+    {
+      "k": "uswaterfreight",
+      "id": "domestic",
+      "slug": "us-domestic-waterborne-freight",
+      "title": "How much waterborne freight moved domestically in the US?",
+      "label": "Domestic freight · million US short tons",
+      "note": "USACE waterborne commerce, as published in BTS National Transportation Statistics Table 1-56. Earlier observations are five years apart and coverage is annual from 1990. Great Lakes freight is a domestic component. Beginning in 1996 certain domestic fish shipments are excluded.",
+      "style": "bars",
+      "palette": "ice",
+      "next": "great-lakes-domestic-freight"
+    },
+    {
+      "k": "uswaterfreight",
+      "id": "lakes",
+      "slug": "great-lakes-domestic-freight",
+      "title": "How much domestic US freight moved on the Great Lakes?",
+      "label": "Great Lakes domestic freight · million US short tons",
+      "note": "USACE waterborne commerce, as published in BTS National Transportation Statistics Table 1-56. Earlier observations are five years apart and coverage is annual from 1990. Great Lakes freight is a domestic component. Beginning in 1996 certain domestic fish shipments are excluded.",
+      "style": "bars",
+      "palette": "ice",
+      "next": "us-waterborne-freight"
+    },
+    {
+      "k": "tristates",
+      "id": "wa",
+      "slug": "washington-methanol-air",
+      "title": "How much methanol did Washington facilities report releasing to air?",
+      "label": "Washington · metric tonnes",
+      "note": "For methanol (CAS 67-56-1), add fugitive and stack air releases on quantified Form R submissions. Convert published pounds to metric tonnes using 0.00045359237 tonnes per pound. Form A certifications carry no quantified amount. Reporting thresholds and facility coverage differ from Canada’s NPRI. Releases measure reported mass, not ambient concentration.",
+      "style": "bars",
+      "palette": "lagoon",
+      "next": "oregon-methanol-air"
+    },
+    {
+      "k": "tristates",
+      "id": "or",
+      "slug": "oregon-methanol-air",
+      "title": "How much methanol did Oregon facilities report releasing to air?",
+      "label": "Oregon · metric tonnes",
+      "note": "For methanol (CAS 67-56-1), add fugitive and stack air releases on quantified Form R submissions. Convert published pounds to metric tonnes using 0.00045359237 tonnes per pound. Form A certifications carry no quantified amount. Reporting thresholds and facility coverage differ from Canada’s NPRI. Releases measure reported mass, not ambient concentration.",
+      "style": "bars",
+      "palette": "lagoon",
+      "next": "bc-methanol-air"
+    },
+    {
+      "k": "canmethanol",
+      "id": "bc",
+      "slug": "bc-methanol-air",
+      "title": "How much methanol did B.C. facilities report releasing to air?",
+      "label": "British Columbia · metric tonnes",
+      "note": "Canada’s National Pollutant Release Inventory publishes provincial releases to air in tonnes. The charts select methanol (CAS 67-56-1). The ten-year file may revise earlier totals. Compare with US TRI in overlapping years and retain each inventory’s facility coverage and reporting rules.",
+      "style": "bars",
+      "palette": "lagoon",
+      "next": "washington-methanol-air"
+    },
+    {
+      "k": "canmethanol",
+      "id": "ns",
+      "slug": "nova-scotia-methanol-air",
+      "title": "How much methanol did Nova Scotia facilities report releasing to air?",
+      "label": "Nova Scotia · metric tonnes",
+      "note": "Canada’s National Pollutant Release Inventory publishes provincial releases to air in tonnes. The charts select methanol (CAS 67-56-1). The ten-year file may revise earlier totals. Compare with US TRI in overlapping years and retain each inventory’s facility coverage and reporting rules.",
+      "style": "bars",
+      "palette": "lagoon",
+      "next": "ontario-methanol-air"
+    },
+    {
+      "k": "canmethanol",
+      "id": "on",
+      "slug": "ontario-methanol-air",
+      "title": "How much methanol did Ontario facilities report releasing to air?",
+      "label": "Ontario · metric tonnes",
+      "note": "Canada’s National Pollutant Release Inventory publishes provincial releases to air in tonnes. The charts select methanol (CAS 67-56-1). The ten-year file may revise earlier totals. Compare with US TRI in overlapping years and retain each inventory’s facility coverage and reporting rules.",
+      "style": "bars",
+      "palette": "lagoon",
+      "next": "bc-methanol-air"
+    },
+    {
+      "k": "asicshorts",
+      "id": "positive",
+      "slug": "australian-reported-short-positions",
+      "title": "How many product codes had reported short positions at month-end?",
+      "label": "Product codes with a positive position · product codes",
+      "note": "Use the last published ASIC position date and highest version in each completed calendar month. Count unique product codes with positive reported short positions. The 5% series uses the published percentage of product in issue. These are outstanding reported positions on a date. A positive position with no published percentage contributes only to the positive-position count.",
+      "style": "line",
+      "palette": "maple",
+      "next": "australian-five-percent-short-positions"
+    },
+    {
+      "k": "asicshorts",
+      "id": "threshold",
+      "slug": "australian-five-percent-short-positions",
+      "title": "How many Australian product codes had at least 5% reported short?",
+      "label": "At least 5% of product in issue reported short · product codes",
+      "note": "Use the last published ASIC position date and highest version in each completed calendar month. Count unique product codes with positive reported short positions. The 5% series uses the published percentage of product in issue. These are outstanding reported positions on a date. A positive position with no published percentage contributes only to the positive-position count.",
+      "style": "line",
+      "palette": "maple",
+      "next": "australian-reported-short-positions"
+    },
+    {
+      "k": "ausliquidations",
+      "id": "liquidations",
+      "slug": "australian-company-liquidations",
+      "title": "How many Australian companies entered liquidation?",
+      "label": "Companies entering liquidation · companies",
+      "note": "ASIC’s Table 22 records companies entering court or creditors’ voluntary liquidation and the registered-company population. Financial years end in June. The reported liquidation rate is rounded to two decimal places. The table has fiscal 2026 counts, while the report’s review of case outcomes ends earlier.",
+      "style": "bars",
+      "palette": "maple",
+      "next": "australian-registered-company-base"
+    },
+    {
+      "k": "ausliquidations",
+      "id": "registered",
+      "slug": "australian-registered-company-base",
+      "title": "How large was the registered company population used by ASIC?",
+      "label": "Registered companies · companies",
+      "note": "ASIC’s Table 22 records companies entering court or creditors’ voluntary liquidation and the registered-company population. Financial years end in June. The reported liquidation rate is rounded to two decimal places. The table has fiscal 2026 counts, while the report’s review of case outcomes ends earlier.",
+      "style": "bars",
+      "palette": "maple",
+      "next": "australian-company-liquidation-rate"
+    },
+    {
+      "k": "ausliquidations",
+      "id": "rate",
+      "slug": "australian-company-liquidation-rate",
+      "title": "What share of registered Australian companies entered liquidation?",
+      "label": "Registered companies entering liquidation · %",
+      "note": "ASIC’s Table 22 records companies entering court or creditors’ voluntary liquidation and the registered-company population. Financial years end in June. The reported liquidation rate is rounded to two decimal places. The table has fiscal 2026 counts, while the report’s review of case outcomes ends earlier.",
+      "style": "bars",
+      "palette": "maple",
+      "next": "australian-company-liquidations"
+    },
+    {
+      "k": "acmatv",
+      "id": "seven",
+      "slug": "australian-tv-seven",
+      "title": "What share of Seven’s metropolitan primary TV airtime counted as Australian content?",
+      "label": "Seven · %",
+      "note": "ACMA reports network averages for Australian programs on metropolitan primary channels between 6 am and midnight. Figures are calendar-year percentages from the 2025 compliance report. They describe broadcast airtime. Audience share and regional and non-primary channels are separate measures.",
+      "style": "bars",
+      "palette": "lagoon",
+      "next": "australian-tv-nine"
+    },
+    {
+      "k": "acmatv",
+      "id": "nine",
+      "slug": "australian-tv-nine",
+      "title": "What share of Nine’s metropolitan primary TV airtime counted as Australian content?",
+      "label": "Nine · %",
+      "note": "ACMA reports network averages for Australian programs on metropolitan primary channels between 6 am and midnight. Figures are calendar-year percentages from the 2025 compliance report. They describe broadcast airtime. Audience share and regional and non-primary channels are separate measures.",
+      "style": "bars",
+      "palette": "lagoon",
+      "next": "australian-tv-ten"
+    },
+    {
+      "k": "acmatv",
+      "id": "ten",
+      "slug": "australian-tv-ten",
+      "title": "What share of Ten’s metropolitan primary TV airtime counted as Australian content?",
+      "label": "Ten · %",
+      "note": "ACMA reports network averages for Australian programs on metropolitan primary channels between 6 am and midnight. Figures are calendar-year percentages from the 2025 compliance report. They describe broadcast airtime. Audience share and regional and non-primary channels are separate measures.",
+      "style": "bars",
+      "palette": "lagoon",
+      "next": "australian-tv-seven"
     }
   ],
   "publicSources": {
@@ -4940,7 +5382,19 @@
     "npideactivations": "https://www.cms.gov/medicare/regulations-guidance/administrative-simplification/data-dissemination",
     "echowater": "https://echo.epa.gov/trends/loading-tool/get-data/state-statistics",
     "cfpbnorthwest": "https://www.consumerfinance.gov/data-research/consumer-complaints/",
-    "tcvehiclefile": "https://open.canada.ca/data/en/dataset/1991fef6-9dfe-40e2-a0c6-19c60ddf4a02"
+    "tcvehiclefile": "https://open.canada.ca/data/en/dataset/1991fef6-9dfe-40e2-a0c6-19c60ddf4a02",
+    "ausmedicare": "https://www.servicesaustralia.gov.au/annual-report-2025-26?context=22",
+    "englandae": "https://www.england.nhs.uk/statistics/statistical-work-areas/ae-waiting-times-and-activity/",
+    "usrecallcamp": "https://www.nhtsa.gov/nhtsa-datasets-and-apis",
+    "usmodelrecalls": "https://www.nhtsa.gov/nhtsa-datasets-and-apis",
+    "asrsintake": "https://asrs.arc.nasa.gov/publications/callback.html",
+    "asrssamples": "https://asrs.arc.nasa.gov/search/reportsets.html",
+    "uswaterfreight": "https://www.bts.gov/content/us-waterborne-freight",
+    "tristates": "https://www.epa.gov/toxics-release-inventory-tri-program/tri-basic-data-files-calendar-years-1987-present",
+    "canmethanol": "https://open.canada.ca/data/en/dataset/80298f8d-b23e-4f29-9f03-661a95949d0f",
+    "asicshorts": "https://www.asic.gov.au/regulatory-resources/markets/short-selling/short-position-reports-table",
+    "ausliquidations": "https://download.asic.gov.au/media/dwmhl2hg/rep843-published-27-october-2026.pdf",
+    "acmatv": "https://www.acma.gov.au/annual-compliance-results-australian-content-commercial-television"
   },
   "independentSources": {
     "papertitles": "https://openalex.org/",
@@ -5291,6 +5745,56 @@
       "default": "or",
       "kind": "US state",
       "heading": "Compare state counts in the same receipt year"
+    },
+    "ausmedicare": {
+      "default": "bulk",
+      "kind": "Claiming channel",
+      "heading": "Compare a claiming channel with all services"
+    },
+    "englandae": {
+      "default": "over4",
+      "kind": "Activity measure",
+      "heading": "Compare two measures from the same A&E return"
+    },
+    "usrecallcamp": {
+      "default": "vehicle",
+      "kind": "Campaign type",
+      "heading": "Compare annual NHTSA campaign counts"
+    },
+    "usmodelrecalls": {
+      "default": "f150",
+      "kind": "Vehicle model",
+      "heading": "Compare recall counts by model year"
+    },
+    "asrsintake": {
+      "default": "carrier",
+      "kind": "Reporter group",
+      "heading": "Compare ASRS report intake by group"
+    },
+    "uswaterfreight": {
+      "default": "domestic",
+      "kind": "Freight flow",
+      "heading": "Compare two waterborne freight flows"
+    },
+    "tristates": {
+      "default": "or",
+      "kind": "US state",
+      "heading": "Compare reported methanol air releases in metric tonnes"
+    },
+    "canmethanol": {
+      "default": "ns",
+      "kind": "Province",
+      "heading": "Compare provincial methanol air releases"
+    },
+    "asicshorts": {
+      "default": "threshold",
+      "kind": "Position threshold",
+      "heading": "Compare positive positions with those at or above 5%"
+    },
+    "acmatv": {
+      "default": "nine",
+      "kind": "Network",
+      "heading": "Compare metropolitan primary-channel airtime"
     }
   }
 }

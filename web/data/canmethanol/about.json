@@ -1,0 +1,78 @@
+{
+  "id": "canmethanol",
+  "name": "Canadian provincial methanol releases to air",
+  "question": "How much methanol did facilities in B.C., Nova Scotia and Ontario report releasing to air?",
+  "publisher": "Environment and Climate Change Canada · National Pollutant Release Inventory",
+  "url": "https://open.canada.ca/data/en/dataset/80298f8d-b23e-4f29-9f03-661a95949d0f",
+  "region": "Canada",
+  "unit": "metric tonnes",
+  "labels": {
+    "bc": "British Columbia",
+    "ns": "Nova Scotia",
+    "on": "Ontario"
+  },
+  "default": "bc",
+  "related": "",
+  "notes": "Canada’s National Pollutant Release Inventory publishes provincial releases to air in tonnes. The charts select methanol (CAS 67-56-1). The ten-year file may revise earlier totals. Compare with US TRI in overlapping years and retain each inventory’s facility coverage and reporting rules.",
+  "keywords": "Canadian provincial methanol releases to air Environment and Climate Change Canada · National Pollutant Release Inventory",
+  "terms": "Open Government Licence – Canada",
+  "licence": "https://open.canada.ca/en/open-government-licence-canada",
+  "attribution": "Environment and Climate Change Canada, National Pollutant Release Inventory, ten-year provincial air release table. CoolCode selected methanol and three provinces.",
+  "adapter": "historical",
+  "reader": "federal_series",
+  "feed": "https://open.canada.ca/data/api/3/action/package_show?id=80298f8d-b23e-4f29-9f03-661a95949d0f",
+  "period": "year",
+  "minutes": 129600,
+  "cadence": "Checked every 90 days",
+  "minimum_periods": 10,
+  "retain_coverage": true,
+  "substance": "67-56-1",
+  "rolling_history": true,
+  "places": {
+    "BC": "bc",
+    "NS": "ns",
+    "ON": "on"
+  },
+  "package": "80298f8d-b23e-4f29-9f03-661a95949d0f",
+  "download_host": "data-donnees.az.ec.gc.ca",
+  "request": {
+    "service": "Canada Open Government (CKAN)",
+    "url": "https://open.canada.ca/data/api/3/action/package_show?id=80298f8d-b23e-4f29-9f03-661a95949d0f",
+    "documentation": "https://open.canada.ca/en/access-our-application-programming-interface-api",
+    "method": "GET",
+    "format": "CKAN JSON",
+    "access": "No key",
+    "selection": "Resolve the current publisher resource in this catalogue package. The collection keeps the file used for each observation."
+  },
+  "additional_requests": [
+    {
+      "name": "Publisher download",
+      "url": "https://data-donnees.az.ec.gc.ca/api/file?path=%2Fsubstances%2Fplansreports%2Freporting-facilities-pollutant-release-and-transfer-data%2Ften-year-data-tables-by-province-industry-and-substance-releases%2FNPRI-INRP_Province_Air_2016-2025.csv",
+      "documentation": "https://open.canada.ca/data/en/dataset/80298f8d-b23e-4f29-9f03-661a95949d0f",
+      "method": "GET",
+      "format": "CSV",
+      "access": "No key",
+      "selection": "Example from the verified edition. Follow the package resource for later editions."
+    }
+  ],
+  "federal_agencies": [
+    "Environment and Climate Change Canada"
+  ],
+  "connections": [
+    {
+      "tool": "pollutantledger",
+      "title": "Pollutant Ledger",
+      "url": "https://coolcode.ca/pollutantledger/",
+      "fields": [
+        "CAS 67-56-1",
+        "reporting year",
+        "province",
+        "release to air",
+        "metric tonnes"
+      ],
+      "status": "Proposed use",
+      "use": "Compare the provincial total with NPRI facility releases and the Washington and Oregon TRI charts.",
+      "limit": "Compare matching years and media. The national inventories apply different thresholds and reporting coverage."
+    }
+  ]
+}
