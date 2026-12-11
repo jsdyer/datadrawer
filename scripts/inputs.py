@@ -36,7 +36,10 @@ SERVICES = {
     "Google Open Source Insights (deps.dev)": "releasecalendar",
     "US CFPB complaints": "uscomplaints",
     "US Treasury Fiscal Data": "usdebt treasuryrates",
-    "Eurostat dissemination": "euenergy leavinghome",
+    "Eurostat dissemination": "euenergy leavinghome euaviation",
+    "OECD SDMX Data Explorer": "oecdhours",
+    "TED Search API": "tednotices",
+    "Home Affairs FOI disclosure list": "audisclosures",
     "US Treasury USAspending": "usagencies",
     "UK Office for National Statistics time series": "onlinesales",
     "Open-Meteo Historical Weather": "hotdays",
@@ -53,7 +56,7 @@ FILES = set(
         "pop bcmun tpl loans cards temp co2 sun ustemp usrain move cal cstation eia gb gblocal "
         "honey maple ns nsbirth drivein movies music radio sam tapes tv particles lakeice pantry "
         "hadcet islands ozone sown moonlight fremont dayclock gdprevisions solarplaces solarradio "
-        "webweight usfood mapanchors websize webprotocol webfetch weblanguages areacodes netnumbers"
+        "webweight usfood mapanchors websize webprotocol webfetch weblanguages areacodes netnumbers gbroaddeaths gbvehicles ukgamingduty"
     ).split()
 )
 PAGES = set("checkpointtime eclipse usnotes gaobids firecost ukcomplaints oshainspections".split())
@@ -89,6 +92,46 @@ SPECIAL = {
 }
 AG = "https://agriculture.canada.ca/imagery-images/rest/services/annual_crop_inventory?f=json"
 
+
+
+# Geography follows the observations. A publisher's headquarters can be elsewhere.
+COVERAGE = {
+    "Canada": (
+        "checkpointtime dropday jobbank licences parkingspaces provincialland webeditions pop bcmun "
+        "vanpermits tpl loans cards boc halifax move cal cstation honey maple ns nsbirth drivein "
+        "movies music radio sam tapes tv webcookies webdomains standards publicjobs particles ports "
+        "swim courses radar mergers outages petitions streets pantry glow islands christmassnow perimeter "
+        "sown parkcounts petlicences fees grocer ontariomonths bcsnow cropmaps dayclock freezing "
+        "gdprevisions landmotion papertitles solarplaces solarradio terrainlines"
+    ),
+    "United States": (
+        "co2 ustemp usrain eia factory usjobs yieldgap useggs usgas usstarts uswomen uscoffee "
+        "uspower ushours usemployed seattle usnotes fremont usfailures usfood uscomplaints usdebt "
+        "treasuryrates fcc gaobids bankdoors firecost transitmodes seattleroutes usagencies uspatents "
+        "medicare openpayments oshainspections fcastats farareports"
+    ),
+    "United Kingdom": "gb gblocal hadcet ukcomplaints onlinesales nhsrtt",
+    "Europe": "euenergy leavinghome",
+    "Cross-country / worldwide": (
+        "internet lifecsv renew temp mobile fertility air forest rail visitors lakeice phones broadband "
+        "mapanchors clocks loonie worldpop poweraccess inflation realgrowth urban infantmortality waterstress "
+        "displacement healthyears homiciderate dptcoverage importtariffs seaparks researchshare youthwork "
+        "signal4 signal5 researchers uniondensity disasterimpact areacodes hotdays"
+    ),
+    "Antarctica": "ozone",
+    "Space / other non-geographic": (
+        "sun eclipse rackrates planets moonlight telescopeweek webweight wordhistory websize "
+        "webprotocol webfetch weblanguages fireballs orbitpace netnumbers routegrowth releasecalendar"
+    ),
+}
+REGION = {key: region for region, keys in COVERAGE.items() for key in keys.split()}
+
+
+def scope(key, meta):
+    region = meta.get("region") or REGION.get(key)
+    if not region:
+        raise ValueError(f"Choose a geographic scope for {key}")
+    return region
 
 
 def safe(url):
@@ -144,6 +187,7 @@ def inventory(drawers, cards):
     for k, d in sorted(drawers.items()):
         kind, links = classify(k, d)
         result[k] = dict(
+            region=scope(k, d),
             method=kind,
             links={s: safe(url) for s, url in links.items()},
             aliases=ALIASES.get(k, ""),
@@ -162,6 +206,11 @@ def inventory(drawers, cards):
             archive="?drawer=" + k + "#explore",
             pictures="?group=" + k,
         )
+        if "request" in d:
+            spec = d["request"]
+            if spec["service"] not in links or spec["method"] not in {"GET", "POST"}:
+                raise ValueError(f"Request does not match the registered service for {k}")
+            result[k]["request"] = dict(spec, url=safe(spec["url"]), documentation=safe(spec["documentation"]))
     return result
 
 
@@ -169,4 +218,12 @@ def generate(stage):
     status = stage / "data/status.json"
     if status.exists():
         cards = read(stage / "feed/index.json", {"cards": []})["cards"]
-        save(stage / "data/inputs.json", inventory(read(status)["drawers"], cards))
+        drawers = read(status)["drawers"]
+        directory = inventory(drawers, cards)
+        for key, d in drawers.items():
+            if d.get("reader") == "overseas" and d.get("table"):
+                folder = stage / "data" / key
+                latest = read(folder / "index.json")["latest"][d["last"]]
+                edition, = [e for e in read(folder / latest["file"]) if e["hash"] == latest["hash"]]
+                directory[key]["file"] = safe(edition["rows"][0]["source"])
+        save(stage / "data/inputs.json", directory)

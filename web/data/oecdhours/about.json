@@ -1,0 +1,52 @@
+{
+  "id": "oecdhours",
+  "name": "Annual hours worked per worker",
+  "question": "How has the working year changed in Canada, Australia and the UK?",
+  "publisher": "OECD",
+  "url": "https://data-explorer.oecd.org/vis?df%5Bag%5D=OECD.ELS.SAE&df%5Bid%5D=DSD_HW%40DF_AVG_ANN_HRS_WKD&df%5Bvs%5D=1.0",
+  "region": "Cross-country / worldwide",
+  "unit": "hours per worker per year",
+  "period": "year",
+  "default": "CAN",
+  "labels": {
+    "CAN": "Canada",
+    "AUS": "Australia",
+    "GBR": "United Kingdom"
+  },
+  "related": "",
+  "notes": "Actual annual hours worked divided by the average number of employed people. Includes employees and the self-employed. OECD advises using changes within a country because national methods differ.",
+  "terms": "OECD · statistical data terms",
+  "licence": "https://www.oecd.org/en/about/terms-conditions.html",
+  "attribution": "OECD · Annual hours worked per worker.",
+  "keywords": "Annual hours worked per worker OECD Cross-country / worldwide",
+  "dimensions": {
+    "MEASURE": "HW",
+    "UNIT_MEASURE": "H_Y_PS",
+    "SEX": "_Z",
+    "AGE": "_Z",
+    "LABOUR_FORCE_STATUS": "EMP",
+    "WORK_PERIOD": "A",
+    "HOURS_TYPE": "ACTUAL",
+    "WORKER_STATUS": "_T",
+    "WORK_TIME_ARNGMNT": "_Z",
+    "AGGREGATION_OPERATION": "MEAN",
+    "HOUR_BANDS": "_Z",
+    "JOB_COVERAGE": "_T"
+  },
+  "adapter": "historical",
+  "reader": "overseas",
+  "feed": "https://sdmx.oecd.org/public/rest/v1/data/OECD.ELS.SAE,DSD_HW@DF_AVG_ANN_HRS_WKD,1.0/AUS+CAN+GBR........_T....?dimensionAtObservation=AllDimensions&format=csvfile",
+  "minimum_periods": 48,
+  "minutes": 43200,
+  "cadence": "Source checked every 30 days",
+  "retain_coverage": true,
+  "request": {
+    "service": "OECD SDMX Data Explorer",
+    "method": "GET",
+    "url": "https://sdmx.oecd.org/public/rest/v1/data/OECD.ELS.SAE,DSD_HW@DF_AVG_ANN_HRS_WKD,1.0/AUS+CAN+GBR........_T....?dimensionAtObservation=AllDimensions&format=csvfile",
+    "documentation": "https://www.oecd.org/en/data/insights/data-explainers/2024/09/api.html",
+    "format": "SDMX-CSV",
+    "access": "No key",
+    "selection": "Dataflow OECD.ELS.SAE:DSD_HW@DF_AVG_ANN_HRS_WKD(1.0). Select reference areas and all worker statuses combined (_T)."
+  }
+}

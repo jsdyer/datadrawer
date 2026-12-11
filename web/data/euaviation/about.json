@@ -1,0 +1,46 @@
+{
+  "id": "euaviation",
+  "name": "Air passengers carried in Europe",
+  "question": "How did air passenger traffic recover in Ireland, Germany, Spain and France?",
+  "publisher": "Eurostat",
+  "url": "https://ec.europa.eu/eurostat/databrowser/view/avia_paoc/default/table?lang=en",
+  "region": "Europe",
+  "unit": "passengers",
+  "period": "year",
+  "default": "IE",
+  "labels": {
+    "IE": "Ireland",
+    "DE": "Germany",
+    "ES": "Spain",
+    "FR": "France"
+  },
+  "related": "",
+  "notes": "Annual passengers carried on commercial air transport in each reporting country. Includes domestic and international transport, scheduled and non-scheduled. A traveller can appear in more than one national series. Missing observations stay blank.",
+  "terms": "Eurostat · reuse with acknowledgement",
+  "licence": "https://ec.europa.eu/eurostat/help/copyright-notice",
+  "attribution": "Eurostat · Air passengers carried in Europe.",
+  "keywords": "Air passengers carried in Europe Eurostat Europe",
+  "dimensions": {
+    "freq": "A",
+    "unit": "PAS",
+    "tra_meas": "PAS_CRD",
+    "tra_cov": "TOTAL",
+    "schedule": "TOTAL"
+  },
+  "adapter": "historical",
+  "reader": "overseas",
+  "feed": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/avia_paoc?lang=en&freq=A&unit=PAS&tra_meas=PAS_CRD&tra_cov=TOTAL&schedule=TOTAL&geo=IE&geo=DE&geo=ES&geo=FR",
+  "minimum_periods": 25,
+  "minutes": 43200,
+  "cadence": "Source checked every 30 days",
+  "retain_coverage": true,
+  "request": {
+    "service": "Eurostat dissemination",
+    "method": "GET",
+    "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/avia_paoc?lang=en&freq=A&unit=PAS&tra_meas=PAS_CRD&tra_cov=TOTAL&schedule=TOTAL&geo=IE&geo=DE&geo=ES&geo=FR",
+    "documentation": "https://ec.europa.eu/eurostat/web/user-guides/data-browser/api-data-access/api-introduction",
+    "format": "JSON-stat 2.0",
+    "access": "No key",
+    "selection": "Dataset avia_paoc. Annual passengers carried, total coverage and schedule. Repeat geo to select reporting countries."
+  }
+}

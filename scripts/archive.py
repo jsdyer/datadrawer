@@ -47,14 +47,18 @@ def sha(b):
     return hashlib.sha256(b if isinstance(b, bytes) else b.encode()).hexdigest()
 
 
-def get(url, limit=55000000):
+def get(url, limit=55000000, *, body=None):
     headers = {"User-Agent": "CoolCode.ca public archive (+https://coolcode.ca/about/)"}
     if url.startswith("https://api.github.com/") and os.getenv("GH_READ_TOKEN"):
         headers["Authorization"] = "Bearer " + os.environ["GH_READ_TOKEN"]
+    payload = None
+    if body is not None:
+        payload = dump(body).encode("utf-8")
+        headers.update({"Content-Type": "application/json", "Accept": "application/json"})
     for n in range(3):
         try:
             with urllib.request.urlopen(
-                urllib.request.Request(url, headers=headers), timeout=45
+                urllib.request.Request(url, headers=headers, data=payload), timeout=45
             ) as r:
                 b = r.read(limit + 1)
                 if len(b) > limit or not b:

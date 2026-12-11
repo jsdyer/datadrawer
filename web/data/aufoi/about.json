@@ -1,0 +1,91 @@
+{
+  "id": "aufoi",
+  "name": "FOI requests received across the Australian government",
+  "question": "How many FOI requests did Australian government agencies and ministers receive?",
+  "publisher": "Office of the Australian Information Commissioner",
+  "url": "https://www.oaic.gov.au/freedom-of-information/australian-government-freedom-of-information-statistics",
+  "region": "Australia",
+  "unit": "requests",
+  "period": "year",
+  "default": "requests",
+  "labels": {
+    "requests": "Requests received"
+  },
+  "related": "",
+  "notes": "Counts requests reported by federal agencies and ministers under the Freedom of Information Act 1982. Each year labels the financial year ending in June. One request may cover several documents. Some requests concern personal information.",
+  "terms": "OAIC · CC BY 4.0",
+  "licence": "https://www.oaic.gov.au/about-the-OAIC/copyright",
+  "attribution": "Office of the Australian Information Commissioner · FOI requests received across the Australian government.",
+  "keywords": "FOI requests received across the Australian government Office of the Australian Information Commissioner Australia",
+  "adapter": "reviewed",
+  "minutes": 262800,
+  "reviewed": "2026-12-11T05:08:52Z",
+  "cadence": "Reviewed published editions",
+  "feed": "https://www.oaic.gov.au/freedom-of-information/australian-government-freedom-of-information-statistics",
+  "figures": [
+    [
+      "2019-01",
+      "https://www.oaic.gov.au/__data/assets/pdf_file/0028/257770/OAIC_Annual-Report_Vol-2_2024-25.pdf#page=15",
+      {
+        "requests": 38879
+      },
+      "Table 1 · FOI requests received · financial year ending June 2019"
+    ],
+    [
+      "2020-01",
+      "https://www.oaic.gov.au/__data/assets/pdf_file/0032/269564/OAIC_Annual-Report_Vol-2_2025-26.PDF#page=15",
+      {
+        "requests": 41333
+      },
+      "Table 1 · FOI requests received · financial year ending June 2020"
+    ],
+    [
+      "2021-01",
+      "https://www.oaic.gov.au/__data/assets/pdf_file/0032/269564/OAIC_Annual-Report_Vol-2_2025-26.PDF#page=15",
+      {
+        "requests": 34797
+      },
+      "Table 1 · FOI requests received · financial year ending June 2021"
+    ],
+    [
+      "2022-01",
+      "https://www.oaic.gov.au/__data/assets/pdf_file/0032/269564/OAIC_Annual-Report_Vol-2_2025-26.PDF#page=15",
+      {
+        "requests": 34236
+      },
+      "Table 1 · FOI requests received · financial year ending June 2022"
+    ],
+    [
+      "2023-01",
+      "https://www.oaic.gov.au/__data/assets/pdf_file/0032/269564/OAIC_Annual-Report_Vol-2_2025-26.PDF#page=15",
+      {
+        "requests": 34219
+      },
+      "Table 1 · FOI requests received · financial year ending June 2023"
+    ],
+    [
+      "2024-01",
+      "https://www.oaic.gov.au/__data/assets/pdf_file/0032/269564/OAIC_Annual-Report_Vol-2_2025-26.PDF#page=15",
+      {
+        "requests": 34706
+      },
+      "Table 1 · FOI requests received · financial year ending June 2024"
+    ],
+    [
+      "2025-01",
+      "https://www.oaic.gov.au/__data/assets/pdf_file/0032/269564/OAIC_Annual-Report_Vol-2_2025-26.PDF#page=15",
+      {
+        "requests": 43456
+      },
+      "Table 1 · FOI requests received · financial year ending June 2025"
+    ],
+    [
+      "2026-01",
+      "https://www.oaic.gov.au/__data/assets/pdf_file/0032/269564/OAIC_Annual-Report_Vol-2_2025-26.PDF#page=15",
+      {
+        "requests": 46933
+      },
+      "Table 1 · FOI requests received · financial year ending June 2026"
+    ]
+  ]
+}

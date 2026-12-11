@@ -1,0 +1,48 @@
+{
+  "id": "tednotices",
+  "name": "TED notices with a Maltese buyer",
+  "question": "How many EU procurement notices name a buyer in Malta?",
+  "publisher": "Publications Office of the European Union",
+  "url": "https://docs.ted.europa.eu/api/latest/search.html",
+  "region": "Europe",
+  "unit": "notices",
+  "period": "year",
+  "default": "notices",
+  "labels": {
+    "notices": "Published notices naming a Maltese buyer"
+  },
+  "related": "",
+  "notes": "Counts matching TED publication numbers, including calls, results and changes. At least one buyer is in Malta. A procurement can produce several notices. Each point covers a complete publication year.",
+  "terms": "TED · reuse terms",
+  "licence": "https://ted.europa.eu/en/legal-notice",
+  "attribution": "Publications Office of the European Union · TED notices with a Maltese buyer.",
+  "keywords": "TED notices with a Maltese buyer Publications Office of the European Union Europe",
+  "start_year": 2017,
+  "rolling_history": true,
+  "adapter": "historical",
+  "reader": "overseas",
+  "feed": "https://api.ted.europa.eu/v3/notices/search",
+  "minimum_periods": 8,
+  "minutes": 43200,
+  "cadence": "Source checked every 30 days",
+  "retain_coverage": false,
+  "request": {
+    "service": "TED Search API",
+    "method": "POST",
+    "url": "https://api.ted.europa.eu/v3/notices/search",
+    "documentation": "https://docs.ted.europa.eu/api/latest/search.html",
+    "format": "JSON",
+    "access": "No key",
+    "selection": "Read totalNoticeCount. Substitute the calendar year. Request one sample publication for validation. Scope ALL includes all published notice types.",
+    "body": {
+      "query": "publication-date >= {year}0101 AND publication-date <= {year}1231 AND buyer-country = MLT",
+      "fields": [
+        "publication-number",
+        "buyer-country"
+      ],
+      "scope": "ALL",
+      "limit": 1,
+      "page": 1
+    }
+  }
+}

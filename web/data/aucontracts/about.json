@@ -1,0 +1,140 @@
+{
+  "id": "aucontracts",
+  "name": "Commonwealth contracts reported on AusTender",
+  "question": "How did the count and reported value of Australian government contracts change? ",
+  "publisher": "Australian Government Department of Finance",
+  "url": "https://www.finance.gov.au/about-us/publications/statistics-australian-government-procurement-contracts",
+  "region": "Australia",
+  "unit": "contracts",
+  "period": "year",
+  "default": "count",
+  "labels": {
+    "count": "Contracts reported",
+    "value": "Reported contract value"
+  },
+  "related": "",
+  "notes": "Australian Government procurement contracts reported on AusTender, by financial year ending June. The value is the maximum over the contract term in nominal Australian dollars. A multi-year contract contributes its reported value to one year. The 2024–25 extract was taken on 13 August 2025.",
+  "terms": "Department of Finance · copyright and attribution",
+  "licence": "https://www.finance.gov.au/about-us/using-site/copyright",
+  "attribution": "Australian Government Department of Finance · Commonwealth contracts reported on AusTender.",
+  "keywords": "Commonwealth contracts reported on AusTender Australian Government Department of Finance Australia",
+  "units": {
+    "count": "contracts",
+    "value": "million nominal AUD"
+  },
+  "adapter": "reviewed",
+  "minutes": 262800,
+  "reviewed": "2026-12-11T05:08:52Z",
+  "cadence": "Reviewed published editions",
+  "feed": "https://www.finance.gov.au/about-us/publications/statistics-australian-government-procurement-contracts",
+  "figures": [
+    [
+      "2014-01",
+      "https://www.finance.gov.au/about-us/publications/statistics-australian-government-procurement-contracts",
+      {
+        "count": 66047,
+        "value": 48921.1
+      },
+      "Annual volume and value tables · financial year ending June 2014"
+    ],
+    [
+      "2015-01",
+      "https://www.finance.gov.au/about-us/publications/statistics-australian-government-procurement-contracts",
+      {
+        "count": 69236,
+        "value": 59447
+      },
+      "Annual volume and value tables · financial year ending June 2015"
+    ],
+    [
+      "2016-01",
+      "https://www.finance.gov.au/about-us/publications/statistics-australian-government-procurement-contracts",
+      {
+        "count": 70338,
+        "value": 56912.3
+      },
+      "Annual volume and value tables · financial year ending June 2016"
+    ],
+    [
+      "2017-01",
+      "https://www.finance.gov.au/about-us/publications/statistics-australian-government-procurement-contracts",
+      {
+        "count": 64092,
+        "value": 47354.7
+      },
+      "Annual volume and value tables · financial year ending June 2017"
+    ],
+    [
+      "2018-01",
+      "https://www.finance.gov.au/about-us/publications/statistics-australian-government-procurement-contracts",
+      {
+        "count": 73458,
+        "value": 71127.3
+      },
+      "Annual volume and value tables · financial year ending June 2018"
+    ],
+    [
+      "2019-01",
+      "https://www.finance.gov.au/about-us/publications/statistics-australian-government-procurement-contracts",
+      {
+        "count": 78150,
+        "value": 64454.6
+      },
+      "Annual volume and value tables · financial year ending June 2019"
+    ],
+    [
+      "2020-01",
+      "https://www.finance.gov.au/about-us/publications/statistics-australian-government-procurement-contracts",
+      {
+        "count": 81174,
+        "value": 53975.4
+      },
+      "Annual volume and value tables · financial year ending June 2020"
+    ],
+    [
+      "2021-01",
+      "https://www.finance.gov.au/about-us/publications/statistics-australian-government-procurement-contracts",
+      {
+        "count": 84054,
+        "value": 69794.5
+      },
+      "Annual volume and value tables · financial year ending June 2021"
+    ],
+    [
+      "2022-01",
+      "https://www.finance.gov.au/about-us/publications/statistics-australian-government-procurement-contracts",
+      {
+        "count": 92303,
+        "value": 80793.4
+      },
+      "Annual volume and value tables · financial year ending June 2022"
+    ],
+    [
+      "2023-01",
+      "https://www.finance.gov.au/about-us/publications/statistics-australian-government-procurement-contracts",
+      {
+        "count": 83625,
+        "value": 74824.4
+      },
+      "Annual volume and value tables · financial year ending June 2023"
+    ],
+    [
+      "2024-01",
+      "https://www.finance.gov.au/about-us/publications/statistics-australian-government-procurement-contracts",
+      {
+        "count": 83453,
+        "value": 99641.1
+      },
+      "Annual volume and value tables · financial year ending June 2024"
+    ],
+    [
+      "2025-01",
+      "https://www.finance.gov.au/about-us/publications/statistics-australian-government-procurement-contracts",
+      {
+        "count": 86926,
+        "value": 104899.83
+      },
+      "Annual volume and value tables · financial year ending June 2025"
+    ]
+  ]
+}

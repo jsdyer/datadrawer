@@ -1,0 +1,86 @@
+{
+  "id": "eucouncil",
+  "name": "Access to Council of the EU documents",
+  "question": "How often do people request access to Council documents?",
+  "publisher": "Council of the European Union",
+  "url": "https://www.consilium.europa.eu/en/documents/public-register/",
+  "region": "Europe",
+  "unit": "initial requests",
+  "period": "year",
+  "default": "requests",
+  "labels": {
+    "requests": "Initial access requests",
+    "documents": "Documents requested at the initial stage"
+  },
+  "related": "",
+  "notes": "Annual reports on public access under Regulation 1049/2001. An initial request may identify multiple documents. Later appeals and web searches of the public register are outside these two counts.",
+  "terms": "Council of the European Union · copyright notice",
+  "licence": "https://www.consilium.europa.eu/about-site/copyright/",
+  "attribution": "Council of the European Union · Access to Council of the EU documents.",
+  "keywords": "Access to Council of the EU documents Council of the European Union Europe",
+  "units": {
+    "requests": "initial requests",
+    "documents": "documents requested"
+  },
+  "adapter": "reviewed",
+  "minutes": 262800,
+  "reviewed": "2026-12-11T05:08:52Z",
+  "cadence": "Reviewed published editions",
+  "feed": "https://www.consilium.europa.eu/en/documents/public-register/",
+  "figures": [
+    [
+      "2020-01",
+      "https://data.consilium.europa.eu/doc/document/ST-7165-2025-INIT/en/pdf#page=22",
+      {
+        "requests": 2321,
+        "documents": 13382
+      },
+      "Annual access report · statistical annex, tables 1 and 2"
+    ],
+    [
+      "2021-01",
+      "https://data.consilium.europa.eu/doc/document/ST-5742-2026-INIT/en/pdf#page=25",
+      {
+        "requests": 2083,
+        "documents": 10189
+      },
+      "Annual access report · statistical annex, tables 1 and 2"
+    ],
+    [
+      "2022-01",
+      "https://data.consilium.europa.eu/doc/document/ST-5742-2026-INIT/en/pdf#page=25",
+      {
+        "requests": 2762,
+        "documents": 10902
+      },
+      "Annual access report · statistical annex, tables 1 and 2"
+    ],
+    [
+      "2023-01",
+      "https://data.consilium.europa.eu/doc/document/ST-5742-2026-INIT/en/pdf#page=25",
+      {
+        "requests": 3732,
+        "documents": 13912
+      },
+      "Annual access report · statistical annex, tables 1 and 2"
+    ],
+    [
+      "2024-01",
+      "https://data.consilium.europa.eu/doc/document/ST-5742-2026-INIT/en/pdf#page=25",
+      {
+        "requests": 2872,
+        "documents": 10096
+      },
+      "Annual access report · statistical annex, tables 1 and 2"
+    ],
+    [
+      "2025-01",
+      "https://data.consilium.europa.eu/doc/document/ST-5742-2026-INIT/en/pdf#page=25",
+      {
+        "requests": 3881,
+        "documents": 11952
+      },
+      "Annual access report · statistical annex, tables 1 and 2"
+    ]
+  ]
+}

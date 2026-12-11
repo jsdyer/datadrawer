@@ -49,7 +49,8 @@
       "dayclock",
       "wordhistory",
       "usfood",
-      "onlinesales"
+      "onlinesales",
+      "eusafety"
     ],
     "Music & film": [
       "radio",
@@ -75,7 +76,10 @@
       "parkcounts",
       "fremont",
       "transitmodes",
-      "seattleroutes"
+      "seattleroutes",
+      "gbroaddeaths",
+      "gbvehicles",
+      "euaviation"
     ],
     "People & places": [
       "bcmun",
@@ -105,7 +109,8 @@
       "areacodes",
       "leavinghome",
       "medicare",
-      "nhsrtt"
+      "nhsrtt",
+      "oecdhours"
     ],
     "Technology": [
       "internet",
@@ -170,7 +175,15 @@
       "openpayments",
       "oshainspections",
       "fcastats",
-      "farareports"
+      "farareports",
+      "aufoi",
+      "audisclosures",
+      "aubodies",
+      "aucontracts",
+      "tednotices",
+      "eucouncil",
+      "ukspending",
+      "ukgamingduty"
     ],
     "Science & research": [
       "perimeter",
@@ -324,7 +337,20 @@
     "openpayments": "These national totals cover transfers reported to CMS. General and research payments are separate categories. The all-record count also includes ownership or investment interests. One recipient can have many records. From 2021 the program added physician assistants and certain advanced practice nurses. Dollar amounts are nominal. Records can be revised.",
     "oshainspections": "Federal OSHA inspection counts by US fiscal year ending September 30. Programmed inspections target workplaces based on enforcement priorities. Unprogrammed inspections respond to complaints, referrals, severe incidents and other triggers. State Plan inspections are outside this series. Inspection counts measure enforcement activity. OSHA flags the COVID-19 pandemic in FY2020 and FY2021.",
     "fcastats": "US fiscal years ending September 30. A qui tam action is filed by a private party on the government’s behalf. New matters include referrals, investigations and qui tam actions. Dollar totals include certain related common-law recoveries and are in nominal USD. From FY2020 the non-qui-tam totals include separately handled US Attorneys’ Office settlements and judgments reported to the Civil Division.",
-    "farareports": "Each point covers six months ending in June or December. New registration statements and terminated registrations are flows during that half-year. The active total includes registrations on file at any point during the period. Adding two active totals would double-count continuing registrations. FARA is a disclosure system."
+    "farareports": "Each point covers six months ending in June or December. New registration statements and terminated registrations are flows during that half-year. The active total includes registrations on file at any point during the period. Adding two active totals would double-count continuing registrations. FARA is a disclosure system.",
+    "gbroaddeaths": "STATS19 records personal-injury collisions on public roads reported to the police in Great Britain. Casualties count people. Non-fatal casualties are under-reported. Definitions and collection methods changed over this long series. Northern Ireland is outside its coverage.",
+    "gbvehicles": "Great Britain, end of December each year. VEH0101a measures the stock of licensed vehicles in thousands. It excludes vehicles declared off road. The separate United Kingdom rows include Northern Ireland.",
+    "euaviation": "Annual passengers carried on commercial air transport in each reporting country. Includes domestic and international transport, scheduled and non-scheduled. A traveller can appear in more than one national series. Missing observations stay blank.",
+    "oecdhours": "Actual annual hours worked divided by the average number of employed people. Includes employees and the self-employed. OECD advises using changes within a country because national methods differ.",
+    "aufoi": "Counts requests reported by federal agencies and ministers under the Freedom of Information Act 1982. Each year labels the financial year ending in June. One request may cover several documents. Some requests concern personal information.",
+    "audisclosures": "Counts distinct reference labels returned by each annual Home Affairs disclosure list from 2022. An entry can link several documents. The log omits some releases, including personal information. The year identifies the log edition even when a decision in it carries an earlier date. Only completed log years are shown.",
+    "aubodies": "Selected dated AGOR snapshots include primary bodies, secondary structures and other governance relationships. The register covers more than departments. Points show the published stock on the stated day. Gaps have no reviewed snapshot.",
+    "aucontracts": "Australian Government procurement contracts reported on AusTender, by financial year ending June. The value is the maximum over the contract term in nominal Australian dollars. A multi-year contract contributes its reported value to one year. The 2024–25 extract was taken on 13 August 2025.",
+    "tednotices": "Counts matching TED publication numbers, including calls, results and changes. At least one buyer is in Malta. A procurement can produce several notices. Each point covers a complete publication year.",
+    "eusafety": "Annual Safety Gate alerts for dangerous non-food products. One product can generate follow-up actions in several countries. This series counts the initial validated alerts. Reporting participation and rules changed over time.",
+    "eucouncil": "Annual reports on public access under Regulation 1049/2001. An initial request may identify multiple documents. Later appeals and web searches of the public register are outside these two counts.",
+    "ukspending": "July 2025 edition of Public Spending Statistics, table 4.3. The fiscal year ends in March. Amounts are outturn in billions of pounds at 2024–25 prices using GDP deflators. The accounting treatment of education and student loans changed during the series.",
+    "ukgamingduty": "Tax receipts for UK betting and gaming duties by financial year ending in March. Source figures are nominal thousands of pounds. Remote Gaming Duty is one component of total receipts. The mix of duties and their rates changed over time. HMRC uses a missing marker for periods before a duty applied."
   },
   "stories": [
     {
@@ -2994,6 +3020,305 @@
       "palette": "mint",
       "next": "fara-new-registrations",
       "focus": "2026-06"
+    },
+    {
+      "k": "gbroaddeaths",
+      "id": "killed",
+      "slug": "british-road-deaths",
+      "title": "How did road deaths in Great Britain change over a century?",
+      "label": "Road users killed · people",
+      "note": "STATS19 records personal-injury collisions on public roads reported to the police in Great Britain. Casualties count people. Non-fatal casualties are under-reported. Definitions and collection methods changed over this long series. Northern Ireland is outside its coverage.",
+      "style": "line",
+      "palette": "ice",
+      "next": "british-road-casualties",
+      "focus": "1926-01"
+    },
+    {
+      "k": "gbroaddeaths",
+      "id": "casualties",
+      "slug": "british-road-casualties",
+      "title": "How many road casualties did the police record in Great Britain?",
+      "label": "Reported casualties of all severities · people",
+      "note": "STATS19 records personal-injury collisions on public roads reported to the police in Great Britain. Casualties count people. Non-fatal casualties are under-reported. Definitions and collection methods changed over this long series. Northern Ireland is outside its coverage.",
+      "style": "line",
+      "palette": "ice",
+      "next": "british-road-deaths"
+    },
+    {
+      "k": "gbvehicles",
+      "id": "cars",
+      "slug": "british-licensed-cars",
+      "title": "How many cars are licensed in Great Britain each December?",
+      "label": "Cars · thousand licensed vehicles",
+      "note": "Great Britain, end of December each year. VEH0101a measures the stock of licensed vehicles in thousands. It excludes vehicles declared off road. The separate United Kingdom rows include Northern Ireland.",
+      "style": "line",
+      "palette": "lagoon",
+      "next": "british-vans"
+    },
+    {
+      "k": "gbvehicles",
+      "id": "vans",
+      "slug": "british-vans",
+      "title": "How has Britain’s light goods vehicle fleet grown?",
+      "label": "Light goods vehicles · thousand licensed vehicles",
+      "note": "Great Britain, end of December each year. VEH0101a measures the stock of licensed vehicles in thousands. It excludes vehicles declared off road. The separate United Kingdom rows include Northern Ireland.",
+      "style": "line",
+      "palette": "lagoon",
+      "next": "british-vehicle-fleet"
+    },
+    {
+      "k": "gbvehicles",
+      "id": "total",
+      "slug": "british-vehicle-fleet",
+      "title": "How large is Great Britain’s licensed vehicle fleet?",
+      "label": "All licensed vehicles · thousand licensed vehicles",
+      "note": "Great Britain, end of December each year. VEH0101a measures the stock of licensed vehicles in thousands. It excludes vehicles declared off road. The separate United Kingdom rows include Northern Ireland.",
+      "style": "line",
+      "palette": "lagoon",
+      "next": "british-licensed-cars"
+    },
+    {
+      "k": "euaviation",
+      "id": "IE",
+      "slug": "ireland-air-passengers",
+      "title": "What happened to Ireland’s air passenger numbers in 2020?",
+      "label": "Ireland · passengers",
+      "note": "Annual passengers carried on commercial air transport in each reporting country. Includes domestic and international transport, scheduled and non-scheduled. A traveller can appear in more than one national series. Missing observations stay blank.",
+      "style": "line",
+      "palette": "orchid",
+      "next": "spain-air-passengers",
+      "focus": "2020-01"
+    },
+    {
+      "k": "euaviation",
+      "id": "ES",
+      "slug": "spain-air-passengers",
+      "title": "How did passenger traffic recover in Spain?",
+      "label": "Spain · passengers",
+      "note": "Annual passengers carried on commercial air transport in each reporting country. Includes domestic and international transport, scheduled and non-scheduled. A traveller can appear in more than one national series. Missing observations stay blank.",
+      "style": "line",
+      "palette": "orchid",
+      "next": "germany-air-passengers"
+    },
+    {
+      "k": "euaviation",
+      "id": "DE",
+      "slug": "germany-air-passengers",
+      "title": "When did German air traffic reach its pre-pandemic peak?",
+      "label": "Germany · passengers",
+      "note": "Annual passengers carried on commercial air transport in each reporting country. Includes domestic and international transport, scheduled and non-scheduled. A traveller can appear in more than one national series. Missing observations stay blank.",
+      "style": "line",
+      "palette": "orchid",
+      "next": "france-air-passengers",
+      "focus": "2019-01"
+    },
+    {
+      "k": "euaviation",
+      "id": "FR",
+      "slug": "france-air-passengers",
+      "title": "How has commercial air traffic changed in France?",
+      "label": "France · passengers",
+      "note": "Annual passengers carried on commercial air transport in each reporting country. Includes domestic and international transport, scheduled and non-scheduled. A traveller can appear in more than one national series. Missing observations stay blank.",
+      "style": "line",
+      "palette": "orchid",
+      "next": "ireland-air-passengers"
+    },
+    {
+      "k": "oecdhours",
+      "id": "CAN",
+      "slug": "canada-working-year",
+      "title": "How long was the average Canadian working year?",
+      "label": "Canada · hours per worker per year",
+      "note": "Actual annual hours worked divided by the average number of employed people. Includes employees and the self-employed. OECD advises using changes within a country because national methods differ.",
+      "style": "line",
+      "palette": "maple",
+      "next": "australia-working-year"
+    },
+    {
+      "k": "oecdhours",
+      "id": "AUS",
+      "slug": "australia-working-year",
+      "title": "How have annual hours worked changed in Australia?",
+      "label": "Australia · hours per worker per year",
+      "note": "Actual annual hours worked divided by the average number of employed people. Includes employees and the self-employed. OECD advises using changes within a country because national methods differ.",
+      "style": "line",
+      "palette": "maple",
+      "next": "uk-working-year"
+    },
+    {
+      "k": "oecdhours",
+      "id": "GBR",
+      "slug": "uk-working-year",
+      "title": "How has the length of the UK working year changed?",
+      "label": "United Kingdom · hours per worker per year",
+      "note": "Actual annual hours worked divided by the average number of employed people. Includes employees and the self-employed. OECD advises using changes within a country because national methods differ.",
+      "style": "line",
+      "palette": "maple",
+      "next": "canada-working-year"
+    },
+    {
+      "k": "aufoi",
+      "id": "requests",
+      "slug": "australian-foi-requests",
+      "title": "How many FOI requests do Australian agencies and ministers receive?",
+      "label": "Requests received · requests",
+      "note": "Counts requests reported by federal agencies and ministers under the Freedom of Information Act 1982. Each year labels the financial year ending in June. One request may cover several documents. Some requests concern personal information.",
+      "style": "line",
+      "palette": "night",
+      "next": "home-affairs-disclosures",
+      "focus": "2026-01"
+    },
+    {
+      "k": "audisclosures",
+      "id": "references",
+      "slug": "home-affairs-disclosures",
+      "title": "How many references appear in Australia’s Home Affairs disclosure logs?",
+      "label": "Distinct references in the annual log · published references",
+      "note": "Counts distinct reference labels returned by each annual Home Affairs disclosure list from 2022. An entry can link several documents. The log omits some releases, including personal information. The year identifies the log edition even when a decision in it carries an earlier date. Only completed log years are shown.",
+      "style": "line",
+      "palette": "mint",
+      "next": "australian-foi-requests"
+    },
+    {
+      "k": "aubodies",
+      "id": "bodies",
+      "slug": "australian-government-bodies",
+      "title": "How many bodies does the Australian government register cover?",
+      "label": "Reported bodies and governance relationships · registered bodies",
+      "note": "Selected dated AGOR snapshots include primary bodies, secondary structures and other governance relationships. The register covers more than departments. Points show the published stock on the stated day. Gaps have no reviewed snapshot.",
+      "style": "line",
+      "palette": "ice",
+      "next": "australian-foi-requests",
+      "focus": "2026-09"
+    },
+    {
+      "k": "aucontracts",
+      "id": "count",
+      "slug": "austender-contract-count",
+      "title": "How many Commonwealth contracts appear on AusTender each year?",
+      "label": "Contracts reported · contracts",
+      "note": "Australian Government procurement contracts reported on AusTender, by financial year ending June. The value is the maximum over the contract term in nominal Australian dollars. A multi-year contract contributes its reported value to one year. The 2024–25 extract was taken on 13 August 2025.",
+      "style": "line",
+      "palette": "lagoon",
+      "next": "austender-contract-value",
+      "focus": "2025-01"
+    },
+    {
+      "k": "aucontracts",
+      "id": "value",
+      "slug": "austender-contract-value",
+      "title": "What was the reported value of Commonwealth contracts?",
+      "label": "Reported contract value · million nominal AUD",
+      "note": "Australian Government procurement contracts reported on AusTender, by financial year ending June. The value is the maximum over the contract term in nominal Australian dollars. A multi-year contract contributes its reported value to one year. The 2024–25 extract was taken on 13 August 2025.",
+      "style": "line",
+      "palette": "lagoon",
+      "next": "austender-contract-count",
+      "focus": "2025-01"
+    },
+    {
+      "k": "tednotices",
+      "id": "notices",
+      "slug": "malta-procurement-notices",
+      "title": "How many TED notices named a buyer in Malta?",
+      "label": "Published notices naming a Maltese buyer · notices",
+      "note": "Counts matching TED publication numbers, including calls, results and changes. At least one buyer is in Malta. A procurement can produce several notices. Each point covers a complete publication year.",
+      "style": "line",
+      "palette": "orchid",
+      "next": "austender-contract-count"
+    },
+    {
+      "k": "eusafety",
+      "id": "alerts",
+      "slug": "safety-gate-alerts",
+      "title": "How has Europe’s dangerous-product alert system grown since 2003?",
+      "label": "Validated alerts · validated alerts",
+      "note": "Annual Safety Gate alerts for dangerous non-food products. One product can generate follow-up actions in several countries. This series counts the initial validated alerts. Reporting participation and rules changed over time.",
+      "style": "line",
+      "palette": "maple",
+      "next": "british-road-casualties",
+      "focus": "2025-01"
+    },
+    {
+      "k": "eucouncil",
+      "id": "requests",
+      "slug": "eu-council-access",
+      "title": "How often do people request access to Council of the EU documents?",
+      "label": "Initial access requests · initial requests",
+      "note": "Annual reports on public access under Regulation 1049/2001. An initial request may identify multiple documents. Later appeals and web searches of the public register are outside these two counts.",
+      "style": "line",
+      "palette": "night",
+      "next": "eu-council-documents",
+      "focus": "2025-01"
+    },
+    {
+      "k": "eucouncil",
+      "id": "documents",
+      "slug": "eu-council-documents",
+      "title": "How many Council documents were named in initial access requests?",
+      "label": "Documents requested at the initial stage · documents requested",
+      "note": "Annual reports on public access under Regulation 1049/2001. An initial request may identify multiple documents. Later appeals and web searches of the public register are outside these two counts.",
+      "style": "line",
+      "palette": "night",
+      "next": "eu-council-access",
+      "focus": "2025-01"
+    },
+    {
+      "k": "ukspending",
+      "id": "health",
+      "slug": "uk-health-spending",
+      "title": "What has the UK spent on health after allowing for inflation?",
+      "label": "Health · £ billion at 2024–25 prices",
+      "note": "July 2025 edition of Public Spending Statistics, table 4.3. The fiscal year ends in March. Amounts are outturn in billions of pounds at 2024–25 prices using GDP deflators. The accounting treatment of education and student loans changed during the series.",
+      "style": "line",
+      "palette": "mint",
+      "next": "uk-education-spending",
+      "focus": "2025-01"
+    },
+    {
+      "k": "ukspending",
+      "id": "education",
+      "slug": "uk-education-spending",
+      "title": "How did UK education spending change in real terms?",
+      "label": "Education · £ billion at 2024–25 prices",
+      "note": "July 2025 edition of Public Spending Statistics, table 4.3. The fiscal year ends in March. Amounts are outturn in billions of pounds at 2024–25 prices using GDP deflators. The accounting treatment of education and student loans changed during the series.",
+      "style": "line",
+      "palette": "mint",
+      "next": "uk-social-protection",
+      "focus": "2025-01"
+    },
+    {
+      "k": "ukspending",
+      "id": "social",
+      "slug": "uk-social-protection",
+      "title": "How much did the UK spend on social protection in real terms?",
+      "label": "Social protection · £ billion at 2024–25 prices",
+      "note": "July 2025 edition of Public Spending Statistics, table 4.3. The fiscal year ends in March. Amounts are outturn in billions of pounds at 2024–25 prices using GDP deflators. The accounting treatment of education and student loans changed during the series.",
+      "style": "line",
+      "palette": "mint",
+      "next": "uk-health-spending",
+      "focus": "2025-01"
+    },
+    {
+      "k": "ukgamingduty",
+      "id": "receipts",
+      "slug": "uk-gambling-duty",
+      "title": "How much does the UK collect in betting and gaming duties?",
+      "label": "Total betting and gaming receipts · £ thousand, nominal",
+      "note": "Tax receipts for UK betting and gaming duties by financial year ending in March. Source figures are nominal thousands of pounds. Remote Gaming Duty is one component of total receipts. The mix of duties and their rates changed over time. HMRC uses a missing marker for periods before a duty applied.",
+      "style": "line",
+      "palette": "ice",
+      "next": "uk-remote-gaming-duty"
+    },
+    {
+      "k": "ukgamingduty",
+      "id": "remote",
+      "slug": "uk-remote-gaming-duty",
+      "title": "How much UK tax does remote gaming bring in?",
+      "label": "Remote Gaming Duty receipts · £ thousand, nominal",
+      "note": "Tax receipts for UK betting and gaming duties by financial year ending in March. Source figures are nominal thousands of pounds. Remote Gaming Duty is one component of total receipts. The mix of duties and their rates changed over time. HMRC uses a missing marker for periods before a duty applied.",
+      "style": "line",
+      "palette": "ice",
+      "next": "uk-gambling-duty"
     }
   ],
   "publicSources": {
@@ -3136,7 +3461,20 @@
     "openpayments": "https://openpaymentsdata.cms.gov/summary",
     "oshainspections": "https://www.osha.gov/enforcement/current-enforcement-summary",
     "fcastats": "https://www.justice.gov/opa/pr/false-claims-act-settlements-and-judgments-exceed-68b-fiscal-year-2025",
-    "farareports": "https://www.justice.gov/nsd-fara/fara-reports-congress"
+    "farareports": "https://www.justice.gov/nsd-fara/fara-reports-congress",
+    "gbroaddeaths": "https://www.gov.uk/government/statistical-data-sets/reported-road-accidents-vehicles-and-casualties-tables-for-great-britain",
+    "gbvehicles": "https://www.gov.uk/government/statistical-data-sets/vehicle-licensing-statistics-data-tables",
+    "euaviation": "https://ec.europa.eu/eurostat/databrowser/view/avia_paoc/default/table?lang=en",
+    "oecdhours": "https://data-explorer.oecd.org/vis?df%5Bag%5D=OECD.ELS.SAE&df%5Bid%5D=DSD_HW%40DF_AVG_ANN_HRS_WKD&df%5Bvs%5D=1.0",
+    "aufoi": "https://www.oaic.gov.au/freedom-of-information/australian-government-freedom-of-information-statistics",
+    "audisclosures": "https://www.homeaffairs.gov.au/access-and-accountability/freedom-of-information/disclosure-logs/overview",
+    "aubodies": "https://www.finance.gov.au/about-us/publications/australian-government-organisations-register-quarterly-report",
+    "aucontracts": "https://www.finance.gov.au/about-us/publications/statistics-australian-government-procurement-contracts",
+    "tednotices": "https://docs.ted.europa.eu/api/latest/search.html",
+    "eusafety": "https://op.europa.eu/webpub/just/safety-gate-2025-report/en/",
+    "eucouncil": "https://www.consilium.europa.eu/en/documents/public-register/",
+    "ukspending": "https://www.gov.uk/government/statistics/public-spending-statistics-release-july-2025/public-spending-statistics-july-2025",
+    "ukgamingduty": "https://www.gov.uk/government/statistics/uk-betting-and-gaming-statistics"
   },
   "independentSources": {
     "papertitles": "https://openalex.org/",

@@ -1,0 +1,36 @@
+{
+  "id": "gbroaddeaths",
+  "name": "A century of British road casualties",
+  "question": "How many people were killed on Great Britain’s roads each year?",
+  "publisher": "UK Department for Transport",
+  "url": "https://www.gov.uk/government/statistical-data-sets/reported-road-accidents-vehicles-and-casualties-tables-for-great-britain",
+  "region": "United Kingdom",
+  "unit": "people",
+  "period": "year",
+  "default": "killed",
+  "labels": {
+    "killed": "Road users killed",
+    "casualties": "Reported casualties of all severities"
+  },
+  "related": "",
+  "notes": "STATS19 records personal-injury collisions on public roads reported to the police in Great Britain. Casualties count people. Non-fatal casualties are under-reported. Definitions and collection methods changed over this long series. Northern Ireland is outside its coverage.",
+  "terms": "UK Open Government Licence v3.0",
+  "licence": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
+  "attribution": "UK Department for Transport · A century of British road casualties.",
+  "keywords": "A century of British road casualties UK Department for Transport United Kingdom",
+  "table": "ras0101",
+  "sheet": "Casualties",
+  "header": "Year",
+  "start_year": 1926,
+  "fields": {
+    "killed": "All road users (killed)",
+    "casualties": "All road users (all severities) [note 6]"
+  },
+  "adapter": "historical",
+  "reader": "overseas",
+  "feed": "https://www.gov.uk/government/statistical-data-sets/reported-road-accidents-vehicles-and-casualties-tables-for-great-britain",
+  "minimum_periods": 100,
+  "minutes": 43200,
+  "cadence": "Source checked every 30 days",
+  "retain_coverage": true
+}

@@ -63,7 +63,25 @@ export function updates(data) {
     list = $("updateList"),
     q = $("updateFilter");
   const method = $("inputMethod"), service = $("inputService"), health = $("inputHealth");
+  const region = $("inputRegion");
   const params = new URLSearchParams(location.search);
+  const isInternational = (area) => Boolean(area) && area !== "Canada" && area !== "Space / other non-geographic";
+  const matchesRegion = (item) => !region.value || (region.value === "international"
+    ? isInternational(item?.region) : item?.region === region.value);
+  const guideList = $("sourceGuideList");
+  $("sourceGuides").addEventListener("toggle", async () => {
+    if (!$("sourceGuides").open || guideList.childElementCount) return;
+    try {
+      const records = await get("./data/source-guides.json");
+      guideList.replaceChildren(...records.map(record => {
+        const li = el("li");
+        li.append(link(record.title, record.url), " · " + record.kind + ". " + record.use);
+        return li;
+      }));
+    } catch {
+      guideList.textContent = "The companion directory could not load.";
+    }
+  });
   const methods = new Map(Array.from(method.options, o => [o.value, o.text]));
   let directory = {};
   const names = (item) => Object.keys(item?.links || {});
@@ -104,7 +122,7 @@ export function updates(data) {
   function services() {
     const counts = new Map();
     for (const item of Object.values(directory)) {
-      if (!["open", "key"].includes(item.method) || (method.value && item.method !== method.value)) continue;
+      if (!matchesRegion(item) || !["open", "key"].includes(item.method) || (method.value && item.method !== method.value)) continue;
       for (const name of names(item)) counts.set(name, (counts.get(name) || 0) + 1);
     }
     const prev = service.value;
@@ -123,14 +141,14 @@ export function updates(data) {
     const words = fold(q.value).trim().split(/\s+/);
     const selected = new URLSearchParams({view:"archive"});
     for (const [k,v] of Object.entries({inputs:method.value, service:service.value,
-        health:health.value, sourceQuery:q.value.trim()})) if (v) selected.set(k,v);
+        region:region.value, health:health.value, sourceQuery:q.value.trim()})) if (v) selected.set(k,v);
     $("inputShare").href = "?" + selected + "#updates";
     if (location.hash === "#updates" && Object.keys(directory).length && params.get("view") === "archive")
       history.replaceState(null, "", $("inputShare").href);
     list.replaceChildren();
     for (const [k, d] of entries) {
       const item = directory[k];
-      if (method.value && item?.method !== method.value) continue;
+      if (!matchesRegion(item) || (method.value && item?.method !== method.value)) continue;
       if (service.value && !names(item).includes(service.value)) continue;
       if (health.value && Boolean(d.errors.length) !== (health.value === "errors")) continue;
       const cadence =
@@ -140,7 +158,7 @@ export function updates(data) {
           fold(
             [
               d.name,
-              item?.aliases, methods.get(item?.method), ...names(item),
+              item?.aliases, item?.region, methods.get(item?.method), ...names(item),
               d.publisher,
               d.terms,
               d.keywords,
@@ -180,12 +198,31 @@ export function updates(data) {
         source,
       );
       if (item) {
-        const line = el("p", methods.get(item.method) + " · ");
+        const line = el("p", item.region + " · " + methods.get(item.method) + " · ");
         names(item).forEach((name,i) => {
           if (i) line.append(" · ");
-          line.append(link(name, item.links[name]));
+          if (item.request?.method === "POST" && name === item.request.service)
+            line.append(link(name, item.request.documentation));
+          else line.append(link(name, item.links[name]));
         });
         card.append(line);
+        if (item.file) card.append(link("Open the published spreadsheet", item.file));
+        if (item.request) {
+          const req = item.request, details = el("details"), code = el("code");
+          code.textContent = req.method + " " + req.url;
+          const endpoint = el("p");
+          endpoint.style.overflowWrap = "anywhere";
+          endpoint.append(code);
+          details.append(el("summary", "API request for reuse"), endpoint,
+            el("p", req.format + " · " + req.access + ". " + req.selection));
+          if (req.body) {
+            const body = el("pre", JSON.stringify(req.body, null, 2));
+            body.style.cssText = "white-space:pre-wrap;overflow-wrap:anywhere";
+            details.append(el("p", "Content-Type: application/json"), body);
+          }
+          details.append(link("Publisher documentation", req.documentation));
+          card.append(details);
+        }
         if (item.charts) card.append(link("Browse " + item.charts.toLocaleString("en-CA") +
           (item.charts === 1 ? " chart" : " charts") + " →", item.pictures));
       }
@@ -197,15 +234,24 @@ export function updates(data) {
       list.childElementCount + " of " + entries.length + " collections";
   }
   q.oninput = render;
-  method.onchange = () => { services(); render(); };
+  region.onchange = method.onchange = () => { services(); render(); };
   service.onchange = health.onchange = render;
   get("./data/inputs.json").then((rows) => {
     if (entries.some(([k]) => !rows[k]) || Object.keys(rows).length !== entries.length)
       throw Error("Directory update in progress");
     directory = rows;
+    const regions = new Map();
+    const rowsByScope = Object.values(directory);
+    const internationalCount = rowsByScope.filter(item => isInternational(item.region)).length;
+    for (const item of rowsByScope) regions.set(item.region, (regions.get(item.region) || 0) + 1);
+    region.add(new Option("International (" + internationalCount + ")", "international"));
+    for (const name of [...regions.keys()].sort())
+      region.add(new Option(name + " (" + regions.get(name) + ")", name));
+    if ([...region.options].some(o => o.value === params.get("region"))) region.value = params.get("region");
+    region.disabled = false;
     const counts = indexServices();
     $("inputTotals").textContent = counts.open + " services without a key · " +
-      counts.key + " with a key · " + entries.length + " collections in total. Menu counts show collections per service.";
+      counts.key + " with a key · " + entries.length + " collections in total. " + internationalCount + " cover places outside Canada or multiple countries. Menu counts show collections per service.";
     method.querySelector('option[value="key"]').hidden = !counts.key;
     method.disabled = false;
     if (methods.has(params.get("inputs")) && (counts.key || params.get("inputs") !== "key")) method.value = params.get("inputs");

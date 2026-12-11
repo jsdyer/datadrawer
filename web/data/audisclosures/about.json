@@ -1,0 +1,41 @@
+{
+  "id": "audisclosures",
+  "name": "Australian Home Affairs disclosure log",
+  "question": "How many distinct reference numbers appear in each annual Home Affairs FOI log?",
+  "publisher": "Australian Government Department of Home Affairs",
+  "url": "https://www.homeaffairs.gov.au/access-and-accountability/freedom-of-information/disclosure-logs/overview",
+  "region": "Australia",
+  "unit": "published references",
+  "period": "year",
+  "default": "references",
+  "labels": {
+    "references": "Distinct references in the annual log"
+  },
+  "related": "",
+  "notes": "Counts distinct reference labels returned by each annual Home Affairs disclosure list from 2022. An entry can link several documents. The log omits some releases, including personal information. The year identifies the log edition even when a decision in it carries an earlier date. Only completed log years are shown.",
+  "terms": "Home Affairs · CC BY 3.0 Australia",
+  "licence": "https://www.homeaffairs.gov.au/access-and-accountability/using-our-website/copyright-and-disclaimer",
+  "attribution": "Australian Government Department of Home Affairs · Australian Home Affairs disclosure log.",
+  "keywords": "Australian Home Affairs disclosure log Australian Government Department of Home Affairs Australia",
+  "start_year": 2022,
+  "adapter": "historical",
+  "reader": "overseas",
+  "feed": "https://www.homeaffairs.gov.au/_layouts/15/api/Data.aspx/GetListData",
+  "minimum_periods": 4,
+  "minutes": 43200,
+  "cadence": "Source checked every 30 days",
+  "retain_coverage": true,
+  "request": {
+    "service": "Home Affairs FOI disclosure list",
+    "method": "POST",
+    "url": "https://www.homeaffairs.gov.au/_layouts/15/api/Data.aspx/GetListData",
+    "documentation": "https://www.homeaffairs.gov.au/access-and-accountability/freedom-of-information/disclosure-logs/2025",
+    "format": "JSON",
+    "access": "No key",
+    "selection": "Read d.data[].Title from the same list query used by the publisher’s annual log. Count unique normalized reference labels per edition.",
+    "body": {
+      "webUrl": "/",
+      "listName": "FOIDisclosureLog{year}"
+    }
+  }
+}

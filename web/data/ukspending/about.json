@@ -1,0 +1,259 @@
+{
+  "id": "ukspending",
+  "name": "UK public spending on services in real terms",
+  "question": "How have health, education and social protection spending changed since 2002–03?",
+  "publisher": "HM Treasury",
+  "url": "https://www.gov.uk/government/statistics/public-spending-statistics-release-july-2025/public-spending-statistics-july-2025",
+  "region": "United Kingdom",
+  "unit": "£ billion at 2024–25 prices",
+  "period": "year",
+  "default": "health",
+  "labels": {
+    "health": "Health",
+    "education": "Education",
+    "social": "Social protection"
+  },
+  "related": "",
+  "notes": "July 2025 edition of Public Spending Statistics, table 4.3. The fiscal year ends in March. Amounts are outturn in billions of pounds at 2024–25 prices using GDP deflators. The accounting treatment of education and student loans changed during the series.",
+  "terms": "UK Open Government Licence v3.0",
+  "licence": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
+  "attribution": "HM Treasury · UK public spending on services in real terms.",
+  "keywords": "UK public spending on services in real terms HM Treasury United Kingdom",
+  "adapter": "reviewed",
+  "minutes": 262800,
+  "reviewed": "2026-12-11T05:08:52Z",
+  "cadence": "Reviewed published editions",
+  "feed": "https://www.gov.uk/government/statistics/public-spending-statistics-release-july-2025/public-spending-statistics-july-2025",
+  "figures": [
+    [
+      "2003-01",
+      "https://assets.publishing.service.gov.uk/media/68763b3ea8d0255f9fe28eb6/PSS_July_2025_Chapter_4.xlsx",
+      {
+        "health": 116.4,
+        "education": 96.2,
+        "social": 255.6
+      },
+      "Table 4.3 · fiscal year 2002-03 · 2024–25 prices"
+    ],
+    [
+      "2004-01",
+      "https://assets.publishing.service.gov.uk/media/68763b3ea8d0255f9fe28eb6/PSS_July_2025_Chapter_4.xlsx",
+      {
+        "health": 128.8,
+        "education": 104.9,
+        "social": 267.6
+      },
+      "Table 4.3 · fiscal year 2003-04 · 2024–25 prices"
+    ],
+    [
+      "2005-01",
+      "https://assets.publishing.service.gov.uk/media/68763b3ea8d0255f9fe28eb6/PSS_July_2025_Chapter_4.xlsx",
+      {
+        "health": 138.5,
+        "education": 108.7,
+        "social": 274.1
+      },
+      "Table 4.3 · fiscal year 2004-05 · 2024–25 prices"
+    ],
+    [
+      "2006-01",
+      "https://assets.publishing.service.gov.uk/media/68763b3ea8d0255f9fe28eb6/PSS_July_2025_Chapter_4.xlsx",
+      {
+        "health": 146,
+        "education": 113.5,
+        "social": 278
+      },
+      "Table 4.3 · fiscal year 2005-06 · 2024–25 prices"
+    ],
+    [
+      "2007-01",
+      "https://assets.publishing.service.gov.uk/media/68763b3ea8d0255f9fe28eb6/PSS_July_2025_Chapter_4.xlsx",
+      {
+        "health": 149.9,
+        "education": 115.6,
+        "social": 280.2
+      },
+      "Table 4.3 · fiscal year 2006-07 · 2024–25 prices"
+    ],
+    [
+      "2008-01",
+      "https://assets.publishing.service.gov.uk/media/68763b3ea8d0255f9fe28eb6/PSS_July_2025_Chapter_4.xlsx",
+      {
+        "health": 156.3,
+        "education": 121.6,
+        "social": 291.5
+      },
+      "Table 4.3 · fiscal year 2007-08 · 2024–25 prices"
+    ],
+    [
+      "2009-01",
+      "https://assets.publishing.service.gov.uk/media/68763b3ea8d0255f9fe28eb6/PSS_July_2025_Chapter_4.xlsx",
+      {
+        "health": 162.1,
+        "education": 123.8,
+        "social": 303.4
+      },
+      "Table 4.3 · fiscal year 2008-09 · 2024–25 prices"
+    ],
+    [
+      "2010-01",
+      "https://assets.publishing.service.gov.uk/media/68763b3ea8d0255f9fe28eb6/PSS_July_2025_Chapter_4.xlsx",
+      {
+        "health": 172.1,
+        "education": 130.3,
+        "social": 328.2
+      },
+      "Table 4.3 · fiscal year 2009-10 · 2024–25 prices"
+    ],
+    [
+      "2011-01",
+      "https://assets.publishing.service.gov.uk/media/68763b3ea8d0255f9fe28eb6/PSS_July_2025_Chapter_4.xlsx",
+      {
+        "health": 173.2,
+        "education": 132.2,
+        "social": 332.8
+      },
+      "Table 4.3 · fiscal year 2010-11 · 2024–25 prices"
+    ],
+    [
+      "2012-01",
+      "https://assets.publishing.service.gov.uk/media/68763b3ea8d0255f9fe28eb6/PSS_July_2025_Chapter_4.xlsx",
+      {
+        "health": 172.2,
+        "education": 122.8,
+        "social": 347.5
+      },
+      "Table 4.3 · fiscal year 2011-12 · 2024–25 prices"
+    ],
+    [
+      "2013-01",
+      "https://assets.publishing.service.gov.uk/media/68763b3ea8d0255f9fe28eb6/PSS_July_2025_Chapter_4.xlsx",
+      {
+        "health": 173.2,
+        "education": 117.2,
+        "social": 353.2
+      },
+      "Table 4.3 · fiscal year 2012-13 · 2024–25 prices"
+    ],
+    [
+      "2014-01",
+      "https://assets.publishing.service.gov.uk/media/68763b3ea8d0255f9fe28eb6/PSS_July_2025_Chapter_4.xlsx",
+      {
+        "health": 177,
+        "education": 115.8,
+        "social": 347.6
+      },
+      "Table 4.3 · fiscal year 2013-14 · 2024–25 prices"
+    ],
+    [
+      "2015-01",
+      "https://assets.publishing.service.gov.uk/media/68763b3ea8d0255f9fe28eb6/PSS_July_2025_Chapter_4.xlsx",
+      {
+        "health": 181.2,
+        "education": 115,
+        "social": 352.8
+      },
+      "Table 4.3 · fiscal year 2014-15 · 2024–25 prices"
+    ],
+    [
+      "2016-01",
+      "https://assets.publishing.service.gov.uk/media/68763b3ea8d0255f9fe28eb6/PSS_July_2025_Chapter_4.xlsx",
+      {
+        "health": 185.8,
+        "education": 113.9,
+        "social": 355.3
+      },
+      "Table 4.3 · fiscal year 2015-16 · 2024–25 prices"
+    ],
+    [
+      "2017-01",
+      "https://assets.publishing.service.gov.uk/media/68763b3ea8d0255f9fe28eb6/PSS_July_2025_Chapter_4.xlsx",
+      {
+        "health": 187.1,
+        "education": 111.4,
+        "social": 348.2
+      },
+      "Table 4.3 · fiscal year 2016-17 · 2024–25 prices"
+    ],
+    [
+      "2018-01",
+      "https://assets.publishing.service.gov.uk/media/68763b3ea8d0255f9fe28eb6/PSS_July_2025_Chapter_4.xlsx",
+      {
+        "health": 190.2,
+        "education": 111.2,
+        "social": 347
+      },
+      "Table 4.3 · fiscal year 2017-18 · 2024–25 prices"
+    ],
+    [
+      "2019-01",
+      "https://assets.publishing.service.gov.uk/media/68763b3ea8d0255f9fe28eb6/PSS_July_2025_Chapter_4.xlsx",
+      {
+        "health": 193.4,
+        "education": 111.4,
+        "social": 347.6
+      },
+      "Table 4.3 · fiscal year 2018-19 · 2024–25 prices"
+    ],
+    [
+      "2020-01",
+      "https://assets.publishing.service.gov.uk/media/68763b3ea8d0255f9fe28eb6/PSS_July_2025_Chapter_4.xlsx",
+      {
+        "health": 202.8,
+        "education": 112,
+        "social": 340.8
+      },
+      "Table 4.3 · fiscal year 2019-20 · 2024–25 prices"
+    ],
+    [
+      "2021-01",
+      "https://assets.publishing.service.gov.uk/media/68763b3ea8d0255f9fe28eb6/PSS_July_2025_Chapter_4.xlsx",
+      {
+        "health": 256.3,
+        "education": 112,
+        "social": 351
+      },
+      "Table 4.3 · fiscal year 2020-21 · 2024–25 prices"
+    ],
+    [
+      "2022-01",
+      "https://assets.publishing.service.gov.uk/media/68763b3ea8d0255f9fe28eb6/PSS_July_2025_Chapter_4.xlsx",
+      {
+        "health": 255.1,
+        "education": 118.1,
+        "social": 353.9
+      },
+      "Table 4.3 · fiscal year 2021-22 · 2024–25 prices"
+    ],
+    [
+      "2023-01",
+      "https://assets.publishing.service.gov.uk/media/68763b3ea8d0255f9fe28eb6/PSS_July_2025_Chapter_4.xlsx",
+      {
+        "health": 234.3,
+        "education": 118.3,
+        "social": 354.7
+      },
+      "Table 4.3 · fiscal year 2022-23 · 2024–25 prices"
+    ],
+    [
+      "2024-01",
+      "https://assets.publishing.service.gov.uk/media/68763b3ea8d0255f9fe28eb6/PSS_July_2025_Chapter_4.xlsx",
+      {
+        "health": 231,
+        "education": 118.8,
+        "social": 379.5
+      },
+      "Table 4.3 · fiscal year 2023-24 · 2024–25 prices"
+    ],
+    [
+      "2025-01",
+      "https://assets.publishing.service.gov.uk/media/68763b3ea8d0255f9fe28eb6/PSS_July_2025_Chapter_4.xlsx",
+      {
+        "health": 241.8,
+        "education": 118.7,
+        "social": 383.9
+      },
+      "Table 4.3 · fiscal year 2024-25 · 2024–25 prices"
+    ]
+  ]
+}

@@ -1,0 +1,38 @@
+{
+  "id": "gbvehicles",
+  "name": "Licensed vehicles in Great Britain",
+  "question": "How many cars and light goods vehicles are licensed in Great Britain?",
+  "publisher": "UK Department for Transport and DVLA",
+  "url": "https://www.gov.uk/government/statistical-data-sets/vehicle-licensing-statistics-data-tables",
+  "region": "United Kingdom",
+  "unit": "thousand licensed vehicles",
+  "period": "year",
+  "default": "cars",
+  "labels": {
+    "cars": "Cars",
+    "vans": "Light goods vehicles",
+    "total": "All licensed vehicles"
+  },
+  "related": "",
+  "notes": "Great Britain, end of December each year. VEH0101a measures the stock of licensed vehicles in thousands. It excludes vehicles declared off road. The separate United Kingdom rows include Northern Ireland.",
+  "terms": "UK Open Government Licence v3.0",
+  "licence": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
+  "attribution": "UK Department for Transport and DVLA · Licensed vehicles in Great Britain.",
+  "keywords": "Licensed vehicles in Great Britain UK Department for Transport and DVLA United Kingdom",
+  "table": "veh0101",
+  "sheet": "VEH0101a_Lic",
+  "header": "Geography",
+  "start_year": 1994,
+  "fields": {
+    "cars": "Cars",
+    "vans": "Light goods vehicles",
+    "total": "Total"
+  },
+  "adapter": "historical",
+  "reader": "overseas",
+  "feed": "https://www.gov.uk/government/statistical-data-sets/vehicle-licensing-statistics-data-tables",
+  "minimum_periods": 32,
+  "minutes": 43200,
+  "cadence": "Source checked every 30 days",
+  "retain_coverage": true
+}

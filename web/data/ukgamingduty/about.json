@@ -1,0 +1,35 @@
+{
+  "id": "ukgamingduty",
+  "name": "UK betting and gaming duty receipts",
+  "question": "How have UK gambling duty receipts changed since the 1980s?",
+  "publisher": "HM Revenue & Customs",
+  "url": "https://www.gov.uk/government/statistics/uk-betting-and-gaming-statistics",
+  "region": "United Kingdom",
+  "unit": "£ thousand, nominal",
+  "period": "year",
+  "default": "receipts",
+  "labels": {
+    "receipts": "Total betting and gaming receipts",
+    "remote": "Remote Gaming Duty receipts"
+  },
+  "fields": {
+    "receipts": "Total betting and gaming receipts",
+    "remote": "Remote Gaming Duty"
+  },
+  "sheet": "Table_1_BG_receipts",
+  "table": "bet-gam",
+  "attachment_title": "UK Betting and Gaming Statistics tables",
+  "related": "",
+  "notes": "Tax receipts for UK betting and gaming duties by financial year ending in March. Source figures are nominal thousands of pounds. Remote Gaming Duty is one component of total receipts. The mix of duties and their rates changed over time. HMRC uses a missing marker for periods before a duty applied.",
+  "terms": "UK Open Government Licence v3.0",
+  "licence": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
+  "keywords": "HMRC United Kingdom betting gambling gaming lottery tax receipts duty revenue",
+  "attribution": "HM Revenue & Customs, UK Betting and Gaming Statistics, table 1a.",
+  "adapter": "historical",
+  "reader": "overseas",
+  "feed": "https://www.gov.uk/government/statistics/uk-betting-and-gaming-statistics",
+  "minutes": 43200,
+  "minimum_periods": 40,
+  "retain_coverage": true,
+  "cadence": "Source checked every 30 days"
+}

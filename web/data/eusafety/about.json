@@ -1,0 +1,211 @@
+{
+  "id": "eusafety",
+  "name": "European Safety Gate product alerts",
+  "question": "How many dangerous-product alerts did Safety Gate validate each year?",
+  "publisher": "European Commission, Safety Gate",
+  "url": "https://op.europa.eu/webpub/just/safety-gate-2025-report/en/",
+  "region": "Europe",
+  "unit": "validated alerts",
+  "period": "year",
+  "default": "alerts",
+  "labels": {
+    "alerts": "Validated alerts"
+  },
+  "related": "",
+  "notes": "Annual Safety Gate alerts for dangerous non-food products. One product can generate follow-up actions in several countries. This series counts the initial validated alerts. Reporting participation and rules changed over time.",
+  "terms": "European Commission · reuse and attribution",
+  "licence": "https://commission.europa.eu/legal-notice_en",
+  "attribution": "European Commission, Safety Gate · European Safety Gate product alerts.",
+  "keywords": "European Safety Gate product alerts European Commission, Safety Gate Europe",
+  "adapter": "reviewed",
+  "minutes": 262800,
+  "reviewed": "2026-12-11T05:08:52Z",
+  "cadence": "Reviewed published editions",
+  "feed": "https://op.europa.eu/webpub/just/safety-gate-2025-report/en/",
+  "figures": [
+    [
+      "2003-01",
+      "https://op.europa.eu/webpub/just/safety-gate-2025-report/en/#figure-1",
+      {
+        "alerts": 139
+      },
+      "Figure 1 · alerts validated by Safety Gate"
+    ],
+    [
+      "2004-01",
+      "https://op.europa.eu/webpub/just/safety-gate-2025-report/en/#figure-1",
+      {
+        "alerts": 468
+      },
+      "Figure 1 · alerts validated by Safety Gate"
+    ],
+    [
+      "2005-01",
+      "https://op.europa.eu/webpub/just/safety-gate-2025-report/en/#figure-1",
+      {
+        "alerts": 701
+      },
+      "Figure 1 · alerts validated by Safety Gate"
+    ],
+    [
+      "2006-01",
+      "https://op.europa.eu/webpub/just/safety-gate-2025-report/en/#figure-1",
+      {
+        "alerts": 924
+      },
+      "Figure 1 · alerts validated by Safety Gate"
+    ],
+    [
+      "2007-01",
+      "https://op.europa.eu/webpub/just/safety-gate-2025-report/en/#figure-1",
+      {
+        "alerts": 1355
+      },
+      "Figure 1 · alerts validated by Safety Gate"
+    ],
+    [
+      "2008-01",
+      "https://op.europa.eu/webpub/just/safety-gate-2025-report/en/#figure-1",
+      {
+        "alerts": 1545
+      },
+      "Figure 1 · alerts validated by Safety Gate"
+    ],
+    [
+      "2009-01",
+      "https://op.europa.eu/webpub/just/safety-gate-2025-report/en/#figure-1",
+      {
+        "alerts": 1699
+      },
+      "Figure 1 · alerts validated by Safety Gate"
+    ],
+    [
+      "2010-01",
+      "https://op.europa.eu/webpub/just/safety-gate-2025-report/en/#figure-1",
+      {
+        "alerts": 2244
+      },
+      "Figure 1 · alerts validated by Safety Gate"
+    ],
+    [
+      "2011-01",
+      "https://op.europa.eu/webpub/just/safety-gate-2025-report/en/#figure-1",
+      {
+        "alerts": 1802
+      },
+      "Figure 1 · alerts validated by Safety Gate"
+    ],
+    [
+      "2012-01",
+      "https://op.europa.eu/webpub/just/safety-gate-2025-report/en/#figure-1",
+      {
+        "alerts": 2306
+      },
+      "Figure 1 · alerts validated by Safety Gate"
+    ],
+    [
+      "2013-01",
+      "https://op.europa.eu/webpub/just/safety-gate-2025-report/en/#figure-1",
+      {
+        "alerts": 2382
+      },
+      "Figure 1 · alerts validated by Safety Gate"
+    ],
+    [
+      "2014-01",
+      "https://op.europa.eu/webpub/just/safety-gate-2025-report/en/#figure-1",
+      {
+        "alerts": 2447
+      },
+      "Figure 1 · alerts validated by Safety Gate"
+    ],
+    [
+      "2015-01",
+      "https://op.europa.eu/webpub/just/safety-gate-2025-report/en/#figure-1",
+      {
+        "alerts": 2133
+      },
+      "Figure 1 · alerts validated by Safety Gate"
+    ],
+    [
+      "2016-01",
+      "https://op.europa.eu/webpub/just/safety-gate-2025-report/en/#figure-1",
+      {
+        "alerts": 2044
+      },
+      "Figure 1 · alerts validated by Safety Gate"
+    ],
+    [
+      "2017-01",
+      "https://op.europa.eu/webpub/just/safety-gate-2025-report/en/#figure-1",
+      {
+        "alerts": 2140
+      },
+      "Figure 1 · alerts validated by Safety Gate"
+    ],
+    [
+      "2018-01",
+      "https://op.europa.eu/webpub/just/safety-gate-2025-report/en/#figure-1",
+      {
+        "alerts": 2257
+      },
+      "Figure 1 · alerts validated by Safety Gate"
+    ],
+    [
+      "2019-01",
+      "https://op.europa.eu/webpub/just/safety-gate-2025-report/en/#figure-1",
+      {
+        "alerts": 2243
+      },
+      "Figure 1 · alerts validated by Safety Gate"
+    ],
+    [
+      "2020-01",
+      "https://op.europa.eu/webpub/just/safety-gate-2025-report/en/#figure-1",
+      {
+        "alerts": 2248
+      },
+      "Figure 1 · alerts validated by Safety Gate"
+    ],
+    [
+      "2021-01",
+      "https://op.europa.eu/webpub/just/safety-gate-2025-report/en/#figure-1",
+      {
+        "alerts": 2142
+      },
+      "Figure 1 · alerts validated by Safety Gate"
+    ],
+    [
+      "2022-01",
+      "https://op.europa.eu/webpub/just/safety-gate-2025-report/en/#figure-1",
+      {
+        "alerts": 2117
+      },
+      "Figure 1 · alerts validated by Safety Gate"
+    ],
+    [
+      "2023-01",
+      "https://op.europa.eu/webpub/just/safety-gate-2025-report/en/#figure-1",
+      {
+        "alerts": 3412
+      },
+      "Figure 1 · alerts validated by Safety Gate"
+    ],
+    [
+      "2024-01",
+      "https://op.europa.eu/webpub/just/safety-gate-2025-report/en/#figure-1",
+      {
+        "alerts": 4137
+      },
+      "Figure 1 · alerts validated by Safety Gate"
+    ],
+    [
+      "2025-01",
+      "https://op.europa.eu/webpub/just/safety-gate-2025-report/en/#figure-1",
+      {
+        "alerts": 4671
+      },
+      "Figure 1 · alerts validated by Safety Gate"
+    ]
+  ]
+}

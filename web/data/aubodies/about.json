@@ -1,0 +1,59 @@
+{
+  "id": "aubodies",
+  "name": "Australian government bodies on the register",
+  "question": "How many active bodies did Australia report on its organisations register?",
+  "publisher": "Australian Government Department of Finance",
+  "url": "https://www.finance.gov.au/about-us/publications/australian-government-organisations-register-quarterly-report",
+  "region": "Australia",
+  "unit": "registered bodies",
+  "period": "month",
+  "default": "bodies",
+  "labels": {
+    "bodies": "Reported bodies and governance relationships"
+  },
+  "related": "",
+  "notes": "Selected dated AGOR snapshots include primary bodies, secondary structures and other governance relationships. The register covers more than departments. Points show the published stock on the stated day. Gaps have no reviewed snapshot.",
+  "terms": "Department of Finance · copyright and attribution",
+  "licence": "https://www.finance.gov.au/about-us/using-site/copyright",
+  "attribution": "Australian Government Department of Finance · Australian government bodies on the register.",
+  "keywords": "Australian government bodies on the register Australian Government Department of Finance Australia",
+  "adapter": "reviewed",
+  "minutes": 262800,
+  "reviewed": "2026-12-11T05:08:52Z",
+  "cadence": "Reviewed published editions",
+  "feed": "https://www.finance.gov.au/about-us/publications/australian-government-organisations-register-quarterly-report",
+  "figures": [
+    [
+      "2024-12",
+      "https://www.finance.gov.au/sites/default/files/2025-01/Australian%20Government%20Organisations%20Register%20-%20Dashboard.pdf#page=1",
+      {
+        "bodies": 1322
+      },
+      "Published AGOR snapshot · 2024-12-31"
+    ],
+    [
+      "2025-05",
+      "https://www.finance.gov.au/sites/default/files/2025-06/Australian%20Government%20Organisations%20Register%20-%20Dashboard.pdf#page=1",
+      {
+        "bodies": 1327
+      },
+      "Published AGOR snapshot · 2025-05-29"
+    ],
+    [
+      "2025-07",
+      "https://www.finance.gov.au/sites/default/files/2025-08/Australian%20Government%20Organisations%20Register%20-%20%20Dashboard.pdf#page=1",
+      {
+        "bodies": 1331
+      },
+      "Published AGOR snapshot · 2025-07-07"
+    ],
+    [
+      "2026-09",
+      "https://www.finance.gov.au/about-us/publications/australian-government-organisations-register-quarterly-report",
+      {
+        "bodies": 1372
+      },
+      "Published AGOR snapshot · 2026-09-30"
+    ]
+  ]
+}

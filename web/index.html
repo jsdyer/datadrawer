@@ -11,6 +11,12 @@
 <div class="wallIntro"><div><h1>Data Drawer</h1><p>Scroll through history, one chart at a time. Play <a href="?card=canada-day">a day in Canada</a>, inspect <a href="?card=fraser-fields">fields from space</a> or try <a href="?card=dial-up">today’s web on dial-up</a>.</p>
 <p><a href="?stream=1&amp;shelf=world"><strong>Take a world tour →</strong></a> Compare countries, trace <a href="?card=bank-failures">bank failures</a> or <a href="?card=bread-bananas">spend US$10 in 1980</a>.</p>
 <p><a href="?stream=1&amp;shelf=interactive">Scroll hands-on charts →</a> · <a href="?stream=1&amp;shelf=interactive&amp;sources=all">Include independent collections</a></p>
+<details class="discover" id="international"><summary>International data</summary>
+<p><a href="?view=archive&amp;region=international#updates">Browse international sources by geography →</a></p>
+<p><a href="?card=australian-foi-requests">Australian freedom of information</a> · <a href="?card=austender-contract-count">Commonwealth contracts</a> · <a href="?card=malta-procurement-notices">European tenders</a></p>
+<p><a href="?card=british-road-deaths">A century on Britain’s roads</a> · <a href="?card=ireland-air-passengers">Irish air passengers</a> · <a href="?card=safety-gate-alerts">European product alerts</a></p>
+<p><a href="?card=canada-working-year">The working year in Canada</a> · <a href="?card=uk-health-spending">UK health spending</a> · <a href="?card=uk-gambling-duty">UK gambling duty receipts</a></p>
+</details>
 <p><a href="?view=archive&amp;inputs=open#updates"><strong>Browse the open APIs →</strong></a> See the charts, original sources and last checks.</p>
 <details class="discover"><summary>More hands-on charts</summary>
 <p>Explore public records and models</p>
@@ -151,11 +157,15 @@
 <details id="updates" class="panel space"><summary>APIs, updates and reuse terms</summary>
 <div id="inputDirectory">
 <h2>Where Data Drawer gets its numbers</h2>
-<p id="inputTotals">Loading the source directory…</p>
+<p id="inputTotals" aria-live="polite">Loading the source directory…</p>
+<details id="sourceGuides"><summary>Companion directories and reuse guidance</summary>
+<p>These links help locate individual records, related data and publisher terms. Collection and API totals count the sources used in the charts.</p>
+<ul id="sourceGuideList"></ul><p><a href="./data/source-guides.json" download>Download companion links (JSON)</a></p></details>
 <details id="serviceIndex" hidden><summary>List all APIs and query feeds by name</summary>
 <p>Choose a service to see its collections. A chart can use more than one service.</p>
 <p>Links that open outside data without importing it, such as the <a href="?card=routing-table">IODA outage lookup</a>, are separate from these totals.</p></details>
-<div class="row"><label>How we get the data<select id="inputMethod" disabled>
+<div class="row"><label>Geographic coverage<select id="inputRegion" disabled><option value="">All geographies</option></select></label>
+<label>How we get the data<select id="inputMethod" disabled>
 <option value="">All sources</option><option value="open">APIs and query feeds · no key</option><option value="key">APIs · key required</option>
 <option value="file">Published files</option><option value="page">Publisher pages and tables</option><option value="copy">Other CoolCode archives</option><option value="review">Manual reviews</option></select></label>
 <label>API or query feed<select id="inputService" disabled><option value="">All services</option></select></label>

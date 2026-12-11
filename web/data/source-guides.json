@@ -1,0 +1,86 @@
+[
+  {
+    "title": "Australian FOI disclosure log directory",
+    "url": "https://www.oaic.gov.au/freedom-of-information/how-to-access-government-information/agency-foi-disclosure-logs",
+    "use": "Find the disclosure log for an individual Australian agency or minister.",
+    "kind": "Official directory"
+  },
+  {
+    "title": "FOI Forest",
+    "url": "https://foiforest.org/",
+    "use": "Search this independent index for released documents, then check the agency’s own log.",
+    "kind": "Independent index"
+  },
+  {
+    "title": "Australian Government Organisations Register",
+    "url": "https://www.directory.gov.au/reports/australian-government-organisations-register",
+    "use": "Look up individual bodies. The Data Drawer chart follows totals in selected Department of Finance snapshots.",
+    "kind": "Official directory"
+  },
+  {
+    "title": "AusTender",
+    "url": "https://www.tenders.gov.au/",
+    "use": "Find Commonwealth contract notices. The chart uses the Department of Finance’s annual aggregates.",
+    "kind": "Official portal"
+  },
+  {
+    "title": "AusTender OCDS API documentation",
+    "url": "https://github.com/austender/austender-ocds-api",
+    "use": "Request-level procurement data is available separately from the annual totals used here.",
+    "kind": "API reference"
+  },
+  {
+    "title": "EU Public Procurement Data Space",
+    "url": "https://www.public-procurement-data-space.europa.eu/en",
+    "use": "Explore procurement initiatives across Europe. The Malta chart queries TED directly.",
+    "kind": "Official portal"
+  },
+  {
+    "title": "Council public register",
+    "url": "https://www.consilium.europa.eu/en/documents/public-register/",
+    "use": "Search individual Council documents. Charted access counts come from the Council’s annual reports.",
+    "kind": "Official register"
+  },
+  {
+    "title": "UK STATS19 review and roadmap",
+    "url": "https://www.gov.uk/government/publications/road-safety-statistics-stats19-review-update-and-future-development-roadmap/road-safety-data-and-statistics-stats19-review-update-and-future-plans",
+    "use": "Check planned changes to road collision reporting and the variables used by the police.",
+    "kind": "Methodology"
+  },
+  {
+    "title": "Department for Transport vehicle statistics",
+    "url": "https://www.gov.uk/government/collections/vehicles-statistics",
+    "use": "Browse licensing releases, vehicle types, fuels and registrations.",
+    "kind": "Official directory"
+  },
+  {
+    "title": "How EU product safety works",
+    "url": "https://ec.europa.eu/stories/eu-safe-products/",
+    "use": "Read how authorities identify dangerous consumer products and share alerts.",
+    "kind": "Official explainer"
+  },
+  {
+    "title": "Eurostat aviation catalogue",
+    "url": "https://ec.europa.eu/eurostat/databrowser/explore/all/transp?lang=en&subtheme=avia&display=list&sort=category",
+    "use": "Browse passenger, freight, route and airport series. Data Drawer uses the avia_paoc passenger dataset.",
+    "kind": "Official catalogue"
+  },
+  {
+    "title": "OECD Data Explorer",
+    "url": "https://data-explorer.oecd.org/",
+    "use": "Browse other OECD dataflows and dimensions for country-level research.",
+    "kind": "Official catalogue"
+  },
+  {
+    "title": "Great Britain gambling industry statistics",
+    "url": "https://www.gamblingcommission.gov.uk/statistics-and-research/publication/industry-statistics-annual-report-financial-year-april-2025-to-march-2026-official-statistics",
+    "use": "Open the Gambling Commission’s corrected 2025–26 release for industry yield and licensing. The UK duty charts use HMRC tax receipts.",
+    "kind": "Publisher report"
+  },
+  {
+    "title": "Gambling Commission reuse terms",
+    "url": "https://www.gamblingcommission.gov.uk/about-us/page/terms-of-use",
+    "use": "The Commission permits direct links and asks for approval before copying its material.",
+    "kind": "Reuse terms"
+  }
+]
