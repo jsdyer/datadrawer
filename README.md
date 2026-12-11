@@ -439,7 +439,7 @@ The Data Drawer workflow reads the following repository bindings only in the col
 | --- | --- |
 | `OPENAQ_API_KEY` | Vancouver–Clark Drive fine particles, including reported monthly coverage |
 | `US_CENSUS_API_KEY` | Five-year median gross rent and its margin of error in Washington, Maine and New York |
-| `DATA_COMMONS_API_KEY` | World Bank population change per 1,000 residents in Canada, Brazil, South Africa and India through the hosted v2 API. It takes one API key |
+| `DATA_COMMONS_API_KEY` | Data Commons coverage of national population estimates at five-year intervals in Canada, Brazil, South Africa and India. It takes one API key |
 | `BLS_REGISTRATION_KEY` | US labour force participation, monthly |
 | `EIA_API_KEY` | Residential electricity prices by state |
 | `BEA_API_KEY` | Annual US nominal GDP |

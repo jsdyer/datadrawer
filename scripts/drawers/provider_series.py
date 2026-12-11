@@ -6,7 +6,7 @@ import io
 import json
 import math
 import re
-from urllib.parse import urlencode, urlsplit
+from urllib.parse import urlencode
 
 from drawers import row
 
@@ -54,51 +54,34 @@ def census(meta, fetch):
 
 def datacommons(meta, fetch):
     for code in meta["labels"]:
-        params = {"variable.dcids": "Count_Person", "entity.dcids": "country/" + code,
-                  "select": ["date", "value"], "filter.facet_ids": meta["documented_facet"]}
-        data = response(meta, fetch, "population-change-" + code, query(meta["feed"], params))
-        def world_bank(source):
-            if source.get("observationPeriod", "P1Y") != "P1Y":
-                return False
-            host = urlsplit(source.get("provenanceUrl", "")).hostname or ""
-            name = re.sub(r"[^a-z0-9]", "", source.get("importName", "").lower())
-            return (name in {"worlddevelopmentindicators","worldbankwdi","worldbankworlddevelopmentindicators"}
-                    or host == "worldbank.org" or host.endswith(".worldbank.org"))
-        def matching(result):
-            require(not result.get("nextPageToken"), "Incomplete Data Commons population response")
-            facets = result.get("facets", {})
-            groups = result.get("byVariable", {}).get("Count_Person", {}).get("byEntity", {})
-            return [entry for entry in groups.get("country/" + code, {}).get("orderedFacets", [])
-                    if world_bank(facets.get(entry["facetId"], {}))]
-        matches = matching(data)
-        if not matches:
-            # A new import can change the identifier. Look up the published World Bank provenance.
-            params.pop("filter.facet_ids")
-            params["filter.domains"] = "datacatalog.worldbank.org"
-            data = response(meta, fetch, "population-domain-" + code, query(meta["feed"], params))
-            matches = matching(data)
-        require(len(matches) == 1, "No unique annual World Bank population facet in Data Commons for " + code)
-        selected, = matches
-        facet = selected["facetId"]
-        observations = selected["observations"]
-        require(observations and len(observations) == selected.get("obsCount", len(observations)), "Incomplete population response")
-        counts = {}
-        for item in observations:
-            year = item["date"]
-            require(re.fullmatch(r"[0-9]{4}", year) and int(year) not in counts and
-                    int(item["value"]) == item["value"] > 0, "Invalid annual population observation")
-            counts[int(year)] = int(item["value"])
-        produced = 0
-        for year, population in sorted(counts.items()):
-            if year < meta["start_year"] or year-1 not in counts:
+        entity = "country/" + code
+        collected = 0
+        for year in meta["sample_years"]:
+            params = {"variable.dcids": "Count_Person", "entity.dcids": entity, "date": str(year),
+                      "select": ["entity", "variable", "date", "value", "facet"]}
+            data = response(meta, fetch, f"population-facets-{code}-{year}", query(meta["feed"], params))
+            require(not data.get("nextPageToken") and isinstance(data.get("byVariable", {}), dict)
+                    and not data.get("error"), "Unexpected Data Commons observation response")
+            groups = data.get("byVariable", {}).get("Count_Person", {}).get("byEntity", {})
+            if entity not in groups:
                 continue
-            previous = counts[year-1]
-            rate = round(1000 * (population - previous) / previous, 3)
-            source = "https://datacommons.org/browser/country/" + code
-            yield str(year), reading(meta, code, rate, f"{year-1}: {previous:,} residents · {year}: {population:,}",
-                                     source, population=population, previous_population=previous, facet=facet)
-            produced += 1
-        require(produced >= meta["minimum_periods"], "Incomplete country population history")
+            hits = {}
+            for facet in groups[entity].get("orderedFacets", []):
+                if not any(str(o.get("date")) == str(year) and o.get("value") is not None
+                           for o in facet.get("observations", [])):
+                    continue
+                ref = str(facet["facetId"])
+                require(ref and ref not in hits, "Duplicate Data Commons series identifier")
+                info = data.get("facets", {}).get(ref, {})
+                hits[ref] = info.get("importName") or info.get("provenanceId") or ref
+            if not hits:
+                continue
+            collected += 1
+            sources = ", ".join(sorted(set(hits.values())))
+            yield str(year), reading(meta, code, len(hits), f"{year} population · series returned: {sources}",
+                                     "https://datacommons.org/browser/" + entity + "?statVar=Count_Person",
+                                     source_facets=hits)
+        require(collected >= meta["minimum_periods"], "Insufficient dated Data Commons coverage for " + code)
 
 
 def openaq(meta, fetch):

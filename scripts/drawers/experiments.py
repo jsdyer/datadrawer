@@ -1,6 +1,7 @@
 """Public files and small anonymous queries. All charts run on retained data."""
 
 import calendar, csv, gzip, io, json, math, re, zipfile
+import os
 from collections import defaultdict
 from datetime import date, datetime, timedelta
 from statistics import mean

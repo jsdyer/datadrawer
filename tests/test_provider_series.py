@@ -34,23 +34,34 @@ class ProviderSeries(unittest.TestCase):
         redirect = provider_access.NoCredentialRedirect()
         self.assertIsNone(redirect.redirect_request(None, None, 302, "", {}, "https://example.org"))
 
-    def test_population_needs_consecutive_years_and_expected_facet(self):
+    def test_population_coverage_counts_dated_facets_and_preserves_gaps(self):
         meta = read(DATA / "dcgrowth/about.json")
-        meta.update(labels={"CAN":"Canada"}, minimum_periods=1)
-        facet = "test-wdi-annual"
-        value = {"facets":{facet:{"importName":"WorldDevelopmentIndicators"}}, "byVariable":{"Count_Person":{"byEntity":{
-            "country/CAN":{"orderedFacets":[{"facetId":facet,"observations":[{"date":"2000","value":90},
-                    {"date":"2002","value":100},{"date":"2003","value":98}]}]}}}}}
+        meta.update(labels={"CAN":"Canada"}, minimum_periods=1, sample_years=[2000,2005])
         def get(key, url, body, *, credential):
             self.assertEqual(credential, "datacommons")
             self.assertIn("variable.dcids=Count_Person", url)
-            self.assertIsNone(body)
-            return json.dumps(value)
+            if key.endswith("2000"):
+                return json.dumps({"byVariable":{"Count_Person":{"byEntity":{}}}})
+            facets = [{"facetId":"1","observations":[{"date":"2005","value":90}]},
+                      {"facetId":"2","observations":[{"date":"2005","value":94}]},
+                      {"facetId":"3","observations":[{"date":"2004","value":85}]}]
+            return json.dumps({"facets":{"1":{"importName":"Statistics A"},"2":{"importName":"Statistics B"}},
+                               "byVariable":{"Count_Person":{"byEntity":{"country/CAN":{"orderedFacets":facets}}}}})
         rows = list(series.datacommons(meta, get))
-        self.assertEqual([(y, r["value"], r["previous_population"]) for y,r in rows], [("2003",-20.0,100)])
-        value["facets"][facet]["importName"]="OtherSource"
-        with self.assertRaisesRegex(ValueError, "World Bank"):
-            list(series.datacommons(meta, get))
+        self.assertEqual([(y,r["value"]) for y,r in rows], [("2005",2)])
+        self.assertEqual(set(rows[0][1]["source_facets"]), {"1","2"})
+
+    def test_optional_openalex_key_reaches_only_works_collector(self):
+        from drawers import experiments
+        meta=read(DATA/"papertitles/about.json")
+        meta.update(minimum_periods=1,queries={"quantum":"quantum computing"})
+        def fetch(provider,url):
+            self.assertEqual(provider,"openalex")
+            self.assertTrue(url.startswith("https://api.openalex.org/works?"))
+            return json.dumps({"meta":{"groups_count":1},"group_by":[{"key":"2000","count":15}]})
+        with patch.dict(os.environ,{"OPENALEX_API_KEY":"test-binding"}), patch.object(provider_access,"fetch",side_effect=fetch):
+            result=list(experiments.collect_source(meta,None,{"latest":{}},[]))
+        self.assertEqual(result[0][2][0]["value"],15)
 
     def test_census_keeps_margin_and_rejects_suppression(self):
         meta = read(DATA / "acsborder/about.json")

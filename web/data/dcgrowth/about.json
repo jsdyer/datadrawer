@@ -1,10 +1,10 @@
 {
   "id": "dcgrowth",
-  "name": "Annual population change per 1,000 residents",
-  "question": "How quickly did the populations of Canada, Brazil, India and South Africa change?",
-  "publisher": "Data Commons · World Bank, World Development Indicators",
+  "name": "Population source coverage in Data Commons",
+  "question": "How many source series returned a population estimate for each country and year?",
+  "publisher": "Data Commons",
   "region": "Global",
-  "unit": "change per 1,000 residents",
+  "unit": "distinct source series returned",
   "labels": {
     "CAN": "Canada",
     "BRA": "Brazil",
@@ -12,20 +12,20 @@
     "IND": "India"
   },
   "default": "CAN",
-  "notes": "CoolCode subtracts two consecutive annual population estimates and divides the difference by the earlier population, then multiplies by 1,000. The receipt records both estimates and the Data Commons source facet. Missing years do not form pairs.",
-  "keywords": "Annual population change per 1,000 residents Data Commons · World Bank, World Development Indicators Global",
+  "notes": "At five-year intervals, CoolCode counts each distinct Data Commons source series (facet) that returns a dated national population estimate. A publisher can supply multiple series or methods. An unreturned country-year is left blank. The receipts identify the returned sources. The numbers describe catalogue coverage, not population size or growth.",
+  "keywords": "Data Commons population countries coverage estimates sources demographics Canada Brazil India South Africa",
   "related": "",
-  "terms": "World Bank World Development Indicators · CC BY 4.0",
-  "licence": "https://datacatalog.worldbank.org/public-licenses",
-  "attribution": "Data Commons · World Bank, World Development Indicators · World Bank World Development Indicators · CC BY 4.0",
+  "terms": "Data Commons source metadata · attribution on each chart",
+  "licence": "https://docs.datacommons.org/attribution.html",
+  "attribution": "Source: Data Commons (datacommons.org). CoolCode counted source series returned for Count_Person.",
   "adapter": "historical",
   "reader": "provider_series",
   "minutes": 43200,
   "cadence": "Checked every 30 days",
   "period": "year",
-  "minimum_periods": 2,
+  "minimum_periods": 4,
   "retain_coverage": true,
-  "url": "https://data.worldbank.org/indicator/SP.POP.TOTL",
+  "url": "https://datacommons.org/browser/Count_Person",
   "feed": "https://api.datacommons.org/v2/observation",
   "api_access": "key",
   "request": {
@@ -35,7 +35,7 @@
     "documentation": "https://docs.datacommons.org/api/rest/v2/observation",
     "format": "JSON",
     "access": "Repository credential",
-    "selection": "Read all dates for each country using the documented World Bank WDI facet. If its identifier changes, locate the annual World Bank source by provenance. Record the selected facet and both populations."
+    "selection": "Request Count_Person for one country and one year at five-year intervals from 2000 through 2025. Count distinct source facet IDs that return an observation dated to the selected year. Retain facet IDs and names."
   },
   "connections": [
     {
@@ -43,17 +43,23 @@
       "title": "Census Lens",
       "url": "https://coolcode.ca/census-lens/",
       "fields": [
-        "ISO country",
-        "year",
-        "population"
+        "country DCID",
+        "reference year",
+        "source facet ID"
       ],
       "status": "Proposed use",
-      "use": "Compare changes in population with Canadian census profiles.",
-      "limit": "The national estimates and Canadian census counts use different reference dates."
+      "use": "Check data availability before comparing national population figures with Canadian census profiles.",
+      "limit": "A catalogue source count does not measure demographic change."
     }
   ],
   "credential_provider": "datacommons",
-  "start_year": 2000,
-  "signed": true,
-  "documented_facet": "3981252704"
+  "interval_months": 60,
+  "sample_years": [
+    2000,
+    2005,
+    2010,
+    2015,
+    2020,
+    2025
+  ]
 }

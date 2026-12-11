@@ -487,7 +487,7 @@ const guides = {
   ausliquidations: { insolvencyatlas: "Explore insolvency counts and rates, or compare filings with grocery prices and policy rates." },
   acmatv: { "cancon-atlas": "Explore Canadian music by decade, language or artist. Compare CRTC decisions and playing times for recordings with the same title." },
   acsborder: { "census-lens": "Compare housing costs across vintages." },
-  dcgrowth: { "census-lens": "Compare changes in population with Canadian census profiles." },
+  dcgrowth: { "census-lens": "Check data availability before comparing national population figures with Canadian census profiles." },
   clarkair: { "airpair": "Compare stations by location and period." },
   workshareus: { "metroeconomy": "Compare labour-market participation with Canadian employment series." },
   residentialpower: { "gridpulse": "Compare state retail price changes with periods of changing generation." },
