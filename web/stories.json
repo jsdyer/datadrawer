@@ -32,7 +32,9 @@
       "firecost",
       "hotdays",
       "eeaindustry",
-      "atlanticseasons"
+      "atlanticseasons",
+      "npriprovince",
+      "echowater"
     ],
     "Everyday life": [
       "maple",
@@ -53,7 +55,10 @@
       "usfood",
       "onlinesales",
       "eusafety",
-      "cpscrecalls"
+      "cpscrecalls",
+      "canrecallupdates",
+      "dinmarketdates",
+      "npideactivations"
     ],
     "Music & film": [
       "radio",
@@ -61,7 +66,8 @@
       "drivein",
       "movies",
       "music",
-      "tapes"
+      "tapes",
+      "crtcradio"
     ],
     "Travel": [
       "halifax",
@@ -84,7 +90,9 @@
       "gbvehicles",
       "euaviation",
       "noaacharts",
-      "ukrouteing"
+      "ukrouteing",
+      "canroadcasualties",
+      "tcvehiclefile"
     ],
     "People & places": [
       "bcmun",
@@ -127,7 +135,9 @@
       "uscismedians",
       "gmcentrants",
       "ipedsheadcounts",
-      "studyenrol"
+      "studyenrol",
+      "chinmuseums",
+      "chinclasses"
     ],
     "Technology": [
       "internet",
@@ -151,7 +161,8 @@
       "netnumbers",
       "routegrowth",
       "releasecalendar",
-      "uspatents"
+      "uspatents",
+      "oonivolume"
     ],
     "Money & public life": [
       "jobbank",
@@ -211,7 +222,12 @@
       "leiregistrations",
       "phmsaincidents",
       "cerincidents",
-      "artsgrants"
+      "artsgrants",
+      "federalworkforce",
+      "cafcreports",
+      "pspchistory",
+      "federalturnout",
+      "cfpbnorthwest"
     ],
     "Science & research": [
       "perimeter",
@@ -224,7 +240,8 @@
       "chsareas",
       "encsource",
       "flunetcanada",
-      "ostiwaves"
+      "ostiwaves",
+      "crossrefjournals"
     ]
   },
   "context": {
@@ -416,7 +433,25 @@
     "flunetcanada": "Annual sums of Canada’s non-sentinel national reports. Each series requires a numeric value for every ISO week, including week 53 when present. Testing policies and coverage change over time. These counts measure reported laboratory activity, not population infection rates.",
     "ipedsheadcounts": "The IPEDS 12-month unduplicated headcount counts each student once at a reporting institution for the year ending June 30. These are individual campuses or institutions identified by UNITID. Use the revised file when the publisher includes one.",
     "studyenrol": "Postsecondary Student Information System fall snapshot. The displayed year starts the academic year. Each series includes all fields of study, registration statuses and genders. Enrolments count programs and can include a student more than once. Published counts are rounded to a multiple of three.",
-    "ostiwaves": "The OSTI title search is filtered locally to titles containing the phrase “wave energy converter”, including its plural. Count distinct OSTI record IDs by publication year and publisher-assigned product type. Journal articles and technical reports are subsets. Index coverage and retrospective additions affect the counts."
+    "ostiwaves": "The OSTI title search is filtered locally to titles containing the phrase “wave energy converter”, including its plural. Count distinct OSTI record IDs by publication year and publisher-assigned product type. Journal articles and technical reports are subsets. Index coverage and retrospective additions affect the counts.",
+    "canroadcasualties": "Police-reported road collisions in the 2024 National Collision Database publication. Serious injuries include victims admitted to hospital and are included in total injuries. Later editions can revise earlier years.",
+    "canrecallupdates": "Each dated NID is counted once, in the year of its last update in this export. Archived notices are included. Undated notices are excluded. The organization groups shown are subsets of the total. Later edits can move a notice to a different year.",
+    "dinmarketdates": "Group distinct DPD drug codes by the recorded original market date. The marketed subset uses the status at capture. A product can change status. Products without an original market date are excluded. These are product records and one active ingredient can occur in many products.",
+    "federalworkforce": "March 31 headcounts by province of work. Add the core public administration and separate agencies. Geography follows work location, including the Treasury Board’s separate National Capital Region treatment.",
+    "cafcreports": "Count distinct published Number ID records by month received. The national series selects Country = Canada and includes reports without a province. Provincial series are subsets. Many frauds go unreported. The CSV coverage ends on the date in its filename. The publisher flagged a reporting-system change after September 2025.",
+    "pspchistory": "Each fiscal file is shown under its April start year. The original and amendment series count distinct reference and amendment pairs. The third series counts distinct references appearing in that file. A contract can appear in several fiscal files. Coverage is PSPC procurement on behalf of federal departments and agencies, and CanadaBuys restructured the files in 2026.",
+    "crtcradio": "CRTC Radio Sector Table 4 counts reporting stations by service type. The broadcast year ends August 31. An authorization can exist without a matching annual financial return. The total reconciles to the four categories.",
+    "npriprovince": "Provincial totals for sulphur dioxide released to air by facilities reporting to NPRI. Select the named substance, medium and tonnes in the published ten-year table. Reporting thresholds and coverage apply. Ambient air concentrations are a different measurement. Older captured editions remain available as the source window moves.",
+    "chinmuseums": "CHIN studied the online presence of heritage institutions during 2022–2023. Choose Canada or a province or territory. Groups overlap. Searchable includes study classes A and C. Any online material includes A to D. Artefacts Canada participation is its own indicator. Results describe the studied institutions and period.",
+    "chinclasses": "The SPARQL query counts distinct immediate child class URIs under top concepts. Switch between the English and French category labels for the same classifications. Museum objects and deeper vocabulary terms are outside this count.",
+    "federalturnout": "Official national turnout in federal general elections from 1993. Each point is the election month. The denominator is the number of electors on lists. Elections occur at irregular intervals.",
+    "npideactivations": "The monthly NPPES file contains deactivated NPIs and their deactivation dates. Group the current list by that date and show complete calendar years. A reactivation can change historical counts in a later file. Individuals and organizations can hold NPIs. Deactivation does not establish a licence lapse or a provider closure.",
+    "crossrefjournals": "Crossref journal-article metadata grouped by published year and journal ISSN. The two journals are Canadian. Authors can work anywhere. Counts can change following backfills or corrected publication dates.",
+    "oonivolume": "Monthly aggregate counts for the Web Connectivity test by probe country. The latest incomplete month is omitted. Counts depend on volunteer participation and repeat testing. These figures measure submission volume, not users, coverage, or the prevalence of censorship.",
+    "echowater": "EPA ECHO State Statistics reports counts for individual NPDES permits by calendar year. These series select major permits with pollutant loadings in the state table. A permit with a reported loading does not establish an enforcement action or a violation.",
+    "cfpbnorthwest": "Group published complaint entries by consumer state and the calendar year the CFPB received them. The aggregate requests return exact totals. Publication rules, awareness and reporting volumes change. The figures cannot measure the prevalence or merits of complaints.",
+    "uscomplaints": "Each bar counts public database entries by the year the CFPB received the complaint. Only completed calendar years from 2012 are included. Publication takes time and totals can change. Coverage, reporting behaviour and products accepted have changed. Complaints are allegations and this count cannot tell us how common a problem is. The response breakdown uses the company response labels in this edition. Monetary relief is a category, not an amount. Earlier records also used a general relief category. Timeliness is a separate field. Neither measure tells us whether the consumer was satisfied.",
+    "tcvehiclefile": "Transport Canada’s rolling 60-day file includes updated campaigns, including recalls originally issued in earlier years. Each campaign counts once per product category. A campaign can cover several categories or model years. Grouping by original issue year counts each recall number once."
   },
   "stories": [
     {
@@ -4298,6 +4333,413 @@
       "style": "bars",
       "palette": "lagoon",
       "next": "wave-energy-research-records"
+    },
+    {
+      "k": "canroadcasualties",
+      "id": "fatalities",
+      "slug": "canadian-road-deaths",
+      "title": "How many people died in Canadian road collisions?",
+      "label": "Road fatalities · people",
+      "note": "Police-reported road collisions in the 2024 National Collision Database publication. Serious injuries include victims admitted to hospital and are included in total injuries. Later editions can revise earlier years.",
+      "style": "bars",
+      "palette": "ice",
+      "next": "canadian-serious-road-injuries"
+    },
+    {
+      "k": "canroadcasualties",
+      "id": "serious",
+      "slug": "canadian-serious-road-injuries",
+      "title": "How many people were seriously injured in Canadian road collisions?",
+      "label": "Serious injuries · people",
+      "note": "Police-reported road collisions in the 2024 National Collision Database publication. Serious injuries include victims admitted to hospital and are included in total injuries. Later editions can revise earlier years.",
+      "style": "bars",
+      "palette": "ice",
+      "next": "canadian-road-injuries"
+    },
+    {
+      "k": "canroadcasualties",
+      "id": "injured",
+      "slug": "canadian-road-injuries",
+      "title": "How many people were injured in Canadian road collisions?",
+      "label": "Total injuries · people",
+      "note": "Police-reported road collisions in the 2024 National Collision Database publication. Serious injuries include victims admitted to hospital and are included in total injuries. Later editions can revise earlier years.",
+      "style": "bars",
+      "palette": "ice",
+      "next": "canadian-road-deaths"
+    },
+    {
+      "k": "canrecallupdates",
+      "id": "all",
+      "slug": "canadian-recall-notice-updates",
+      "title": "How many Canadian recall and safety notices were last updated each year?",
+      "label": "All dated catalogue notices · notices",
+      "note": "Each dated NID is counted once, in the year of its last update in this export. Archived notices are included. Undated notices are excluded. The organization groups shown are subsets of the total. Later edits can move a notice to a different year.",
+      "style": "bars",
+      "palette": "orchid",
+      "next": "canadian-consumer-notice-updates"
+    },
+    {
+      "k": "canrecallupdates",
+      "id": "consumer",
+      "slug": "canadian-consumer-notice-updates",
+      "title": "How many consumer product safety notices were last updated each year?",
+      "label": "Consumer product safety · notices",
+      "note": "Each dated NID is counted once, in the year of its last update in this export. Archived notices are included. Undated notices are excluded. The organization groups shown are subsets of the total. Later edits can move a notice to a different year.",
+      "style": "bars",
+      "palette": "orchid",
+      "next": "canadian-device-notice-updates"
+    },
+    {
+      "k": "canrecallupdates",
+      "id": "device",
+      "slug": "canadian-device-notice-updates",
+      "title": "How many medical device notices were last updated each year?",
+      "label": "Medical devices · notices",
+      "note": "Each dated NID is counted once, in the year of its last update in this export. Archived notices are included. Undated notices are excluded. The organization groups shown are subsets of the total. Later edits can move a notice to a different year.",
+      "style": "bars",
+      "palette": "orchid",
+      "next": "cfia-recall-notice-updates"
+    },
+    {
+      "k": "canrecallupdates",
+      "id": "food",
+      "slug": "cfia-recall-notice-updates",
+      "title": "How many CFIA notices in the recall catalogue were last updated each year?",
+      "label": "Canadian Food Inspection Agency · notices",
+      "note": "Each dated NID is counted once, in the year of its last update in this export. Archived notices are included. Undated notices are excluded. The organization groups shown are subsets of the total. Later edits can move a notice to a different year.",
+      "style": "bars",
+      "palette": "orchid",
+      "next": "transport-canada-recall-updates"
+    },
+    {
+      "k": "canrecallupdates",
+      "id": "transport",
+      "slug": "transport-canada-recall-updates",
+      "title": "How many Transport Canada notices in the recall catalogue were last updated each year?",
+      "label": "Transport Canada · notices",
+      "note": "Each dated NID is counted once, in the year of its last update in this export. Archived notices are included. Undated notices are excluded. The organization groups shown are subsets of the total. Later edits can move a notice to a different year.",
+      "style": "bars",
+      "palette": "orchid",
+      "next": "canadian-recall-notice-updates"
+    },
+    {
+      "k": "dinmarketdates",
+      "id": "all",
+      "slug": "canadian-drug-original-market-dates",
+      "title": "How many Canadian drug product records share an original market year?",
+      "label": "All records with an original market date · drug product records",
+      "note": "Group distinct DPD drug codes by the recorded original market date. The marketed subset uses the status at capture. A product can change status. Products without an original market date are excluded. These are product records and one active ingredient can occur in many products.",
+      "style": "bars",
+      "palette": "orchid",
+      "next": "canadian-marketed-drug-cohorts"
+    },
+    {
+      "k": "dinmarketdates",
+      "id": "marketed",
+      "slug": "canadian-marketed-drug-cohorts",
+      "title": "How many records from each market year are currently listed as marketed?",
+      "label": "Marketed in the captured edition · drug product records",
+      "note": "Group distinct DPD drug codes by the recorded original market date. The marketed subset uses the status at capture. A product can change status. Products without an original market date are excluded. These are product records and one active ingredient can occur in many products.",
+      "style": "bars",
+      "palette": "orchid",
+      "next": "canadian-drug-original-market-dates"
+    },
+    {
+      "k": "federalworkforce",
+      "id": "bc",
+      "slug": "bc-federal-public-service",
+      "title": "How many federal public service employees worked in B.C.?",
+      "label": "British Columbia · employees",
+      "note": "March 31 headcounts by province of work. Add the core public administration and separate agencies. Geography follows work location, including the Treasury Board’s separate National Capital Region treatment.",
+      "style": "bars",
+      "palette": "maple",
+      "next": "nova-scotia-federal-public-service"
+    },
+    {
+      "k": "federalworkforce",
+      "id": "ns",
+      "slug": "nova-scotia-federal-public-service",
+      "title": "How many federal public service employees worked in Nova Scotia?",
+      "label": "Nova Scotia · employees",
+      "note": "March 31 headcounts by province of work. Add the core public administration and separate agencies. Geography follows work location, including the Treasury Board’s separate National Capital Region treatment.",
+      "style": "bars",
+      "palette": "maple",
+      "next": "alberta-federal-public-service"
+    },
+    {
+      "k": "federalworkforce",
+      "id": "ab",
+      "slug": "alberta-federal-public-service",
+      "title": "How many federal public service employees worked in Alberta?",
+      "label": "Alberta · employees",
+      "note": "March 31 headcounts by province of work. Add the core public administration and separate agencies. Geography follows work location, including the Treasury Board’s separate National Capital Region treatment.",
+      "style": "bars",
+      "palette": "maple",
+      "next": "bc-federal-public-service"
+    },
+    {
+      "k": "cafcreports",
+      "id": "canada",
+      "slug": "canadian-antifraud-reports",
+      "title": "How many CAFC reports identified Canada each month?",
+      "label": "Reported country is Canada · published report records",
+      "note": "Count distinct published Number ID records by month received. The national series selects Country = Canada and includes reports without a province. Provincial series are subsets. Many frauds go unreported. The CSV coverage ends on the date in its filename. The publisher flagged a reporting-system change after September 2025.",
+      "style": "line",
+      "palette": "maple",
+      "next": "bc-antifraud-reports"
+    },
+    {
+      "k": "cafcreports",
+      "id": "bc",
+      "slug": "bc-antifraud-reports",
+      "title": "How many B.C. reports reached the Canadian Anti-Fraud Centre?",
+      "label": "British Columbia · published report records",
+      "note": "Count distinct published Number ID records by month received. The national series selects Country = Canada and includes reports without a province. Provincial series are subsets. Many frauds go unreported. The CSV coverage ends on the date in its filename. The publisher flagged a reporting-system change after September 2025.",
+      "style": "line",
+      "palette": "maple",
+      "next": "nova-scotia-antifraud-reports"
+    },
+    {
+      "k": "cafcreports",
+      "id": "ns",
+      "slug": "nova-scotia-antifraud-reports",
+      "title": "How many Nova Scotia reports reached the Canadian Anti-Fraud Centre?",
+      "label": "Nova Scotia · published report records",
+      "note": "Count distinct published Number ID records by month received. The national series selects Country = Canada and includes reports without a province. Provincial series are subsets. Many frauds go unreported. The CSV coverage ends on the date in its filename. The publisher flagged a reporting-system change after September 2025.",
+      "style": "line",
+      "palette": "maple",
+      "next": "canadian-antifraud-reports"
+    },
+    {
+      "k": "pspchistory",
+      "id": "originals",
+      "slug": "pspc-original-contract-records",
+      "title": "How many original records appear in each PSPC contract history file?",
+      "label": "Original records (amendment 000) · records or references",
+      "note": "Each fiscal file is shown under its April start year. The original and amendment series count distinct reference and amendment pairs. The third series counts distinct references appearing in that file. A contract can appear in several fiscal files. Coverage is PSPC procurement on behalf of federal departments and agencies, and CanadaBuys restructured the files in 2026.",
+      "style": "bars",
+      "palette": "maple",
+      "next": "pspc-contract-amendment-records"
+    },
+    {
+      "k": "pspchistory",
+      "id": "amendments",
+      "slug": "pspc-contract-amendment-records",
+      "title": "How many amendments appear in each PSPC contract history file?",
+      "label": "Amendment records · records or references",
+      "note": "Each fiscal file is shown under its April start year. The original and amendment series count distinct reference and amendment pairs. The third series counts distinct references appearing in that file. A contract can appear in several fiscal files. Coverage is PSPC procurement on behalf of federal departments and agencies, and CanadaBuys restructured the files in 2026.",
+      "style": "bars",
+      "palette": "maple",
+      "next": "pspc-contract-references"
+    },
+    {
+      "k": "pspchistory",
+      "id": "contracts",
+      "slug": "pspc-contract-references",
+      "title": "How many distinct contract references appear in each PSPC fiscal file?",
+      "label": "Distinct contract references · records or references",
+      "note": "Each fiscal file is shown under its April start year. The original and amendment series count distinct reference and amendment pairs. The third series counts distinct references appearing in that file. A contract can appear in several fiscal files. Coverage is PSPC procurement on behalf of federal departments and agencies, and CanadaBuys restructured the files in 2026.",
+      "style": "bars",
+      "palette": "maple",
+      "next": "pspc-original-contract-records"
+    },
+    {
+      "k": "crtcradio",
+      "id": "total",
+      "slug": "crtc-reporting-radio-stations",
+      "title": "How many non-commercial radio stations reported to the CRTC?",
+      "label": "All non-commercial reporters · reporting stations",
+      "note": "CRTC Radio Sector Table 4 counts reporting stations by service type. The broadcast year ends August 31. An authorization can exist without a matching annual financial return. The total reconciles to the four categories.",
+      "style": "bars",
+      "palette": "lagoon",
+      "next": "canadian-campus-radio-stations"
+    },
+    {
+      "k": "crtcradio",
+      "id": "campus",
+      "slug": "canadian-campus-radio-stations",
+      "title": "How many campus radio stations reported to the CRTC?",
+      "label": "Campus · reporting stations",
+      "note": "CRTC Radio Sector Table 4 counts reporting stations by service type. The broadcast year ends August 31. An authorization can exist without a matching annual financial return. The total reconciles to the four categories.",
+      "style": "bars",
+      "palette": "lagoon",
+      "next": "canadian-community-radio-stations"
+    },
+    {
+      "k": "crtcradio",
+      "id": "community",
+      "slug": "canadian-community-radio-stations",
+      "title": "How many community radio stations reported to the CRTC?",
+      "label": "Community · reporting stations",
+      "note": "CRTC Radio Sector Table 4 counts reporting stations by service type. The broadcast year ends August 31. An authorization can exist without a matching annual financial return. The total reconciles to the four categories.",
+      "style": "bars",
+      "palette": "lagoon",
+      "next": "canadian-indigenous-radio-reporters"
+    },
+    {
+      "k": "crtcradio",
+      "id": "indigenous",
+      "slug": "canadian-indigenous-radio-reporters",
+      "title": "How many Indigenous radio stations reported to the CRTC?",
+      "label": "Indigenous · reporting stations",
+      "note": "CRTC Radio Sector Table 4 counts reporting stations by service type. The broadcast year ends August 31. An authorization can exist without a matching annual financial return. The total reconciles to the four categories.",
+      "style": "bars",
+      "palette": "lagoon",
+      "next": "canadian-religious-radio-reporters"
+    },
+    {
+      "k": "crtcradio",
+      "id": "religious",
+      "slug": "canadian-religious-radio-reporters",
+      "title": "How many religious radio stations reported to the CRTC?",
+      "label": "Religious · reporting stations",
+      "note": "CRTC Radio Sector Table 4 counts reporting stations by service type. The broadcast year ends August 31. An authorization can exist without a matching annual financial return. The total reconciles to the four categories.",
+      "style": "bars",
+      "palette": "lagoon",
+      "next": "crtc-reporting-radio-stations"
+    },
+    {
+      "k": "npriprovince",
+      "id": "bc",
+      "slug": "bc-npri-sulphur-dioxide",
+      "title": "How much sulphur dioxide was reported released to air in B.C.?",
+      "label": "British Columbia · tonnes",
+      "note": "Provincial totals for sulphur dioxide released to air by facilities reporting to NPRI. Select the named substance, medium and tonnes in the published ten-year table. Reporting thresholds and coverage apply. Ambient air concentrations are a different measurement. Older captured editions remain available as the source window moves.",
+      "style": "bars",
+      "palette": "lagoon",
+      "next": "nova-scotia-npri-sulphur-dioxide"
+    },
+    {
+      "k": "npriprovince",
+      "id": "ns",
+      "slug": "nova-scotia-npri-sulphur-dioxide",
+      "title": "How much sulphur dioxide was reported released to air in Nova Scotia?",
+      "label": "Nova Scotia · tonnes",
+      "note": "Provincial totals for sulphur dioxide released to air by facilities reporting to NPRI. Select the named substance, medium and tonnes in the published ten-year table. Reporting thresholds and coverage apply. Ambient air concentrations are a different measurement. Older captured editions remain available as the source window moves.",
+      "style": "bars",
+      "palette": "lagoon",
+      "next": "ontario-npri-sulphur-dioxide"
+    },
+    {
+      "k": "npriprovince",
+      "id": "on",
+      "slug": "ontario-npri-sulphur-dioxide",
+      "title": "How much sulphur dioxide was reported released to air in Ontario?",
+      "label": "Ontario · tonnes",
+      "note": "Provincial totals for sulphur dioxide released to air by facilities reporting to NPRI. Select the named substance, medium and tonnes in the published ten-year table. Reporting thresholds and coverage apply. Ambient air concentrations are a different measurement. Older captured editions remain available as the source window moves.",
+      "style": "bars",
+      "palette": "lagoon",
+      "next": "bc-npri-sulphur-dioxide"
+    },
+    {
+      "k": "federalturnout",
+      "id": "turnout",
+      "slug": "canadian-federal-election-turnout",
+      "title": "What share of listed electors voted in each Canadian federal election?",
+      "label": "Official turnout · percent of listed electors",
+      "note": "Official national turnout in federal general elections from 1993. Each point is the election month. The denominator is the number of electors on lists. Elections occur at irregular intervals.",
+      "style": "line",
+      "palette": "maple",
+      "next": "bc-federal-public-service"
+    },
+    {
+      "k": "npideactivations",
+      "id": "deactivated",
+      "slug": "us-provider-identifier-deactivations",
+      "title": "When were identifiers on the current US NPI deactivation list deactivated?",
+      "label": "Identifiers on the replacement list · deactivated identifiers",
+      "note": "The monthly NPPES file contains deactivated NPIs and their deactivation dates. Group the current list by that date and show complete calendar years. A reactivation can change historical counts in a later file. Individuals and organizations can hold NPIs. Deactivation does not establish a licence lapse or a provider closure.",
+      "style": "bars",
+      "palette": "orchid",
+      "next": "uk-doctors-first-licences"
+    },
+    {
+      "k": "crossrefjournals",
+      "id": "earth",
+      "slug": "canadian-earth-science-articles",
+      "title": "How many Canadian Journal of Earth Sciences articles did Crossref index by publication year?",
+      "label": "Canadian Journal of Earth Sciences · journal article records",
+      "note": "Crossref journal-article metadata grouped by published year and journal ISSN. The two journals are Canadian. Authors can work anywhere. Counts can change following backfills or corrected publication dates.",
+      "style": "bars",
+      "palette": "lagoon",
+      "next": "canadian-fisheries-journal-articles"
+    },
+    {
+      "k": "crossrefjournals",
+      "id": "fish",
+      "slug": "canadian-fisheries-journal-articles",
+      "title": "How many Canadian Journal of Fisheries and Aquatic Sciences articles did Crossref index by publication year?",
+      "label": "Canadian Journal of Fisheries and Aquatic Sciences · journal article records",
+      "note": "Crossref journal-article metadata grouped by published year and journal ISSN. The two journals are Canadian. Authors can work anywhere. Counts can change following backfills or corrected publication dates.",
+      "style": "bars",
+      "palette": "lagoon",
+      "next": "canadian-earth-science-articles"
+    },
+    {
+      "k": "oonivolume",
+      "id": "ca",
+      "slug": "canadian-ooni-measurements",
+      "title": "How many OONI Web Connectivity measurements came from Canada?",
+      "label": "Canada · measurements",
+      "note": "Monthly aggregate counts for the Web Connectivity test by probe country. The latest incomplete month is omitted. Counts depend on volunteer participation and repeat testing. These figures measure submission volume, not users, coverage, or the prevalence of censorship.",
+      "style": "line",
+      "palette": "ice",
+      "next": "us-ooni-measurements"
+    },
+    {
+      "k": "oonivolume",
+      "id": "us",
+      "slug": "us-ooni-measurements",
+      "title": "How many OONI Web Connectivity measurements came from the US?",
+      "label": "United States · measurements",
+      "note": "Monthly aggregate counts for the Web Connectivity test by probe country. The latest incomplete month is omitted. Counts depend on volunteer participation and repeat testing. These figures measure submission volume, not users, coverage, or the prevalence of censorship.",
+      "style": "line",
+      "palette": "ice",
+      "next": "canadian-ooni-measurements"
+    },
+    {
+      "k": "echowater",
+      "id": "wa",
+      "slug": "washington-epa-water-permits",
+      "title": "How many major Washington permits had pollutant loadings in EPA ECHO?",
+      "label": "Washington · major permits with loadings",
+      "note": "EPA ECHO State Statistics reports counts for individual NPDES permits by calendar year. These series select major permits with pollutant loadings in the state table. A permit with a reported loading does not establish an enforcement action or a violation.",
+      "style": "bars",
+      "palette": "lagoon",
+      "next": "oregon-epa-water-permits"
+    },
+    {
+      "k": "echowater",
+      "id": "or",
+      "slug": "oregon-epa-water-permits",
+      "title": "How many major Oregon permits had pollutant loadings in EPA ECHO?",
+      "label": "Oregon · major permits with loadings",
+      "note": "EPA ECHO State Statistics reports counts for individual NPDES permits by calendar year. These series select major permits with pollutant loadings in the state table. A permit with a reported loading does not establish an enforcement action or a violation.",
+      "style": "bars",
+      "palette": "lagoon",
+      "next": "washington-epa-water-permits"
+    },
+    {
+      "k": "cfpbnorthwest",
+      "id": "wa",
+      "slug": "washington-consumer-complaints",
+      "title": "How many published CFPB complaints came from Washington consumers?",
+      "label": "Washington · published complaints",
+      "note": "Group published complaint entries by consumer state and the calendar year the CFPB received them. The aggregate requests return exact totals. Publication rules, awareness and reporting volumes change. The figures cannot measure the prevalence or merits of complaints.",
+      "style": "bars",
+      "palette": "maple",
+      "next": "oregon-consumer-complaints"
+    },
+    {
+      "k": "cfpbnorthwest",
+      "id": "or",
+      "slug": "oregon-consumer-complaints",
+      "title": "How many published CFPB complaints came from Oregon consumers?",
+      "label": "Oregon · published complaints",
+      "note": "Group published complaint entries by consumer state and the calendar year the CFPB received them. The aggregate requests return exact totals. Publication rules, awareness and reporting volumes change. The figures cannot measure the prevalence or merits of complaints.",
+      "style": "bars",
+      "palette": "maple",
+      "next": "washington-consumer-complaints"
     }
   ],
   "publicSources": {
@@ -4483,7 +4925,22 @@
     "flunetcanada": "https://www.who.int/tools/flunet",
     "ipedsheadcounts": "https://nces.ed.gov/ipeds/",
     "studyenrol": "https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=3710027502",
-    "ostiwaves": "https://www.osti.gov/api/v1/docs"
+    "ostiwaves": "https://www.osti.gov/api/v1/docs",
+    "canroadcasualties": "https://tc.canada.ca/en/road-transportation/statistics-data/canadian-motor-vehicle-traffic-collision-statistics/2024/canadian-motor-vehicle-traffic-collision-statistics-2024",
+    "canrecallupdates": "https://open.canada.ca/data/en/dataset/d38de914-c94c-429b-8ab1-8776c31643e3",
+    "dinmarketdates": "https://health-products.canada.ca/api/documentation/dpd-documentation-en.html",
+    "federalworkforce": "https://open.canada.ca/data/en/dataset/f0d12b41-54dc-4784-ad2b-83dffed2ab84",
+    "cafcreports": "https://open.canada.ca/data/en/dataset/6a09c998-cddb-4a22-beff-4dca67ab892f",
+    "pspchistory": "https://open.canada.ca/data/en/dataset/4fe645a1-ffcd-40c1-9385-2c771be956a4",
+    "crtcradio": "https://open.canada.ca/data/en/dataset/3d54f3bc-0763-4016-b1d7-d6ce14c9457f",
+    "npriprovince": "https://open.canada.ca/data/en/dataset/80298f8d-b23e-4f29-9f03-661a95949d0f",
+    "chinmuseums": "https://open.canada.ca/data/en/dataset/a01d8483-04d4-4428-8ad4-16949f91fe75",
+    "chinclasses": "https://page.nomenclature.info/sparql.app?lang=en",
+    "federalturnout": "https://www.elections.ca/content.aspx?section=ele&dir=turn&document=index&lang=e",
+    "npideactivations": "https://www.cms.gov/medicare/regulations-guidance/administrative-simplification/data-dissemination",
+    "echowater": "https://echo.epa.gov/trends/loading-tool/get-data/state-statistics",
+    "cfpbnorthwest": "https://www.consumerfinance.gov/data-research/consumer-complaints/",
+    "tcvehiclefile": "https://open.canada.ca/data/en/dataset/1991fef6-9dfe-40e2-a0c6-19c60ddf4a02"
   },
   "independentSources": {
     "papertitles": "https://openalex.org/",
@@ -4502,7 +4959,9 @@
     "hotdays": "https://open-meteo.com/en/docs/historical-weather-api",
     "wdtkmilestones": "https://www.mysociety.org/category/whatdotheyknow/",
     "leiregistrations": "https://www.gleif.org/en/lei-data/gleif-api",
-    "gmcentrants": "https://www.gmc-uk.org/about/what-we-do-and-why/data-and-research/the-state-of-medical-education-and-practice-in-the-uk/workforce-report"
+    "gmcentrants": "https://www.gmc-uk.org/about/what-we-do-and-why/data-and-research/the-state-of-medical-education-and-practice-in-the-uk/workforce-report",
+    "crossrefjournals": "https://www.crossref.org/documentation/retrieve-metadata/rest-api/",
+    "oonivolume": "https://ooni.org/data/"
   },
   "comparisons": {
     "usfood": {
@@ -4772,6 +5231,66 @@
       "default": "journal",
       "kind": "Record type",
       "heading": "Compare two OSTI record counts by publication year"
+    },
+    "canroadcasualties": {
+      "default": "serious",
+      "kind": "Casualty measure",
+      "heading": "Compare casualty counts from the same edition"
+    },
+    "canrecallupdates": {
+      "default": "consumer",
+      "kind": "Notice group",
+      "heading": "Compare notice groups by last update"
+    },
+    "dinmarketdates": {
+      "default": "marketed",
+      "kind": "Status selection",
+      "heading": "Compare a market-date cohort with its currently marketed subset"
+    },
+    "federalworkforce": {
+      "default": "ns",
+      "kind": "Province of work",
+      "heading": "Compare two provinces on March 31"
+    },
+    "cafcreports": {
+      "default": "bc",
+      "kind": "Reporting area",
+      "heading": "Compare CAFC report counts in the same month"
+    },
+    "pspchistory": {
+      "default": "amendments",
+      "kind": "File measure",
+      "heading": "Compare counts within one fiscal file"
+    },
+    "crtcradio": {
+      "default": "community",
+      "kind": "Station service",
+      "heading": "Compare CRTC reporting station groups"
+    },
+    "npriprovince": {
+      "default": "ns",
+      "kind": "Province",
+      "heading": "Compare the same substance, medium and unit"
+    },
+    "crossrefjournals": {
+      "default": "fish",
+      "kind": "Journal",
+      "heading": "Compare two journals by the same publication year"
+    },
+    "oonivolume": {
+      "default": "us",
+      "kind": "Probe country",
+      "heading": "Compare contributions by country for the same month"
+    },
+    "echowater": {
+      "default": "or",
+      "kind": "US state",
+      "heading": "Compare major permit counts in the same year"
+    },
+    "cfpbnorthwest": {
+      "default": "or",
+      "kind": "US state",
+      "heading": "Compare state counts in the same receipt year"
     }
   }
 }

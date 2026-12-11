@@ -1,0 +1,69 @@
+{
+  "id": "pspchistory",
+  "name": "PSPC contract history by fiscal file",
+  "question": "How many contract and amendment records appear in each PSPC fiscal-year file?",
+  "publisher": "Public Services and Procurement Canada · CanadaBuys",
+  "url": "https://open.canada.ca/data/en/dataset/4fe645a1-ffcd-40c1-9385-2c771be956a4",
+  "region": "Canada",
+  "unit": "records or references",
+  "labels": {
+    "originals": "Original records (amendment 000)",
+    "amendments": "Amendment records",
+    "contracts": "Distinct contract references"
+  },
+  "default": "originals",
+  "notes": "Each fiscal file is shown under its April start year. The original and amendment series count distinct reference and amendment pairs. The third series counts distinct references appearing in that file. A contract can appear in several fiscal files. Coverage is PSPC procurement on behalf of federal departments and agencies, and CanadaBuys restructured the files in 2026.",
+  "terms": "Open Government Licence – Canada",
+  "licence": "https://open.canada.ca/en/open-government-licence-canada",
+  "attribution": "Public Services and Procurement Canada · CanadaBuys · PSPC contract history by fiscal file.",
+  "keywords": "PSPC contract history by fiscal file Public Services and Procurement Canada · CanadaBuys Public Services and Procurement Canada",
+  "period": "year",
+  "adapter": "historical",
+  "reader": "federal_series",
+  "feed": "https://open.canada.ca/data/api/3/action/package_show?id=4fe645a1-ffcd-40c1-9385-2c771be956a4",
+  "minimum_periods": 3,
+  "minutes": 129600,
+  "cadence": "Checked every 90 days",
+  "retain_coverage": true,
+  "start_year": 2017,
+  "federal_agencies": [
+    "Public Services and Procurement Canada"
+  ],
+  "package": "4fe645a1-ffcd-40c1-9385-2c771be956a4",
+  "download_host": "canadabuys.canada.ca",
+  "request": {
+    "service": "Canada Open Government (CKAN)",
+    "url": "https://open.canada.ca/data/api/3/action/package_show?id=4fe645a1-ffcd-40c1-9385-2c771be956a4",
+    "documentation": "https://open.canada.ca/en/access-our-application-programming-interface-api",
+    "method": "GET",
+    "format": "CKAN JSON",
+    "access": "No key",
+    "selection": "Resolve the current publisher resource in this catalogue package. The collection keeps the file used for each observation."
+  },
+  "additional_requests": [
+    {
+      "name": "Publisher download",
+      "url": "https://canadabuys.canada.ca/opendata/pub/2025-2026-contractHistory-contratsOctroyes.csv",
+      "documentation": "https://open.canada.ca/data/en/dataset/4fe645a1-ffcd-40c1-9385-2c771be956a4",
+      "method": "GET",
+      "format": "Fiscal-year CSV",
+      "access": "No key",
+      "selection": "Example from the verified edition. Follow the package resource for later editions."
+    }
+  ],
+  "connections": [
+    {
+      "tool": "contractpatterns",
+      "title": "Contract Patterns",
+      "url": "https://coolcode.ca/contractpatterns/",
+      "fields": [
+        "referenceNumber",
+        "amendmentNumber",
+        "fiscal edition"
+      ],
+      "status": "Proposed use",
+      "use": "Follow a contract and its amendments by the reference and amendment sequence.",
+      "limit": "Rows in a fiscal file do not by themselves establish financial growth. Check contract currency, dates and the value definition."
+    }
+  ]
+}

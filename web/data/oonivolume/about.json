@@ -1,0 +1,57 @@
+{
+  "id": "oonivolume",
+  "name": "OONI measurement volume in Canada and the US",
+  "question": "How many Web Connectivity measurements did contributors submit from Canada and the US?",
+  "publisher": "Open Observatory of Network Interference (OONI)",
+  "url": "https://ooni.org/data/",
+  "region": "Cross-country / worldwide",
+  "unit": "measurements",
+  "labels": {
+    "ca": "Canada",
+    "us": "United States"
+  },
+  "default": "ca",
+  "notes": "Monthly aggregate counts for the Web Connectivity test by probe country. The latest incomplete month is omitted. Counts depend on volunteer participation and repeat testing. These figures measure submission volume, not users, coverage, or the prevalence of censorship.",
+  "terms": "OONI measurement data and adapted series · CC BY-NC-SA 4.0",
+  "licence": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+  "attribution": "© 2020 Open Observatory of Network Interference (OONI). Monthly country totals selected and charted by CoolCode. Adapted series available under CC BY-NC-SA 4.0.",
+  "keywords": "OONI measurement volume in Canada and the US Open Observatory of Network Interference (OONI) ",
+  "period": "month",
+  "adapter": "historical",
+  "reader": "public_catalogues",
+  "feed": "https://api.ooni.io/api/v1/aggregation",
+  "minimum_periods": 3,
+  "minutes": 43200,
+  "cadence": "Checked every 30 days",
+  "retain_coverage": true,
+  "since": "2017-01-01",
+  "test": "web_connectivity",
+  "countries": {
+    "ca": "CA",
+    "us": "US"
+  },
+  "request": {
+    "service": "OONI measurement aggregation",
+    "url": "https://api.ooni.io/api/v1/aggregation?probe_cc=CA&test_name=web_connectivity&since=2017-01-01&until=2026-12-01&axis_x=measurement_start_day&time_grain=month",
+    "documentation": "https://docs.ooni.org/data",
+    "method": "GET",
+    "format": "JSON",
+    "access": "No key",
+    "selection": "Query one country and completed months. Use only measurement_start_day and measurement_count from the monthly aggregation."
+  },
+  "connections": [
+    {
+      "tool": "ispreportcard",
+      "title": "ISP Report Card",
+      "url": "https://coolcode.ca/ispreportcard/",
+      "fields": [
+        "country",
+        "calendar month",
+        "measurement definition"
+      ],
+      "status": "Proposed use",
+      "use": "Show how much OONI observation data exists alongside other public network measurements.",
+      "limit": "Country totals do not identify an ISP or measure service quality."
+    }
+  ]
+}

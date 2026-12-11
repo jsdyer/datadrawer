@@ -1,0 +1,45 @@
+{
+  "id": "federalturnout",
+  "name": "Canadian federal election turnout",
+  "question": "What share of listed electors voted in each Canadian federal election since 1993?",
+  "publisher": "Elections Canada",
+  "url": "https://www.elections.ca/content.aspx?section=ele&dir=turn&document=index&lang=e",
+  "region": "Canada",
+  "unit": "percent of listed electors",
+  "labels": {
+    "turnout": "Official turnout"
+  },
+  "default": "turnout",
+  "notes": "Official national turnout in federal general elections from 1993. Each point is the election month. The denominator is the number of electors on lists. Elections occur at irregular intervals.",
+  "terms": "Elections Canada · non-commercial reproduction",
+  "licence": "https://www.elections.ca/content.aspx?section=pri&document=index&lang=e",
+  "attribution": "Elections Canada, Voter Turnout at Federal Elections and Referendums. This chart reproduces figures from the version available at https://www.elections.ca/content.aspx?section=ele&dir=turn&document=index&lang=e.",
+  "keywords": "Canadian federal election turnout Elections Canada Elections Canada",
+  "period": "month",
+  "adapter": "historical",
+  "reader": "federal_series",
+  "feed": "https://www.elections.ca/content.aspx?section=ele&dir=turn&document=index&lang=e",
+  "minimum_periods": 3,
+  "minutes": 129600,
+  "cadence": "Checked every 90 days",
+  "retain_coverage": true,
+  "start_year": 1993,
+  "federal_agencies": [
+    "Elections Canada"
+  ],
+  "connections": [
+    {
+      "tool": "voterecord",
+      "title": "Vote Record",
+      "url": "https://coolcode.ca/voterecord/",
+      "fields": [
+        "federal election date",
+        "jurisdiction",
+        "electors on lists"
+      ],
+      "status": "Proposed use",
+      "use": "Attach the official national turnout baseline to a dated federal election.",
+      "limit": "A riding turnout requires electors and ballots from the same riding and election."
+    }
+  ]
+}

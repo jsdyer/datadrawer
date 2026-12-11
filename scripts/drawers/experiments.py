@@ -8,6 +8,8 @@ from urllib.parse import urlencode, quote
 from drawers import DATA, read, get, row, now
 from drawers.profiles import unique
 from drawers.marine_safety import route_layers
+from drawers.heritage_catalogues import museum_survey, museum_vocabulary
+from drawers.federal_series import vehicle_recall_file
 
 
 def table(raw, number):
@@ -206,6 +208,9 @@ def anchors(d, fetch):
 # A model, a geographic section and a survey day have no calendar time axis.
 # Date these by capture, reusing the unchanged edition without inventing a trend.
 SNAP = {
+    "tcvehiclefile": vehicle_recall_file,
+    "chinmuseums": museum_survey,
+    "chinclasses": museum_vocabulary,
     "ukrouteing": route_layers,
     "mapanchors": anchors,
     "dayclock": clock,

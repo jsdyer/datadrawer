@@ -1,0 +1,56 @@
+{
+  "id": "cfpbnorthwest",
+  "name": "US consumer complaints in Washington and Oregon",
+  "question": "How many published CFPB complaints came from consumers in Washington and Oregon?",
+  "publisher": "Consumer Financial Protection Bureau · Consumer Complaint Database",
+  "url": "https://www.consumerfinance.gov/data-research/consumer-complaints/",
+  "region": "United States",
+  "unit": "published complaints",
+  "labels": {
+    "wa": "Washington",
+    "or": "Oregon"
+  },
+  "default": "wa",
+  "notes": "Group published complaint entries by consumer state and the calendar year the CFPB received them. The aggregate requests return exact totals. Publication rules, awareness and reporting volumes change. The figures cannot measure the prevalence or merits of complaints.",
+  "terms": "CFPB public complaint data · CC0",
+  "licence": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "attribution": "Consumer Financial Protection Bureau · Consumer Complaint Database · US consumer complaints in Washington and Oregon.",
+  "keywords": "US consumer complaints in Washington and Oregon Consumer Financial Protection Bureau · Consumer Complaint Database ",
+  "period": "year",
+  "adapter": "historical",
+  "reader": "public_catalogues",
+  "feed": "https://www.consumerfinance.gov/data-research/consumer-complaints/search/api/v1/",
+  "minimum_periods": 3,
+  "minutes": 43200,
+  "cadence": "Checked every 30 days",
+  "retain_coverage": true,
+  "start_year": 2012,
+  "states": {
+    "WA": "wa",
+    "OR": "or"
+  },
+  "request": {
+    "service": "US CFPB complaints",
+    "url": "https://www.consumerfinance.gov/data-research/consumer-complaints/search/api/v1/?size=0&no_aggs=true&date_received_min=2025-01-01&date_received_max=2025-12-31&state=WA",
+    "documentation": "https://www.consumerfinance.gov/data-research/consumer-complaints/",
+    "method": "GET",
+    "format": "JSON",
+    "access": "No key",
+    "selection": "Supply the state and received-date range, size=0 and no_aggs=true. Read the exact hit count and verify shard health."
+  },
+  "connections": [
+    {
+      "tool": "obsiledger",
+      "title": "OBSI Ledger",
+      "url": "https://coolcode.ca/obsiledger/",
+      "fields": [
+        "jurisdiction",
+        "received year",
+        "published complaint definition"
+      ],
+      "status": "Proposed use",
+      "use": "Show US consumer finance reporting beside a Canadian banking complaint coverage note.",
+      "limit": "CFPB complaints and OBSI inquiries or opened cases use different mandates, definitions and coverage."
+    }
+  ]
+}

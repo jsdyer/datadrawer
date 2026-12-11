@@ -63,7 +63,7 @@ export function updates(data) {
     list = $("updateList"),
     q = $("updateFilter");
   const method = $("inputMethod"), service = $("inputService"), health = $("inputHealth");
-  const region = $("inputRegion"), tool = $("inputTool");
+  const region = $("inputRegion"), agency = $("inputAgency"), tool = $("inputTool");
   const params = new URLSearchParams(location.search);
   const isInternational = (area) => Boolean(area) && area !== "Canada" && area !== "Space / other non-geographic";
   const matchesRegion = (item) => !region.value || (region.value === "international"
@@ -136,7 +136,8 @@ export function updates(data) {
   function services() {
     const counts = new Map();
     for (const item of Object.values(directory)) {
-      if (!matchesRegion(item) || !["open", "key"].includes(item.method) || (method.value && item.method !== method.value)) continue;
+      if (!matchesRegion(item) || (agency.value && !item.federal_agencies?.includes(agency.value)) ||
+          !["open", "key"].includes(item.method) || (method.value && item.method !== method.value)) continue;
       for (const name of names(item)) counts.set(name, (counts.get(name) || 0) + 1);
     }
     const prev = service.value;
@@ -145,6 +146,18 @@ export function updates(data) {
       service.add(new Option(name + " (" + counts.get(name) + ")", name));
     service.value = counts.has(prev) ? prev : "";
     service.disabled = !counts.size;
+  }
+  function agencies(selected) {
+    const counts = new Map();
+    for (const item of Object.values(directory)) {
+      if (!matchesRegion(item)) continue;
+      for (const name of item.federal_agencies || []) counts.set(name, (counts.get(name) || 0) + 1);
+    }
+    agency.replaceChildren(new Option("All publishers", ""));
+    for (const name of [...counts.keys()].sort())
+      agency.add(new Option(name + " (" + counts.get(name) + ")", name));
+    agency.value = counts.has(selected) ? selected : "";
+    agency.disabled = !counts.size;
   }
   const entries = Object.entries(data.drawers).sort(
     ([, a], [, b]) =>
@@ -155,7 +168,7 @@ export function updates(data) {
     const words = fold(q.value).trim().split(/\s+/);
     const selected = new URLSearchParams({view:"archive"});
     for (const [k,v] of Object.entries({inputs:method.value, service:service.value,
-        region:region.value, health:health.value, tool:tool.value, sourceQuery:q.value.trim()})) if (v) selected.set(k,v);
+        region:region.value, agency:agency.value, health:health.value, tool:tool.value, sourceQuery:q.value.trim()})) if (v) selected.set(k,v);
     $("inputShare").href = "?" + selected + "#updates";
     if (location.hash === "#updates" && Object.keys(directory).length && params.get("view") === "archive")
       history.replaceState(null, "", $("inputShare").href);
@@ -165,6 +178,7 @@ export function updates(data) {
       const connections = item?.connections || [];
       if (tool.value === "all" ? !connections.length : tool.value && !connections.some(c => c.tool === tool.value)) continue;
       if (!matchesRegion(item) || (method.value && item?.method !== method.value)) continue;
+      if (agency.value && !item?.federal_agencies?.includes(agency.value)) continue;
       if (service.value && !names(item).includes(service.value)) continue;
       if (health.value && Boolean(d.errors.length) !== (health.value === "errors")) continue;
       const cadence =
@@ -174,7 +188,7 @@ export function updates(data) {
           fold(
             [
               d.name, d.question, ...Object.values(d.labels || {}),
-              item?.aliases, item?.region, methods.get(item?.method), ...names(item),
+              item?.aliases, item?.region, ...(item?.federal_agencies || []), methods.get(item?.method), ...names(item),
               ...connections.map(c => [c.title, c.fields.join(" "), c.use, c.limit].join(" ")),
               d.publisher,
               d.terms,
@@ -263,7 +277,8 @@ export function updates(data) {
       list.childElementCount + " of " + entries.length + " collections";
   }
   q.oninput = render;
-  region.onchange = method.onchange = () => { services(); render(); };
+  region.onchange = () => { agencies(agency.value); services(); render(); };
+  agency.onchange = method.onchange = () => { services(); render(); };
   tool.onchange = service.onchange = health.onchange = render;
   get("./data/inputs.json").then((rows) => {
     if (entries.some(([k]) => !rows[k]) || Object.keys(rows).length !== entries.length)
@@ -291,6 +306,7 @@ export function updates(data) {
     method.querySelector('option[value="key"]').hidden = !counts.key;
     method.disabled = false;
     if (methods.has(params.get("inputs")) && (counts.key || params.get("inputs") !== "key")) method.value = params.get("inputs");
+    agencies(params.get("agency"));
     services();
     if ([...service.options].some(o => o.value === params.get("service")))
       service.value = params.get("service");

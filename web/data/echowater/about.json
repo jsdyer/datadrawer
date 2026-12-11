@@ -1,0 +1,58 @@
+{
+  "id": "echowater",
+  "name": "US EPA ECHO water discharge reporting",
+  "question": "How many major individual permits had reported pollutant loadings in Washington and Oregon?",
+  "publisher": "US Environmental Protection Agency · ECHO",
+  "url": "https://echo.epa.gov/trends/loading-tool/get-data/state-statistics",
+  "region": "United States",
+  "unit": "major permits with loadings",
+  "labels": {
+    "wa": "Washington",
+    "or": "Oregon"
+  },
+  "default": "wa",
+  "notes": "EPA ECHO State Statistics reports counts for individual NPDES permits by calendar year. These series select major permits with pollutant loadings in the state table. A permit with a reported loading does not establish an enforcement action or a violation.",
+  "terms": "US EPA ECHO public statistics",
+  "licence": "https://www.usa.gov/government-works",
+  "attribution": "US Environmental Protection Agency · ECHO · US EPA ECHO water discharge reporting.",
+  "keywords": "US EPA ECHO water discharge reporting US Environmental Protection Agency · ECHO ",
+  "period": "year",
+  "adapter": "historical",
+  "reader": "public_catalogues",
+  "feed": "https://echodata.epa.gov/echo/dmr_rest_services.get_state_stats",
+  "minimum_periods": 3,
+  "minutes": 129600,
+  "cadence": "Checked every 90 days",
+  "retain_coverage": true,
+  "start_year": 2007,
+  "states": {
+    "WASHINGTON": "wa",
+    "OREGON": "or"
+  },
+  "request": {
+    "service": "EPA ECHO Water Pollutant Loading Tool",
+    "url": "https://echodata.epa.gov/echo/dmr_rest_services.get_state_stats?p_year=2025&output=csv",
+    "documentation": "https://echo.epa.gov/trends/loading-tool/get-data/state-statistics",
+    "method": "GET",
+    "format": "CSV",
+    "access": "No key",
+    "selection": "Set p_year and output=csv. Read the major-permits-with-loadings column for each configured state."
+  },
+  "connections": [
+    {
+      "tool": "pollutantledger",
+      "title": "Pollutant Ledger",
+      "url": "https://coolcode.ca/pollutantledger/",
+      "fields": [
+        "country",
+        "state or province",
+        "reporting year",
+        "release medium",
+        "programme definition"
+      ],
+      "status": "Proposed use",
+      "use": "Place US water reporting coverage alongside Canadian pollutant inventory context.",
+      "limit": "Counts of permits and tonnes released use different units and cannot be added."
+    }
+  ]
+}

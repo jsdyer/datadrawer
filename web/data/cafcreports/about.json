@@ -1,0 +1,74 @@
+{
+  "id": "cafcreports",
+  "name": "Canadian Anti-Fraud Centre reports by month",
+  "question": "How many reports identifying Canada did the Canadian Anti-Fraud Centre receive?",
+  "publisher": "Canadian Anti-Fraud Centre · Royal Canadian Mounted Police",
+  "url": "https://open.canada.ca/data/en/dataset/6a09c998-cddb-4a22-beff-4dca67ab892f",
+  "region": "Canada",
+  "unit": "published report records",
+  "labels": {
+    "canada": "Reported country is Canada",
+    "bc": "British Columbia",
+    "ns": "Nova Scotia"
+  },
+  "default": "canada",
+  "notes": "Count distinct published Number ID records by month received. The national series selects Country = Canada and includes reports without a province. Provincial series are subsets. Many frauds go unreported. The CSV coverage ends on the date in its filename. The publisher flagged a reporting-system change after September 2025.",
+  "terms": "Open Government Licence – Canada",
+  "licence": "https://open.canada.ca/en/open-government-licence-canada",
+  "attribution": "Canadian Anti-Fraud Centre · Royal Canadian Mounted Police · Canadian Anti-Fraud Centre reports by month.",
+  "keywords": "Canadian Anti-Fraud Centre reports by month Canadian Anti-Fraud Centre · Royal Canadian Mounted Police Canadian Anti-Fraud Centre Royal Canadian Mounted Police",
+  "period": "month",
+  "adapter": "historical",
+  "reader": "federal_series",
+  "feed": "https://open.canada.ca/data/api/3/action/package_show?id=6a09c998-cddb-4a22-beff-4dca67ab892f",
+  "minimum_periods": 3,
+  "minutes": 43200,
+  "cadence": "Checked every 30 days",
+  "retain_coverage": true,
+  "provinces": {
+    "bc": "British Columbia",
+    "ns": "Nova Scotia"
+  },
+  "federal_agencies": [
+    "Canadian Anti-Fraud Centre",
+    "Royal Canadian Mounted Police"
+  ],
+  "package": "6a09c998-cddb-4a22-beff-4dca67ab892f",
+  "download_host": "open.canada.ca",
+  "resource": "43c67af5-e598-4a9b-a484-fe1cb5d775b5",
+  "request": {
+    "service": "Canada Open Government (CKAN)",
+    "url": "https://open.canada.ca/data/api/3/action/package_show?id=6a09c998-cddb-4a22-beff-4dca67ab892f",
+    "documentation": "https://open.canada.ca/en/access-our-application-programming-interface-api",
+    "method": "GET",
+    "format": "CKAN JSON",
+    "access": "No key",
+    "selection": "Resolve the current publisher resource in this catalogue package. The collection keeps the file used for each observation."
+  },
+  "additional_requests": [
+    {
+      "name": "Publisher download",
+      "url": "https://open.canada.ca/data/dataset/6a09c998-cddb-4a22-beff-4dca67ab892f/resource/43c67af5-e598-4a9b-a484-fe1cb5d775b5/download/cafc-open-gouv-database-2021-01-01-to-2025-09-30-extracted-2025-10-01.csv",
+      "documentation": "https://open.canada.ca/data/en/dataset/6a09c998-cddb-4a22-beff-4dca67ab892f",
+      "method": "GET",
+      "format": "CSV",
+      "access": "No key",
+      "selection": "Example from the verified edition. Follow the package resource for later editions."
+    }
+  ],
+  "connections": [
+    {
+      "tool": "fraudpulse",
+      "title": "FraudPulse Canada",
+      "url": "https://coolcode.ca/fraudpulse/",
+      "fields": [
+        "report receipt month",
+        "reported country and province",
+        "version of extract"
+      ],
+      "status": "Proposed use",
+      "use": "Combine provincial report volume with published fraud categories and reported losses.",
+      "limit": "The Canadian reporting filter excludes unknown countries. Monetary losses, reports and people have different denominators."
+    }
+  ]
+}

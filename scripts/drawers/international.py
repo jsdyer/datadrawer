@@ -56,6 +56,20 @@ def response_counts(data, field, total):
     return counts
 
 
+def complaint_total(data, year, *, allow_zero=False):
+    status = data["_meta"]
+    shards = data["_shards"]
+    count = data["hits"]["total"]
+    if (data["timed_out"] is not False or shards["failed"] or
+            shards["successful"] != shards["total"] or status["license"] != "CC0"
+            or status["is_data_stale"] is not False or status["has_data_issue"] is not False
+            or count["relation"] != "eq" or type(count["value"]) is not int
+            or not (0 if allow_zero else 1) <= count["value"] <= status["total_record_count"]
+            or data["hits"]["hits"]):
+        raise ValueError(f"Incomplete or unverified CFPB count for {year}")
+    return count["value"]
+
+
 def complaints(meta, fetch, stop):
     for year in range(meta["first_year"], stop):
         params = {"size": 0}
@@ -64,17 +78,7 @@ def complaints(meta, fetch, stop):
         params.update(date_received_min=f"{year}-01-01", date_received_max=f"{year}-12-31")
         url = meta["feed"] + "?" + urlencode(params)
         data = json.loads(fetch(f"complaints-{year}", url))
-        status = data["_meta"]
-        shards = data["_shards"]
-        count = data["hits"]["total"]
-        if (data["timed_out"] is not False or shards["failed"] or
-                shards["successful"] != shards["total"] or status["license"] != "CC0"
-                or status["is_data_stale"] is not False or status["has_data_issue"] is not False
-                or count["relation"] != "eq" or type(count["value"]) is not int
-                or not 0 < count["value"] <= status["total_record_count"]
-                or data["hits"]["hits"]):
-            raise ValueError(f"Incomplete or unverified CFPB count for {year}")
-        n = count["value"]
+        n = complaint_total(data, year)
         extra = {"source": url}
         if meta.get("responses"):
             responses = response_counts(data, "company_response", n)

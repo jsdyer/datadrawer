@@ -1,0 +1,72 @@
+{
+  "id": "chinmuseums",
+  "name": "Canadian museum collections online",
+  "question": "Which Canadian museums made collections searchable during CHIN’s 2022–2023 study?",
+  "publisher": "Canadian Heritage Information Network · Canadian Heritage",
+  "url": "https://open.canada.ca/data/en/dataset/a01d8483-04d4-4428-8ad4-16949f91fe75",
+  "region": "Canada",
+  "unit": "institutions",
+  "labels": {
+    "coverage": "Institutions reviewed"
+  },
+  "default": "coverage",
+  "notes": "CHIN studied the online presence of heritage institutions during 2022–2023. Choose Canada or a province or territory. Groups overlap. Searchable includes study classes A and C. Any online material includes A to D. Artefacts Canada participation is its own indicator. Results describe the studied institutions and period.",
+  "terms": "Open Government Licence – Canada",
+  "licence": "https://open.canada.ca/en/open-government-licence-canada",
+  "attribution": "Canadian Heritage Information Network · Canadian Heritage · Canadian museum collections online.",
+  "keywords": "Canadian museum collections online Canadian Heritage Information Network · Canadian Heritage Canadian Heritage Information Network Canadian Heritage",
+  "period": "day",
+  "adapter": "experiments",
+  "feed": "https://open.canada.ca/data/api/3/action/package_show?id=a01d8483-04d4-4428-8ad4-16949f91fe75",
+  "minimum_periods": 1,
+  "minutes": 129600,
+  "cadence": "Checked every 90 days",
+  "retain_coverage": true,
+  "federal_agencies": [
+    "Canadian Heritage Information Network",
+    "Canadian Heritage"
+  ],
+  "package": "a01d8483-04d4-4428-8ad4-16949f91fe75",
+  "download_host": "open.canada.ca",
+  "resource": "65b5c067-a8b5-48f5-aa27-81b943e2b4e9",
+  "request": {
+    "service": "Canada Open Government (CKAN)",
+    "url": "https://open.canada.ca/data/api/3/action/package_show?id=a01d8483-04d4-4428-8ad4-16949f91fe75",
+    "documentation": "https://open.canada.ca/en/access-our-application-programming-interface-api",
+    "method": "GET",
+    "format": "CKAN JSON",
+    "access": "No key",
+    "selection": "Resolve the current publisher resource in this catalogue package. The collection keeps the file used for each observation."
+  },
+  "additional_requests": [
+    {
+      "name": "Publisher download",
+      "url": "https://open.canada.ca/data/dataset/a01d8483-04d4-4428-8ad4-16949f91fe75/resource/65b5c067-a8b5-48f5-aa27-81b943e2b4e9/download/lmco_ogp_dataset_en_v2.csv",
+      "documentation": "https://open.canada.ca/data/en/dataset/a01d8483-04d4-4428-8ad4-16949f91fe75",
+      "method": "GET",
+      "format": "CSV",
+      "access": "No key",
+      "selection": "Example from the verified edition. Follow the package resource for later editions."
+    }
+  ],
+  "exhibit": "canadian-museum-collections-online",
+  "span": "CHIN 2022–2023 study",
+  "measure": "Institutions reviewed in the CHIN study",
+  "topic": "People & places",
+  "connections": [
+    {
+      "tool": "museumatlas",
+      "title": "Museum Atlas",
+      "url": "https://coolcode.ca/museumatlas/",
+      "fields": [
+        "CHIN study ID",
+        "institution name",
+        "province",
+        "study period"
+      ],
+      "status": "Proposed use",
+      "use": "Compare museum discovery coverage with the CHIN study at the institution and province level.",
+      "limit": "Historical survey classifications need verification before interpreting a museum’s present online availability."
+    }
+  ]
+}

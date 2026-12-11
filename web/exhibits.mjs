@@ -656,6 +656,47 @@ function mapanchors(host, maps, state, change) {
   setup(state);
 }
 
+function groupedInventory(panel, profile, [initial], remember, signal, period, id) {
+  const config = {
+    chinmuseums: { first: "Canada", pick: "Province or territory", capture: "CHIN's 2022–2023 study",
+      total: (n, key) => fmt(n) + " institutions reviewed · " + key, source: "Open the CHIN source file" },
+    chinclasses: { first: "English", pick: "Category label language", capture: "Nomenclature vocabulary",
+      total: (n, key, item) => fmt(n) + " distinct classes across " + Object.keys(item.counts).length + " top categories",
+      source: "Open the SPARQL results" },
+    tcvehiclefile: { first: "Product category", pick: "Group recall campaigns by", capture: "Transport Canada 60-day file",
+      total: (n, key, item) => fmt(n) + " distinct recall campaigns · updates in this file from " + item.first_update + " to " + item.last_update,
+      source: "Open the Transport Canada source file" },
+  }[id];
+  const options = Object.keys(profile).sort((a, b) => a.localeCompare(b));
+  panel.append(el("p", config.capture + " · captured " + period + " UTC"));
+  const choice = pick(panel, config.pick, options, options.includes(initial) ? initial : config.first,
+    () => { draw(); remember([choice.value]); });
+  choice.setAttribute("aria-label", config.pick);
+  if (id === "chinmuseums") {
+    const provinces = { AB:"Alberta", BC:"British Columbia", MB:"Manitoba", NB:"New Brunswick",
+      NL:"Newfoundland and Labrador", NS:"Nova Scotia", NT:"Northwest Territories", NU:"Nunavut",
+      ON:"Ontario", PE:"Prince Edward Island", QC:"Quebec", SK:"Saskatchewan", YT:"Yukon" };
+    for (const option of choice.options) option.text = provinces[option.value] || option.value;
+  }
+  const result = line(panel, "div", "exRouteing");
+  result.setAttribute("aria-live", "polite");
+  function draw() {
+    const item = profile[choice.value];
+    result.replaceChildren(el("p", config.total(item.total, choice.selectedOptions[0].text, item)));
+    const list = el("ul");
+    for (const [name, value] of Object.entries(item.counts).sort((a,b) => b[1]-a[1] || a[0].localeCompare(b[0]))) {
+      const li = el("li"), meter = el("meter");
+      meter.max = item.total;
+      meter.value = value;
+      meter.setAttribute("aria-hidden", "true");
+      li.append(el("span", name), meter, el("strong", fmt(value)));
+      list.append(li);
+    }
+    result.append(list, link(config.source, item.source));
+  }
+  draw();
+}
+
 function ukrouteing(panel, layers, [initial], remember, signal, period) {
   panel.append(el("p", "Inventory captured " + period + " UTC"));
   const all = "All layers";
@@ -717,6 +758,9 @@ export async function exhibit(host, d, g, signal, initial, onChange) {
       ),
     );
   const render = {
+    chinmuseums: groupedInventory,
+    chinclasses: groupedInventory,
+    tcvehiclefile: groupedInventory,
     ukrouteing,
     dayclock,
     solarplaces,
@@ -732,6 +776,7 @@ export async function exhibit(host, d, g, signal, initial, onChange) {
     (parts) => onChange(parts.join("~")),
     signal,
     d.period,
+    d.exhibit,
   );
   footer.append(
     el("p", g.notes),

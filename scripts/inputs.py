@@ -13,7 +13,12 @@ SERVICES = {
     "CMS Medicare Data API": "medicare",
     "CMS Open Payments catalogue": "openpayments",
     "NHS England statistics publication directory": "nhsrtt",
-    "Canada Open Government (CKAN)": "jobbank provincialland standards publicjobs cropmaps castudypermits chsareas cerincidents",
+    "Canada Open Government (CKAN)": "jobbank provincialland standards publicjobs cropmaps castudypermits chsareas cerincidents canrecallupdates federalworkforce cafcreports pspchistory crtcradio npriprovince chinmuseums tcvehiclefile",
+    "Health Canada Drug Product Database": "dinmarketdates",
+    "CHIN and AASLH Nomenclature SPARQL": "chinclasses",
+    "Crossref REST API": "crossrefjournals",
+    "EPA ECHO Water Pollutant Loading Tool": "echowater",
+    "OONI measurement aggregation": "oonivolume",
     "Agriculture Canada crop imagery (ArcGIS)": "cropmaps",
     "BC Data Catalogue (CKAN)": "bcsnow bclibvisits",
     "Statistics Canada Web Data Service": "cacsi cahealthspend studyenrol",
@@ -49,7 +54,7 @@ SERVICES = {
     "US National Transit Map catalogue": "seattleroutes",
     "CAIDA AS Rank": "routegrowth",
     "Google Open Source Insights (deps.dev)": "releasecalendar",
-    "US CFPB complaints": "uscomplaints",
+    "US CFPB complaints": "uscomplaints cfpbnorthwest",
     "US Treasury Fiscal Data": "usdebt treasuryrates",
     "Eurostat dissemination": "euenergy leavinghome euaviation",
     "OECD SDMX Data Explorer": "oecdhours",
@@ -68,13 +73,13 @@ SERVICES = {
 }
 FILES = set(
     (
-        "pop bcmun tpl loans cards temp co2 sun ustemp usrain move cal cstation eia gb gblocal "
+        "npideactivations pop bcmun tpl loans cards temp co2 sun ustemp usrain move cal cstation eia gb gblocal "
         "honey maple ns nsbirth drivein movies music radio sam tapes tv particles lakeice pantry "
         "hadcet islands ozone sown moonlight fremont dayclock gdprevisions solarplaces solarradio phmsaincidents atlanticseasons ipedsheadcounts "
         "webweight usfood mapanchors websize webprotocol webfetch weblanguages areacodes netnumbers gbroaddeaths gbvehicles ukgamingduty eeaindustry eucncodes imlsvisits"
     ).split()
 )
-PAGES = set("checkpointtime eclipse usnotes gaobids firecost ukcomplaints oshainspections".split())
+PAGES = set("checkpointtime eclipse usnotes gaobids firecost ukcomplaints oshainspections federalturnout".split())
 COPIES = set(
     (
         "webeditions webcookies webdomains ports radar mergers outages petitions streets glow "
@@ -140,6 +145,16 @@ COVERAGE = {
     ),
 }
 REGION = {key: region for region, keys in COVERAGE.items() for key in keys.split()}
+
+# Federal publishers already represented in older collection manifests.
+FEDERAL_PUBLISHERS = (
+    "Agriculture and Agri-Food Canada", "Bank of Canada", "Canada Energy Regulator",
+    "Canadian Air Transport Security Authority", "Competition Bureau Canada", "Dominion Bureau of Statistics",
+    "Employment and Social Development Canada", "Environment and Climate Change Canada",
+    "Fisheries and Oceans Canada", "House of Commons of Canada",
+    "Immigration, Refugees and Citizenship Canada", "Natural Resources Canada", "Parks Canada",
+    "Public Service Commission of Canada", "Statistics Canada", "Treasury Board of Canada Secretariat",
+)
 
 
 def scope(key, meta):
@@ -231,6 +246,13 @@ def inventory(drawers, cards):
                 raise ValueError(f"Only publish the response format header for {k}")
             result[k]["request"] = dict(spec, url=safe(spec["url"]), documentation=safe(spec["documentation"]))
             result[k]["links"][spec["service"]] = safe(spec["url"])
+        agencies = list(d.get("federal_agencies", []))
+        if not agencies:
+            agencies = [name for name in FEDERAL_PUBLISHERS if d["publisher"].startswith(name)]
+        if k == "telescopeweek":
+            agencies = ["National Research Council Canada"]
+        if agencies:
+            result[k]["federal_agencies"] = sorted(set(agencies))
         if d.get("additional_requests"):
             steps = []
             for spec in d["additional_requests"]:
@@ -262,7 +284,7 @@ def api_register(directory, guides):
                               source=item["source"], terms=item["terms"], licence=item["licence"])
             if item.get("request", {}).get("service") == name:
                 collection["request"] = item["request"]
-            for field in ("additional_requests", "connections"):
+            for field in ("additional_requests", "connections", "federal_agencies"):
                 if item.get(field):
                     collection[field] = item[field]
             entry["collections"].append(collection)
@@ -289,11 +311,19 @@ def generate(stage):
         for key, d in drawers.items():
             if (d.get("reader") == "overseas" and d.get("table")) or key in (
                     "bclibvisits", "castudypermits", "chsareas", "imlsvisits", "wamedicaid",
-                    "phmsaincidents", "cerincidents", "atlanticseasons", "ipedsheadcounts"):
+                    "phmsaincidents", "cerincidents", "atlanticseasons", "ipedsheadcounts",
+                    "canrecallupdates", "federalworkforce", "cafcreports", "pspchistory", "crtcradio",
+                    "npriprovince", "npideactivations"):
                 folder = stage / "data" / key
                 latest = read(folder / "index.json")["latest"][d["last"]]
                 edition, = [e for e in read(folder / latest["file"]) if e["hash"] == latest["hash"]]
                 directory[key]["file"] = safe(edition["rows"][0]["source"])
         save(stage / "data/inputs.json", directory)
+        agencies = {}
+        for key, item in directory.items():
+            for agency in item.get("federal_agencies", []):
+                agencies.setdefault(agency, []).append(dict(id=key, name=item["collection"], source=item["source"],
+                    method=item["method"], charts=item["charts"], links=item["links"], licence=item["licence"]))
+        save(stage / "data/canadian-agencies.json", dict(sorted(agencies.items())))
         guides = read(stage / "data/source-guides.json", [])
         save(stage / "data/api-register.json", api_register(directory, guides))

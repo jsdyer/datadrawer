@@ -1,0 +1,62 @@
+{
+  "id": "crossrefjournals",
+  "name": "Crossref records for two Canadian science journals",
+  "question": "How many articles are indexed by publication year for two Canadian science journals?",
+  "publisher": "Crossref · metadata deposited by journal publishers",
+  "url": "https://www.crossref.org/documentation/retrieve-metadata/rest-api/",
+  "region": "Canada",
+  "unit": "journal article records",
+  "labels": {
+    "earth": "Canadian Journal of Earth Sciences",
+    "fish": "Canadian Journal of Fisheries and Aquatic Sciences"
+  },
+  "default": "earth",
+  "notes": "Crossref journal-article metadata grouped by published year and journal ISSN. The two journals are Canadian. Authors can work anywhere. Counts can change following backfills or corrected publication dates.",
+  "terms": "Crossref public bibliographic metadata · aggregate counts",
+  "licence": "https://www.crossref.org/documentation/retrieve-metadata/rest-api/",
+  "attribution": "Crossref · metadata deposited by journal publishers · Crossref records for two Canadian science journals.",
+  "keywords": "Crossref records for two Canadian science journals Crossref · metadata deposited by journal publishers ",
+  "period": "year",
+  "adapter": "historical",
+  "reader": "public_catalogues",
+  "feed": "https://api.crossref.org/journals",
+  "minimum_periods": 3,
+  "minutes": 129600,
+  "cadence": "Checked every 90 days",
+  "retain_coverage": true,
+  "start_year": 1990,
+  "journals": {
+    "earth": "0008-4077",
+    "fish": "0706-652X"
+  },
+  "parameters": {
+    "filter": "type:journal-article",
+    "facet": "published:*",
+    "rows": 0
+  },
+  "request": {
+    "service": "Crossref REST API",
+    "url": "https://api.crossref.org/journals/0008-4077/works?filter=type%3Ajournal-article&facet=published%3A%2A&rows=0",
+    "documentation": "https://www.crossref.org/documentation/retrieve-metadata/rest-api/",
+    "method": "GET",
+    "format": "JSON",
+    "access": "No key",
+    "selection": "Substitute a journal ISSN and request published-year facet counts with rows=0. Check that the facet values reconcile to total-results."
+  },
+  "connections": [
+    {
+      "tool": "researchledger",
+      "title": "Research Ledger",
+      "url": "https://coolcode.ca/researchledger/",
+      "fields": [
+        "DOI",
+        "ISSN",
+        "published year",
+        "record type"
+      ],
+      "status": "Proposed use",
+      "use": "Join research metadata by DOI, using ISSN and publication year to compare coverage.",
+      "limit": "A journal’s country and an author’s affiliation are separate fields."
+    }
+  ]
+}

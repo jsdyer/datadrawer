@@ -1,0 +1,248 @@
+{
+  "id": "canroadcasualties",
+  "name": "Canadian road collision casualties",
+  "question": "How many people were killed or injured in Canadian road collisions?",
+  "publisher": "Transport Canada",
+  "url": "https://tc.canada.ca/en/road-transportation/statistics-data/canadian-motor-vehicle-traffic-collision-statistics/2024/canadian-motor-vehicle-traffic-collision-statistics-2024",
+  "region": "Canada",
+  "unit": "people",
+  "labels": {
+    "fatalities": "Road fatalities",
+    "serious": "Serious injuries",
+    "injured": "Total injuries"
+  },
+  "default": "fatalities",
+  "notes": "Police-reported road collisions in the 2024 National Collision Database publication. Serious injuries include victims admitted to hospital and are included in total injuries. Later editions can revise earlier years.",
+  "terms": "Government of Canada · non-commercial reproduction",
+  "licence": "https://www.canada.ca/en/transparency/terms.html",
+  "attribution": "Transport Canada, Canadian Motor Vehicle Traffic Collision Statistics: 2024. Figures transcribed from the linked publication by CoolCode.",
+  "keywords": "Canadian road collision casualties Transport Canada Transport Canada",
+  "period": "year",
+  "adapter": "reviewed",
+  "feed": "https://tc.canada.ca/en/road-transportation/statistics-data/canadian-motor-vehicle-traffic-collision-statistics/2024/canadian-motor-vehicle-traffic-collision-statistics-2024",
+  "minimum_periods": 3,
+  "minutes": 0,
+  "cadence": "Review with each annual Transport Canada publication",
+  "retain_coverage": true,
+  "federal_agencies": [
+    "Transport Canada"
+  ],
+  "reviewed": "2026-12-11T08:59:15Z",
+  "figures": [
+    [
+      "2005-01",
+      "https://tc.canada.ca/en/road-transportation/statistics-data/canadian-motor-vehicle-traffic-collision-statistics/2024/canadian-motor-vehicle-traffic-collision-statistics-2024",
+      {
+        "fatalities": 2898,
+        "serious": 15792,
+        "injured": 204701
+      },
+      "Collisions and casualties, 2005–2024 · calendar year 2005 · 2024 edition"
+    ],
+    [
+      "2006-01",
+      "https://tc.canada.ca/en/road-transportation/statistics-data/canadian-motor-vehicle-traffic-collision-statistics/2024/canadian-motor-vehicle-traffic-collision-statistics-2024",
+      {
+        "fatalities": 2871,
+        "serious": 16044,
+        "injured": 199976
+      },
+      "Collisions and casualties, 2005–2024 · calendar year 2006 · 2024 edition"
+    ],
+    [
+      "2007-01",
+      "https://tc.canada.ca/en/road-transportation/statistics-data/canadian-motor-vehicle-traffic-collision-statistics/2024/canadian-motor-vehicle-traffic-collision-statistics-2024",
+      {
+        "fatalities": 2743,
+        "serious": 14410,
+        "injured": 192628
+      },
+      "Collisions and casualties, 2005–2024 · calendar year 2007 · 2024 edition"
+    ],
+    [
+      "2008-01",
+      "https://tc.canada.ca/en/road-transportation/statistics-data/canadian-motor-vehicle-traffic-collision-statistics/2024/canadian-motor-vehicle-traffic-collision-statistics-2024",
+      {
+        "fatalities": 2430,
+        "serious": 12851,
+        "injured": 176576
+      },
+      "Collisions and casualties, 2005–2024 · calendar year 2008 · 2024 edition"
+    ],
+    [
+      "2009-01",
+      "https://tc.canada.ca/en/road-transportation/statistics-data/canadian-motor-vehicle-traffic-collision-statistics/2024/canadian-motor-vehicle-traffic-collision-statistics-2024",
+      {
+        "fatalities": 2216,
+        "serious": 11955,
+        "injured": 170970
+      },
+      "Collisions and casualties, 2005–2024 · calendar year 2009 · 2024 edition"
+    ],
+    [
+      "2010-01",
+      "https://tc.canada.ca/en/road-transportation/statistics-data/canadian-motor-vehicle-traffic-collision-statistics/2024/canadian-motor-vehicle-traffic-collision-statistics-2024",
+      {
+        "fatalities": 2238,
+        "serious": 11796,
+        "injured": 172189
+      },
+      "Collisions and casualties, 2005–2024 · calendar year 2010 · 2024 edition"
+    ],
+    [
+      "2011-01",
+      "https://tc.canada.ca/en/road-transportation/statistics-data/canadian-motor-vehicle-traffic-collision-statistics/2024/canadian-motor-vehicle-traffic-collision-statistics-2024",
+      {
+        "fatalities": 2023,
+        "serious": 10940,
+        "injured": 167945
+      },
+      "Collisions and casualties, 2005–2024 · calendar year 2011 · 2024 edition"
+    ],
+    [
+      "2012-01",
+      "https://tc.canada.ca/en/road-transportation/statistics-data/canadian-motor-vehicle-traffic-collision-statistics/2024/canadian-motor-vehicle-traffic-collision-statistics-2024",
+      {
+        "fatalities": 2079,
+        "serious": 11104,
+        "injured": 167895
+      },
+      "Collisions and casualties, 2005–2024 · calendar year 2012 · 2024 edition"
+    ],
+    [
+      "2013-01",
+      "https://tc.canada.ca/en/road-transportation/statistics-data/canadian-motor-vehicle-traffic-collision-statistics/2024/canadian-motor-vehicle-traffic-collision-statistics-2024",
+      {
+        "fatalities": 1949,
+        "serious": 10662,
+        "injured": 165906
+      },
+      "Collisions and casualties, 2005–2024 · calendar year 2013 · 2024 edition"
+    ],
+    [
+      "2014-01",
+      "https://tc.canada.ca/en/road-transportation/statistics-data/canadian-motor-vehicle-traffic-collision-statistics/2024/canadian-motor-vehicle-traffic-collision-statistics-2024",
+      {
+        "fatalities": 1852,
+        "serious": 10445,
+        "injured": 157764
+      },
+      "Collisions and casualties, 2005–2024 · calendar year 2014 · 2024 edition"
+    ],
+    [
+      "2015-01",
+      "https://tc.canada.ca/en/road-transportation/statistics-data/canadian-motor-vehicle-traffic-collision-statistics/2024/canadian-motor-vehicle-traffic-collision-statistics-2024",
+      {
+        "fatalities": 1895,
+        "serious": 10835,
+        "injured": 161239
+      },
+      "Collisions and casualties, 2005–2024 · calendar year 2015 · 2024 edition"
+    ],
+    [
+      "2016-01",
+      "https://tc.canada.ca/en/road-transportation/statistics-data/canadian-motor-vehicle-traffic-collision-statistics/2024/canadian-motor-vehicle-traffic-collision-statistics-2024",
+      {
+        "fatalities": 1916,
+        "serious": 10643,
+        "injured": 160248
+      },
+      "Collisions and casualties, 2005–2024 · calendar year 2016 · 2024 edition"
+    ],
+    [
+      "2017-01",
+      "https://tc.canada.ca/en/road-transportation/statistics-data/canadian-motor-vehicle-traffic-collision-statistics/2024/canadian-motor-vehicle-traffic-collision-statistics-2024",
+      {
+        "fatalities": 1899,
+        "serious": 10288,
+        "injured": 155085
+      },
+      "Collisions and casualties, 2005–2024 · calendar year 2017 · 2024 edition"
+    ],
+    [
+      "2018-01",
+      "https://tc.canada.ca/en/road-transportation/statistics-data/canadian-motor-vehicle-traffic-collision-statistics/2024/canadian-motor-vehicle-traffic-collision-statistics-2024",
+      {
+        "fatalities": 1976,
+        "serious": 9648,
+        "injured": 149278
+      },
+      "Collisions and casualties, 2005–2024 · calendar year 2018 · 2024 edition"
+    ],
+    [
+      "2019-01",
+      "https://tc.canada.ca/en/road-transportation/statistics-data/canadian-motor-vehicle-traffic-collision-statistics/2024/canadian-motor-vehicle-traffic-collision-statistics-2024",
+      {
+        "fatalities": 1786,
+        "serious": 8699,
+        "injured": 138752
+      },
+      "Collisions and casualties, 2005–2024 · calendar year 2019 · 2024 edition"
+    ],
+    [
+      "2020-01",
+      "https://tc.canada.ca/en/road-transportation/statistics-data/canadian-motor-vehicle-traffic-collision-statistics/2024/canadian-motor-vehicle-traffic-collision-statistics-2024",
+      {
+        "fatalities": 1716,
+        "serious": 7863,
+        "injured": 98847
+      },
+      "Collisions and casualties, 2005–2024 · calendar year 2020 · 2024 edition"
+    ],
+    [
+      "2021-01",
+      "https://tc.canada.ca/en/road-transportation/statistics-data/canadian-motor-vehicle-traffic-collision-statistics/2024/canadian-motor-vehicle-traffic-collision-statistics-2024",
+      {
+        "fatalities": 1825,
+        "serious": 8406,
+        "injured": 107055
+      },
+      "Collisions and casualties, 2005–2024 · calendar year 2021 · 2024 edition"
+    ],
+    [
+      "2022-01",
+      "https://tc.canada.ca/en/road-transportation/statistics-data/canadian-motor-vehicle-traffic-collision-statistics/2024/canadian-motor-vehicle-traffic-collision-statistics-2024",
+      {
+        "fatalities": 2002,
+        "serious": 8794,
+        "injured": 117950
+      },
+      "Collisions and casualties, 2005–2024 · calendar year 2022 · 2024 edition"
+    ],
+    [
+      "2023-01",
+      "https://tc.canada.ca/en/road-transportation/statistics-data/canadian-motor-vehicle-traffic-collision-statistics/2024/canadian-motor-vehicle-traffic-collision-statistics-2024",
+      {
+        "fatalities": 2000,
+        "serious": 9111,
+        "injured": 123737
+      },
+      "Collisions and casualties, 2005–2024 · calendar year 2023 · 2024 edition"
+    ],
+    [
+      "2024-01",
+      "https://tc.canada.ca/en/road-transportation/statistics-data/canadian-motor-vehicle-traffic-collision-statistics/2024/canadian-motor-vehicle-traffic-collision-statistics-2024",
+      {
+        "fatalities": 2050,
+        "serious": 9357,
+        "injured": 130551
+      },
+      "Collisions and casualties, 2005–2024 · calendar year 2024 · 2024 edition"
+    ]
+  ],
+  "connections": [
+    {
+      "tool": "collisionledger",
+      "title": "Collision Ledger",
+      "url": "https://coolcode.ca/collisionledger/",
+      "fields": [
+        "jurisdiction",
+        "collision year",
+        "person injury severity"
+      ],
+      "status": "Proposed use",
+      "use": "Put local collision records beside the national casualty series.",
+      "limit": "A person and a collision are different counting units. Local definitions and reporting coverage can differ."
+    }
+  ]
+}

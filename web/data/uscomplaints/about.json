@@ -8,7 +8,7 @@
   "licence": "https://creativecommons.org/publicdomain/zero/1.0/",
   "unit": "published complaints",
   "default": "total",
-  "notes": "Each bar counts public database entries by the year the CFPB received the complaint. Only completed calendar years from 2012 are included. Publication takes time and totals can change. Coverage, reporting behaviour and products accepted have changed. Complaints are allegations and this count cannot tell us how common a problem is. The response breakdown uses the company response labels in this edition. Monetary relief is a category, not an amount. Earlier records also used a general relief category. Timeliness is a separate field. Neither measure tells us whether the consumer was satisfied. The response breakdown uses the company response labels in this edition. Monetary relief is a category, not an amount. Earlier records also used a general relief category. Timeliness is a separate field. Neither measure tells us whether the consumer was satisfied.",
+  "notes": "Each bar counts public database entries by the year the CFPB received the complaint. Only completed calendar years from 2012 are included. Publication takes time and totals can change. Coverage, reporting behaviour and products accepted have changed. Complaints are allegations and this count cannot tell us how common a problem is. The response breakdown uses the company response labels in this edition. Monetary relief is a category, not an amount. Earlier records also used a general relief category. Timeliness is a separate field. Neither measure tells us whether the consumer was satisfied.",
   "keywords": "international world USA United States CFPB banking credit reports debt mortgage complaints consumers",
   "period": "year",
   "feed": "https://www.consumerfinance.gov/data-research/consumer-complaints/search/api/v1/",
@@ -20,5 +20,29 @@
   "minimum_periods": 12,
   "first_year": 2012,
   "responses": true,
-  "breakdown": true
+  "breakdown": true,
+  "request": {
+    "service": "US CFPB complaints",
+    "url": "https://www.consumerfinance.gov/data-research/consumer-complaints/search/api/v1/?size=0&date_received_min=2025-01-01&date_received_max=2025-12-31",
+    "documentation": "https://www.consumerfinance.gov/data-research/consumer-complaints/",
+    "method": "GET",
+    "format": "JSON",
+    "access": "No key",
+    "selection": "Request an annual received-date range with size=0. Read the exact total and the published company-response aggregates."
+  },
+  "connections": [
+    {
+      "tool": "obsiledger",
+      "title": "OBSI Ledger",
+      "url": "https://coolcode.ca/obsiledger/",
+      "fields": [
+        "jurisdiction",
+        "received year",
+        "complaint definition"
+      ],
+      "status": "Proposed use",
+      "use": "Use national complaint volume beside the Canadian complaint coverage notes.",
+      "limit": "Company responses and OBSI outcomes are defined by their respective bodies."
+    }
+  ]
 }

@@ -1,0 +1,72 @@
+{
+  "id": "tcvehiclefile",
+  "name": "Transport Canada vehicle recall campaigns",
+  "question": "Which product categories appear in Transport Canada’s latest 60-day recall file?",
+  "publisher": "Transport Canada",
+  "url": "https://open.canada.ca/data/en/dataset/1991fef6-9dfe-40e2-a0c6-19c60ddf4a02",
+  "region": "Canada",
+  "unit": "recall campaigns",
+  "labels": {
+    "coverage": "Distinct recall campaigns"
+  },
+  "default": "coverage",
+  "notes": "Transport Canada’s rolling 60-day file includes updated campaigns, including recalls originally issued in earlier years. Each campaign counts once per product category. A campaign can cover several categories or model years. Grouping by original issue year counts each recall number once.",
+  "terms": "Open Government Licence – Canada",
+  "licence": "https://open.canada.ca/en/open-government-licence-canada",
+  "attribution": "Transport Canada · Vehicle Recalls – Last 60 Days.",
+  "keywords": "Transport Canada Canadian vehicles road safety recalls child car seats tires tyres defects recall numbers product model vehicles",
+  "period": "day",
+  "adapter": "experiments",
+  "feed": "https://open.canada.ca/data/api/3/action/package_show?id=1991fef6-9dfe-40e2-a0c6-19c60ddf4a02",
+  "minimum_periods": 1,
+  "minutes": 1440,
+  "cadence": "Checked daily",
+  "retain_coverage": true,
+  "federal_agencies": [
+    "Transport Canada"
+  ],
+  "package": "1991fef6-9dfe-40e2-a0c6-19c60ddf4a02",
+  "download_host": "opendatatc.tc.canada.ca",
+  "resource": "b2784ab8-f11c-4cd9-a619-b596a9e9b3c2",
+  "request": {
+    "service": "Canada Open Government (CKAN)",
+    "method": "GET",
+    "url": "https://open.canada.ca/data/api/3/action/package_show?id=1991fef6-9dfe-40e2-a0c6-19c60ddf4a02",
+    "documentation": "https://open.canada.ca/en/access-our-application-programming-interface-api",
+    "format": "CKAN JSON",
+    "access": "No key",
+    "selection": "Resolve the daily CSV from Transport Canada’s 60-day package by its resource ID."
+  },
+  "additional_requests": [
+    {
+      "name": "Transport Canada 60-day download",
+      "method": "GET",
+      "url": "https://opendatatc.tc.canada.ca/vrdb_60days_daily.csv",
+      "documentation": "https://open.canada.ca/data/en/dataset/1991fef6-9dfe-40e2-a0c6-19c60ddf4a02",
+      "format": "CSV",
+      "access": "No key",
+      "selection": "Group distinct RECALL_NUMBER_NUM by product category or original recall issue year. LAST_UPDATE_DATE records updates in this edition."
+    }
+  ],
+  "exhibit": "canadian-vehicle-recall-campaigns",
+  "span": "Transport Canada 60-day file",
+  "measure": "Distinct recall numbers in the 60-day file",
+  "topic": "Travel",
+  "connections": [
+    {
+      "tool": "recallradar",
+      "title": "Recall Radar",
+      "url": "https://coolcode.ca/recallradar/",
+      "fields": [
+        "Canadian recall number",
+        "make",
+        "model year",
+        "recall date",
+        "last update date"
+      ],
+      "status": "Proposed use",
+      "use": "Link vehicle and child car seat notices to the Transport Canada campaign number and its affected models.",
+      "limit": "A campaign can cover several product categories or model years. Compare issue dates and update dates separately."
+    }
+  ]
+}

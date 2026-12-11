@@ -1,0 +1,79 @@
+{
+  "id": "federalworkforce",
+  "name": "Federal public service by province of work",
+  "question": "How has the federal public service workforce changed in B.C., Nova Scotia and Alberta?",
+  "publisher": "Treasury Board of Canada Secretariat",
+  "url": "https://open.canada.ca/data/en/dataset/f0d12b41-54dc-4784-ad2b-83dffed2ab84",
+  "region": "Canada",
+  "unit": "employees",
+  "labels": {
+    "bc": "British Columbia",
+    "ns": "Nova Scotia",
+    "ab": "Alberta"
+  },
+  "default": "bc",
+  "notes": "March 31 headcounts by province of work. Add the core public administration and separate agencies. Geography follows work location, including the Treasury Board’s separate National Capital Region treatment.",
+  "terms": "Open Government Licence – Canada",
+  "licence": "https://open.canada.ca/en/open-government-licence-canada",
+  "attribution": "Treasury Board of Canada Secretariat · Federal public service by province of work.",
+  "keywords": "Federal public service by province of work Treasury Board of Canada Secretariat Treasury Board of Canada Secretariat",
+  "period": "year",
+  "adapter": "historical",
+  "reader": "federal_series",
+  "feed": "https://open.canada.ca/data/api/3/action/package_show?id=f0d12b41-54dc-4784-ad2b-83dffed2ab84",
+  "minimum_periods": 3,
+  "minutes": 43200,
+  "cadence": "Checked every 30 days",
+  "retain_coverage": true,
+  "start_year": 2010,
+  "places": {
+    "bc": "British Columbia",
+    "ns": "Nova Scotia",
+    "ab": "Alberta"
+  },
+  "universes": [
+    "CPA",
+    "SA"
+  ],
+  "federal_agencies": [
+    "Treasury Board of Canada Secretariat"
+  ],
+  "package": "f0d12b41-54dc-4784-ad2b-83dffed2ab84",
+  "download_host": "open.canada.ca",
+  "resource": "f01491b6-b572-4ed5-a617-c7364743a5ed",
+  "request": {
+    "service": "Canada Open Government (CKAN)",
+    "url": "https://open.canada.ca/data/api/3/action/package_show?id=f0d12b41-54dc-4784-ad2b-83dffed2ab84",
+    "documentation": "https://open.canada.ca/en/access-our-application-programming-interface-api",
+    "method": "GET",
+    "format": "CKAN JSON",
+    "access": "No key",
+    "selection": "Resolve the current publisher resource in this catalogue package. The collection keeps the file used for each observation."
+  },
+  "additional_requests": [
+    {
+      "name": "Publisher download",
+      "url": "https://open.canada.ca/data/dataset/f0d12b41-54dc-4784-ad2b-83dffed2ab84/resource/f01491b6-b572-4ed5-a617-c7364743a5ed/download/population-of-the-federal-public-service-by-province-or-territory-march-2026.csv",
+      "documentation": "https://open.canada.ca/data/en/dataset/f0d12b41-54dc-4784-ad2b-83dffed2ab84",
+      "method": "GET",
+      "format": "CSV",
+      "access": "No key",
+      "selection": "Example from the verified edition. Follow the package resource for later editions."
+    }
+  ],
+  "connections": [
+    {
+      "tool": "paygrid",
+      "title": "Pay Grid",
+      "url": "https://coolcode.ca/paygrid/",
+      "fields": [
+        "federal employer universe",
+        "province of work",
+        "reference date"
+      ],
+      "status": "Proposed use",
+      "use": "Add provincial workforce context beside federal pay scales.",
+      "limit": "Headcount cannot be multiplied by one pay rate to estimate payroll."
+    }
+  ]
+}

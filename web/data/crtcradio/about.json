@@ -1,0 +1,79 @@
+{
+  "id": "crtcradio",
+  "name": "CRTC non-commercial radio stations",
+  "question": "How many non-commercial radio stations reported to the CRTC each broadcast year?",
+  "publisher": "Canadian Radio-television and Telecommunications Commission (CRTC)",
+  "url": "https://open.canada.ca/data/en/dataset/3d54f3bc-0763-4016-b1d7-d6ce14c9457f",
+  "region": "Canada",
+  "unit": "reporting stations",
+  "labels": {
+    "total": "All non-commercial reporters",
+    "campus": "Campus",
+    "community": "Community",
+    "indigenous": "Indigenous",
+    "religious": "Religious"
+  },
+  "default": "total",
+  "notes": "CRTC Radio Sector Table 4 counts reporting stations by service type. The broadcast year ends August 31. An authorization can exist without a matching annual financial return. The total reconciles to the four categories.",
+  "terms": "Open Government Licence – Canada",
+  "licence": "https://open.canada.ca/en/open-government-licence-canada",
+  "attribution": "Canadian Radio-television and Telecommunications Commission (CRTC) · CRTC non-commercial radio stations.",
+  "keywords": "CRTC non-commercial radio stations Canadian Radio-television and Telecommunications Commission (CRTC) Canadian Radio-television and Telecommunications Commission",
+  "period": "year",
+  "adapter": "historical",
+  "reader": "federal_series",
+  "feed": "https://open.canada.ca/data/api/3/action/package_show?id=3d54f3bc-0763-4016-b1d7-d6ce14c9457f",
+  "minimum_periods": 3,
+  "minutes": 129600,
+  "cadence": "Checked every 90 days",
+  "retain_coverage": true,
+  "types": {
+    "total": "Total",
+    "campus": "Campus",
+    "community": "Community",
+    "indigenous": "Indigenous",
+    "religious": "Religious"
+  },
+  "member": "RD-T4.csv",
+  "federal_agencies": [
+    "Canadian Radio-television and Telecommunications Commission"
+  ],
+  "package": "3d54f3bc-0763-4016-b1d7-d6ce14c9457f",
+  "download_host": "applications.crtc.gc.ca",
+  "resource": "84425570-a881-4873-8462-bafde6c10478",
+  "request": {
+    "service": "Canada Open Government (CKAN)",
+    "url": "https://open.canada.ca/data/api/3/action/package_show?id=3d54f3bc-0763-4016-b1d7-d6ce14c9457f",
+    "documentation": "https://open.canada.ca/en/access-our-application-programming-interface-api",
+    "method": "GET",
+    "format": "CKAN JSON",
+    "access": "No key",
+    "selection": "Resolve the current publisher resource in this catalogue package. The collection keeps the file used for each observation."
+  },
+  "additional_requests": [
+    {
+      "name": "Publisher download",
+      "url": "https://applications.crtc.gc.ca/OpenData/CASP/COMMUNICATION%20MONITORING%20REPORTS/Radio%20Sector/English/data-radio-sector.zip",
+      "documentation": "https://open.canada.ca/data/en/dataset/3d54f3bc-0763-4016-b1d7-d6ce14c9457f",
+      "method": "GET",
+      "format": "ZIP containing CSV tables",
+      "access": "No key",
+      "selection": "Example from the verified edition. Follow the package resource for later editions."
+    }
+  ],
+  "connections": [
+    {
+      "tool": "signalrelics",
+      "title": "Signal Relics",
+      "url": "https://coolcode.ca/signalrelics/",
+      "fields": [
+        "broadcast year",
+        "service type",
+        "jurisdiction"
+      ],
+      "status": "Proposed use",
+      "use": "Provide a national broadcasting baseline beside historical Canadian radio records.",
+      "limit": "Historical station lists and CRTC reporting units use different coverage."
+    }
+  ]
+}

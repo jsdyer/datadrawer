@@ -1,0 +1,81 @@
+{
+  "id": "canrecallupdates",
+  "name": "Canadian recalls and safety alerts by last update",
+  "question": "How many notices in Canada’s recall and safety alert catalogue were last updated each year?",
+  "publisher": "Health Canada · Recalls and Safety Alerts",
+  "url": "https://open.canada.ca/data/en/dataset/d38de914-c94c-429b-8ab1-8776c31643e3",
+  "region": "Canada",
+  "unit": "notices",
+  "labels": {
+    "all": "All dated catalogue notices",
+    "consumer": "Consumer product safety",
+    "device": "Medical devices",
+    "food": "Canadian Food Inspection Agency",
+    "transport": "Transport Canada"
+  },
+  "default": "all",
+  "notes": "Each dated NID is counted once, in the year of its last update in this export. Archived notices are included. Undated notices are excluded. The organization groups shown are subsets of the total. Later edits can move a notice to a different year.",
+  "terms": "Open Government Licence – Canada",
+  "licence": "https://open.canada.ca/en/open-government-licence-canada",
+  "attribution": "Health Canada · Recalls and Safety Alerts · Canadian recalls and safety alerts by last update.",
+  "keywords": "Canadian recalls and safety alerts by last update Health Canada · Recalls and Safety Alerts Health Canada Transport Canada Canadian Food Inspection Agency",
+  "period": "year",
+  "adapter": "historical",
+  "reader": "federal_series",
+  "feed": "https://open.canada.ca/data/api/3/action/package_show?id=d38de914-c94c-429b-8ab1-8776c31643e3",
+  "minimum_periods": 3,
+  "minutes": 43200,
+  "cadence": "Checked every 30 days",
+  "retain_coverage": true,
+  "start_year": 2010,
+  "organizations": {
+    "consumer": "Consumer product safety",
+    "device": "Medical devices",
+    "food": "CFIA",
+    "transport": "TC"
+  },
+  "federal_agencies": [
+    "Health Canada",
+    "Transport Canada",
+    "Canadian Food Inspection Agency"
+  ],
+  "package": "d38de914-c94c-429b-8ab1-8776c31643e3",
+  "download_host": "recalls-rappels.canada.ca",
+  "resource": "7143f1c9-e270-4ae0-9466-7f7485250a8e",
+  "request": {
+    "service": "Canada Open Government (CKAN)",
+    "url": "https://open.canada.ca/data/api/3/action/package_show?id=d38de914-c94c-429b-8ab1-8776c31643e3",
+    "documentation": "https://open.canada.ca/en/access-our-application-programming-interface-api",
+    "method": "GET",
+    "format": "CKAN JSON",
+    "access": "No key",
+    "selection": "Resolve the current publisher resource in this catalogue package. The collection keeps the file used for each observation."
+  },
+  "additional_requests": [
+    {
+      "name": "Publisher download",
+      "url": "https://recalls-rappels.canada.ca/sites/default/files/opendata-donneesouvertes/HCRSAMOpenData.csv",
+      "documentation": "https://open.canada.ca/data/en/dataset/d38de914-c94c-429b-8ab1-8776c31643e3",
+      "method": "GET",
+      "format": "CSV",
+      "access": "No key",
+      "selection": "Example from the verified edition. Follow the package resource for later editions."
+    }
+  ],
+  "connections": [
+    {
+      "tool": "recallradar",
+      "title": "Recall Radar",
+      "url": "https://coolcode.ca/recallradar/",
+      "fields": [
+        "Canadian notice URL",
+        "NID",
+        "organization",
+        "last update date"
+      ],
+      "status": "Proposed use",
+      "use": "Resolve Canadian partner links supplied by CPSC to a Canadian catalogue notice.",
+      "limit": "Check the dated notice before comparing a Canadian update with a US announcement."
+    }
+  ]
+}

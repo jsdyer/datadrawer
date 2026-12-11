@@ -1,0 +1,44 @@
+{
+  "id": "npideactivations",
+  "name": "US provider identifiers on the NPPES deactivation list",
+  "question": "How many identifiers on the published CMS list have a deactivation date in each year?",
+  "publisher": "Centers for Medicare & Medicaid Services · NPPES",
+  "url": "https://www.cms.gov/medicare/regulations-guidance/administrative-simplification/data-dissemination",
+  "region": "United States",
+  "unit": "deactivated identifiers",
+  "labels": {
+    "deactivated": "Identifiers on the replacement list"
+  },
+  "default": "deactivated",
+  "notes": "The monthly NPPES file contains deactivated NPIs and their deactivation dates. Group the current list by that date and show complete calendar years. A reactivation can change historical counts in a later file. Individuals and organizations can hold NPIs. Deactivation does not establish a licence lapse or a provider closure.",
+  "terms": "CMS public NPPES dissemination data",
+  "licence": "https://www.cms.gov/medicare/regulations-guidance/administrative-simplification/data-dissemination",
+  "attribution": "Centers for Medicare & Medicaid Services · NPPES · US provider identifiers on the NPPES deactivation list.",
+  "keywords": "US provider identifiers on the NPPES deactivation list Centers for Medicare & Medicaid Services · NPPES ",
+  "period": "year",
+  "adapter": "historical",
+  "reader": "public_catalogues",
+  "feed": "https://download.cms.gov/nppes/NPI_Files.html",
+  "minimum_periods": 3,
+  "minutes": 43200,
+  "cadence": "Checked every 30 days",
+  "retain_coverage": true,
+  "start_year": 2008,
+  "download_host": "download.cms.gov",
+  "connections": [
+    {
+      "tool": "doctorcompass",
+      "title": "Doctor Compass",
+      "url": "https://coolcode.ca/doctorcompass/",
+      "fields": [
+        "NPI",
+        "enumeration type",
+        "deactivation date",
+        "edition date"
+      ],
+      "status": "Proposed use",
+      "use": "Use the US identifier and its published status when designing a separate US provider lookup.",
+      "limit": "Canadian registration numbers use a different system. An NPI alone does not establish professional licensing."
+    }
+  ]
+}

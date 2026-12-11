@@ -350,7 +350,8 @@
     "kind": "Canadian data downloads",
     "use": "The English JSON and CSV contain Canadian notice URLs and identifiers. The date in the export is the last update. Check the corresponding notice before comparing it with a CPSC announcement date.",
     "collections": [
-      "cpscrecalls"
+      "cpscrecalls",
+      "canrecallupdates"
     ]
   },
   {
@@ -434,6 +435,149 @@
     "use": "Use the records search, publication-date bounds and stable OSTI identifiers for a research metadata integration. Full-text rights are specific to each work.",
     "collections": [
       "ostiwaves"
+    ]
+  },
+  {
+    "title": "Transport Canada National Collision Database",
+    "url": "https://open.canada.ca/data/en/dataset/1eb9eba7-71d1-4b30-9fb1-30cbdab7e63a",
+    "kind": "Canadian open data",
+    "use": "Use the downloadable data and dictionary for separate collision, vehicle and person records. The national charts use the reviewed annual aggregate table.",
+    "collections": [
+      "canroadcasualties"
+    ]
+  },
+  {
+    "title": "Health Canada Drug Product Database API",
+    "url": "https://health-products.canada.ca/api/documentation/dpd-documentation-en.html",
+    "kind": "Canadian API reference",
+    "use": "The public status resource uses drug_code. Link to the drug product endpoint for the DIN and keep the capture date when comparing editions.",
+    "collections": [
+      "dinmarketdates",
+      "canrecallupdates"
+    ]
+  },
+  {
+    "title": "CAFC guide to the fraud reporting extract",
+    "url": "https://open.canada.ca/data/dataset/6a09c998-cddb-4a22-beff-4dca67ab892f/resource/ec49223e-d746-4171-a97b-12fcc79d360f/download/annex-e_open-government-statistics-description-and-associated-definitions.pdf",
+    "kind": "Canadian reporting definitions",
+    "use": "The file documentation defines complaint records, victims and dollar losses. Its declared date interval determines which months are complete.",
+    "collections": [
+      "cafcreports"
+    ]
+  },
+  {
+    "title": "PSPC contract history file changes",
+    "url": "https://donnees-data.tpsgc-pwgsc.gc.ca/ba2/ac-cb/co-ch/soutien-support-eng.html",
+    "kind": "Canadian data dictionary",
+    "use": "Read the March–April 2026 revision notes and the original/amendment numbering before linking contract history to another dataset.",
+    "collections": [
+      "pspchistory"
+    ]
+  },
+  {
+    "title": "CHIN museum study technical documentation",
+    "url": "https://open.canada.ca/data/dataset/a01d8483-04d4-4428-8ad4-16949f91fe75/resource/6bd4450f-f6d2-4236-a722-362d0273c3b7/download/lmco_ogp_technicaldocumentation_en_v2.txt",
+    "kind": "Canadian data dictionary",
+    "use": "Decode A to E for online collection type and the separate indicators for participation in collection portals.",
+    "collections": [
+      "chinmuseums"
+    ]
+  },
+  {
+    "title": "Nomenclature Linked Open Data downloads",
+    "url": "https://page.nomenclature.info/telechargements_downloads.app?lang=en",
+    "kind": "Bilingual museum vocabulary",
+    "use": "Download the vocabulary or run a public query. Preserve the original concept URI and language in downstream museum tools.",
+    "collections": [
+      "chinclasses"
+    ]
+  },
+  {
+    "title": "CRTC Communications Market Reports open data",
+    "url": "https://crtc.gc.ca/eng/publications/reports/policymonitoring/cmrd.htm",
+    "kind": "Canadian source directory",
+    "use": "Use the radio sector package and dictionaries for non-commercial reporting stations. The directory also links the broadcasting and telecommunications tables.",
+    "collections": [
+      "crtcradio"
+    ]
+  },
+  {
+    "title": "NPRI guide to using and interpreting data",
+    "url": "https://www.canada.ca/en/environment-climate-change/services/national-pollutant-release-inventory/using-interpreting-data.html",
+    "kind": "Canadian reporting definitions",
+    "use": "Use the same pollutant, unit, medium and reporting edition for cross-province comparisons.",
+    "collections": [
+      "npriprovince",
+      "echowater"
+    ]
+  },
+  {
+    "title": "NPPES public NPI Registry lookup",
+    "url": "https://npiregistry.cms.hhs.gov/api-page",
+    "kind": "Public provider lookup API",
+    "use": "The anonymous v2.1 read API can look up a US organization or NPI. Use the state and enumeration type to narrow organization searches. The separate NPPES login serves registrants.",
+    "collections": [
+      "npideactivations"
+    ],
+    "integration": "Documented for future use",
+    "candidate_api": {
+      "access": "No key on the verified public lookup",
+      "method": "GET",
+      "url": "https://npiregistry.cms.hhs.gov/api/?version=2.1&enumeration_type=NPI-2&organization_name=Mayo%20Clinic&state=MN&limit=1"
+    }
+  },
+  {
+    "title": "Crossref journal and works API",
+    "url": "https://www.crossref.org/documentation/retrieve-metadata/rest-api/",
+    "kind": "Public research metadata API",
+    "use": "Filter by ISSN and record type, reconcile the year facets, and use DOI for cross-registry joins.",
+    "collections": [
+      "crossrefjournals",
+      "ostiwaves"
+    ]
+  },
+  {
+    "title": "OONI measurement data licence",
+    "url": "https://github.com/ooni/license/blob/master/data/LICENSE.md",
+    "kind": "Measurement data reuse",
+    "use": "OONI applies CC BY-NC-SA 4.0 to measurement data. The Canadian and US country totals carry attribution and the same licence.",
+    "collections": [
+      "oonivolume"
+    ]
+  },
+  {
+    "title": "EPA ECHO web services",
+    "url": "https://echo.epa.gov/tools/web-services",
+    "kind": "US environmental data services",
+    "use": "The state water loading totals are one ECHO service. Compliance, inspection and enforcement services have their own measures.",
+    "collections": [
+      "echowater"
+    ]
+  },
+  {
+    "title": "Transport Canada vehicle recall lookup",
+    "url": "https://open.canada.ca/data/en/dataset/1ec92326-47ef-4110-b7ca-959fab03f96d",
+    "kind": "Canadian vehicle recall reference",
+    "use": "The full monthly CSV and the API guide cover recall numbers and affected models. The documented lookup returned HTTP 500 during verification on December 11, 2026. The interactive collection uses the separate daily 60-day CSV.",
+    "collections": [
+      "tcvehiclefile",
+      "canrecallupdates"
+    ],
+    "integration": "Documented for future use",
+    "candidate_api": {
+      "access": "Anonymous lookup unverified",
+      "method": "GET",
+      "url": "https://data.tc.gc.ca/v1.3/api/eng/vehicle-recall-database/recall/recall-number/2026598?format=json"
+    }
+  },
+  {
+    "title": "Transportation Safety Board of Canada marine occurrence files",
+    "url": "https://open.canada.ca/data/en/dataset/ad8d1b73-df09-4521-9bdb-61c529328218",
+    "kind": "Canadian marine data catalogue",
+    "use": "The marine occurrence catalogue lists occurrence and vessel files for joining on the occurrence identifier. The publisher file returned HTTP 403 during verification on December 11, 2026. The catalogue is saved for follow-up.",
+    "collections": [
+      "chsareas",
+      "noaacharts"
     ]
   }
 ]

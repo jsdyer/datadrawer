@@ -18,12 +18,18 @@
 <p><a href="?card=euro-area-energy-inflation">Euro area energy prices</a> · <a href="?card=uk-ombudsman-new-cases">UK financial complaints</a> · <a href="?card=eu-industrial-sulphur">EU industrial emissions</a></p>
 <p><a href="?card=eu-customs-commodity-codes">EU customs codes</a> · <a href="?card=british-earthquakes">British earthquakes</a> · <a href="?card=whatdotheyknow-milestones&amp;sources=all">WhatDoTheyKnow milestones</a></p>
 <p><a href="?card=city-of-london-stop-searches">City of London stop and search</a> · <a href="?card=washington-medicaid-enrollment">Washington Medicaid enrollment</a> · <a href="?card=canadian-lei-registrations&amp;sources=all">Canadian and US legal entity identifiers</a></p>
+<p><a href="?card=us-provider-identifier-deactivations">US provider identifiers</a> · <a href="?card=washington-epa-water-permits">Washington water permits</a> · <a href="?card=washington-consumer-complaints">Washington consumer complaints</a></p>
+<p><a href="?card=canadian-earth-science-articles&amp;sources=all">Canadian research journals in Crossref</a> · <a href="?card=canadian-ooni-measurements&amp;sources=all">OONI measurement volume</a></p>
 <p><a href="?card=us-recalls-linking-canada">US recalls linking to Canada</a> · <a href="?card=atlantic-hurricane-seasons">Atlantic hurricane seasons</a> · <a href="?card=uk-ships-routeing">UK ships’ routeing measures</a></p>
 <p><a href="?card=us-humanities-funding-opportunities">US humanities grants</a> · <a href="?card=washington-seattle-enrollment">Washington university enrollment</a> · <a href="?card=wave-energy-research-records">Wave energy research</a> · <a href="?card=uk-doctors-first-licences&amp;sources=all">UK doctors’ first licences</a></p>
 <p><a href="?card=canada-working-year">The working year in Canada</a> · <a href="?card=uk-health-spending">UK health spending</a> · <a href="?card=uk-gambling-duty">UK gambling duty receipts</a></p>
 </details>
 <p><a href="?view=archive&amp;inputs=open#updates"><strong>Browse the open APIs →</strong></a> · <a href="./data/api-register.json" download="coolcode-api-register.json">Download the API register (JSON)</a></p>
 <details class="discover" id="canadian-sources"><summary>Canadian and local data</summary>
+<p><a href="?card=canadian-road-deaths">Road deaths</a> · <a href="?card=canadian-vehicle-recall-campaigns">Vehicle recall campaigns</a> · <a href="?card=canadian-recall-notice-updates">Recall and safety alert updates</a> · <a href="?card=bc-antifraud-reports">B.C. fraud reports</a></p>
+<p><a href="?card=canadian-museum-collections-online">Museum collections online</a> · <a href="?card=bilingual-museum-object-classes">Bilingual museum vocabulary</a> · <a href="?card=canadian-community-radio-stations">Community radio stations</a></p>
+<p><a href="?card=pspc-contract-amendment-records">PSPC contract amendments</a> · <a href="?card=bc-federal-public-service">Federal public service by province</a> · <a href="?card=bc-npri-sulphur-dioxide">NPRI air releases</a></p>
+<p><a href="?view=archive&amp;agency=Transport+Canada#updates">Browse Transport Canada and other federal agencies</a> · <a href="./data/canadian-agencies.json" download="coolcode-canadian-agencies.json">Download the Canadian agency list (JSON)</a></p>
 <p><a href="?card=fraser-valley-library-visits">Fraser Valley library visits</a> · <a href="?card=vancouver-crime-severity">Vancouver crime severity</a> · <a href="?card=toronto-auto-theft">Toronto auto theft</a></p>
 <p><a href="?card=canadian-study-permits-processed">Study permit processing volumes</a> · <a href="?card=bc-government-health-spending">B.C. health spending</a> · <a href="?card=canadian-pacific-survey-areas">Canadian hydrographic surveys</a></p>
 <p><a href="?card=bc-federal-pipeline-incidents">B.C. pipeline incidents</a> · <a href="?card=bc-university-enrolments">B.C. university enrolments</a> · <a href="?card=canadian-flunet-testing">Canadian flu testing</a></p>
@@ -168,6 +174,7 @@
 <div id="inputDirectory">
 <h2>Where Data Drawer gets its numbers</h2>
 <p id="inputTotals" aria-live="polite">Loading the source directory…</p>
+<p><a href="./data/canadian-agencies.json" download="coolcode-canadian-agencies.json">Download the Canadian federal agency directory (JSON)</a></p>
 <details id="savedApis"><summary>Saved APIs for other CoolCode tools</summary>
 <p><a href="./data/api-register.json" download="coolcode-api-register.json">Download the API register (JSON)</a> · <a href="?view=archive&amp;inputs=open#updates">Browse services used by the charts</a></p>
 <h3>APIs recorded for future use</h3><ul id="savedApiList"></ul></details>
@@ -178,6 +185,7 @@
 <p>Choose a service to see its collections. A chart can use more than one service.</p>
 <p>Links that open outside data without importing it, such as the <a href="?card=routing-table">IODA outage lookup</a>, are separate from these totals.</p></details>
 <div class="row"><label>Geographic coverage<select id="inputRegion" disabled><option value="">All geographies</option></select></label>
+<label>Canadian federal agency or institution<select id="inputAgency" disabled><option value="">All publishers</option></select></label>
 <label>How we get the data<select id="inputMethod" disabled>
 <option value="">All sources</option><option value="open">APIs and query feeds · no key</option><option value="key">APIs · key required</option>
 <option value="file">Published files</option><option value="page">Publisher pages and tables</option><option value="copy">Other CoolCode archives</option><option value="review">Manual reviews</option></select></label>

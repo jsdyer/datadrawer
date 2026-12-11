@@ -1,0 +1,56 @@
+{
+  "id": "dinmarketdates",
+  "name": "Health Canada drug product market dates",
+  "question": "How many drug product records have an original market date in each year?",
+  "publisher": "Health Canada · Drug Product Database",
+  "url": "https://health-products.canada.ca/api/documentation/dpd-documentation-en.html",
+  "region": "Canada",
+  "unit": "drug product records",
+  "labels": {
+    "all": "All records with an original market date",
+    "marketed": "Marketed in the captured edition"
+  },
+  "default": "all",
+  "notes": "Group distinct DPD drug codes by the recorded original market date. The marketed subset uses the status at capture. A product can change status. Products without an original market date are excluded. These are product records and one active ingredient can occur in many products.",
+  "terms": "Open Government Licence – Canada",
+  "licence": "https://open.canada.ca/en/open-government-licence-canada",
+  "attribution": "Health Canada · Drug Product Database · Health Canada drug product market dates.",
+  "keywords": "Health Canada drug product market dates Health Canada · Drug Product Database Health Canada",
+  "period": "year",
+  "adapter": "historical",
+  "reader": "federal_series",
+  "feed": "https://health-products.canada.ca/api/drug/status/?lang=en&type=json",
+  "minimum_periods": 3,
+  "minutes": 43200,
+  "cadence": "Checked every 30 days",
+  "retain_coverage": true,
+  "start_year": 1990,
+  "federal_agencies": [
+    "Health Canada"
+  ],
+  "request": {
+    "service": "Health Canada Drug Product Database",
+    "url": "https://health-products.canada.ca/api/drug/status/?lang=en&type=json",
+    "documentation": "https://health-products.canada.ca/api/documentation/dpd-documentation-en.html",
+    "method": "GET",
+    "format": "JSON",
+    "access": "No key",
+    "selection": "Use drug_code, original_market_date and the status in this edition. The public GET returns status records without a key."
+  },
+  "connections": [
+    {
+      "tool": "dincompare",
+      "title": "DIN Compare",
+      "url": "https://coolcode.ca/dincompare/",
+      "fields": [
+        "DPD drug_code",
+        "DIN from the drug product endpoint",
+        "original market date",
+        "capture date"
+      ],
+      "status": "Proposed use",
+      "use": "Join the status record to the DPD product and its DIN for a dated product history.",
+      "limit": "Status alone does not establish availability at a pharmacy."
+    }
+  ]
+}

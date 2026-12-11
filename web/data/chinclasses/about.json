@@ -1,0 +1,61 @@
+{
+  "id": "chinclasses",
+  "name": "Bilingual museum object classifications",
+  "question": "How many classes sit directly under each Nomenclature museum category?",
+  "publisher": "Canadian Heritage Information Network and American Association for State and Local History",
+  "url": "https://page.nomenclature.info/sparql.app?lang=en",
+  "region": "Cross-country / worldwide",
+  "unit": "classes",
+  "labels": {
+    "coverage": "Distinct immediate classes"
+  },
+  "default": "coverage",
+  "notes": "The SPARQL query counts distinct immediate child class URIs under top concepts. Switch between the English and French category labels for the same classifications. Museum objects and deeper vocabulary terms are outside this count.",
+  "terms": "Nomenclature for Museum Cataloging · CC BY 4.0",
+  "licence": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "Nomenclature for Museum Cataloging · Canadian Heritage Information Network and American Association for State and Local History. CoolCode counted direct classes by category under CC BY 4.0.",
+  "keywords": "Bilingual museum object classifications Canadian Heritage Information Network and American Association for State and Local History Canadian Heritage Information Network Canadian Heritage",
+  "period": "day",
+  "adapter": "experiments",
+  "feed": "https://nomenclature.info/sparql/rest/sparql/nom",
+  "minimum_periods": 1,
+  "minutes": 129600,
+  "cadence": "Checked every 90 days",
+  "retain_coverage": true,
+  "languages": {
+    "en": "English",
+    "fr": "Français"
+  },
+  "federal_agencies": [
+    "Canadian Heritage Information Network",
+    "Canadian Heritage"
+  ],
+  "request": {
+    "service": "CHIN and AASLH Nomenclature SPARQL",
+    "url": "https://nomenclature.info/sparql/rest/sparql/nom?query=PREFIX+skos%3A+%3Chttp%3A%2F%2Fwww.w3.org%2F2004%2F02%2Fskos%2Fcore%23%3E%0ASELECT+DISTINCT+%3Ftop+%3Flabel+%3Fclass+WHERE+%7B%0A++%3Ftop+skos%3AtopConceptOf%7C%5Eskos%3AhasTopConcept+%3Fscheme+%3B+skos%3AprefLabel+%3Flabel+.%0A++%3Fclass+skos%3Abroader+%3Ftop+.%0A++FILTER%28LANG%28%3Flabel%29+IN+%28%22en%22%2C+%22fr%22%29%29%0A%7D+ORDER+BY+%3Ftop+%3Flabel+%3Fclass&format=json",
+    "documentation": "https://page.nomenclature.info/sparql.app?lang=en",
+    "method": "GET",
+    "format": "SPARQL results JSON",
+    "access": "No key",
+    "selection": "Select distinct top concepts, preferred labels in English and French, and direct child URIs. Count each class once per category."
+  },
+  "exhibit": "bilingual-museum-object-classes",
+  "span": "Nomenclature vocabulary snapshot",
+  "measure": "Distinct direct classes in the vocabulary",
+  "topic": "People & places",
+  "connections": [
+    {
+      "tool": "museumdrawer",
+      "title": "Museum Drawer",
+      "url": "https://coolcode.ca/museumdrawer/",
+      "fields": [
+        "Nomenclature concept URI",
+        "language tag",
+        "broader concept URI"
+      ],
+      "status": "Proposed use",
+      "use": "Group compatible object descriptions by a shared concept, keeping their original language labels.",
+      "limit": "A vocabulary class is distinct from a museum object or an accession record."
+    }
+  ]
+}
