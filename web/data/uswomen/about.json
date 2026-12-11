@@ -2,21 +2,24 @@
   "id": "uswomen",
   "name": "US women in the labour force",
   "question": "How did women’s participation in paid work change after 1948?",
-  "publisher": "U.S. Bureau of Labor Statistics via FRED, Federal Reserve Bank of St. Louis · LNS11300002",
-  "url": "https://fred.stlouisfed.org/series/LNS11300002",
-  "terms": "Public domain, citation requested · FRED terms",
-  "licence": "https://fred.stlouisfed.org/legal/",
+  "publisher": "US Bureau of Labor Statistics · LNS11300002",
+  "url": "https://data.bls.gov/timeseries/LNS11300002",
+  "terms": "Public domain · cite the US Bureau of Labor Statistics",
+  "licence": "https://www.bls.gov/opub/copyright-information.htm",
   "minutes": 1440,
   "cadence": "Checked daily",
   "unit": "% of US women aged 16 and over in the survey population",
   "default": "uswomen",
-  "notes": "Imagine 100 women. A reading of 60 means about 60 had a job or counted as unemployed, usually because they were looking for work. The survey covers civilians outside institutions. The figures account for seasonal changes. Monthly, seasonally adjusted. Earlier figures can be revised. This product uses the FRED® API but is not endorsed or certified by the Federal Reserve Bank of St. Louis.",
-  "keywords": "jobs work labor labour participation women employment workforce history FRED United States LNS11300002",
+  "notes": "Imagine 100 women. A reading of 60 means about 60 had a job or counted as unemployed, usually because they were looking for work. The survey covers civilians outside institutions. The figures account for seasonal changes. Monthly, seasonally adjusted. Earlier figures can be revised.",
+  "keywords": "jobs work labor labour participation women employment workforce history United States LNS11300002 economic history",
   "period": "month",
-  "feed": "https://fred.stlouisfed.org/series/LNS11300002",
+  "feed": "https://download.bls.gov/pub/time.series/ln/ln.data.1.AllData",
   "adapter": "historical",
-  "reader": "fred",
+  "reader": "economy",
   "related": "",
   "minimum_periods": 900,
-  "signed": false
+  "signed": false,
+  "series": [
+    "LNS11300002"
+  ]
 }

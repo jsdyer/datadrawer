@@ -206,8 +206,9 @@ export function updates(data) {
     const counts = indexServices();
     $("inputTotals").textContent = counts.open + " services without a key · " +
       counts.key + " with a key · " + entries.length + " collections in total. Menu counts show collections per service.";
+    method.querySelector('option[value="key"]').hidden = !counts.key;
     method.disabled = false;
-    if (methods.has(params.get("inputs"))) method.value = params.get("inputs");
+    if (methods.has(params.get("inputs")) && (counts.key || params.get("inputs") !== "key")) method.value = params.get("inputs");
     services();
     if ([...service.options].some(o => o.value === params.get("service")))
       service.value = params.get("service");

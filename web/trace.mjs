@@ -69,13 +69,6 @@ async function trace(c, d, i, load) {
       );
     result.append(p);
   }
-  if (c.k === "yieldgap")
-    result.append(
-      link(
-        "Second input · two-year Treasury yield",
-        "https://fred.stlouisfed.org/series/DGS2",
-      ),
-    );
   const saved = el("small", "Archived " + stamp(edition.observed) + " · ");
   saved.append(
     link("Saved file (JSON)", path),

@@ -2,21 +2,24 @@
   "id": "ushours",
   "name": "Hours per week in US manufacturing",
   "question": "When did the average factory workweek stretch past 45 hours?",
-  "publisher": "U.S. Bureau of Labor Statistics via FRED, Federal Reserve Bank of St. Louis · AWHMAN",
-  "url": "https://fred.stlouisfed.org/series/AWHMAN",
-  "terms": "Public domain, citation requested · FRED terms",
-  "licence": "https://fred.stlouisfed.org/legal/",
+  "publisher": "US Bureau of Labor Statistics · CES3000000007",
+  "url": "https://data.bls.gov/timeseries/CES3000000007",
+  "terms": "Public domain · cite the US Bureau of Labor Statistics",
+  "licence": "https://www.bls.gov/opub/copyright-information.htm",
   "minutes": 1440,
   "cadence": "Checked daily",
   "unit": "hours per week",
   "default": "ushours",
-  "notes": "Look at the early 1940s. The line tracks average paid weekly hours for production and nonsupervisory employees in US manufacturing. Overtime counts. A shorter week can bring the line down even if nobody loses a job. Monthly, seasonally adjusted. Earlier figures can be revised. This product uses the FRED® API but is not endorsed or certified by the Federal Reserve Bank of St. Louis.",
-  "keywords": "manufacturing factory jobs work week overtime FRED United States AWHMAN",
+  "notes": "Look at the early 1940s. The line tracks average paid weekly hours for production and nonsupervisory employees in US manufacturing. Overtime counts. A shorter week can bring the line down even if nobody loses a job. Monthly, seasonally adjusted. Earlier figures can be revised.",
+  "keywords": "manufacturing factory jobs work week overtime United States economic history",
   "period": "month",
-  "feed": "https://fred.stlouisfed.org/series/AWHMAN",
+  "feed": "https://download.bls.gov/pub/time.series/ce/ce.data.30c.Manufacturing.ProductionEmployeeHoursAndEarnings",
   "adapter": "historical",
-  "reader": "fred",
+  "reader": "economy",
   "related": "",
   "minimum_periods": 950,
-  "signed": false
+  "signed": false,
+  "series": [
+    "CES3000000007"
+  ]
 }

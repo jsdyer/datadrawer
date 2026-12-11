@@ -2,21 +2,24 @@
   "id": "usemployed",
   "name": "Share of the US civilian population aged 16 and up with jobs",
   "question": "Out of 100 people aged 16 and up, how many had a job?",
-  "publisher": "U.S. Bureau of Labor Statistics via FRED, Federal Reserve Bank of St. Louis · EMRATIO",
-  "url": "https://fred.stlouisfed.org/series/EMRATIO",
-  "terms": "Public domain, citation requested · FRED terms",
-  "licence": "https://fred.stlouisfed.org/legal/",
+  "publisher": "US Bureau of Labor Statistics · LNS12300000",
+  "url": "https://data.bls.gov/timeseries/LNS12300000",
+  "terms": "Public domain · cite the US Bureau of Labor Statistics",
+  "licence": "https://www.bls.gov/opub/copyright-information.htm",
   "minutes": 1440,
   "cadence": "Checked daily",
   "unit": "percent employed",
   "default": "usemployed",
-  "notes": "A reading of 60 means about 60 in 100 had jobs. The other 40 can include students, retirees and people looking for work. The survey excludes active-duty military personnel and people living in institutions. Monthly, seasonally adjusted. Earlier figures can be revised. This product uses the FRED® API but is not endorsed or certified by the Federal Reserve Bank of St. Louis.",
-  "keywords": "employment jobs labour market unemployment working participation FRED United States EMRATIO",
+  "notes": "A reading of 60 means about 60 in 100 had jobs. The other 40 can include students, retirees and people looking for work. The survey excludes active-duty military personnel and people living in institutions. Monthly, seasonally adjusted. Earlier figures can be revised.",
+  "keywords": "employment jobs labour market unemployment working participation United States economic history",
   "period": "month",
-  "feed": "https://fred.stlouisfed.org/series/EMRATIO",
+  "feed": "https://download.bls.gov/pub/time.series/ln/ln.data.1.AllData",
   "adapter": "historical",
-  "reader": "fred",
+  "reader": "economy",
   "related": "",
   "minimum_periods": 850,
-  "signed": false
+  "signed": false,
+  "series": [
+    "LNS12300000"
+  ]
 }

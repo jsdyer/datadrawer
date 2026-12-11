@@ -82,9 +82,10 @@ def records(meta, fetch, *, offline=False):
         from drawers.fields_and_books import read as series
         yield from series(meta, fetch)
         return
-    if meta.get("reader") == "fred":
-        from drawers.fred import records as fred_records
-        yield from fred_records(meta)
+    if meta.get("reader") == "economy":
+        from drawers.economy import records as economic_records
+
+        yield from economic_records(meta, fetch, offline=offline)
         return
     if meta.get("reader") == "discovery":
         from drawers.discovery import read as discover

@@ -2,21 +2,24 @@
   "id": "usjobs",
   "name": "US unemployment rate",
   "question": "Can you spot the month the pandemic hit US jobs?",
-  "publisher": "U.S. Bureau of Labor Statistics via FRED, Federal Reserve Bank of St. Louis · UNRATE",
-  "url": "https://fred.stlouisfed.org/series/UNRATE",
-  "terms": "Public domain, citation requested · FRED terms",
-  "licence": "https://fred.stlouisfed.org/legal/",
+  "publisher": "US Bureau of Labor Statistics · LNS14000000",
+  "url": "https://data.bls.gov/timeseries/LNS14000000",
+  "terms": "Public domain · cite the US Bureau of Labor Statistics",
+  "licence": "https://www.bls.gov/opub/copyright-information.htm",
   "minutes": 1440,
   "cadence": "Checked daily",
   "unit": "%",
   "default": "usjobs",
-  "notes": "Look for the narrow peak in 2020. Follow it back to the slower climb around 2008. This is the seasonally adjusted share of the labour force who are unemployed. People outside the labour force are excluded. This product uses the FRED® API but is not endorsed or certified by the Federal Reserve Bank of St. Louis.",
-  "keywords": "jobs work labour labor unemployment BLS jobless pandemic layoffs recession FRED economy United States UNRATE",
+  "notes": "Look for the narrow peak in 2020. Follow it back to the slower climb around 2008. This is the seasonally adjusted share of the labour force who are unemployed. People outside the labour force are excluded.",
+  "keywords": "jobs work labour labor unemployment BLS jobless pandemic layoffs recession economy United States economic history",
   "period": "month",
-  "feed": "https://fred.stlouisfed.org/series/UNRATE",
+  "feed": "https://download.bls.gov/pub/time.series/ln/ln.data.1.AllData",
   "adapter": "historical",
-  "reader": "fred",
+  "reader": "economy",
   "related": "",
   "minimum_periods": 900,
-  "signed": false
+  "signed": false,
+  "series": [
+    "LNS14000000"
+  ]
 }

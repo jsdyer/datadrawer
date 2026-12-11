@@ -15,7 +15,7 @@ def now():
 
 
 def due(meta, index, at):
-    """Both FRED stages use this rule, including watchdog dispatches."""
+    """Apply the same interval to scheduled and manually dispatched checks."""
     checked = index.get("checked")
     if not checked or index.get("errors"):
         return True

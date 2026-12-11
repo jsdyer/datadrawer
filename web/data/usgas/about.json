@@ -2,21 +2,24 @@
   "id": "usgas",
   "name": "US regular unleaded gasoline",
   "question": "Can you spot the 2008 price crash at the pump?",
-  "publisher": "U.S. Bureau of Labor Statistics via FRED, Federal Reserve Bank of St. Louis · APU000074714",
-  "url": "https://fred.stlouisfed.org/series/APU000074714",
-  "terms": "Public domain, citation requested · FRED terms",
-  "licence": "https://fred.stlouisfed.org/legal/",
+  "publisher": "US Bureau of Labor Statistics · APU000074714",
+  "url": "https://data.bls.gov/timeseries/APU000074714",
+  "terms": "Public domain · cite the US Bureau of Labor Statistics",
+  "licence": "https://www.bls.gov/opub/copyright-information.htm",
   "minutes": 1440,
   "cadence": "Checked daily",
   "unit": "US dollars per US gallon",
   "default": "usgas",
-  "notes": "Find the summer peak in 2008, then slide to December. This is the average pump price in US cities, in dollars of the time. Divide by 3.785 for US dollars per litre. Monthly US city average, before inflation or seasonal adjustments. This product uses the FRED® API but is not endorsed or certified by the Federal Reserve Bank of St. Louis.",
-  "keywords": "petrol gasoline fuel gas car driving oil energy prices FRED United States APU000074714",
+  "notes": "Find the summer peak in 2008, then slide to December. This is the average pump price in US cities, in dollars of the time. Divide by 3.785 for US dollars per litre. Monthly US city average, before inflation or seasonal adjustments.",
+  "keywords": "petrol gasoline fuel gas car driving oil energy prices United States APU000074714 economic history",
   "period": "month",
-  "feed": "https://fred.stlouisfed.org/series/APU000074714",
+  "feed": "https://download.bls.gov/pub/time.series/ap/ap.data.2.Gasoline",
   "adapter": "historical",
-  "reader": "fred",
+  "reader": "economy",
   "related": "",
   "minimum_periods": 420,
-  "signed": false
+  "signed": false,
+  "series": [
+    "APU000074714"
+  ]
 }

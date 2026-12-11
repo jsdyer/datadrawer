@@ -40,7 +40,7 @@ def check_wall(page, url):
     # Seed 4 puts eggs beyond the first batch in the current collection.
     # Wait for the actual tally. An instantaneous visibility check on the
     # paging button can run before layout or while auto-loading another batch.
-    page.goto(url + "?q=FRED&seed=4")
+    page.goto(url + "?q=economic+history&seed=4")
     tally = page.locator("#tally")
     expect(tally).to_have_text(re.compile(r"^[0-9,]+ charts"), timeout=60000)
     count = int(tally.inner_text().split()[0].replace(",", ""))
@@ -457,8 +457,10 @@ def check_directory(page, url):
     expect(items).to_have_count(1)
     assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
     page.fill("#updateFilter", "")
-    method.select_option("key")
-    expect(items.first).to_contain_text("FRED")
+    method.select_option("file")
+    page.fill("#updateFilter", "RXI_N.B.CA")
+    expect(items.first).to_contain_text("Federal Reserve Board")
+    page.fill("#updateFilter", "")
     method.select_option("open")
     page.select_option("#inputService", "NASA JPL Fireball")
     items.get_by_text("Browse 1 chart →").click()

@@ -24,7 +24,7 @@ class Sources(unittest.TestCase):
         self.assertIn("UN Statistics Division SDG API", result["signal4"]["links"])
         self.assertIn("ITU", result["signal4"]["publisher"])
         self.assertEqual(len(result["cropmaps"]["links"]), 2)
-        self.assertEqual(result["loonie"]["method"], "key")
+        self.assertEqual(result["loonie"]["method"], "file")
         self.assertEqual(result["websize"]["method"], "file")
         self.assertEqual(result["orbitpace"]["method"], "review")
         self.assertIsNone(result["orbitpace"]["minutes"])

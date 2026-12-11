@@ -2,21 +2,24 @@
   "id": "usstarts",
   "name": "Pace of US home construction",
   "question": "How hard did US homebuilding fall around 2008?",
-  "publisher": "U.S. Census Bureau and U.S. Department of Housing and Urban Development via FRED, Federal Reserve Bank of St. Louis · HOUST",
-  "url": "https://fred.stlouisfed.org/series/HOUST",
-  "terms": "Public domain, citation requested · FRED terms",
-  "licence": "https://fred.stlouisfed.org/legal/",
+  "publisher": "US Census Bureau and US Department of Housing and Urban Development · Survey of Construction",
+  "url": "https://www.census.gov/construction/nrc/",
+  "terms": "US government statistics · cite Census and HUD",
+  "licence": "https://www.census.gov/about/policies/citation.html",
   "minutes": 1440,
   "cadence": "Checked daily",
   "unit": "thousand homes per year at that month’s pace",
   "default": "usstarts",
-  "notes": "Try sliding from 2006 to 2009. A reading of 1,500 means builders would start 1.5 million homes in a year if that month’s pace held. Each apartment counts as one home. The pace accounts for usual seasonal changes. Monthly, seasonally adjusted. Earlier figures can be revised. This product uses the FRED® API but is not endorsed or certified by the Federal Reserve Bank of St. Louis.",
-  "keywords": "houses real estate apartments building housing starts construction recession FRED United States HOUST",
+  "notes": "Try sliding from 2006 to 2009. A reading of 1,500 means builders would start 1.5 million homes in a year if that month’s pace held. Each apartment counts as one home. The pace accounts for usual seasonal changes. Monthly, seasonally adjusted. Earlier figures can be revised.",
+  "keywords": "houses real estate apartments building housing starts construction recession United States economic history",
   "period": "month",
-  "feed": "https://fred.stlouisfed.org/series/HOUST",
+  "feed": "https://www.census.gov/construction/nrc/xls/starts_cust.xlsx",
   "adapter": "historical",
-  "reader": "fred",
+  "reader": "economy",
   "related": "",
   "minimum_periods": 780,
-  "signed": false
+  "signed": false,
+  "series": [
+    "Seasonally Adjusted sheet, US total, column B"
+  ]
 }

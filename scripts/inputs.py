@@ -85,7 +85,7 @@ SPECIAL = {
     "ports": "https://coolcode.ca/ix-ledger/data/vanix-history.json",
 }
 AG = "https://agriculture.canada.ca/imagery-images/rest/services/annual_crop_inventory?f=json"
-FRED = "https://fred.stlouisfed.org/docs/api/fred/series_observations.html"
+
 
 
 def safe(url):
@@ -118,8 +118,8 @@ def classify(k, d):
         url = "https://open.canada.ca/data/api/3/action/package_show?id=" + d["url"].split("/")[-1]
     if d.get("indicator") and urlsplit(url).hostname == "api.worldbank.org":
         services.append("World Bank Indicators")
-    if d.get("reader") == "fred":
-        return "key", {"Federal Reserve Bank of St. Louis FRED": FRED}
+    if d.get("reader") == "economy":
+        return "file", {"Published file": url}
     if d.get("format") == "commons":
         url = commons_url(d)
     if services:

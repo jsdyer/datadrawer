@@ -51,8 +51,6 @@ def add(folder, index, period, source, rows, observed, revision="", *, meta=None
 
 def collect(seed=None, only=None, force=False):
     old = read(DATA / "status.json", dict(drawers={}))
-    fred_dir = os.getenv("FRED_INPUT")
-    selected = read(Path(fred_dir) / "selected.json") if fred_dir else None
     at = datetime.now(timezone.utc)
     for f in sorted(DATA.glob("*/about.json")):
         meta = read(f)
@@ -63,12 +61,7 @@ def collect(seed=None, only=None, force=False):
         index = read(path, dict(latest={}, errors=[]))
         if index.get("attribution"):
             meta["attribution"] = index["attribution"]
-        scheduled = (
-            k in selected
-            if meta.get("reader") == "fred" and selected is not None
-            else due(meta, index, at)
-        )
-        if not force and not scheduled:
+        if not force and not due(meta, index, at):
             # A source note can change between checks. Keep the true check time.
             if k in old["drawers"]:
                 old["drawers"][k].update(meta)

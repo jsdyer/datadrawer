@@ -2,21 +2,24 @@
   "id": "useggs",
   "name": "US price of a dozen large Grade A eggs",
   "question": "When did a dozen eggs cost more than US$5?",
-  "publisher": "U.S. Bureau of Labor Statistics via FRED, Federal Reserve Bank of St. Louis · APU0000708111",
-  "url": "https://fred.stlouisfed.org/series/APU0000708111",
-  "terms": "Public domain, citation requested · FRED terms",
-  "licence": "https://fred.stlouisfed.org/legal/",
+  "publisher": "US Bureau of Labor Statistics · APU0000708111",
+  "url": "https://data.bls.gov/timeseries/APU0000708111",
+  "terms": "Public domain · cite the US Bureau of Labor Statistics",
+  "licence": "https://www.bls.gov/opub/copyright-information.htm",
   "minutes": 1440,
   "cadence": "Checked daily",
   "unit": "US dollars per dozen",
   "default": "useggs",
-  "notes": "Follow the peaks, then see how quickly prices came back down. This is the average price in US cities, in dollars of the time. Your local store could be very different. Monthly US city average, before inflation or seasonal adjustments. This product uses the FRED® API but is not endorsed or certified by the Federal Reserve Bank of St. Louis.",
-  "keywords": "food groceries grocery inflation chicken breakfast prices FRED United States APU0000708111",
+  "notes": "Follow the peaks, then see how quickly prices came back down. This is the average price in US cities, in dollars of the time. Your local store could be very different. Monthly US city average, before inflation or seasonal adjustments.",
+  "keywords": "food groceries grocery inflation chicken breakfast prices United States APU0000708111 economic history",
   "period": "month",
-  "feed": "https://fred.stlouisfed.org/series/APU0000708111",
+  "feed": "https://download.bls.gov/pub/time.series/ap/ap.data.3.Food",
   "adapter": "historical",
-  "reader": "fred",
+  "reader": "economy",
   "related": "",
   "minimum_periods": 450,
-  "signed": false
+  "signed": false,
+  "series": [
+    "APU0000708111"
+  ]
 }
