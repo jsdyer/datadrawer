@@ -1,0 +1,33 @@
+{
+  "id": "nhsrtt",
+  "name": "NHS England treatment waiting list",
+  "question": "How many treatment pathways were still open at month-end in England?",
+  "publisher": "NHS England",
+  "url": "https://www.england.nhs.uk/statistics/statistical-work-areas/rtt-waiting-times/",
+  "unit": "pathways",
+  "period": "month",
+  "default": "waiting",
+  "labels": {
+    "waiting": "Incomplete treatment pathways",
+    "longwait": "Pathways waiting over 52 weeks",
+    "within18": "Pathways within 18 weeks (%)"
+  },
+  "related": "",
+  "terms": "UK Open Government Licence v3.0 · NHS England",
+  "licence": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
+  "keywords": "NHS England UK RTT referral to treatment hospital waiting list waiting times elective care consultant-led treatment pathways backlog year 52 weeks standard 18 weeks patients",
+  "notes": "England only. Each month-end count covers incomplete consultant-led referral-to-treatment pathways and includes NHS estimates for missing trusts. A patient can have multiple pathways. The 18-week share is the percentage of open pathways still within 18 weeks. Coverage changed for sexual health services in April 2013 and community services in February 2024.",
+  "units": {
+    "waiting": "pathways",
+    "longwait": "pathways",
+    "within18": "%"
+  },
+  "attribution": "Source: NHS England, Consultant-led Referral to Treatment Waiting Times, national commissioner series. Contains public sector information licensed under the Open Government Licence v3.0.",
+  "retain_coverage": true,
+  "adapter": "historical",
+  "reader": "agency_series",
+  "feed": "https://www.england.nhs.uk/statistics/wp-json/wp/v2/pages?slug=rtt-waiting-times&_fields=link,modified,content",
+  "minimum_periods": 231,
+  "minutes": 10080,
+  "cadence": "Source checked weekly"
+}

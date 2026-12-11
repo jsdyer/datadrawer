@@ -538,7 +538,9 @@ class Pictures:
             if documents and key in documents:
                 if not other:
                     data["documents"] = documents[key]
-                elif k in ("inflation", "realgrowth", "treasuryrates", "usagencies"):
+                elif d.get("reader") == "agency_series" or k in (
+                    "inflation", "realgrowth", "treasuryrates", "usagencies", "fcastats", "farareports"
+                ):
                     # Link the shared download and credit both lines when present.
                     docs = {}
                     for date in dates:

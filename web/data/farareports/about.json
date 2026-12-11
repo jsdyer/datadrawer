@@ -1,0 +1,239 @@
+{
+  "id": "farareports",
+  "name": "US foreign-agent registrations",
+  "question": "How many FARA registration statements were filed or terminated in each six-month period?",
+  "publisher": "US Department of Justice, FARA Unit",
+  "url": "https://www.justice.gov/nsd-fara/fara-reports-congress",
+  "unit": "registrations",
+  "period": "month",
+  "default": "new",
+  "labels": {
+    "new": "New registration statements",
+    "ended": "Terminated registrations",
+    "active": "Active registrations during the period"
+  },
+  "related": "",
+  "terms": "US federal government statistics · source credited",
+  "licence": "https://www.justice.gov/legalpolicies",
+  "keywords": "US DOJ Justice FARA Foreign Agents Registration Act foreign principals disclosure lobbying representation registrations foreign agents Congress semiannual",
+  "notes": "Each point covers six months ending in June or December. New registration statements and terminated registrations are flows during that half-year. The active total includes registrations on file at any point during the period. Adding two active totals would double-count continuing registrations. FARA is a disclosure system.",
+  "interval_months": 6,
+  "adapter": "reviewed",
+  "feed": "https://www.justice.gov/nsd-fara/fara-reports-congress",
+  "minutes": 262800,
+  "cadence": "Reviewed semiannual reports through June 2026",
+  "reviewed": "2026-12-11T04:30:27Z",
+  "attribution": "US Department of Justice, FARA Unit, semiannual reports to Congress, Statistical Summary.",
+  "figures": [
+    [
+      "2016-06",
+      "https://www.justice.gov/media/1238361/dl#page=9",
+      {
+        "new": 29,
+        "ended": 14,
+        "active": 372
+      },
+      "Statistical Summary · six months ending 2016-06"
+    ],
+    [
+      "2016-12",
+      "https://www.justice.gov/media/909816/dl#page=9",
+      {
+        "new": 39,
+        "ended": 9,
+        "active": 387
+      },
+      "Statistical Summary · six months ending 2016-12"
+    ],
+    [
+      "2017-06",
+      "https://www.justice.gov/media/927181/dl#page=9",
+      {
+        "new": 41,
+        "ended": 9,
+        "active": 395
+      },
+      "Statistical Summary · six months ending 2017-06"
+    ],
+    [
+      "2017-12",
+      "https://www.justice.gov/media/964601/dl#page=9",
+      {
+        "new": 61,
+        "ended": 17,
+        "active": 411
+      },
+      "Statistical Summary · six months ending 2017-12"
+    ],
+    [
+      "2018-06",
+      "https://www.justice.gov/media/1019731/dl#page=11",
+      {
+        "new": 61,
+        "ended": 22,
+        "active": 422
+      },
+      "Statistical Summary · six months ending 2018-06"
+    ],
+    [
+      "2018-12",
+      "https://www.justice.gov/media/1111361/dl#page=11",
+      {
+        "new": 52,
+        "ended": 48,
+        "active": 412
+      },
+      "Statistical Summary · six months ending 2018-12"
+    ],
+    [
+      "2019-06",
+      "https://www.justice.gov/media/1122671/dl#page=11",
+      {
+        "new": 77,
+        "ended": 26,
+        "active": 441
+      },
+      "Statistical Summary · six months ending 2019-06"
+    ],
+    [
+      "2019-12",
+      "https://www.justice.gov/media/1176056/dl#page=11",
+      {
+        "new": 74,
+        "ended": 33,
+        "active": 451
+      },
+      "Statistical Summary · six months ending 2019-12"
+    ],
+    [
+      "2020-06",
+      "https://www.justice.gov/media/1227931/dl#page=11",
+      {
+        "new": 55,
+        "ended": 37,
+        "active": 441
+      },
+      "Statistical Summary · six months ending 2020-06"
+    ],
+    [
+      "2020-12",
+      "https://www.justice.gov/media/1227926/dl#page=11",
+      {
+        "new": 51,
+        "ended": 33,
+        "active": 455
+      },
+      "Statistical Summary · six months ending 2020-12"
+    ],
+    [
+      "2021-06",
+      "https://www.justice.gov/media/1289586/dl#page=11",
+      {
+        "new": 62,
+        "ended": 40,
+        "active": 464
+      },
+      "Statistical Summary · six months ending 2021-06"
+    ],
+    [
+      "2021-12",
+      "https://www.justice.gov/media/1289591/dl#page=11",
+      {
+        "new": 71,
+        "ended": 37,
+        "active": 492
+      },
+      "Statistical Summary · six months ending 2021-12"
+    ],
+    [
+      "2022-06",
+      "https://www.justice.gov/media/1406561/dl#page=10",
+      {
+        "new": 60,
+        "ended": 45,
+        "active": 508
+      },
+      "Statistical Summary · six months ending 2022-06"
+    ],
+    [
+      "2022-12",
+      "https://www.justice.gov/media/1406576/dl#page=10",
+      {
+        "new": 59,
+        "ended": 54,
+        "active": 506
+      },
+      "Statistical Summary · six months ending 2022-12"
+    ],
+    [
+      "2023-06",
+      "https://www.justice.gov/media/1406586/dl#page=10",
+      {
+        "new": 54,
+        "ended": 20,
+        "active": 502
+      },
+      "Statistical Summary · six months ending 2023-06"
+    ],
+    [
+      "2023-12",
+      "https://www.justice.gov/media/1406616/dl#page=10",
+      {
+        "new": 51,
+        "ended": 31,
+        "active": 521
+      },
+      "Statistical Summary · six months ending 2023-12"
+    ],
+    [
+      "2024-06",
+      "https://www.justice.gov/media/1406626/dl#page=10",
+      {
+        "new": 61,
+        "ended": 12,
+        "active": 518
+      },
+      "Statistical Summary · six months ending 2024-06"
+    ],
+    [
+      "2024-12",
+      "https://www.justice.gov/media/1406631/dl#page=10",
+      {
+        "new": 66,
+        "ended": 22,
+        "active": 527
+      },
+      "Statistical Summary · six months ending 2024-12"
+    ],
+    [
+      "2025-06",
+      "https://www.justice.gov/media/1467001/dl#page=11",
+      {
+        "new": 89,
+        "ended": 36,
+        "active": 547
+      },
+      "Statistical Summary · six months ending 2025-06"
+    ],
+    [
+      "2025-12",
+      "https://www.justice.gov/media/1467011/dl#page=11",
+      {
+        "new": 54,
+        "ended": 13,
+        "active": 565
+      },
+      "Statistical Summary · six months ending 2025-12"
+    ],
+    [
+      "2026-06",
+      "https://www.justice.gov/media/1471816/dl#page=11",
+      {
+        "new": 47,
+        "ended": 25,
+        "active": 560
+      },
+      "Statistical Summary · six months ending 2026-06"
+    ]
+  ]
+}

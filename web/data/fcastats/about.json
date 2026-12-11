@@ -1,0 +1,579 @@
+{
+  "id": "fcastats",
+  "name": "US False Claims Act statistics",
+  "question": "How many new False Claims Act matters came from whistleblower actions?",
+  "publisher": "US Department of Justice, Civil Division",
+  "url": "https://www.justice.gov/opa/pr/false-claims-act-settlements-and-judgments-exceed-68b-fiscal-year-2025",
+  "unit": "new matters",
+  "period": "year",
+  "default": "whistleblower",
+  "labels": {
+    "whistleblower": "New qui tam matters",
+    "other": "New non-qui-tam matters",
+    "recoveries": "Total settlements and judgments"
+  },
+  "related": "",
+  "terms": "US federal government statistics · source credited",
+  "licence": "https://www.justice.gov/legalpolicies",
+  "keywords": "USA Department of Justice DOJ False Claims Act FCA civil fraud whistleblowers qui tam relators settlements judgments government contracting health care fraud",
+  "notes": "US fiscal years ending September 30. A qui tam action is filed by a private party on the government’s behalf. New matters include referrals, investigations and qui tam actions. Dollar totals include certain related common-law recoveries and are in nominal USD. From FY2020 the non-qui-tam totals include separately handled US Attorneys’ Office settlements and judgments reported to the Civil Division.",
+  "units": {
+    "whistleblower": "new matters",
+    "other": "new matters",
+    "recoveries": "nominal USD"
+  },
+  "adapter": "reviewed",
+  "feed": "https://www.justice.gov/opa/media/1424121/dl",
+  "minutes": 525600,
+  "cadence": "Reviewed FY2025 report",
+  "reviewed": "2026-12-11T04:30:27Z",
+  "attribution": "US Department of Justice, Civil Division, Fraud Statistics — Overview, FY1987–FY2025.",
+  "figures": [
+    [
+      "1987-01",
+      "https://www.justice.gov/opa/media/1424121/dl#page=1",
+      {
+        "whistleblower": 31,
+        "other": 340,
+        "recoveries": 86479949
+      },
+      {
+        "whistleblower": "Overview · FY 1987 · New matters, qui tam",
+        "other": "Overview · FY 1987 · New matters, non-qui-tam",
+        "recoveries": "Overview · FY 1987 · Total qui tam and non-qui-tam settlements and judgments"
+      }
+    ],
+    [
+      "1988-01",
+      "https://www.justice.gov/opa/media/1424121/dl#page=1",
+      {
+        "whistleblower": 53,
+        "other": 199,
+        "recoveries": 175630767
+      },
+      {
+        "whistleblower": "Overview · FY 1988 · New matters, qui tam",
+        "other": "Overview · FY 1988 · New matters, non-qui-tam",
+        "recoveries": "Overview · FY 1988 · Total qui tam and non-qui-tam settlements and judgments"
+      }
+    ],
+    [
+      "1989-01",
+      "https://www.justice.gov/opa/media/1424121/dl#page=1",
+      {
+        "whistleblower": 94,
+        "other": 215,
+        "recoveries": 212315580
+      },
+      {
+        "whistleblower": "Overview · FY 1989 · New matters, qui tam",
+        "other": "Overview · FY 1989 · New matters, non-qui-tam",
+        "recoveries": "Overview · FY 1989 · Total qui tam and non-qui-tam settlements and judgments"
+      }
+    ],
+    [
+      "1990-01",
+      "https://www.justice.gov/opa/media/1424121/dl#page=1",
+      {
+        "whistleblower": 83,
+        "other": 232,
+        "recoveries": 230122734
+      },
+      {
+        "whistleblower": "Overview · FY 1990 · New matters, qui tam",
+        "other": "Overview · FY 1990 · New matters, non-qui-tam",
+        "recoveries": "Overview · FY 1990 · Total qui tam and non-qui-tam settlements and judgments"
+      }
+    ],
+    [
+      "1991-01",
+      "https://www.justice.gov/opa/media/1424121/dl#page=1",
+      {
+        "whistleblower": 87,
+        "other": 232,
+        "recoveries": 340984398
+      },
+      {
+        "whistleblower": "Overview · FY 1991 · New matters, qui tam",
+        "other": "Overview · FY 1991 · New matters, non-qui-tam",
+        "recoveries": "Overview · FY 1991 · Total qui tam and non-qui-tam settlements and judgments"
+      }
+    ],
+    [
+      "1992-01",
+      "https://www.justice.gov/opa/media/1424121/dl#page=1",
+      {
+        "whistleblower": 116,
+        "other": 282,
+        "recoveries": 272902109
+      },
+      {
+        "whistleblower": "Overview · FY 1992 · New matters, qui tam",
+        "other": "Overview · FY 1992 · New matters, non-qui-tam",
+        "recoveries": "Overview · FY 1992 · Total qui tam and non-qui-tam settlements and judgments"
+      }
+    ],
+    [
+      "1993-01",
+      "https://www.justice.gov/opa/media/1424121/dl#page=1",
+      {
+        "whistleblower": 138,
+        "other": 304,
+        "recoveries": 372192363
+      },
+      {
+        "whistleblower": "Overview · FY 1993 · New matters, qui tam",
+        "other": "Overview · FY 1993 · New matters, non-qui-tam",
+        "recoveries": "Overview · FY 1993 · Total qui tam and non-qui-tam settlements and judgments"
+      }
+    ],
+    [
+      "1994-01",
+      "https://www.justice.gov/opa/media/1424121/dl#page=1",
+      {
+        "whistleblower": 216,
+        "other": 279,
+        "recoveries": 1087863425
+      },
+      {
+        "whistleblower": "Overview · FY 1994 · New matters, qui tam",
+        "other": "Overview · FY 1994 · New matters, non-qui-tam",
+        "recoveries": "Overview · FY 1994 · Total qui tam and non-qui-tam settlements and judgments"
+      }
+    ],
+    [
+      "1995-01",
+      "https://www.justice.gov/opa/media/1424121/dl#page=1",
+      {
+        "whistleblower": 269,
+        "other": 232,
+        "recoveries": 510648934
+      },
+      {
+        "whistleblower": "Overview · FY 1995 · New matters, qui tam",
+        "other": "Overview · FY 1995 · New matters, non-qui-tam",
+        "recoveries": "Overview · FY 1995 · Total qui tam and non-qui-tam settlements and judgments"
+      }
+    ],
+    [
+      "1996-01",
+      "https://www.justice.gov/opa/media/1424121/dl#page=1",
+      {
+        "whistleblower": 340,
+        "other": 185,
+        "recoveries": 385240908
+      },
+      {
+        "whistleblower": "Overview · FY 1996 · New matters, qui tam",
+        "other": "Overview · FY 1996 · New matters, non-qui-tam",
+        "recoveries": "Overview · FY 1996 · Total qui tam and non-qui-tam settlements and judgments"
+      }
+    ],
+    [
+      "1997-01",
+      "https://www.justice.gov/opa/media/1424121/dl#page=1",
+      {
+        "whistleblower": 548,
+        "other": 182,
+        "recoveries": 1093508535
+      },
+      {
+        "whistleblower": "Overview · FY 1997 · New matters, qui tam",
+        "other": "Overview · FY 1997 · New matters, non-qui-tam",
+        "recoveries": "Overview · FY 1997 · Total qui tam and non-qui-tam settlements and judgments"
+      }
+    ],
+    [
+      "1998-01",
+      "https://www.justice.gov/opa/media/1424121/dl#page=1",
+      {
+        "whistleblower": 468,
+        "other": 119,
+        "recoveries": 620518715
+      },
+      {
+        "whistleblower": "Overview · FY 1998 · New matters, qui tam",
+        "other": "Overview · FY 1998 · New matters, non-qui-tam",
+        "recoveries": "Overview · FY 1998 · Total qui tam and non-qui-tam settlements and judgments"
+      }
+    ],
+    [
+      "1999-01",
+      "https://www.justice.gov/opa/media/1424121/dl#page=1",
+      {
+        "whistleblower": 493,
+        "other": 141,
+        "recoveries": 733023221
+      },
+      {
+        "whistleblower": "Overview · FY 1999 · New matters, qui tam",
+        "other": "Overview · FY 1999 · New matters, non-qui-tam",
+        "recoveries": "Overview · FY 1999 · Total qui tam and non-qui-tam settlements and judgments"
+      }
+    ],
+    [
+      "2000-01",
+      "https://www.justice.gov/opa/media/1424121/dl#page=1",
+      {
+        "whistleblower": 363,
+        "other": 94,
+        "recoveries": 1577946841
+      },
+      {
+        "whistleblower": "Overview · FY 2000 · New matters, qui tam",
+        "other": "Overview · FY 2000 · New matters, non-qui-tam",
+        "recoveries": "Overview · FY 2000 · Total qui tam and non-qui-tam settlements and judgments"
+      }
+    ],
+    [
+      "2001-01",
+      "https://www.justice.gov/opa/media/1424121/dl#page=1",
+      {
+        "whistleblower": 314,
+        "other": 85,
+        "recoveries": 1838610042
+      },
+      {
+        "whistleblower": "Overview · FY 2001 · New matters, qui tam",
+        "other": "Overview · FY 2001 · New matters, non-qui-tam",
+        "recoveries": "Overview · FY 2001 · Total qui tam and non-qui-tam settlements and judgments"
+      }
+    ],
+    [
+      "2002-01",
+      "https://www.justice.gov/opa/media/1424121/dl#page=1",
+      {
+        "whistleblower": 319,
+        "other": 61,
+        "recoveries": 1223558454
+      },
+      {
+        "whistleblower": "Overview · FY 2002 · New matters, qui tam",
+        "other": "Overview · FY 2002 · New matters, non-qui-tam",
+        "recoveries": "Overview · FY 2002 · Total qui tam and non-qui-tam settlements and judgments"
+      }
+    ],
+    [
+      "2003-01",
+      "https://www.justice.gov/opa/media/1424121/dl#page=1",
+      {
+        "whistleblower": 334,
+        "other": 94,
+        "recoveries": 2251146563
+      },
+      {
+        "whistleblower": "Overview · FY 2003 · New matters, qui tam",
+        "other": "Overview · FY 2003 · New matters, non-qui-tam",
+        "recoveries": "Overview · FY 2003 · Total qui tam and non-qui-tam settlements and judgments"
+      }
+    ],
+    [
+      "2004-01",
+      "https://www.justice.gov/opa/media/1424121/dl#page=1",
+      {
+        "whistleblower": 432,
+        "other": 112,
+        "recoveries": 686635404
+      },
+      {
+        "whistleblower": "Overview · FY 2004 · New matters, qui tam",
+        "other": "Overview · FY 2004 · New matters, non-qui-tam",
+        "recoveries": "Overview · FY 2004 · Total qui tam and non-qui-tam settlements and judgments"
+      }
+    ],
+    [
+      "2005-01",
+      "https://www.justice.gov/opa/media/1424121/dl#page=1",
+      {
+        "whistleblower": 407,
+        "other": 107,
+        "recoveries": 1433444099
+      },
+      {
+        "whistleblower": "Overview · FY 2005 · New matters, qui tam",
+        "other": "Overview · FY 2005 · New matters, non-qui-tam",
+        "recoveries": "Overview · FY 2005 · Total qui tam and non-qui-tam settlements and judgments"
+      }
+    ],
+    [
+      "2006-01",
+      "https://www.justice.gov/opa/media/1424121/dl#page=2",
+      {
+        "whistleblower": 385,
+        "other": 76,
+        "recoveries": 3226276119
+      },
+      {
+        "whistleblower": "Overview · FY 2006 · New matters, qui tam",
+        "other": "Overview · FY 2006 · New matters, non-qui-tam",
+        "recoveries": "Overview · FY 2006 · Total qui tam and non-qui-tam settlements and judgments"
+      }
+    ],
+    [
+      "2007-01",
+      "https://www.justice.gov/opa/media/1424121/dl#page=2",
+      {
+        "whistleblower": 365,
+        "other": 146,
+        "recoveries": 1977690693
+      },
+      {
+        "whistleblower": "Overview · FY 2007 · New matters, qui tam",
+        "other": "Overview · FY 2007 · New matters, non-qui-tam",
+        "recoveries": "Overview · FY 2007 · Total qui tam and non-qui-tam settlements and judgments"
+      }
+    ],
+    [
+      "2008-01",
+      "https://www.justice.gov/opa/media/1424121/dl#page=2",
+      {
+        "whistleblower": 379,
+        "other": 166,
+        "recoveries": 1430160932
+      },
+      {
+        "whistleblower": "Overview · FY 2008 · New matters, qui tam",
+        "other": "Overview · FY 2008 · New matters, non-qui-tam",
+        "recoveries": "Overview · FY 2008 · Total qui tam and non-qui-tam settlements and judgments"
+      }
+    ],
+    [
+      "2009-01",
+      "https://www.justice.gov/opa/media/1424121/dl#page=2",
+      {
+        "whistleblower": 433,
+        "other": 134,
+        "recoveries": 2468467417
+      },
+      {
+        "whistleblower": "Overview · FY 2009 · New matters, qui tam",
+        "other": "Overview · FY 2009 · New matters, non-qui-tam",
+        "recoveries": "Overview · FY 2009 · Total qui tam and non-qui-tam settlements and judgments"
+      }
+    ],
+    [
+      "2010-01",
+      "https://www.justice.gov/opa/media/1424121/dl#page=2",
+      {
+        "whistleblower": 576,
+        "other": 144,
+        "recoveries": 3038219230
+      },
+      {
+        "whistleblower": "Overview · FY 2010 · New matters, qui tam",
+        "other": "Overview · FY 2010 · New matters, non-qui-tam",
+        "recoveries": "Overview · FY 2010 · Total qui tam and non-qui-tam settlements and judgments"
+      }
+    ],
+    [
+      "2011-01",
+      "https://www.justice.gov/opa/media/1424121/dl#page=2",
+      {
+        "whistleblower": 634,
+        "other": 136,
+        "recoveries": 3072057112
+      },
+      {
+        "whistleblower": "Overview · FY 2011 · New matters, qui tam",
+        "other": "Overview · FY 2011 · New matters, non-qui-tam",
+        "recoveries": "Overview · FY 2011 · Total qui tam and non-qui-tam settlements and judgments"
+      }
+    ],
+    [
+      "2012-01",
+      "https://www.justice.gov/opa/media/1424121/dl#page=2",
+      {
+        "whistleblower": 655,
+        "other": 158,
+        "recoveries": 5082144374
+      },
+      {
+        "whistleblower": "Overview · FY 2012 · New matters, qui tam",
+        "other": "Overview · FY 2012 · New matters, non-qui-tam",
+        "recoveries": "Overview · FY 2012 · Total qui tam and non-qui-tam settlements and judgments"
+      }
+    ],
+    [
+      "2013-01",
+      "https://www.justice.gov/opa/media/1424121/dl#page=2",
+      {
+        "whistleblower": 757,
+        "other": 117,
+        "recoveries": 3217531794
+      },
+      {
+        "whistleblower": "Overview · FY 2013 · New matters, qui tam",
+        "other": "Overview · FY 2013 · New matters, non-qui-tam",
+        "recoveries": "Overview · FY 2013 · Total qui tam and non-qui-tam settlements and judgments"
+      }
+    ],
+    [
+      "2014-01",
+      "https://www.justice.gov/opa/media/1424121/dl#page=2",
+      {
+        "whistleblower": 716,
+        "other": 119,
+        "recoveries": 6159424665
+      },
+      {
+        "whistleblower": "Overview · FY 2014 · New matters, qui tam",
+        "other": "Overview · FY 2014 · New matters, non-qui-tam",
+        "recoveries": "Overview · FY 2014 · Total qui tam and non-qui-tam settlements and judgments"
+      }
+    ],
+    [
+      "2015-01",
+      "https://www.justice.gov/opa/media/1424121/dl#page=2",
+      {
+        "whistleblower": 639,
+        "other": 129,
+        "recoveries": 3160772945
+      },
+      {
+        "whistleblower": "Overview · FY 2015 · New matters, qui tam",
+        "other": "Overview · FY 2015 · New matters, non-qui-tam",
+        "recoveries": "Overview · FY 2015 · Total qui tam and non-qui-tam settlements and judgments"
+      }
+    ],
+    [
+      "2016-01",
+      "https://www.justice.gov/opa/media/1424121/dl#page=2",
+      {
+        "whistleblower": 710,
+        "other": 184,
+        "recoveries": 4967491353
+      },
+      {
+        "whistleblower": "Overview · FY 2016 · New matters, qui tam",
+        "other": "Overview · FY 2016 · New matters, non-qui-tam",
+        "recoveries": "Overview · FY 2016 · Total qui tam and non-qui-tam settlements and judgments"
+      }
+    ],
+    [
+      "2017-01",
+      "https://www.justice.gov/opa/media/1424121/dl#page=2",
+      {
+        "whistleblower": 682,
+        "other": 176,
+        "recoveries": 3456477586
+      },
+      {
+        "whistleblower": "Overview · FY 2017 · New matters, qui tam",
+        "other": "Overview · FY 2017 · New matters, non-qui-tam",
+        "recoveries": "Overview · FY 2017 · Total qui tam and non-qui-tam settlements and judgments"
+      }
+    ],
+    [
+      "2018-01",
+      "https://www.justice.gov/opa/media/1424121/dl#page=2",
+      {
+        "whistleblower": 650,
+        "other": 133,
+        "recoveries": 2994123091
+      },
+      {
+        "whistleblower": "Overview · FY 2018 · New matters, qui tam",
+        "other": "Overview · FY 2018 · New matters, non-qui-tam",
+        "recoveries": "Overview · FY 2018 · Total qui tam and non-qui-tam settlements and judgments"
+      }
+    ],
+    [
+      "2019-01",
+      "https://www.justice.gov/opa/media/1424121/dl#page=2",
+      {
+        "whistleblower": 641,
+        "other": 150,
+        "recoveries": 3076174290
+      },
+      {
+        "whistleblower": "Overview · FY 2019 · New matters, qui tam",
+        "other": "Overview · FY 2019 · New matters, non-qui-tam",
+        "recoveries": "Overview · FY 2019 · Total qui tam and non-qui-tam settlements and judgments"
+      }
+    ],
+    [
+      "2020-01",
+      "https://www.justice.gov/opa/media/1424121/dl#page=2",
+      {
+        "whistleblower": 679,
+        "other": 261,
+        "recoveries": 2305572819
+      },
+      {
+        "whistleblower": "Overview · FY 2020 · New matters, qui tam",
+        "other": "Overview · FY 2020 · New matters, non-qui-tam",
+        "recoveries": "Overview · FY 2020 · Total qui tam and non-qui-tam settlements and judgments"
+      }
+    ],
+    [
+      "2021-01",
+      "https://www.justice.gov/opa/media/1424121/dl#page=2",
+      {
+        "whistleblower": 598,
+        "other": 212,
+        "recoveries": 5710339956
+      },
+      {
+        "whistleblower": "Overview · FY 2021 · New matters, qui tam",
+        "other": "Overview · FY 2021 · New matters, non-qui-tam",
+        "recoveries": "Overview · FY 2021 · Total qui tam and non-qui-tam settlements and judgments"
+      }
+    ],
+    [
+      "2022-01",
+      "https://www.justice.gov/opa/media/1424121/dl#page=2",
+      {
+        "whistleblower": 660,
+        "other": 305,
+        "recoveries": 2256967793
+      },
+      {
+        "whistleblower": "Overview · FY 2022 · New matters, qui tam",
+        "other": "Overview · FY 2022 · New matters, non-qui-tam",
+        "recoveries": "Overview · FY 2022 · Total qui tam and non-qui-tam settlements and judgments"
+      }
+    ],
+    [
+      "2023-01",
+      "https://www.justice.gov/opa/media/1424121/dl#page=2",
+      {
+        "whistleblower": 712,
+        "other": 506,
+        "recoveries": 2898003215
+      },
+      {
+        "whistleblower": "Overview · FY 2023 · New matters, qui tam",
+        "other": "Overview · FY 2023 · New matters, non-qui-tam",
+        "recoveries": "Overview · FY 2023 · Total qui tam and non-qui-tam settlements and judgments"
+      }
+    ],
+    [
+      "2024-01",
+      "https://www.justice.gov/opa/media/1424121/dl#page=2",
+      {
+        "whistleblower": 980,
+        "other": 425,
+        "recoveries": 3133818400
+      },
+      {
+        "whistleblower": "Overview · FY 2024 · New matters, qui tam",
+        "other": "Overview · FY 2024 · New matters, non-qui-tam",
+        "recoveries": "Overview · FY 2024 · Total qui tam and non-qui-tam settlements and judgments"
+      }
+    ],
+    [
+      "2025-01",
+      "https://www.justice.gov/opa/media/1424121/dl#page=3",
+      {
+        "whistleblower": 1297,
+        "other": 401,
+        "recoveries": 6888096266
+      },
+      {
+        "whistleblower": "Overview · FY 2025 · New matters, qui tam",
+        "other": "Overview · FY 2025 · New matters, non-qui-tam",
+        "recoveries": "Overview · FY 2025 · Total qui tam and non-qui-tam settlements and judgments"
+      }
+    ]
+  ]
+}

@@ -103,7 +103,9 @@
       "homiciderate",
       "dptcoverage",
       "areacodes",
-      "leavinghome"
+      "leavinghome",
+      "medicare",
+      "nhsrtt"
     ],
     "Technology": [
       "internet",
@@ -164,7 +166,11 @@
       "uniondensity",
       "bankdoors",
       "ukcomplaints",
-      "usagencies"
+      "usagencies",
+      "openpayments",
+      "oshainspections",
+      "fcastats",
+      "farareports"
     ],
     "Science & research": [
       "perimeter",
@@ -312,7 +318,13 @@
     "usagencies": "Payments can follow a commitment by years. Compare the size of those two flows, or pick another agency. Each year ends in September. Figures use the dollars of the time.",
     "leavinghome": "Compare two places in the same survey year. Gaps mean an estimate is missing. A survey break can affect changes over time.",
     "onlinesales": "Compare the online share of sales for different kinds of shops. The groups overlap and each has its own total. Great Britain excludes Northern Ireland.",
-    "uspatents": "PatentsView grant records by issue year, 1977–2024. The 1976 file has partial coverage of plant and design grants. Counts exclude records marked withdrawn in the December 2024 edition."
+    "uspatents": "PatentsView grant records by issue year, 1977–2024. The 1976 file has partial coverage of plant and design grants. Counts exclude records marked withdrawn in the December 2024 edition.",
+    "medicare": "National monthly beneficiary counts. The managed-plan category includes Medicare Advantage and other health plans. Original Medicare is fee-for-service. The two categories add to total enrollment. CMS also publishes annual rows, which these monthly charts exclude.",
+    "nhsrtt": "England only. Each month-end count covers incomplete consultant-led referral-to-treatment pathways and includes NHS estimates for missing trusts. A patient can have multiple pathways. The 18-week share is the percentage of open pathways still within 18 weeks. Coverage changed for sexual health services in April 2013 and community services in February 2024.",
+    "openpayments": "These national totals cover transfers reported to CMS. General and research payments are separate categories. The all-record count also includes ownership or investment interests. One recipient can have many records. From 2021 the program added physician assistants and certain advanced practice nurses. Dollar amounts are nominal. Records can be revised.",
+    "oshainspections": "Federal OSHA inspection counts by US fiscal year ending September 30. Programmed inspections target workplaces based on enforcement priorities. Unprogrammed inspections respond to complaints, referrals, severe incidents and other triggers. State Plan inspections are outside this series. Inspection counts measure enforcement activity. OSHA flags the COVID-19 pandemic in FY2020 and FY2021.",
+    "fcastats": "US fiscal years ending September 30. A qui tam action is filed by a private party on the government’s behalf. New matters include referrals, investigations and qui tam actions. Dollar totals include certain related common-law recoveries and are in nominal USD. From FY2020 the non-qui-tam totals include separately handled US Attorneys’ Office settlements and judgments reported to the Civil Division.",
+    "farareports": "Each point covers six months ending in June or December. New registration statements and terminated registrations are flows during that half-year. The active total includes registrations on file at any point during the period. Adding two active totals would double-count continuing registrations. FARA is a disclosure system."
   },
   "stories": [
     {
@@ -2750,6 +2762,238 @@
       "palette": "night",
       "next": "us-plant-patents",
       "focus": "2024-01"
+    },
+    {
+      "k": "medicare",
+      "id": "managed",
+      "slug": "medicare-crossover",
+      "title": "When did Medicare Advantage and other plans overtake Original Medicare?",
+      "label": "US monthly enrollment · beneficiaries",
+      "note": "Both lines count people enrolled in Medicare. Move from January to February 2024 to see the two national counts switch places.",
+      "style": "line",
+      "palette": "ice",
+      "next": "original-medicare",
+      "other": "original",
+      "names": [
+        "Medicare Advantage and other health plans",
+        "Original Medicare"
+      ],
+      "focus": "2024-02"
+    },
+    {
+      "k": "medicare",
+      "id": "original",
+      "slug": "original-medicare",
+      "title": "How has enrollment in Original Medicare changed?",
+      "label": "US beneficiaries in Original Medicare",
+      "note": "Follow enrollment in the traditional fee-for-service program. The national figures are monthly.",
+      "style": "line",
+      "palette": "ice",
+      "next": "medicare-enrollment"
+    },
+    {
+      "k": "medicare",
+      "id": "total",
+      "slug": "medicare-enrollment",
+      "title": "How many people are enrolled in Medicare?",
+      "label": "US Medicare beneficiaries",
+      "note": "CMS counts beneficiaries in the national file. Original Medicare and Medicare Advantage and other plans make up this total.",
+      "style": "line",
+      "palette": "ice",
+      "next": "medicare-crossover"
+    },
+    {
+      "k": "nhsrtt",
+      "id": "waiting",
+      "slug": "nhs-waiting-list",
+      "title": "How large is England’s NHS treatment waiting list?",
+      "label": "Incomplete pathways at month-end",
+      "note": "Each point counts open consultant-led treatment pathways. A person waiting for two treatments can appear twice. Figures include estimates for missing trusts.",
+      "style": "line",
+      "palette": "lagoon",
+      "next": "nhs-year-long-waits"
+    },
+    {
+      "k": "nhsrtt",
+      "id": "longwait",
+      "slug": "nhs-year-long-waits",
+      "title": "How many NHS treatment pathways have waited over a year?",
+      "label": "Open pathways waiting more than 52 weeks · England",
+      "note": "Follow the number of incomplete pathways over 52 weeks at month-end. The data include NHS estimates for missing trusts.",
+      "style": "line",
+      "palette": "lagoon",
+      "next": "nhs-18-weeks"
+    },
+    {
+      "k": "nhsrtt",
+      "id": "within18",
+      "slug": "nhs-18-weeks",
+      "title": "What share of England’s NHS waiting list is within 18 weeks?",
+      "label": "% of incomplete pathways within 18 weeks",
+      "note": "The denominator is all open pathways at month-end. NHS England includes estimates for missing trusts in both the numerator and denominator.",
+      "style": "line",
+      "palette": "lagoon",
+      "next": "nhs-waiting-list"
+    },
+    {
+      "k": "openpayments",
+      "id": "research",
+      "slug": "open-payments-research",
+      "title": "How do reported research payments compare with general payments?",
+      "label": "US industry-reported payments · nominal USD",
+      "note": "CMS publishes both categories by program year. Research payments can include funding to institutions with a named principal investigator. Ownership interests are a separate category.",
+      "style": "line",
+      "palette": "orchid",
+      "next": "open-payments-general",
+      "other": "general",
+      "names": [
+        "Research payments",
+        "General payments"
+      ]
+    },
+    {
+      "k": "openpayments",
+      "id": "general",
+      "slug": "open-payments-general",
+      "title": "How did general payments to US health professionals and teaching hospitals change in 2020?",
+      "label": "General payments · nominal USD",
+      "note": "General payments include transfers such as consulting fees, travel and meals. Coverage expanded in 2021 to additional health professionals.",
+      "style": "line",
+      "palette": "orchid",
+      "next": "open-payments-records",
+      "focus": "2020-01"
+    },
+    {
+      "k": "openpayments",
+      "id": "records",
+      "slug": "open-payments-records",
+      "title": "How many records does Open Payments publish for each year?",
+      "label": "All published payment and ownership records",
+      "note": "One recipient can have many records. This total includes general and research payment records and ownership or investment records.",
+      "style": "line",
+      "palette": "orchid",
+      "next": "open-payments-research"
+    },
+    {
+      "k": "oshainspections",
+      "id": "programmed",
+      "slug": "osha-planned-inspections",
+      "title": "How many federal OSHA inspections were planned or triggered by events?",
+      "label": "Federal inspections per US fiscal year",
+      "note": "Programmed inspections target workplaces using enforcement priorities. Unprogrammed inspections respond to complaints, referrals, serious incidents and other triggers.",
+      "style": "line",
+      "palette": "maple",
+      "next": "osha-federal-inspections",
+      "other": "unprogrammed",
+      "names": [
+        "Programmed inspections",
+        "Unprogrammed inspections"
+      ]
+    },
+    {
+      "k": "oshainspections",
+      "id": "total",
+      "slug": "osha-federal-inspections",
+      "title": "What happened to federal OSHA inspections in 2020?",
+      "label": "Federal OSHA inspections · fiscal year",
+      "note": "OSHA flags FY2020 and FY2021 as the height of the pandemic in this table. The count covers federal inspections and excludes state-run plans.",
+      "style": "line",
+      "palette": "maple",
+      "next": "osha-unprogrammed",
+      "focus": "2020-01"
+    },
+    {
+      "k": "oshainspections",
+      "id": "unprogrammed",
+      "slug": "osha-unprogrammed",
+      "title": "How often did federal OSHA inspect in response to complaints or other triggers?",
+      "label": "Unprogrammed federal OSHA inspections",
+      "note": "Follow the fiscal-year count of inspections triggered by complaints, referrals, fatalities, catastrophes and other unprogrammed events.",
+      "style": "line",
+      "palette": "maple",
+      "next": "osha-planned-inspections"
+    },
+    {
+      "k": "fcastats",
+      "id": "whistleblower",
+      "slug": "false-claims-whistleblowers",
+      "title": "How many new False Claims Act matters came from whistleblowers?",
+      "label": "New matters · US fiscal year",
+      "note": "Qui tam actions are brought by private parties on the government’s behalf. The second line shows other new matters, including referrals and investigations.",
+      "style": "line",
+      "palette": "night",
+      "next": "false-claims-other-matters",
+      "other": "other",
+      "names": [
+        "New qui tam matters",
+        "New non-qui-tam matters"
+      ],
+      "focus": "2025-01"
+    },
+    {
+      "k": "fcastats",
+      "id": "other",
+      "slug": "false-claims-other-matters",
+      "title": "How many new False Claims Act matters started outside the whistleblower process?",
+      "label": "New non-qui-tam matters · US fiscal year",
+      "note": "These are newly received matters recorded by the Civil Division. A matter may begin with a referral or investigation.",
+      "style": "line",
+      "palette": "night",
+      "next": "false-claims-settlements",
+      "focus": "2025-01"
+    },
+    {
+      "k": "fcastats",
+      "id": "recoveries",
+      "slug": "false-claims-settlements",
+      "title": "How much did False Claims Act settlements and judgments amount to?",
+      "label": "Settlements and judgments · nominal USD",
+      "note": "The national total covers qui tam and other matters. The Civil Division expanded coverage of some US Attorneys’ Office matters in FY2020.",
+      "style": "line",
+      "palette": "night",
+      "next": "false-claims-whistleblowers",
+      "focus": "2025-01"
+    },
+    {
+      "k": "farareports",
+      "id": "new",
+      "slug": "fara-new-registrations",
+      "title": "How many foreign-agent registrations began and ended in each half-year?",
+      "label": "FARA registrations · six months ending in June or December",
+      "note": "Each point covers the six months in a Justice Department report to Congress. Follow a point to its Statistical Summary.",
+      "style": "line",
+      "palette": "mint",
+      "next": "fara-terminations",
+      "other": "ended",
+      "names": [
+        "New registration statements",
+        "Terminated registrations"
+      ],
+      "focus": "2026-06"
+    },
+    {
+      "k": "farareports",
+      "id": "ended",
+      "slug": "fara-terminations",
+      "title": "How many FARA registrations ended in each reporting period?",
+      "label": "Terminated registrations per half-year",
+      "note": "These counts cover terminated registrations. A registrant can represent several foreign principals.",
+      "style": "line",
+      "palette": "mint",
+      "next": "fara-active-registrations",
+      "focus": "2026-06"
+    },
+    {
+      "k": "farareports",
+      "id": "active",
+      "slug": "fara-active-registrations",
+      "title": "How many FARA registrations were active during each half-year?",
+      "label": "Registrations active during the six-month period",
+      "note": "The total includes a registration active at any time in the half-year. A continuing registration can appear in successive reports.",
+      "style": "line",
+      "palette": "mint",
+      "next": "fara-new-registrations",
+      "focus": "2026-06"
     }
   ],
   "publicSources": {
@@ -2886,7 +3130,13 @@
     "usagencies": "https://www.usaspending.gov/agency/national-aeronautics-and-space-administration",
     "leavinghome": "https://ec.europa.eu/eurostat/databrowser/view/yth_demo_030/default/table?lang=en",
     "onlinesales": "https://www.ons.gov.uk/businessindustryandtrade/retailindustry/timeseries/ms6y/drsi",
-    "uspatents": "https://www.uspto.gov/ip-policy/economic-research/patentsview/data"
+    "uspatents": "https://www.uspto.gov/ip-policy/economic-research/patentsview/data",
+    "medicare": "https://data.cms.gov/summary-statistics-on-beneficiary-enrollment/medicare-and-medicaid-reports/medicare-monthly-enrollment",
+    "nhsrtt": "https://www.england.nhs.uk/statistics/statistical-work-areas/rtt-waiting-times/",
+    "openpayments": "https://openpaymentsdata.cms.gov/summary",
+    "oshainspections": "https://www.osha.gov/enforcement/current-enforcement-summary",
+    "fcastats": "https://www.justice.gov/opa/pr/false-claims-act-settlements-and-judgments-exceed-68b-fiscal-year-2025",
+    "farareports": "https://www.justice.gov/nsd-fara/fara-reports-congress"
   },
   "independentSources": {
     "papertitles": "https://openalex.org/",
@@ -3030,6 +3280,12 @@
     },
     "uspatents": {
       "default": "design"
+    },
+    "medicare": {
+      "default": "original"
+    },
+    "oshainspections": {
+      "default": "unprogrammed"
     }
   }
 }

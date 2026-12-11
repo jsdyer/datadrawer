@@ -10,6 +10,9 @@ from archive import read, save
 # (including fixed Socrata downloads) stay under files.
 SERVICES = {
     "Bank of Canada Valet": "boc",
+    "CMS Medicare Data API": "medicare",
+    "CMS Open Payments catalogue": "openpayments",
+    "NHS England statistics publication directory": "nhsrtt",
     "Canada Open Government (CKAN)": "jobbank provincialland standards publicjobs cropmaps",
     "Agriculture Canada crop imagery (ArcGIS)": "cropmaps",
     "BC Data Catalogue (CKAN)": "bcsnow",
@@ -53,7 +56,7 @@ FILES = set(
         "webweight usfood mapanchors websize webprotocol webfetch weblanguages areacodes netnumbers"
     ).split()
 )
-PAGES = set("checkpointtime eclipse usnotes gaobids firecost ukcomplaints".split())
+PAGES = set("checkpointtime eclipse usnotes gaobids firecost ukcomplaints oshainspections".split())
 COPIES = set(
     (
         "webeditions webcookies webdomains ports radar mergers outages petitions streets glow "

@@ -1,0 +1,38 @@
+{
+  "id": "openpayments",
+  "name": "US Open Payments reports",
+  "question": "How much did companies report in general and research payments?",
+  "publisher": "Centers for Medicare & Medicaid Services (CMS)",
+  "url": "https://openpaymentsdata.cms.gov/summary",
+  "unit": "nominal USD",
+  "period": "year",
+  "default": "research",
+  "labels": {
+    "research": "Research payments",
+    "general": "General payments",
+    "records": "All published records"
+  },
+  "related": "",
+  "terms": "US federal government statistics · source credited",
+  "licence": "https://www.usa.gov/government-works",
+  "keywords": "US CMS Open Payments healthcare pharmaceutical drug medical device manufacturers research payments industry physicians teaching hospitals transparency ownership disclosures Sunshine Act",
+  "notes": "These national totals cover transfers reported to CMS. General and research payments are separate categories. The all-record count also includes ownership or investment interests. One recipient can have many records. From 2021 the program added physician assistants and certain advanced practice nurses. Dollar amounts are nominal. Records can be revised.",
+  "fields": {
+    "research": "Total Dollar Amount of all Payment Records - Research Payments",
+    "general": "Total Dollar Amount of all Payment Records - General Payments",
+    "records": "Total Number of all Payment Records"
+  },
+  "units": {
+    "research": "nominal USD",
+    "general": "nominal USD",
+    "records": "reported records"
+  },
+  "rolling_history": true,
+  "attribution": "Centers for Medicare & Medicaid Services, Open Payments Summary Dashboard, program-year national totals.",
+  "adapter": "historical",
+  "reader": "agency_series",
+  "feed": "https://openpaymentsdata.cms.gov/api/1/metastore/schemas/dataset/items",
+  "minimum_periods": 7,
+  "minutes": 43200,
+  "cadence": "Source checked every 30 days"
+}

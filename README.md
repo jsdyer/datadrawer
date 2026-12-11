@@ -9,6 +9,7 @@ Try Ontario births in 2023. Switch to Per calendar day and watch September overt
 Choose Endless scroll and move the slider to read a date. Public sources is the default. Open Filters to search, pick a time scale, see saved charts or include independent collections with All sources. Try Dune. Pin October 2021, jump to High and open Check this number to see the Seattle library records.
 Each chart names the publisher. Expand Chart details, links & downloads for related tools. On the Red River chart, select a day and follow Satellite images in The Feed to see that pass. The same idea works for historical grocery receipts, night maps and Toronto pet names.
 Search for economic history to find coffee and electricity prices, factory hours, the share of people with jobs, egg and gasoline prices, home construction, women’s participation in the labour force, the Canadian dollar, US unemployment, industrial production and Treasury yields. On the UBC charts, pick a school year to see exactly which computer science numbers changed in that range. Look below zero on the yield chart to find months when two-year yields were higher. Explore 15 Perimeter Institute annual reports. Pick a year to open its source, then try building a quantum circuit in Science Arcade. The report ending in 2025 covers eight months.
+Compare Medicare enrollment, NHS England treatment waits, CMS Open Payments and federal OSHA inspections. US Justice Department charts cover False Claims Act matters and half-yearly FARA registrations. Each chart links to its source.
 Search for USPTO to compare US plant, design, utility and reissue patent grant records from 1977 through 2024. Pick a grant year to open the archived PatentsView source.
 Explore planets by discovery year. Compare transits with microlensing, then change the geometry in Science Arcade or inspect observations in Planet Papers.
 Play five charts a day. Name a mystery line, guess which of two records peaked first and draw the missing end of a real series. Follow Similar shapes to see what else rose and fell in the same pattern.
@@ -329,6 +330,21 @@ python scripts/build.py
 ```
 
 The review script verifies the archive’s checksum against the published file record. It groups the selected types from the one-row-per-grant table by `patent_date`. The date slider, comparisons and downloads use these small annual totals. The archived edition requires a deliberate review to extend coverage. Its original ZIP stays outside the website.
+
+## US public records and NHS England treatment waits
+
+| Collection | Source and coverage |
+| --- | --- |
+| [Medicare enrollment](https://coolcode.ca/datadrawer/?card=medicare-crossover) | [CMS Monthly Enrollment](https://data.cms.gov/summary-statistics-on-beneficiary-enrollment/medicare-and-medicaid-reports/medicare-monthly-enrollment), national monthly beneficiary counts from January 2013. Medicare Advantage and other health plans form one CMS category. |
+| [NHS treatment waits](https://coolcode.ca/datadrawer/?card=nhs-waiting-list) | [NHS England RTT](https://www.england.nhs.uk/statistics/statistical-work-areas/rtt-waiting-times/), commissioner-based incomplete pathways from August 2007, including estimates for missing trusts. One patient can have multiple pathways. The NHS changed coverage in April 2013 and February 2024. |
+| [Industry payments in health care](https://coolcode.ca/datadrawer/?card=open-payments-research) | [CMS Open Payments](https://openpaymentsdata.cms.gov/summary), the national program-year summary CSV. The June 2026 publication covers 2019–2025. New types of non-physician practitioners entered scope in 2021. Ownership interests are separate from general and research payments. |
+| [Workplace inspections](https://coolcode.ca/datadrawer/?card=osha-planned-inspections) | [Federal OSHA](https://www.osha.gov/enforcement/current-enforcement-summary), fiscal years from 2012. Federal totals exclude State Plan inspections. Programmed and unprogrammed counts sum to the federal total. |
+| [False Claims Act](https://coolcode.ca/datadrawer/?card=false-claims-whistleblowers) | [DOJ Civil Division](https://www.justice.gov/opa/media/1424121/dl), reviewed FY1987–FY2025 national overview. New matters and nominal settlements and judgments have different units. Non-qui-tam recovery coverage expanded in FY2020. |
+| [Foreign-agent registrations](https://coolcode.ca/datadrawer/?card=fara-new-registrations) | [DOJ FARA reports to Congress](https://www.justice.gov/nsd-fara/fara-reports-congress), reviewed January–June 2016 through January–June 2026. New and terminated registrations are half-year flows. Active registrations may recur across periods. |
+
+The existing collector checks Medicare and NHS releases weekly and Open Payments and OSHA every 30 days. Their readers in `scripts/drawers/agency_series.py` load the national totals, validate the reporting periods and retain the source behind each point. To check one immediately, run `python scripts/collect.py --only nhsrtt --force`, substituting `medicare`, `openpayments` or `oshainspections` as needed, then run `python scripts/build.py`. Each collection's `about.json` identifies its source and fields. The browser serves the saved aggregates.
+
+To extend the reviewed Justice series, use the national Overview pages of the new Civil Division report or the Statistical Summary in the next FARA report. Compare overlapping years for revisions. Update the figures and edition note in `web/data/fcastats/about.json` or `web/data/farareports/about.json` with the reporting period and numbered PDF page, update the review timestamp, then run the same collection and build commands. The site links each value to the supporting page and keeps earlier saved editions.
 
 ## Reading the UBC calendars
 

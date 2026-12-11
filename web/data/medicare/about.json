@@ -1,0 +1,33 @@
+{
+  "id": "medicare",
+  "name": "US Medicare enrollment",
+  "question": "When did Medicare Advantage and other health plans pass Original Medicare?",
+  "publisher": "Centers for Medicare & Medicaid Services (CMS)",
+  "url": "https://data.cms.gov/summary-statistics-on-beneficiary-enrollment/medicare-and-medicaid-reports/medicare-monthly-enrollment",
+  "unit": "beneficiaries",
+  "period": "month",
+  "default": "managed",
+  "labels": {
+    "managed": "Medicare Advantage and other health plans",
+    "original": "Original Medicare",
+    "total": "Total Medicare enrollment"
+  },
+  "related": "",
+  "terms": "US federal government statistics · source credited",
+  "licence": "https://www.usa.gov/government-works",
+  "keywords": "CMS US United States Medicare public health insurance retirement seniors enrollment beneficiaries Medicare Advantage original traditional fee-for-service health plans crossover",
+  "notes": "National monthly beneficiary counts. The managed-plan category includes Medicare Advantage and other health plans. Original Medicare is fee-for-service. The two categories add to total enrollment. CMS also publishes annual rows, which these monthly charts exclude.",
+  "fields": {
+    "managed": "MA_AND_OTH_BENES",
+    "original": "ORGNL_MDCR_BENES",
+    "total": "TOT_BENES"
+  },
+  "attribution": "Centers for Medicare & Medicaid Services, Medicare Monthly Enrollment, national rows.",
+  "retain_coverage": true,
+  "adapter": "historical",
+  "reader": "agency_series",
+  "feed": "https://data.cms.gov/data.json",
+  "minimum_periods": 164,
+  "minutes": 10080,
+  "cadence": "Source checked weekly"
+}
