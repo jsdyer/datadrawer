@@ -9,6 +9,8 @@ from archive import read, save
 # Catalogue lookups count even when they lead to CSV files. Fixed file exports
 # (including fixed Socrata downloads) stay under files.
 SERVICES = {
+    "City of Cape Town Open Data catalogue (ArcGIS)": "capedams",
+    "Banco Central do Brasil Pix Open Data (Olinda)": "brazilpix",
     "Bank of Canada Valet": "boc",
     "CMS Medicare Data API": "medicare",
     "CMS Open Payments catalogue": "openpayments",
@@ -75,7 +77,7 @@ SERVICES = {
 }
 FILES = set(
     (
-        "usrecallcamp asicshorts npideactivations pop bcmun tpl loans cards temp co2 sun ustemp usrain move cal cstation eia gb gblocal "
+        "jmasakura usrecallcamp asicshorts npideactivations pop bcmun tpl loans cards temp co2 sun ustemp usrain move cal cstation eia gb gblocal "
         "honey maple ns nsbirth drivein movies music radio sam tapes tv particles lakeice pantry "
         "hadcet islands ozone sown moonlight fremont dayclock gdprevisions solarplaces solarradio phmsaincidents atlanticseasons ipedsheadcounts "
         "webweight usfood mapanchors websize webprotocol webfetch weblanguages areacodes netnumbers gbroaddeaths gbvehicles ukgamingduty eeaindustry eucncodes imlsvisits"
@@ -315,7 +317,7 @@ def generate(stage):
                     "bclibvisits", "castudypermits", "chsareas", "imlsvisits", "wamedicaid",
                     "phmsaincidents", "cerincidents", "atlanticseasons", "ipedsheadcounts",
                     "canrecallupdates", "federalworkforce", "cafcreports", "pspchistory", "crtcradio",
-                    "npriprovince", "canmethanol", "npideactivations", "englandae", "uswaterfreight", "asicshorts"):
+                    "npriprovince", "canmethanol", "npideactivations", "englandae", "uswaterfreight", "asicshorts", "capedams"):
                 folder = stage / "data" / key
                 latest = read(folder / "index.json")["latest"][d["last"]]
                 edition, = [e for e in read(folder / latest["file"]) if e["hash"] == latest["hash"]]

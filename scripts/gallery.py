@@ -59,7 +59,7 @@ def generate(stage):
         units = {key: r.get("unit", d["unit"]) for key, r in names.items()}
         # Use the selected archived edition, so a revised document follows its own point.
         documents = {}
-        if d.get("adapter") == "reviewed" or d.get("reader") in ("agency_statistics", "public_catalogues", "federal_series", "public_programmes", "marine_safety", "civic_files", "civic_queries", "regulatory_series", "overseas", "agency_series", "crawl", "global_series", "networks", "world_data") or k in ("uscomplaints", "usdebt", "treasuryrates", "inflation", "realgrowth", "waterstress"):
+        if d.get("adapter") == "reviewed" or d.get("reader") in ("regional_sources", "agency_statistics", "public_catalogues", "federal_series", "public_programmes", "marine_safety", "civic_files", "civic_queries", "regulatory_series", "overseas", "agency_series", "crawl", "global_series", "networks", "world_data") or k in ("uscomplaints", "usdebt", "treasuryrates", "inflation", "realgrowth", "waterstress"):
             for t, edition in versions.items():
                 for row in edition["rows"]:
                     url = row.get("document") or row.get("source") or edition["source"]
@@ -78,7 +78,10 @@ def generate(stage):
                         # Both countries share an edition. Keep series and country
                         # identifiers in the archive and name the edition just once.
                         detail = " · ".join(detail.split(" · ")[:2])
-                    documents.setdefault(row["id"], {})[t] = [url, detail]
+                    receipt = [url, detail]
+                    if k == "jmasakura":
+                        receipt.append(row["opening_source"])
+                    documents.setdefault(row["id"], {})[t] = receipt
         # A small, dated JSON lookup is easier to inspect than a global ZIP.
         # The evidence panel retains the exact bulk source and archive edition.
         if k in ("homiciderate", "dptcoverage", "importtariffs", "seaparks"):

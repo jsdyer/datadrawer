@@ -1,0 +1,106 @@
+{
+  "id": "jmasakura",
+  "name": "Cherry blossom flowering in Japan",
+  "question": "How many days passed between first flowering and full bloom at each station?",
+  "publisher": "Japan Meteorological Agency (JMA)",
+  "region": "Asia",
+  "unit": "days",
+  "labels": {
+    "tokyo": "Tokyo",
+    "kyoto": "Kyoto",
+    "sapporo": "Sapporo",
+    "fukuoka": "Fukuoka"
+  },
+  "default": "tokyo",
+  "notes": "Choose a station to compare springs since 1953. Each point subtracts the first flowering date from the full bloom date for the same station and year. Both observations must be present. The historical CSVs identify regular specimens with remarks 8 and 9. The latest historical tables supply newer paired dates.",
+  "keywords": "Cherry blossom flowering in Japan Japan Meteorological Agency (JMA) Asia",
+  "related": "",
+  "terms": "Japan Public Data License 1.0 · JMA website terms",
+  "licence": "https://www.jma.go.jp/jma/en/copyright.html",
+  "attribution": "Source: Japan Meteorological Agency, phenological observations. CoolCode calculated elapsed days between the reported dates.",
+  "adapter": "historical",
+  "reader": "regional_sources",
+  "minutes": 43200,
+  "cadence": "Checked every 30 days",
+  "retain_coverage": true,
+  "connections": [
+    {
+      "tool": "weatherarchive",
+      "title": "Weather Archive",
+      "url": "https://coolcode.ca/weatherarchive/",
+      "fields": [
+        "station code",
+        "local observation date",
+        "station location"
+      ],
+      "use": "Pair first flowering and full bloom with daily Japanese station temperatures; Weather Archive supplies the Canadian station-comparison interface.",
+      "limit": "Match each temperature station and specimen site before calculating spring temperatures.",
+      "status": "Proposed use"
+    }
+  ],
+  "url": "https://www.data.jma.go.jp/sakura/data/index.html",
+  "feed": "https://www.data.jma.go.jp/sakura/data/ruinenchi/004.csv",
+  "period": "year",
+  "minimum_periods": 70,
+  "stations": {
+    "tokyo": {
+      "code": "662",
+      "name": "東京"
+    },
+    "kyoto": {
+      "code": "759",
+      "name": "京都"
+    },
+    "sapporo": {
+      "code": "412",
+      "name": "札幌"
+    },
+    "fukuoka": {
+      "code": "807",
+      "name": "福岡"
+    }
+  },
+  "stages": {
+    "open": {
+      "kind": "4",
+      "name": "さくらの開花",
+      "csv": "https://www.data.jma.go.jp/sakura/data/ruinenchi/004.csv",
+      "link_label": "過去のさくらの開花日"
+    },
+    "full": {
+      "kind": "5",
+      "name": "さくらの満開",
+      "csv": "https://www.data.jma.go.jp/sakura/data/ruinenchi/005.csv",
+      "link_label": "過去のさくらの満開日"
+    }
+  },
+  "additional_requests": [
+    {
+      "name": "First flowering · historical CSV",
+      "method": "GET",
+      "url": "https://www.data.jma.go.jp/sakura/data/ruinenchi/004.csv",
+      "documentation": "https://www.data.jma.go.jp/sakura/data/ruinenchi/format_ruinenchi.pdf",
+      "format": "CSV (CP932)",
+      "access": "No key",
+      "selection": "Observation 4. Read the month/day value and the adjacent remark for each station-year."
+    },
+    {
+      "name": "Full bloom · historical CSV",
+      "method": "GET",
+      "url": "https://www.data.jma.go.jp/sakura/data/ruinenchi/005.csv",
+      "documentation": "https://www.data.jma.go.jp/sakura/data/ruinenchi/format_ruinenchi.pdf",
+      "format": "CSV (CP932)",
+      "access": "No key",
+      "selection": "Observation 5. Match regular-specimen dates to the opening record by station code and year."
+    },
+    {
+      "name": "Newer flowering and full bloom dates",
+      "method": "GET",
+      "url": "https://www.data.jma.go.jp/sakura/data/index.html",
+      "documentation": "https://www.data.jma.go.jp/sakura/data/index.html",
+      "format": "HTML",
+      "access": "No key",
+      "selection": "Follow the two historical tables linked as 過去のさくらの開花日 and 過去のさくらの満開日. Use newer paired regular-specimen records."
+    }
+  ]
+}

@@ -234,7 +234,11 @@ function buildCard(host, c, d, options = {}) {
     paths.replaceChildren(original);
     const doc = d.documents?.[t];
     if (doc) {
-      paths.append(link("Source for " + dateText(t, g.rate), doc[0]));
+      if (doc[2]) {
+        paths.append(link("First flowering dates", doc[2]), link("Full bloom dates", doc[0]));
+      } else {
+        paths.append(link("Source for " + dateText(t, g.rate), doc[0]));
+      }
       read.textContent =
         c.k === "courses"
           ? courseReading(t, row[1], doc[1])

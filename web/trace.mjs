@@ -57,6 +57,8 @@ async function trace(c, d, i, load) {
         ? [" · ", link(c.group.publisher, c.group.url)]
         : []),
     );
+    if (c.k === "jmasakura" && r.opening_source)
+      p.append(" · ", link("First flowering dates", r.opening_source));
     if (r.second && j === 0 && ["moonlight", "usnotes"].includes(c.k))
       p.append(
         " · ",

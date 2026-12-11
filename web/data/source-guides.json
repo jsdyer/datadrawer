@@ -684,5 +684,105 @@
       "acmatv",
       "crtcradio"
     ]
+  },
+  {
+    "title": "JMA phenology CSVs and quality flags",
+    "url": "https://www.data.jma.go.jp/sakura/data/download_ruinenchi.html",
+    "kind": "Japanese station observation files",
+    "use": "The searchable species list links to two CSVs and a format guide. The station code and year connect flowering and full bloom. The agency directory also reports the newest observations before the CSVs catch up.",
+    "collections": [
+      "jmasakura"
+    ]
+  },
+  {
+    "title": "Cape Town weekly dam levels",
+    "url": "https://www.capetown.gov.za/work-and-business/commercial-utility-services/commercial-water-and-sanitation-services/this-weeks-dam-levels/",
+    "kind": "Newer City reservoir reports",
+    "use": "Use the dated weekly report for recent readings. Match the same dam group, date and gross-capacity definition before comparing it with the historical daily file.",
+    "collections": [
+      "capedams"
+    ]
+  },
+  {
+    "title": "Singapore HDB resale flat prices",
+    "url": "https://data.gov.sg/datasets/d_8b84c4ee58e3cfc0ece0d773c8ca6abc/view",
+    "kind": "Asian national housing data",
+    "use": "For Housing Pulse, group registered resales by town, flat type and month and compare median SGD per square metre. The file starts in 2017. Retain floor area, tenure and the Singapore Open Data Licence.",
+    "collections": [
+      "vanpermits"
+    ],
+    "integration": "Documented for future use",
+    "candidate_api": {
+      "access": "No key on the verified public datastore query",
+      "method": "GET",
+      "url": "https://data.gov.sg/api/action/datastore_search?resource_id=d_8b84c4ee58e3cfc0ece0d773c8ca6abc&filters=%7B%22month%22%3A%222025-01%22%2C%22town%22%3A%22TAMPINES%22%2C%22flat_type%22%3A%224+ROOM%22%7D&limit=2",
+      "licence": "https://data.gov.sg/open-data-licence"
+    }
+  },
+  {
+    "title": "Kenya mobile-money subscriptions",
+    "url": "https://www.ca.go.ke/statistics",
+    "kind": "Quarterly Kenyan communications statistics",
+    "use": "The Communications Authority publishes sector reports with operator-reported mobile-money subscriptions. An operator subscription and a unique person are different units. Match geography and reporting quarter when comparing with mobile connectivity or Brazilian Pix registration.",
+    "collections": [
+      "mobile",
+      "brazilpix"
+    ],
+    "integration": "Documented for future use"
+  },
+  {
+    "title": "INPE PRODES deforestation in the Brazilian Legal Amazon",
+    "url": "https://terrabrasilis.dpi.inpe.br/app/dashboard/deforestation/biomes/legal_amazon/",
+    "kind": "Brazilian geography and annual deforestation files",
+    "use": "Compare annual clear-cut deforestation in square kilometres by state and PRODES monitoring year. Keep consolidated rates and estimates labelled. Fire Footprints can use the forest boundaries for context. A clearing and a fire perimeter measure different events. INPE TerraBrasilis publishes attribution and share-alike terms.",
+    "collections": [
+      "forest"
+    ],
+    "integration": "Documented for future use"
+  },
+  {
+    "title": "ECLAC CEPALSTAT population estimates and projections",
+    "url": "https://statistics.cepal.org/portal/cepalstat/open-data.html?lang=en",
+    "kind": "Latin American and Caribbean statistical API",
+    "use": "Indicator 1 reports mid-year population by sex in thousands of people. The endpoint includes observations, dimensions, source notes and projections. Match country, sex, reference year and estimate or projection status before comparing population histories.",
+    "collections": [
+      "worldpop"
+    ],
+    "integration": "Documented for future use",
+    "candidate_api": {
+      "access": "No key on the verified indicator and metadata requests",
+      "method": "GET",
+      "url": "https://api-cepalstat.cepal.org/cepalstat/api/v1/indicator/1/data?lang=en&format=json"
+    }
+  },
+  {
+    "title": "FAOSTAT crop and livestock production",
+    "url": "https://www.fao.org/faostat/en/#data/QCL",
+    "kind": "Cross-country annual production downloads",
+    "use": "The bulk catalogue identifies the QCL ZIP and CSV schema. For a coffee comparison across Brazil, Ethiopia and Viet Nam, select green coffee production in tonnes and match area, item, element, unit, year and estimation flag. US coffee prices are a separate measure.",
+    "collections": [
+      "uscoffee"
+    ],
+    "integration": "Documented for future use"
+  },
+  {
+    "title": "African Development Bank MapAfrica projects",
+    "url": "https://mapafrica.afdb.org/en/projects",
+    "kind": "African regional project catalogue",
+    "use": "Find African Development Bank operations by country, sector and project ID. Project locations and approval dates could complement Research Grants. Check the financing instrument, currency and distinction between approvals and disbursements before charting amounts.",
+    "collections": [
+      "artsgrants"
+    ],
+    "integration": "Documented for future use"
+  },
+  {
+    "title": "Asian Development Bank Key Indicators Database",
+    "url": "https://kidb.adb.org/api",
+    "kind": "Asia and Pacific regional data documentation",
+    "use": "The SDMX interface documents annual country indicators. Explore electricity or transport across participating economies, matching indicator code, unit, geography and year to the existing global series. Connection details are recorded for later testing.",
+    "collections": [
+      "poweraccess"
+    ],
+    "integration": "Documented for future use"
   }
 ]

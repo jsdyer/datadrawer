@@ -1,0 +1,60 @@
+{
+  "id": "brazilpix",
+  "name": "Registered Pix users in Brazil",
+  "question": "How many people and legal entities were registered in Brazil’s Pix directory?",
+  "publisher": "Banco Central do Brasil (BCB)",
+  "region": "South America",
+  "unit": "registered users",
+  "labels": {
+    "total": "All registered users",
+    "people": "Registered individuals",
+    "entities": "Registered legal entities"
+  },
+  "default": "total",
+  "notes": "Banco Central do Brasil reports individuals and legal entities registered in the Pix identifier directory (DICT) on the last day of each month. Each total equals the two groups combined. A user can hold several Pix keys. Registration alone says nothing about payment volume or recent use.",
+  "keywords": "Registered Pix users in Brazil Banco Central do Brasil (BCB) South America",
+  "related": "",
+  "terms": "Open Data Commons Open Database License (ODbL) 1.0",
+  "licence": "https://opendatacommons.org/licenses/odbl/1-0/",
+  "attribution": "Contains Estatísticas do Pix from Banco Central do Brasil, made available under the Open Database License (ODbL) 1.0. The extracted Pix collection is available under the same licence.",
+  "adapter": "historical",
+  "reader": "regional_sources",
+  "minutes": 20160,
+  "cadence": "Checked every 14 days",
+  "retain_coverage": true,
+  "connections": [
+    {
+      "tool": "paperchequetrail",
+      "title": "Paper Cheque Trail",
+      "url": "https://coolcode.ca/paperchequetrail/",
+      "fields": [
+        "country",
+        "payment system or channel",
+        "reporting month",
+        "unit"
+      ],
+      "status": "Proposed use",
+      "use": "Pair the Pix registration timeline with Canada’s changing use of cheques for federal payments in Paper Cheque Trail.",
+      "limit": "Brazil counts registered users. Canada counts payments by federal program. Compare trends in separate units."
+    }
+  ],
+  "url": "https://dadosabertos.bcb.gov.br/dataset/pix",
+  "feed": "https://olinda.bcb.gov.br/olinda/servico/Pix_DadosAbertos/versao/v1/odata/PixUsuariosCadastradosDICT?%24format=json",
+  "period": "month",
+  "minimum_periods": 70,
+  "first_month": "2020-11",
+  "fields": {
+    "total": "qtdUsuariosCadastradosDICTTotal",
+    "people": "qtdUsuariosPessoaFisica",
+    "entities": "qtdUsuariosPessoaJuridica"
+  },
+  "request": {
+    "service": "Banco Central do Brasil Pix Open Data (Olinda)",
+    "method": "GET",
+    "url": "https://olinda.bcb.gov.br/olinda/servico/Pix_DadosAbertos/versao/v1/odata/PixUsuariosCadastradosDICT?%24format=json",
+    "documentation": "https://olinda.bcb.gov.br/olinda/servico/Pix_DadosAbertos/versao/v1/documentacao",
+    "format": "OData JSON",
+    "access": "No key",
+    "selection": "PixUsuariosCadastradosDICT. Use DataGraficosPix for the reporting date and reconcile the two published categories to the registered total."
+  }
+}

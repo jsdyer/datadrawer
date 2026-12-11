@@ -1,5 +1,6 @@
 // Reviewed public destinations. Only carry identifiers supported by the receiving tool.
 const titles = {
+  paperchequetrail: "Paper Cheque Trail",
   insolvencyatlas: "Insolvency Atlas",
   strangeskies: "Strange Skies Canada",
   maplegarage: "Maple Garage",
@@ -484,6 +485,9 @@ const guides = {
   asicshorts: { marketshadows: "Read CIRO short-sale summaries, signed trading corrections and short positions in your browser." },
   ausliquidations: { insolvencyatlas: "Explore insolvency counts and rates, or compare filings with grocery prices and policy rates." },
   acmatv: { "cancon-atlas": "Explore Canadian music by decade, language or artist. Compare CRTC decisions and playing times for recordings with the same title." },
+  jmasakura: { weatherarchive: "Compare Canadian station weather, explore Christmas or a birthday across decades, and check the weather after Shubenacadie Sam’s predictions." },
+  capedams: { riverpulse: "Follow Canadian river gauges, compare seasonal water levels and discharge, and retain dated source receipts." },
+  brazilpix: { paperchequetrail: "Rank Canadian federal programs by monthly cheque count, value or share and compare two payment histories." },
   medicare: { doctorcompass: "Find the official route to primary care in a Canadian province or territory." },
   nhsrtt: { waitatlas: "Explore published Canadian surgery waits and the coverage of each provincial series." },
   openpayments: { researchgrants: "Trace public research funding in Canada by project or university." },

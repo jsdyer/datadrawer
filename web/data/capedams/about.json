@@ -1,0 +1,75 @@
+{
+  "id": "capedams",
+  "name": "Cape Town reservoir storage, South Africa",
+  "question": "How full were the six major reservoirs serving Cape Town?",
+  "publisher": "City of Cape Town · Open Data Portal",
+  "region": "Africa",
+  "unit": "%",
+  "labels": {
+    "system": "Six major reservoirs combined",
+    "theewaterskloof": "Theewaterskloof",
+    "wemmershoek": "Wemmershoek",
+    "voelvlei": "Voëlvlei"
+  },
+  "default": "system",
+  "notes": "The last dated row available in each month gives the percentage of gross capacity in storage. The six-dam total is the combined percentage published by the City. Blank fields indicate missing readings, and reservoirs can exceed nominal capacity. The selected point shows the exact date in the historical file. The City also publishes current weekly dam reports.",
+  "keywords": "Cape Town reservoir storage, South Africa City of Cape Town · Open Data Portal Africa",
+  "related": "",
+  "terms": "City of Cape Town Open Data terms of use",
+  "licence": "https://www.capetown.gov.za/general/city-of-cape-town-open-data-terms-of-use/",
+  "attribution": "Source: City of Cape Town, Western Cape, South Africa. CoolCode selected the last published observation in each month.",
+  "adapter": "historical",
+  "reader": "regional_sources",
+  "minutes": 43200,
+  "cadence": "Checked every 30 days",
+  "retain_coverage": true,
+  "connections": [
+    {
+      "tool": "riverpulse",
+      "title": "River Pulse",
+      "url": "https://coolcode.ca/riverpulse/",
+      "fields": [
+        "water system",
+        "reservoir or gauge ID",
+        "observation date",
+        "measure and unit"
+      ],
+      "use": "Compare seasonal storage cycles alongside the dated Canadian gauge records in River Pulse.",
+      "limit": "The Cape percentages describe stored volume relative to capacity. River Pulse measures river level or discharge.",
+      "status": "Proposed use"
+    }
+  ],
+  "url": "https://odp-cctegis.opendata.arcgis.com/datasets/7a1dbdfa8d744c3691ce2539883bff05_13",
+  "feed": "https://www.arcgis.com/sharing/rest/content/items/7a1dbdfa8d744c3691ce2539883bff05?f=pjson",
+  "period": "month",
+  "minimum_periods": 165,
+  "item": "7a1dbdfa8d744c3691ce2539883bff05",
+  "organisation": "nyYfO9SxHU2ChQd9",
+  "layer": 13,
+  "fields": {
+    "system": "major_grossperc",
+    "theewaterskloof": "theewaterskloof_grossperc",
+    "wemmershoek": "wemmershoek_grossperc",
+    "voelvlei": "voelvlei_grossperc"
+  },
+  "request": {
+    "service": "City of Cape Town Open Data catalogue (ArcGIS)",
+    "method": "GET",
+    "url": "https://www.arcgis.com/sharing/rest/content/items/7a1dbdfa8d744c3691ce2539883bff05?f=pjson",
+    "documentation": "https://odp-cctegis.opendata.arcgis.com/datasets/7a1dbdfa8d744c3691ce2539883bff05_13",
+    "format": "JSON",
+    "access": "No key",
+    "selection": "Verify the City catalogue owner, item and feature layer before requesting the complete CSV export."
+  },
+  "additional_requests": [
+    {
+      "name": "Daily reservoir storage export",
+      "method": "GET",
+      "url": "https://hub.arcgis.com/api/download/v1/items/7a1dbdfa8d744c3691ce2539883bff05/csv?layers=13",
+      "documentation": "https://odp-cctegis.opendata.arcgis.com/datasets/7a1dbdfa8d744c3691ce2539883bff05_13",
+      "format": "CSV",
+      "access": "No key",
+      "selection": "Read day, major_grossperc and each configured reservoir grossperc field. Select the final available reporting date of each month."
+    }
+  ]
+}

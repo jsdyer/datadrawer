@@ -36,7 +36,9 @@
       "npriprovince",
       "echowater",
       "tristates",
-      "canmethanol"
+      "canmethanol",
+      "jmasakura",
+      "capedams"
     ],
     "Everyday life": [
       "maple",
@@ -239,7 +241,8 @@
       "federalturnout",
       "cfpbnorthwest",
       "asicshorts",
-      "ausliquidations"
+      "ausliquidations",
+      "brazilpix"
     ],
     "Science & research": [
       "perimeter",
@@ -475,7 +478,10 @@
     "canmethanol": "Canada’s National Pollutant Release Inventory publishes provincial releases to air in tonnes. The charts select methanol (CAS 67-56-1). The ten-year file may revise earlier totals. Compare with US TRI in overlapping years and retain each inventory’s facility coverage and reporting rules.",
     "asicshorts": "Use the last published ASIC position date and highest version in each completed calendar month. Count unique product codes with positive reported short positions. The 5% series uses the published percentage of product in issue. These are outstanding reported positions on a date. A positive position with no published percentage contributes only to the positive-position count.",
     "ausliquidations": "ASIC’s Table 22 records companies entering court or creditors’ voluntary liquidation and the registered-company population. Financial years end in June. The reported liquidation rate is rounded to two decimal places. The table has fiscal 2026 counts, while the report’s review of case outcomes ends earlier.",
-    "acmatv": "ACMA reports network averages for Australian programs on metropolitan primary channels between 6 am and midnight. Figures are calendar-year percentages from the 2025 compliance report. They describe broadcast airtime. Audience share and regional and non-primary channels are separate measures."
+    "acmatv": "ACMA reports network averages for Australian programs on metropolitan primary channels between 6 am and midnight. Figures are calendar-year percentages from the 2025 compliance report. They describe broadcast airtime. Audience share and regional and non-primary channels are separate measures.",
+    "jmasakura": "Choose a station to compare springs since 1953. Each point subtracts the first flowering date from the full bloom date for the same station and year. Both observations must be present. The historical CSVs identify regular specimens with remarks 8 and 9. The latest historical tables supply newer paired dates.",
+    "capedams": "The last dated row available in each month gives the percentage of gross capacity in storage. The six-dam total is the combined percentage published by the City. Blank fields indicate missing readings, and reservoirs can exceed nominal capacity. The selected point shows the exact date in the historical file. The City also publishes current weekly dam reports.",
+    "brazilpix": "Banco Central do Brasil reports individuals and legal entities registered in the Pix identifier directory (DICT) on the last day of each month. Each total equals the two groups combined. A user can hold several Pix keys. Registration alone says nothing about payment volume or recent use."
   },
   "stories": [
     {
@@ -5182,6 +5188,127 @@
       "style": "bars",
       "palette": "lagoon",
       "next": "australian-tv-seven"
+    },
+    {
+      "k": "jmasakura",
+      "id": "tokyo",
+      "slug": "tokyo-cherry-blossom-days",
+      "title": "How quickly did cherry blossoms reach full bloom in Tokyo?",
+      "label": "Tokyo · days",
+      "note": "Choose a station to compare springs since 1953. Each point subtracts the first flowering date from the full bloom date for the same station and year. Both observations must be present. The historical CSVs identify regular specimens with remarks 8 and 9. The latest historical tables supply newer paired dates.",
+      "style": "line",
+      "palette": "orchid",
+      "next": "kyoto-cherry-blossom-days"
+    },
+    {
+      "k": "jmasakura",
+      "id": "kyoto",
+      "slug": "kyoto-cherry-blossom-days",
+      "title": "How quickly did cherry blossoms reach full bloom in Kyoto?",
+      "label": "Kyoto · days",
+      "note": "Choose a station to compare springs since 1953. Each point subtracts the first flowering date from the full bloom date for the same station and year. Both observations must be present. The historical CSVs identify regular specimens with remarks 8 and 9. The latest historical tables supply newer paired dates.",
+      "style": "line",
+      "palette": "orchid",
+      "next": "sapporo-cherry-blossom-days"
+    },
+    {
+      "k": "jmasakura",
+      "id": "sapporo",
+      "slug": "sapporo-cherry-blossom-days",
+      "title": "How quickly did cherry blossoms reach full bloom in Sapporo?",
+      "label": "Sapporo · days",
+      "note": "Choose a station to compare springs since 1953. Each point subtracts the first flowering date from the full bloom date for the same station and year. Both observations must be present. The historical CSVs identify regular specimens with remarks 8 and 9. The latest historical tables supply newer paired dates.",
+      "style": "line",
+      "palette": "orchid",
+      "next": "fukuoka-cherry-blossom-days"
+    },
+    {
+      "k": "jmasakura",
+      "id": "fukuoka",
+      "slug": "fukuoka-cherry-blossom-days",
+      "title": "How quickly did cherry blossoms reach full bloom in Fukuoka?",
+      "label": "Fukuoka · days",
+      "note": "Choose a station to compare springs since 1953. Each point subtracts the first flowering date from the full bloom date for the same station and year. Both observations must be present. The historical CSVs identify regular specimens with remarks 8 and 9. The latest historical tables supply newer paired dates.",
+      "style": "line",
+      "palette": "orchid",
+      "next": "tokyo-cherry-blossom-days"
+    },
+    {
+      "k": "capedams",
+      "id": "system",
+      "slug": "cape-town-reservoir-storage",
+      "title": "How full were Cape Town’s six major reservoirs?",
+      "label": "Six major reservoirs combined · %",
+      "note": "The last dated row available in each month gives the percentage of gross capacity in storage. The six-dam total is the combined percentage published by the City. Blank fields indicate missing readings, and reservoirs can exceed nominal capacity. The selected point shows the exact date in the historical file. The City also publishes current weekly dam reports.",
+      "style": "line",
+      "palette": "lagoon",
+      "next": "theewaterskloof-storage"
+    },
+    {
+      "k": "capedams",
+      "id": "theewaterskloof",
+      "slug": "theewaterskloof-storage",
+      "title": "How full was Theewaterskloof Dam?",
+      "label": "Theewaterskloof · %",
+      "note": "The last dated row available in each month gives the percentage of gross capacity in storage. The six-dam total is the combined percentage published by the City. Blank fields indicate missing readings, and reservoirs can exceed nominal capacity. The selected point shows the exact date in the historical file. The City also publishes current weekly dam reports.",
+      "style": "line",
+      "palette": "lagoon",
+      "next": "wemmershoek-storage"
+    },
+    {
+      "k": "capedams",
+      "id": "wemmershoek",
+      "slug": "wemmershoek-storage",
+      "title": "How full was Wemmershoek Dam?",
+      "label": "Wemmershoek · %",
+      "note": "The last dated row available in each month gives the percentage of gross capacity in storage. The six-dam total is the combined percentage published by the City. Blank fields indicate missing readings, and reservoirs can exceed nominal capacity. The selected point shows the exact date in the historical file. The City also publishes current weekly dam reports.",
+      "style": "line",
+      "palette": "lagoon",
+      "next": "voelvlei-storage"
+    },
+    {
+      "k": "capedams",
+      "id": "voelvlei",
+      "slug": "voelvlei-storage",
+      "title": "How full was Voëlvlei Dam?",
+      "label": "Voëlvlei · %",
+      "note": "The last dated row available in each month gives the percentage of gross capacity in storage. The six-dam total is the combined percentage published by the City. Blank fields indicate missing readings, and reservoirs can exceed nominal capacity. The selected point shows the exact date in the historical file. The City also publishes current weekly dam reports.",
+      "style": "line",
+      "palette": "lagoon",
+      "next": "cape-town-reservoir-storage"
+    },
+    {
+      "k": "brazilpix",
+      "id": "total",
+      "slug": "brazil-pix-registered-users",
+      "title": "How quickly did Brazil’s Pix user directory grow?",
+      "label": "All registered users · registered users",
+      "note": "Banco Central do Brasil reports individuals and legal entities registered in the Pix identifier directory (DICT) on the last day of each month. Each total equals the two groups combined. A user can hold several Pix keys. Registration alone says nothing about payment volume or recent use.",
+      "style": "line",
+      "palette": "maple",
+      "next": "brazil-pix-individuals"
+    },
+    {
+      "k": "brazilpix",
+      "id": "people",
+      "slug": "brazil-pix-individuals",
+      "title": "How many individuals were registered with Pix?",
+      "label": "Registered individuals · registered users",
+      "note": "Banco Central do Brasil reports individuals and legal entities registered in the Pix identifier directory (DICT) on the last day of each month. Each total equals the two groups combined. A user can hold several Pix keys. Registration alone says nothing about payment volume or recent use.",
+      "style": "line",
+      "palette": "maple",
+      "next": "brazil-pix-legal-entities"
+    },
+    {
+      "k": "brazilpix",
+      "id": "entities",
+      "slug": "brazil-pix-legal-entities",
+      "title": "How many legal entities were registered with Pix?",
+      "label": "Registered legal entities · registered users",
+      "note": "Banco Central do Brasil reports individuals and legal entities registered in the Pix identifier directory (DICT) on the last day of each month. Each total equals the two groups combined. A user can hold several Pix keys. Registration alone says nothing about payment volume or recent use.",
+      "style": "line",
+      "palette": "maple",
+      "next": "brazil-pix-registered-users"
     }
   ],
   "publicSources": {
@@ -5394,7 +5521,10 @@
     "canmethanol": "https://open.canada.ca/data/en/dataset/80298f8d-b23e-4f29-9f03-661a95949d0f",
     "asicshorts": "https://www.asic.gov.au/regulatory-resources/markets/short-selling/short-position-reports-table",
     "ausliquidations": "https://download.asic.gov.au/media/dwmhl2hg/rep843-published-27-october-2026.pdf",
-    "acmatv": "https://www.acma.gov.au/annual-compliance-results-australian-content-commercial-television"
+    "acmatv": "https://www.acma.gov.au/annual-compliance-results-australian-content-commercial-television",
+    "jmasakura": "https://www.data.jma.go.jp/sakura/data/index.html",
+    "capedams": "https://odp-cctegis.opendata.arcgis.com/datasets/7a1dbdfa8d744c3691ce2539883bff05_13",
+    "brazilpix": "https://dadosabertos.bcb.gov.br/dataset/pix"
   },
   "independentSources": {
     "papertitles": "https://openalex.org/",
@@ -5795,6 +5925,21 @@
       "default": "nine",
       "kind": "Network",
       "heading": "Compare metropolitan primary-channel airtime"
+    },
+    "jmasakura": {
+      "default": "kyoto",
+      "kind": "Station",
+      "heading": "Compare flowering intervals at two Japanese stations"
+    },
+    "capedams": {
+      "default": "theewaterskloof",
+      "kind": "Reservoir",
+      "heading": "Compare storage across Cape Town reservoirs"
+    },
+    "brazilpix": {
+      "default": "people",
+      "kind": "Registration group",
+      "heading": "Compare individual and legal-entity registrations"
     }
   }
 }
