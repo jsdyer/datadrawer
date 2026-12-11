@@ -1,0 +1,56 @@
+{
+  "id": "atlanticseasons",
+  "name": "North Atlantic hurricane seasons",
+  "question": "How many Atlantic storms reached hurricane strength in each season?",
+  "publisher": "NOAA National Hurricane Center",
+  "url": "https://www.nhc.noaa.gov/data/",
+  "region": "Cross-country / worldwide",
+  "unit": "distinct storms",
+  "labels": {
+    "hurricanes": "Hurricanes",
+    "major": "Major hurricanes",
+    "tropical": "Tropical-storm strength or higher"
+  },
+  "default": "hurricanes",
+  "notes": "One storm counts once per threshold in its HURDAT2 ID season. The tropical series includes TS or HU status. Hurricanes reach HU status, and major hurricanes reach at least 96 knots while classified HU. A system can meet all three thresholds. Earlier observations missed storms over the open ocean.",
+  "terms": "NOAA National Hurricane Center data",
+  "licence": "https://www.usa.gov/government-works",
+  "attribution": "NOAA National Hurricane Center · North Atlantic hurricane seasons.",
+  "keywords": "North Atlantic hurricane seasons NOAA National Hurricane Center Cross-country / worldwide",
+  "period": "year",
+  "adapter": "historical",
+  "reader": "marine_safety",
+  "feed": "https://upgrade-nhc.woc.noaa.gov/data/",
+  "minimum_periods": 160,
+  "minutes": 129600,
+  "cadence": "Checked every 90 days",
+  "retain_coverage": true,
+  "start_year": 1851,
+  "download_origin": "https://www.nhc.noaa.gov/",
+  "additional_requests": [
+    {
+      "name": "Atlantic HURDAT2 edition",
+      "url": "https://www.nhc.noaa.gov/data/hurdat/hurdat2-1851-2025-092326.txt",
+      "documentation": "https://www.nhc.noaa.gov/data/",
+      "method": "GET",
+      "format": "Comma-delimited text",
+      "access": "No key",
+      "selection": "Find the latest Atlantic filename on NOAA’s archive index and read the corresponding official NHC file. Each header gives the storm ID and number of observations."
+    }
+  ],
+  "connections": [
+    {
+      "tool": "stormtracks",
+      "title": "Storm Tracks",
+      "url": "https://coolcode.ca/stormtracks/",
+      "fields": [
+        "HURDAT2 basin and storm ID",
+        "season",
+        "storm status"
+      ],
+      "status": "Proposed use",
+      "use": "Open an Atlantic season and follow an individual best track in Storm Tracks by its official storm ID.",
+      "limit": "These are basin-wide historical counts. A track is needed to determine a local impact or Canadian landfall."
+    }
+  ]
+}

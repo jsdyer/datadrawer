@@ -656,6 +656,36 @@ function mapanchors(host, maps, state, change) {
   setup(state);
 }
 
+function ukrouteing(panel, layers, [initial], remember, signal, period) {
+  panel.append(el("p", "Inventory captured " + period + " UTC"));
+  const all = "All layers";
+  const select = pick(panel, "Chart layer", [all, ...Object.keys(layers)], initial, () => {
+    draw();
+    remember([select.value]);
+  });
+  const result = line(panel, "div", "exRouteing");
+  result.setAttribute("aria-live", "polite");
+  function draw() {
+    const layer = layers[select.value];
+    const counts = layer ? Object.entries(layer.types) : Object.entries(layers).map(([name, d]) => [name, d.count]);
+    const total = counts.reduce((n, [, value]) => n + value, 0);
+    const largest = Math.max(1, ...counts.map(([, value]) => value));
+    result.replaceChildren(el("p", fmt(total) + " features · " + select.value));
+    const list = el("ul");
+    for (const [name, value] of counts.sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))) {
+      const li = el("li"), bar = el("meter");
+      bar.max = largest;
+      bar.value = value;
+      bar.setAttribute("aria-hidden", "true");
+      li.append(el("span", name), bar, el("strong", fmt(value)));
+      list.append(li);
+    }
+    result.append(list);
+    if (layer) result.append(link("Open the UKHO layer count", layer.source));
+  }
+  draw();
+}
+
 export async function exhibit(host, d, g, signal, initial, onChange) {
   if (!document.querySelector("link[data-exhibits]")) {
     const css = el("link");
@@ -687,6 +717,7 @@ export async function exhibit(host, d, g, signal, initial, onChange) {
       ),
     );
   const render = {
+    ukrouteing,
     dayclock,
     solarplaces,
     landmotion,
@@ -700,6 +731,7 @@ export async function exhibit(host, d, g, signal, initial, onChange) {
     (initial || "").split("~"),
     (parts) => onChange(parts.join("~")),
     signal,
+    d.period,
   );
   footer.append(
     el("p", g.notes),

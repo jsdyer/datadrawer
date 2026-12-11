@@ -1,0 +1,75 @@
+{
+  "id": "flunetcanada",
+  "name": "Influenza testing reported by Canada to WHO FluNet",
+  "question": "How many specimens did Canada’s non-sentinel flu surveillance stream process?",
+  "publisher": "World Health Organization (WHO) · FluNet / GISRS and Canada",
+  "url": "https://www.who.int/tools/flunet",
+  "region": "Canada",
+  "unit": "reported specimens",
+  "labels": {
+    "tested": "Specimens processed",
+    "positive": "Influenza-positive specimens"
+  },
+  "default": "tested",
+  "notes": "Annual sums of Canada’s non-sentinel national reports. Each series requires a numeric value for every ISO week, including week 53 when present. Testing policies and coverage change over time. These counts measure reported laboratory activity, not population infection rates.",
+  "terms": "WHO data policy · acknowledge Canada and GISRS",
+  "licence": "https://www.who.int/about/policies/publishing/data-policy",
+  "attribution": "CoolCode annual aggregates from Canada’s national reports to WHO FluNet, Global Influenza Surveillance and Response System (GISRS).",
+  "keywords": "Influenza testing reported by Canada to WHO FluNet World Health Organization (WHO) · FluNet / GISRS and Canada Canada",
+  "period": "year",
+  "adapter": "historical",
+  "reader": "public_programmes",
+  "feed": "https://xmart-api-public.who.int/FLUMART/VIW_FNT",
+  "minimum_periods": 4,
+  "minutes": 43200,
+  "cadence": "Checked every 30 days",
+  "retain_coverage": true,
+  "start_year": 2020,
+  "country": "CAN",
+  "stream": "NONSENTINEL",
+  "parameters": {
+    "$select": "COUNTRY_CODE,ORIGIN_SOURCE,ISO_YEAR,ISO_WEEK,SPEC_PROCESSED_NB,INF_ALL",
+    "$orderby": "ISO_YEAR,ISO_WEEK",
+    "$format": "json"
+  },
+  "fields": {
+    "tested": "SPEC_PROCESSED_NB",
+    "positive": "INF_ALL"
+  },
+  "request": {
+    "service": "WHO FluNet public xMart",
+    "method": "GET",
+    "url": "https://xmart-api-public.who.int/FLUMART/VIW_FNT?%24filter=COUNTRY_CODE+eq+%27CAN%27+and+ORIGIN_SOURCE+eq+%27NONSENTINEL%27+and+ISO_YEAR+ge+2020+and+ISO_YEAR+le+2025&%24select=COUNTRY_CODE%2CORIGIN_SOURCE%2CISO_YEAR%2CISO_WEEK%2CSPEC_PROCESSED_NB%2CINF_ALL&%24orderby=ISO_YEAR%2CISO_WEEK&%24format=json",
+    "documentation": "https://www.who.int/tools/flunet",
+    "format": "OData JSON",
+    "access": "No key",
+    "selection": "Select the country, surveillance stream, ISO year/week and two overall specimen counts. Sum each measure only for years with complete national weekly reports."
+  },
+  "additional_requests": [
+    {
+      "name": "FluNet field dictionary",
+      "url": "https://xmart-api-public.who.int/FLUMART/VIW_FLU_METADATA?$format=csv&$filter=contains(DatasetName,%20%27FluNet%27)",
+      "documentation": "https://www.who.int/tools/flunet",
+      "method": "GET",
+      "format": "CSV",
+      "access": "No key",
+      "selection": "Look up weekly reporting fields and the surveillance stream definitions."
+    }
+  ],
+  "connections": [
+    {
+      "tool": "respiratoryseasons",
+      "title": "Respiratory Seasons",
+      "url": "https://coolcode.ca/respiratoryseasons/",
+      "fields": [
+        "country",
+        "ISO week and year",
+        "surveillance stream",
+        "specimen denominator"
+      ],
+      "status": "Proposed use",
+      "use": "Use the national series as context for provincial surveillance views.",
+      "limit": "Provincial week conventions, participating labs and testing denominators can differ. Check them before any comparison."
+    }
+  ]
+}

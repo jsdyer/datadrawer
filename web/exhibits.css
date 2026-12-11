@@ -127,3 +127,18 @@
   outline: 3px solid #db4c11;
   z-index: 1;
 }
+.exRouteing ul {
+  padding: 0;
+  list-style: none;
+}
+.exRouteing li {
+  display: grid;
+  grid-template-columns: minmax(7em, 2fr) 1fr auto;
+  gap: .6rem;
+  align-items: center;
+  margin: .4rem 0;
+}
+.exRouteing meter {
+  width: 100%;
+  min-width: 0;
+}

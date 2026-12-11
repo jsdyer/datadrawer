@@ -1,0 +1,70 @@
+{
+  "id": "ipedsheadcounts",
+  "name": "Annual enrollment at two Washington universities",
+  "question": "How many students enrolled at Washington’s Seattle campus and Western Washington University?",
+  "publisher": "National Center for Education Statistics (NCES) · IPEDS",
+  "url": "https://nces.ed.gov/ipeds/",
+  "region": "United States",
+  "unit": "students",
+  "labels": {
+    "seattle": "University of Washington–Seattle Campus",
+    "western": "Western Washington University"
+  },
+  "default": "seattle",
+  "notes": "The IPEDS 12-month unduplicated headcount counts each student once at a reporting institution for the year ending June 30. These are individual campuses or institutions identified by UNITID. Use the revised file when the publisher includes one.",
+  "terms": "US federal government statistics · NCES IPEDS",
+  "licence": "https://www.usa.gov/government-works",
+  "attribution": "National Center for Education Statistics (NCES) · IPEDS · Annual enrollment at two Washington universities.",
+  "keywords": "Annual enrollment at two Washington universities National Center for Education Statistics (NCES) · IPEDS United States",
+  "period": "year",
+  "adapter": "historical",
+  "reader": "public_programmes",
+  "feed": "https://nces.ed.gov/ipeds/datacenter/DataFiles.aspx?gotoReportId=7",
+  "minimum_periods": 8,
+  "minutes": 129600,
+  "cadence": "Checked every 90 days",
+  "retain_coverage": true,
+  "institutions": {
+    "236948": "seattle",
+    "237011": "western"
+  },
+  "editions": {
+    "2015": "https://nces.ed.gov/ipeds/datacenter/data/EFFY2015.zip",
+    "2016": "https://nces.ed.gov/ipeds/datacenter/data/EFFY2016.zip",
+    "2017": "https://nces.ed.gov/ipeds/datacenter/data/EFFY2017.zip",
+    "2018": "https://nces.ed.gov/ipeds/datacenter/data/EFFY2018.zip",
+    "2019": "https://nces.ed.gov/ipeds/datacenter/data/EFFY2019.zip",
+    "2020": "https://nces.ed.gov/ipeds/datacenter/data/EFFY2020.zip",
+    "2021": "https://nces.ed.gov/ipeds/datacenter/data/EFFY2021.zip",
+    "2022": "https://nces.ed.gov/ipeds/datacenter/data/EFFY2022.zip",
+    "2023": "https://nces.ed.gov/ipeds/datacenter/data/EFFY2023.zip",
+    "2024": "https://nces.ed.gov/ipeds/datacenter/data/EFFY2024.zip"
+  },
+  "additional_requests": [
+    {
+      "name": "IPEDS 12-month enrollment release",
+      "url": "https://nces.ed.gov/ipeds/datacenter/data/EFFY2024.zip",
+      "documentation": "https://nces.ed.gov/ipeds/survey-components/ipeds-survey-methodology",
+      "method": "GET",
+      "format": "ZIP containing CSV",
+      "access": "No key",
+      "selection": "Select the all-students row EFFYLEV = 1 for each UNITID and read EFYTOTLT. Keep the reporting flag and file edition."
+    }
+  ],
+  "connections": [
+    {
+      "tool": "schoolcompass",
+      "title": "SchoolCompass",
+      "url": "https://coolcode.ca/schoolcompass/",
+      "fields": [
+        "country",
+        "institution identifier",
+        "education level",
+        "academic reporting window"
+      ],
+      "status": "Proposed use",
+      "use": "Offer a distinct higher-education section alongside school directories using stable campus identifiers.",
+      "limit": "NCES UNITID is specific to US postsecondary institutions. Canadian school identifiers and grade-level populations are different."
+    }
+  ]
+}

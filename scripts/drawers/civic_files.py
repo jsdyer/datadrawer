@@ -58,6 +58,12 @@ def canadian_statistics(meta, fetch):
                 continue
             source = f"https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid={meta['product']}01"
             detail = f"Vector v{vector} · {year} · released {sample['releaseTime'][:10]}"
+            if meta.get("academic_year"):
+                source = meta["url"]
+                end = date.fromisoformat(sample["refPer2"]).year
+                if end != year + 1:
+                    raise ValueError("Unexpected academic reporting period")
+                detail = f"Vector v{vector} · {year}/{end} fall snapshot · released {sample['releaseTime'][:10]}"
             flag = {0: "", 1: "preliminary", 3: "revised"}.get(sample["symbolCode"])
             if flag is None:
                 raise ValueError("Unknown Statistics Canada observation symbol")

@@ -1,0 +1,169 @@
+{
+  "id": "gmcentrants",
+  "name": "Doctors first licensed in the UK by registration route",
+  "question": "How many doctors first took up a UK licence through two common routes?",
+  "publisher": "General Medical Council (GMC)",
+  "url": "https://www.gmc-uk.org/about/what-we-do-and-why/data-and-research/the-state-of-medical-education-and-practice-in-the-uk/workforce-report",
+  "region": "United Kingdom",
+  "unit": "doctors first licensed",
+  "labels": {
+    "uk": "UK route · first-time licence holders",
+    "plab": "PLAB route · first-time licence holders"
+  },
+  "default": "uk",
+  "notes": "Figure 2 of the 2026 workforce report data annexe counts first-time licence holders by entry route, regardless of revalidation status. Two selected routes are shown. They do not sum to all entrants. The register lookup and licensed bulk register are separate services.",
+  "terms": "GMC copyright · non-commercial reuse with attribution",
+  "licence": "https://www.gmc-uk.org/disclaimer",
+  "attribution": "Source and copyright holder: General Medical Council. Figures adapted from the 2026 workforce report data annexe, Figure 2.",
+  "keywords": "Doctors first licensed in the UK by registration route General Medical Council (GMC) United Kingdom",
+  "period": "year",
+  "adapter": "reviewed",
+  "feed": "https://www.gmc-uk.org/cdn/documents/workforce-report-2026-data-annexe_pdf-116445069.pdf",
+  "minimum_periods": 10,
+  "minutes": 525600,
+  "cadence": "Review with annual GMC workforce report",
+  "reviewed": "2026-12-11T08:11:47Z",
+  "figures": [
+    [
+      "2012-01",
+      "https://www.gmc-uk.org/cdn/documents/workforce-report-2026-data-annexe_pdf-116445069.pdf#page=2",
+      {
+        "uk": 7079,
+        "plab": 1256
+      },
+      "Figure 2 · new licence holders by route · calendar year 2012"
+    ],
+    [
+      "2013-01",
+      "https://www.gmc-uk.org/cdn/documents/workforce-report-2026-data-annexe_pdf-116445069.pdf#page=2",
+      {
+        "uk": 7448,
+        "plab": 1119
+      },
+      "Figure 2 · new licence holders by route · calendar year 2013"
+    ],
+    [
+      "2014-01",
+      "https://www.gmc-uk.org/cdn/documents/workforce-report-2026-data-annexe_pdf-116445069.pdf#page=2",
+      {
+        "uk": 7382,
+        "plab": 1084
+      },
+      "Figure 2 · new licence holders by route · calendar year 2014"
+    ],
+    [
+      "2015-01",
+      "https://www.gmc-uk.org/cdn/documents/workforce-report-2026-data-annexe_pdf-116445069.pdf#page=2",
+      {
+        "uk": 7417,
+        "plab": 1321
+      },
+      "Figure 2 · new licence holders by route · calendar year 2015"
+    ],
+    [
+      "2016-01",
+      "https://www.gmc-uk.org/cdn/documents/workforce-report-2026-data-annexe_pdf-116445069.pdf#page=2",
+      {
+        "uk": 7164,
+        "plab": 1598
+      },
+      "Figure 2 · new licence holders by route · calendar year 2016"
+    ],
+    [
+      "2017-01",
+      "https://www.gmc-uk.org/cdn/documents/workforce-report-2026-data-annexe_pdf-116445069.pdf#page=2",
+      {
+        "uk": 7026,
+        "plab": 1989
+      },
+      "Figure 2 · new licence holders by route · calendar year 2017"
+    ],
+    [
+      "2018-01",
+      "https://www.gmc-uk.org/cdn/documents/workforce-report-2026-data-annexe_pdf-116445069.pdf#page=2",
+      {
+        "uk": 7173,
+        "plab": 2897
+      },
+      "Figure 2 · new licence holders by route · calendar year 2018"
+    ],
+    [
+      "2019-01",
+      "https://www.gmc-uk.org/cdn/documents/workforce-report-2026-data-annexe_pdf-116445069.pdf#page=2",
+      {
+        "uk": 7338,
+        "plab": 4555
+      },
+      "Figure 2 · new licence holders by route · calendar year 2019"
+    ],
+    [
+      "2020-01",
+      "https://www.gmc-uk.org/cdn/documents/workforce-report-2026-data-annexe_pdf-116445069.pdf#page=2",
+      {
+        "uk": 7436,
+        "plab": 3842
+      },
+      "Figure 2 · new licence holders by route · calendar year 2020"
+    ],
+    [
+      "2021-01",
+      "https://www.gmc-uk.org/cdn/documents/workforce-report-2026-data-annexe_pdf-116445069.pdf#page=2",
+      {
+        "uk": 7350,
+        "plab": 4985
+      },
+      "Figure 2 · new licence holders by route · calendar year 2021"
+    ],
+    [
+      "2022-01",
+      "https://www.gmc-uk.org/cdn/documents/workforce-report-2026-data-annexe_pdf-116445069.pdf#page=2",
+      {
+        "uk": 7802,
+        "plab": 7978
+      },
+      "Figure 2 · new licence holders by route · calendar year 2022"
+    ],
+    [
+      "2023-01",
+      "https://www.gmc-uk.org/cdn/documents/workforce-report-2026-data-annexe_pdf-116445069.pdf#page=2",
+      {
+        "uk": 8268,
+        "plab": 9277
+      },
+      "Figure 2 · new licence holders by route · calendar year 2023"
+    ],
+    [
+      "2024-01",
+      "https://www.gmc-uk.org/cdn/documents/workforce-report-2026-data-annexe_pdf-116445069.pdf#page=2",
+      {
+        "uk": 9242,
+        "plab": 11811
+      },
+      "Figure 2 · new licence holders by route · calendar year 2024"
+    ],
+    [
+      "2025-01",
+      "https://www.gmc-uk.org/cdn/documents/workforce-report-2026-data-annexe_pdf-116445069.pdf#page=2",
+      {
+        "uk": 9809,
+        "plab": 8313
+      },
+      "Figure 2 · new licence holders by route · calendar year 2025"
+    ]
+  ],
+  "connections": [
+    {
+      "tool": "doctorcompass",
+      "title": "Doctor Compass",
+      "url": "https://coolcode.ca/doctorcompass/",
+      "fields": [
+        "jurisdiction",
+        "registration route",
+        "calendar year"
+      ],
+      "status": "Proposed use",
+      "use": "Link UK registration and workforce context from a guide to checking a clinician’s credentials.",
+      "limit": "A count of entrants does not measure active doctors, appointment availability or an individual’s current registration."
+    }
+  ]
+}

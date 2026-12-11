@@ -7,6 +7,7 @@ from statistics import mean
 from urllib.parse import urlencode, quote
 from drawers import DATA, read, get, row, now
 from drawers.profiles import unique
+from drawers.marine_safety import route_layers
 
 
 def table(raw, number):
@@ -205,6 +206,7 @@ def anchors(d, fetch):
 # A model, a geographic section and a survey day have no calendar time axis.
 # Date these by capture, reusing the unchanged edition without inventing a trend.
 SNAP = {
+    "ukrouteing": route_layers,
     "mapanchors": anchors,
     "dayclock": clock,
     "solarplaces": municipal,

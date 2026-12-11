@@ -1,0 +1,57 @@
+{
+  "id": "cpscrecalls",
+  "name": "US consumer product recalls and Canadian notice links",
+  "question": "How often do US consumer product recalls link to a Canadian notice?",
+  "publisher": "U.S. Consumer Product Safety Commission (CPSC)",
+  "url": "https://www.cpsc.gov/Recalls/CPSC-Recalls-Application-Program-Interface-API-Information",
+  "region": "United States",
+  "unit": "recall notices",
+  "labels": {
+    "all": "All CPSC recall notices",
+    "canadian": "Notices linking to a Canadian government recall service"
+  },
+  "default": "all",
+  "notes": "Each CPSC RecallID counts once in its announcement year. The second series counts notices with at least one Canadian government link in the Inconjunctions field. Link practices and domains change. A linked notice may cover a different product scope or hazard.",
+  "terms": "US federal government statistics · CPSC",
+  "licence": "https://www.usa.gov/government-works",
+  "attribution": "U.S. Consumer Product Safety Commission (CPSC) · US consumer product recalls and Canadian notice links.",
+  "keywords": "US consumer product recalls and Canadian notice links U.S. Consumer Product Safety Commission (CPSC) United States",
+  "period": "year",
+  "adapter": "historical",
+  "reader": "public_programmes",
+  "feed": "https://www.saferproducts.gov/RestWebServices/Recall",
+  "minimum_periods": 9,
+  "minutes": 43200,
+  "cadence": "Checked every 30 days",
+  "retain_coverage": true,
+  "start_year": 2015,
+  "canadian_hosts": [
+    "healthycanadians.gc.ca",
+    "recalls-rappels.canada.ca",
+    "wwwapps.tc.gc.ca"
+  ],
+  "request": {
+    "service": "CPSC Recalls API",
+    "method": "GET",
+    "url": "https://www.saferproducts.gov/RestWebServices/Recall?format=json&RecallDateStart=2025-01-01&RecallDateEnd=2025-12-31",
+    "documentation": "https://www.cpsc.gov/Recalls/CPSC-Recalls-Application-Program-Interface-API-Information",
+    "format": "JSON",
+    "access": "No key",
+    "selection": "Set RecallDateStart and RecallDateEnd to a complete calendar year. Count distinct RecallID and inspect the host of each Inconjunctions URL."
+  },
+  "connections": [
+    {
+      "tool": "recallradar",
+      "title": "Recall Radar",
+      "url": "https://coolcode.ca/recallradar/",
+      "fields": [
+        "CPSC RecallID",
+        "Inconjunctions URL",
+        "Canadian notice URL or identifier"
+      ],
+      "status": "Proposed use",
+      "use": "Use an explicit Canadian partner URL to find the Canadian notice behind a US recall.",
+      "limit": "Resolve changed URLs and check the affected products and dates on both notices. Several links can belong to one US recall."
+    }
+  ]
+}

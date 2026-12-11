@@ -191,7 +191,11 @@
       "wdtkmilestones"
     ],
     "documentation": "https://www.whatdotheyknow.com/help/api",
-    "integration": "Documented for future use"
+    "integration": "Documented for future use",
+    "candidate_api": {
+      "access": "Public read endpoints",
+      "method": "GET"
+    }
   },
   {
     "title": "WhatDoTheyKnow public authorities dataset",
@@ -255,7 +259,10 @@
     "collections": [
       "leiregistrations"
     ],
-    "integration": "Documented for future use"
+    "integration": "Documented for future use",
+    "candidate_api": {
+      "access": "See the federal API access conditions"
+    }
   },
   {
     "title": "US public library system survey files",
@@ -274,6 +281,159 @@
     "collections": [
       "cacsi",
       "cahealthspend"
+    ]
+  },
+  {
+    "title": "Grants.gov opportunity details",
+    "url": "https://www.grants.gov/api/common/fetchopportunity",
+    "kind": "API reference",
+    "use": "Expand a Grants.gov opportunity ID before linking an opportunity to another tool. Search results supply the identifier.",
+    "collections": [
+      "artsgrants"
+    ],
+    "integration": "Documented for future use",
+    "candidate_api": {
+      "access": "No key",
+      "method": "POST",
+      "url": "https://api.grants.gov/v1/api/fetchOpportunity",
+      "body": {
+        "opportunityId": 364195
+      }
+    }
+  },
+  {
+    "title": "Simpler.Grants.gov API",
+    "url": "https://simpler.grants.gov/developers",
+    "kind": "API reference",
+    "use": "Search the opportunities catalogue with the newer API. The live arts and humanities charts use the public Grants.gov search2 endpoint.",
+    "collections": [
+      "artsgrants"
+    ],
+    "integration": "Documented for future use",
+    "candidate_api": {
+      "access": "API key required",
+      "method": "POST"
+    }
+  },
+  {
+    "title": "ADMIRALTY UK Tidal API",
+    "url": "https://www.admiralty.co.uk/access-data/apis",
+    "kind": "API reference",
+    "use": "Look up UK tidal predictions for a future maritime tool. The routeing inventory uses the open UKHO feature service.",
+    "collections": [
+      "ukrouteing"
+    ],
+    "integration": "Documented for future use",
+    "candidate_api": {
+      "access": "Subscription key required",
+      "method": "GET"
+    }
+  },
+  {
+    "title": "Urban Institute Education Data Portal",
+    "url": "https://educationdata.urban.org/documentation/",
+    "kind": "Independent API reference",
+    "use": "Query IPEDS fall enrollment by UNITID for an institution lookup. The live Washington charts read NCES 12-month enrollment ZIP files.",
+    "collections": [
+      "ipedsheadcounts"
+    ],
+    "integration": "Documented for future use",
+    "candidate_api": {
+      "access": "No key on the verified public query",
+      "method": "GET",
+      "url": "https://educationdata.urban.org/api/v1/college-university/ipeds/fall-enrollment/2023/99/99/?unitid=236948"
+    }
+  },
+  {
+    "title": "Health Canada recall and safety alert downloads",
+    "url": "https://open.canada.ca/data/en/dataset/d38de914-c94c-429b-8ab1-8776c31643e3",
+    "kind": "Canadian data downloads",
+    "use": "The English JSON and CSV contain Canadian notice URLs and identifiers. The date in the export is the last update. Check the corresponding notice before comparing it with a CPSC announcement date.",
+    "collections": [
+      "cpscrecalls"
+    ]
+  },
+  {
+    "title": "PHMSA pipeline incident definitions and trends",
+    "url": "https://www.phmsa.dot.gov/data-and-statistics/pipeline/pipeline-incident-20-year-trends",
+    "kind": "Official methodology",
+    "use": "Review the criteria for serious, significant and all incidents and the changes in coverage across pipeline systems.",
+    "collections": [
+      "phmsaincidents"
+    ]
+  },
+  {
+    "title": "CER incident field dictionary",
+    "url": "https://www.cer-rec.gc.ca/open/incident/pipeline-incidents-data-dictionary.csv",
+    "kind": "Canadian data dictionary",
+    "use": "Check the federal reporting year, province and significant-incident flag before comparing Canadian and US series.",
+    "collections": [
+      "cerincidents",
+      "phmsaincidents"
+    ]
+  },
+  {
+    "title": "NOAA National Hurricane Center data archive",
+    "url": "https://www.nhc.noaa.gov/data/",
+    "kind": "Official archive",
+    "use": "Download the Atlantic or northeast Pacific best-track files. The Atlantic archive supplies the storm-season charts.",
+    "collections": [
+      "atlanticseasons"
+    ]
+  },
+  {
+    "title": "ADMIRALTY ships’ routeing feature licence",
+    "url": "https://datahub.admiralty.co.uk/portal/home/item.html?id=fbf168cd00374802be438255513134a4",
+    "kind": "Dataset access and attribution",
+    "use": "This UKHO feature service carries the Open Government Licence and its specified attribution. Other products in the Marine Data Portal have their own access terms.",
+    "collections": [
+      "ukrouteing"
+    ]
+  },
+  {
+    "title": "GMC public registers",
+    "url": "https://www.gmc-uk.org/registration-and-licensing/our-registers",
+    "kind": "Official lookup",
+    "use": "Check an individual’s current UK registration at the regulator. The Data Drawer charts use aggregate entry-route figures in the public workforce report.",
+    "collections": [
+      "gmcentrants"
+    ]
+  },
+  {
+    "title": "GMC register download service",
+    "url": "https://www.gmc-uk.org/registration-and-licensing/our-registers/download-our-registers",
+    "kind": "Licensed register service",
+    "use": "GMC describes the application process and its redistribution option. Separate permission applies to a bulk register product.",
+    "collections": [
+      "gmcentrants"
+    ]
+  },
+  {
+    "title": "WHO FluNet data policy",
+    "url": "https://www.who.int/about/policies/publishing/data-policy",
+    "kind": "Data policy",
+    "use": "Review the conditions for using data supplied by countries. Credit Canada, WHO FluNet and GISRS when reusing the national aggregates.",
+    "collections": [
+      "flunetcanada"
+    ]
+  },
+  {
+    "title": "NCES IPEDS 12-month enrollment methodology",
+    "url": "https://nces.ed.gov/ipeds/survey-components/ipeds-survey-methodology",
+    "kind": "Official methodology",
+    "use": "The reporting period runs from July 1 through June 30. Fall enrollment uses a different reference period.",
+    "collections": [
+      "ipedsheadcounts",
+      "studyenrol"
+    ]
+  },
+  {
+    "title": "DOE OSTI.GOV API documentation",
+    "url": "https://www.osti.gov/api/v1/docs",
+    "kind": "API reference",
+    "use": "Use the records search, publication-date bounds and stable OSTI identifiers for a research metadata integration. Full-text rights are specific to each work.",
+    "collections": [
+      "ostiwaves"
     ]
   }
 ]

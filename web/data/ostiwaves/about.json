@@ -1,0 +1,64 @@
+{
+  "id": "ostiwaves",
+  "name": "Wave energy research titles in OSTI",
+  "question": "How many DOE research records have “wave energy converter” in the title?",
+  "publisher": "U.S. Department of Energy · Office of Scientific and Technical Information (OSTI)",
+  "url": "https://www.osti.gov/api/v1/docs",
+  "region": "United States",
+  "unit": "catalogue records",
+  "labels": {
+    "all": "All matching OSTI records",
+    "journal": "Journal articles",
+    "reports": "Technical reports"
+  },
+  "default": "all",
+  "notes": "The OSTI title search is filtered locally to titles containing the phrase “wave energy converter”, including its plural. Count distinct OSTI record IDs by publication year and publisher-assigned product type. Journal articles and technical reports are subsets. Index coverage and retrospective additions affect the counts.",
+  "terms": "DOE OSTI website policies · bibliographic counts",
+  "licence": "https://www.osti.gov/disclaim",
+  "attribution": "U.S. Department of Energy · Office of Scientific and Technical Information (OSTI) · Wave energy research titles in OSTI.",
+  "keywords": "Wave energy research titles in OSTI U.S. Department of Energy · Office of Scientific and Technical Information (OSTI) United States",
+  "period": "year",
+  "adapter": "historical",
+  "reader": "public_programmes",
+  "feed": "https://www.osti.gov/api/v1/records",
+  "minimum_periods": 16,
+  "minutes": 129600,
+  "cadence": "Checked every 90 days",
+  "retain_coverage": true,
+  "start_year": 2005,
+  "search_title": "wave energy converter",
+  "page_size": 80,
+  "types": {
+    "all": "all",
+    "journal": "Journal Article",
+    "reports": "Technical Report"
+  },
+  "request": {
+    "service": "DOE OSTI.GOV Records API",
+    "method": "GET",
+    "url": "https://www.osti.gov/api/v1/records?title=wave+energy+converter&publication_date_start=01%2F01%2F2025&publication_date_end=12%2F31%2F2025&rows=80&page=1",
+    "documentation": "https://www.osti.gov/api/v1/docs",
+    "format": "JSON",
+    "access": "No key",
+    "selection": "Set title and a full publication-date range. Page until a short page, retain distinct osti_id, then match the title phrase and group product_type.",
+    "headers": {
+      "Accept": "application/json"
+    }
+  },
+  "connections": [
+    {
+      "tool": "researchledger",
+      "title": "Research Ledger",
+      "url": "https://coolcode.ca/researchledger/",
+      "fields": [
+        "DOI",
+        "OSTI record ID",
+        "publication year",
+        "product type"
+      ],
+      "status": "Proposed use",
+      "use": "Link an OSTI research record to a publication in Research Ledger when the normalized DOI agrees.",
+      "limit": "Publications and datasets can have separate DOIs. Records without a DOI need another verified identifier."
+    }
+  ]
+}

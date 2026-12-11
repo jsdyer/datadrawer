@@ -31,7 +31,8 @@
       "disasterimpact",
       "firecost",
       "hotdays",
-      "eeaindustry"
+      "eeaindustry",
+      "atlanticseasons"
     ],
     "Everyday life": [
       "maple",
@@ -51,7 +52,8 @@
       "wordhistory",
       "usfood",
       "onlinesales",
-      "eusafety"
+      "eusafety",
+      "cpscrecalls"
     ],
     "Music & film": [
       "radio",
@@ -81,7 +83,8 @@
       "gbroaddeaths",
       "gbvehicles",
       "euaviation",
-      "noaacharts"
+      "noaacharts",
+      "ukrouteing"
     ],
     "People & places": [
       "bcmun",
@@ -121,7 +124,10 @@
       "uksearches",
       "wamedicaid",
       "imlsvisits",
-      "uscismedians"
+      "uscismedians",
+      "gmcentrants",
+      "ipedsheadcounts",
+      "studyenrol"
     ],
     "Technology": [
       "internet",
@@ -202,7 +208,10 @@
       "uklobbyists",
       "eucrashares",
       "cahealthspend",
-      "leiregistrations"
+      "leiregistrations",
+      "phmsaincidents",
+      "cerincidents",
+      "artsgrants"
     ],
     "Science & research": [
       "perimeter",
@@ -213,7 +222,9 @@
       "researchers",
       "bgsquakes",
       "chsareas",
-      "encsource"
+      "encsource",
+      "flunetcanada",
+      "ostiwaves"
     ]
   },
   "context": {
@@ -394,7 +405,18 @@
     "encsource": "A current ENC Direct to GIS inventory grouped by the decade of SORDAT, the chart feature’s source date. Only point layers in the harbour usage band and completed source decades from 1900 are counted. Undated features, lines and areas are outside the selection. Points can repeat across chart coverage. The decade dates the source material. A vessel’s loss or discovery date requires a separate historical record.",
     "noaacharts": "NOAA Historical Map & Chart Collection search for Washington (WA) and the exact Nautical Chart type. Counts distinct catalogue image IDs by printed publication year. An edition or sheet can have its own image. Undated records are excluded. A zero means no matching dated image appears in the collection for that year.",
     "leiregistrations": "GLEIF Golden Copy counts all registration statuses, grouped by initial registration year and current legal-address country. The series includes completed years from 2013. Moves, corrections and duplicate handling can revise older counts. LEIs identify entities and some funds. They cover a different population from company incorporations.",
-    "uscismedians": "USCIS national historical medians for selected filing classifications, by US fiscal year ending 30 September. The median is the time by which half the completed cases in the reporting population were processed. The separate current form and field-office lookup uses its own measure. This reviewed series covers FY2021–25."
+    "uscismedians": "USCIS national historical medians for selected filing classifications, by US fiscal year ending 30 September. The median is the time by which half the completed cases in the reporting population were processed. The separate current form and field-office lookup uses its own measure. This reviewed series covers FY2021–25.",
+    "phmsaincidents": "National counts from two PHMSA flagged workbooks. Each system uses distinct report numbers and incident year. Serious follows PHMSA’s flag for a fatality or injury requiring in-patient hospitalization, subject to its published exclusions. Reporting criteria have changed. These series cover two system types and complete years from 2011.",
+    "cerincidents": "Counts by the year reported under the federal Onshore Pipeline Regulations and Processing Plant Regulations. One incident number counts once, including open reports. B.C. is part of the national total. Provincially regulated systems are outside this collection.",
+    "cpscrecalls": "Each CPSC RecallID counts once in its announcement year. The second series counts notices with at least one Canadian government link in the Inconjunctions field. Link practices and domains change. A linked notice may cover a different product scope or hazard.",
+    "artsgrants": "Distinct posted, closed and archived synopsis records, grouped by opening date for each agency. The totals describe funding opportunities in the current catalogue. A single notice can lead to several awards. Forecasts are excluded.",
+    "atlanticseasons": "One storm counts once per threshold in its HURDAT2 ID season. The tropical series includes TS or HU status. Hurricanes reach HU status, and major hurricanes reach at least 96 knots while classified HU. A system can meet all three thresholds. Earlier observations missed storms over the open ocean.",
+    "ukrouteing": "A dated inventory of the UKHO’s published IMO ships’ routeing features. Choose points, lines or areas to see how UKHO classifies them. Several features can describe one routeing scheme. A blank type appears as “No type specified”. UKHO excludes use of this product for marine navigation.",
+    "gmcentrants": "Figure 2 of the 2026 workforce report data annexe counts first-time licence holders by entry route, regardless of revalidation status. Two selected routes are shown. They do not sum to all entrants. The register lookup and licensed bulk register are separate services.",
+    "flunetcanada": "Annual sums of Canada’s non-sentinel national reports. Each series requires a numeric value for every ISO week, including week 53 when present. Testing policies and coverage change over time. These counts measure reported laboratory activity, not population infection rates.",
+    "ipedsheadcounts": "The IPEDS 12-month unduplicated headcount counts each student once at a reporting institution for the year ending June 30. These are individual campuses or institutions identified by UNITID. Use the revised file when the publisher includes one.",
+    "studyenrol": "Postsecondary Student Information System fall snapshot. The displayed year starts the academic year. Each series includes all fields of study, registration statuses and genders. Enrolments count programs and can include a student more than once. Published counts are rounded to a multiple of three.",
+    "ostiwaves": "The OSTI title search is filtered locally to titles containing the phrase “wave energy converter”, including its plural. Count distinct OSTI record IDs by publication year and publisher-assigned product type. Journal articles and technical reports are subsets. Index coverage and retrospective additions affect the counts."
   },
   "stories": [
     {
@@ -3977,6 +3999,305 @@
       "palette": "ice",
       "next": "uscis-naturalization-time",
       "focus": "2025-09"
+    },
+    {
+      "k": "phmsaincidents",
+      "id": "gas-all",
+      "slug": "us-gas-pipeline-incidents",
+      "title": "How many gas distribution incidents did US operators report?",
+      "label": "Gas distribution · all reports · incident reports",
+      "note": "National counts from two PHMSA flagged workbooks. Each system uses distinct report numbers and incident year. Serious follows PHMSA’s flag for a fatality or injury requiring in-patient hospitalization, subject to its published exclusions. Reporting criteria have changed. These series cover two system types and complete years from 2011.",
+      "style": "bars",
+      "palette": "ice",
+      "next": "us-serious-gas-pipeline-incidents"
+    },
+    {
+      "k": "phmsaincidents",
+      "id": "gas-serious",
+      "slug": "us-serious-gas-pipeline-incidents",
+      "title": "How many US gas distribution incidents did PHMSA classify as serious?",
+      "label": "Gas distribution · serious · incident reports",
+      "note": "National counts from two PHMSA flagged workbooks. Each system uses distinct report numbers and incident year. Serious follows PHMSA’s flag for a fatality or injury requiring in-patient hospitalization, subject to its published exclusions. Reporting criteria have changed. These series cover two system types and complete years from 2011.",
+      "style": "bars",
+      "palette": "ice",
+      "next": "us-liquid-pipeline-incidents"
+    },
+    {
+      "k": "phmsaincidents",
+      "id": "liquid-all",
+      "slug": "us-liquid-pipeline-incidents",
+      "title": "How many hazardous liquid accidents did US pipeline operators report?",
+      "label": "Hazardous liquid · all reports · incident reports",
+      "note": "National counts from two PHMSA flagged workbooks. Each system uses distinct report numbers and incident year. Serious follows PHMSA’s flag for a fatality or injury requiring in-patient hospitalization, subject to its published exclusions. Reporting criteria have changed. These series cover two system types and complete years from 2011.",
+      "style": "bars",
+      "palette": "ice",
+      "next": "us-serious-liquid-pipeline-incidents"
+    },
+    {
+      "k": "phmsaincidents",
+      "id": "liquid-serious",
+      "slug": "us-serious-liquid-pipeline-incidents",
+      "title": "How many US hazardous liquid pipeline accidents met PHMSA’s serious criteria?",
+      "label": "Hazardous liquid · serious · incident reports",
+      "note": "National counts from two PHMSA flagged workbooks. Each system uses distinct report numbers and incident year. Serious follows PHMSA’s flag for a fatality or injury requiring in-patient hospitalization, subject to its published exclusions. Reporting criteria have changed. These series cover two system types and complete years from 2011.",
+      "style": "bars",
+      "palette": "ice",
+      "next": "us-gas-pipeline-incidents"
+    },
+    {
+      "k": "cerincidents",
+      "id": "national",
+      "slug": "canadian-federal-pipeline-incidents",
+      "title": "How many pipeline incidents were reported to Canada’s federal regulator?",
+      "label": "Canada · all reports · reported incidents",
+      "note": "Counts by the year reported under the federal Onshore Pipeline Regulations and Processing Plant Regulations. One incident number counts once, including open reports. B.C. is part of the national total. Provincially regulated systems are outside this collection.",
+      "style": "bars",
+      "palette": "maple",
+      "next": "bc-federal-pipeline-incidents"
+    },
+    {
+      "k": "cerincidents",
+      "id": "bc",
+      "slug": "bc-federal-pipeline-incidents",
+      "title": "How many federally regulated pipeline incidents were reported in B.C.?",
+      "label": "British Columbia · all reports · reported incidents",
+      "note": "Counts by the year reported under the federal Onshore Pipeline Regulations and Processing Plant Regulations. One incident number counts once, including open reports. B.C. is part of the national total. Provincially regulated systems are outside this collection.",
+      "style": "bars",
+      "palette": "maple",
+      "next": "canadian-significant-pipeline-incidents"
+    },
+    {
+      "k": "cerincidents",
+      "id": "significant",
+      "slug": "canadian-significant-pipeline-incidents",
+      "title": "How many pipeline incidents did the CER classify as significant?",
+      "label": "Canada · significant incidents · reported incidents",
+      "note": "Counts by the year reported under the federal Onshore Pipeline Regulations and Processing Plant Regulations. One incident number counts once, including open reports. B.C. is part of the national total. Provincially regulated systems are outside this collection.",
+      "style": "bars",
+      "palette": "maple",
+      "next": "canadian-federal-pipeline-incidents"
+    },
+    {
+      "k": "cpscrecalls",
+      "id": "all",
+      "slug": "us-consumer-product-recalls",
+      "title": "How many recall notices did the US Consumer Product Safety Commission announce?",
+      "label": "All CPSC recall notices · recall notices",
+      "note": "Each CPSC RecallID counts once in its announcement year. The second series counts notices with at least one Canadian government link in the Inconjunctions field. Link practices and domains change. A linked notice may cover a different product scope or hazard.",
+      "style": "bars",
+      "palette": "orchid",
+      "next": "us-recalls-linking-canada"
+    },
+    {
+      "k": "cpscrecalls",
+      "id": "canadian",
+      "slug": "us-recalls-linking-canada",
+      "title": "How many US recall notices link to a Canadian government recall service?",
+      "label": "Notices linking to a Canadian government recall service · recall notices",
+      "note": "Each CPSC RecallID counts once in its announcement year. The second series counts notices with at least one Canadian government link in the Inconjunctions field. Link practices and domains change. A linked notice may cover a different product scope or hazard.",
+      "style": "bars",
+      "palette": "orchid",
+      "next": "us-consumer-product-recalls"
+    },
+    {
+      "k": "artsgrants",
+      "id": "NEH",
+      "slug": "us-humanities-funding-opportunities",
+      "title": "How many funding opportunities did the US humanities endowment open?",
+      "label": "National Endowment for the Humanities · funding opportunities",
+      "note": "Distinct posted, closed and archived synopsis records, grouped by opening date for each agency. The totals describe funding opportunities in the current catalogue. A single notice can lead to several awards. Forecasts are excluded.",
+      "style": "bars",
+      "palette": "maple",
+      "next": "us-arts-funding-opportunities"
+    },
+    {
+      "k": "artsgrants",
+      "id": "NEA",
+      "slug": "us-arts-funding-opportunities",
+      "title": "How many funding opportunities did the US arts endowment open?",
+      "label": "National Endowment for the Arts · funding opportunities",
+      "note": "Distinct posted, closed and archived synopsis records, grouped by opening date for each agency. The totals describe funding opportunities in the current catalogue. A single notice can lead to several awards. Forecasts are excluded.",
+      "style": "bars",
+      "palette": "maple",
+      "next": "us-humanities-funding-opportunities"
+    },
+    {
+      "k": "atlanticseasons",
+      "id": "hurricanes",
+      "slug": "atlantic-hurricane-seasons",
+      "title": "How many Atlantic storms reached hurricane strength each season?",
+      "label": "Hurricanes · distinct storms",
+      "note": "One storm counts once per threshold in its HURDAT2 ID season. The tropical series includes TS or HU status. Hurricanes reach HU status, and major hurricanes reach at least 96 knots while classified HU. A system can meet all three thresholds. Earlier observations missed storms over the open ocean.",
+      "style": "bars",
+      "palette": "lagoon",
+      "next": "atlantic-major-hurricanes"
+    },
+    {
+      "k": "atlanticseasons",
+      "id": "major",
+      "slug": "atlantic-major-hurricanes",
+      "title": "How many Atlantic hurricanes reached Category 3 or higher?",
+      "label": "Major hurricanes · distinct storms",
+      "note": "One storm counts once per threshold in its HURDAT2 ID season. The tropical series includes TS or HU status. Hurricanes reach HU status, and major hurricanes reach at least 96 knots while classified HU. A system can meet all three thresholds. Earlier observations missed storms over the open ocean.",
+      "style": "bars",
+      "palette": "lagoon",
+      "next": "atlantic-tropical-storms"
+    },
+    {
+      "k": "atlanticseasons",
+      "id": "tropical",
+      "slug": "atlantic-tropical-storms",
+      "title": "How many systems reached tropical-storm or hurricane status in the Atlantic?",
+      "label": "Tropical-storm strength or higher · distinct storms",
+      "note": "One storm counts once per threshold in its HURDAT2 ID season. The tropical series includes TS or HU status. Hurricanes reach HU status, and major hurricanes reach at least 96 knots while classified HU. A system can meet all three thresholds. Earlier observations missed storms over the open ocean.",
+      "style": "bars",
+      "palette": "lagoon",
+      "next": "atlantic-hurricane-seasons"
+    },
+    {
+      "k": "gmcentrants",
+      "id": "uk",
+      "slug": "uk-doctors-first-licences",
+      "title": "How many doctors first took up a UK licence through the UK registration route?",
+      "label": "UK route · first-time licence holders · doctors first licensed",
+      "note": "Figure 2 of the 2026 workforce report data annexe counts first-time licence holders by entry route, regardless of revalidation status. Two selected routes are shown. They do not sum to all entrants. The register lookup and licensed bulk register are separate services.",
+      "style": "line",
+      "palette": "mint",
+      "next": "uk-doctors-plab-licences",
+      "focus": "2025-01"
+    },
+    {
+      "k": "gmcentrants",
+      "id": "plab",
+      "slug": "uk-doctors-plab-licences",
+      "title": "How many new UK licence holders came through the PLAB route?",
+      "label": "PLAB route · first-time licence holders · doctors first licensed",
+      "note": "Figure 2 of the 2026 workforce report data annexe counts first-time licence holders by entry route, regardless of revalidation status. Two selected routes are shown. They do not sum to all entrants. The register lookup and licensed bulk register are separate services.",
+      "style": "line",
+      "palette": "mint",
+      "next": "uk-doctors-first-licences",
+      "focus": "2025-01"
+    },
+    {
+      "k": "flunetcanada",
+      "id": "tested",
+      "slug": "canadian-flunet-testing",
+      "title": "How many specimens did Canada’s non-sentinel flu surveillance stream process?",
+      "label": "Specimens processed · reported specimens",
+      "note": "Annual sums of Canada’s non-sentinel national reports. Each series requires a numeric value for every ISO week, including week 53 when present. Testing policies and coverage change over time. These counts measure reported laboratory activity, not population infection rates.",
+      "style": "bars",
+      "palette": "mint",
+      "next": "canadian-flunet-positive-specimens"
+    },
+    {
+      "k": "flunetcanada",
+      "id": "positive",
+      "slug": "canadian-flunet-positive-specimens",
+      "title": "How many influenza-positive specimens did this Canadian surveillance stream report?",
+      "label": "Influenza-positive specimens · reported specimens",
+      "note": "Annual sums of Canada’s non-sentinel national reports. Each series requires a numeric value for every ISO week, including week 53 when present. Testing policies and coverage change over time. These counts measure reported laboratory activity, not population infection rates.",
+      "style": "bars",
+      "palette": "mint",
+      "next": "canadian-flunet-testing"
+    },
+    {
+      "k": "ipedsheadcounts",
+      "id": "seattle",
+      "slug": "washington-seattle-enrollment",
+      "title": "How many students enrolled at the University of Washington’s Seattle campus during the year?",
+      "label": "University of Washington–Seattle Campus · students",
+      "note": "The IPEDS 12-month unduplicated headcount counts each student once at a reporting institution for the year ending June 30. These are individual campuses or institutions identified by UNITID. Use the revised file when the publisher includes one.",
+      "style": "line",
+      "palette": "orchid",
+      "next": "western-washington-enrollment"
+    },
+    {
+      "k": "ipedsheadcounts",
+      "id": "western",
+      "slug": "western-washington-enrollment",
+      "title": "How many students enrolled at Western Washington University during the year?",
+      "label": "Western Washington University · students",
+      "note": "The IPEDS 12-month unduplicated headcount counts each student once at a reporting institution for the year ending June 30. These are individual campuses or institutions identified by UNITID. Use the revised file when the publisher includes one.",
+      "style": "line",
+      "palette": "orchid",
+      "next": "washington-seattle-enrollment"
+    },
+    {
+      "k": "studyenrol",
+      "id": "bcuniv",
+      "slug": "bc-university-enrolments",
+      "title": "How many university program enrolments were counted in B.C. each fall?",
+      "label": "B.C. universities · program enrolments",
+      "note": "Postsecondary Student Information System fall snapshot. The displayed year starts the academic year. Each series includes all fields of study, registration statuses and genders. Enrolments count programs and can include a student more than once. Published counts are rounded to a multiple of three.",
+      "style": "line",
+      "palette": "orchid",
+      "next": "bc-college-enrolments"
+    },
+    {
+      "k": "studyenrol",
+      "id": "bccoll",
+      "slug": "bc-college-enrolments",
+      "title": "How many college program enrolments were counted in B.C. each fall?",
+      "label": "B.C. colleges · program enrolments",
+      "note": "Postsecondary Student Information System fall snapshot. The displayed year starts the academic year. Each series includes all fields of study, registration statuses and genders. Enrolments count programs and can include a student more than once. Published counts are rounded to a multiple of three.",
+      "style": "line",
+      "palette": "orchid",
+      "next": "nova-scotia-university-enrolments"
+    },
+    {
+      "k": "studyenrol",
+      "id": "nsuniv",
+      "slug": "nova-scotia-university-enrolments",
+      "title": "How many university program enrolments were counted in Nova Scotia each fall?",
+      "label": "Nova Scotia universities · program enrolments",
+      "note": "Postsecondary Student Information System fall snapshot. The displayed year starts the academic year. Each series includes all fields of study, registration statuses and genders. Enrolments count programs and can include a student more than once. Published counts are rounded to a multiple of three.",
+      "style": "line",
+      "palette": "orchid",
+      "next": "nova-scotia-college-enrolments"
+    },
+    {
+      "k": "studyenrol",
+      "id": "nscoll",
+      "slug": "nova-scotia-college-enrolments",
+      "title": "How many college program enrolments were counted in Nova Scotia each fall?",
+      "label": "Nova Scotia colleges · program enrolments",
+      "note": "Postsecondary Student Information System fall snapshot. The displayed year starts the academic year. Each series includes all fields of study, registration statuses and genders. Enrolments count programs and can include a student more than once. Published counts are rounded to a multiple of three.",
+      "style": "line",
+      "palette": "orchid",
+      "next": "bc-university-enrolments"
+    },
+    {
+      "k": "ostiwaves",
+      "id": "all",
+      "slug": "wave-energy-research-records",
+      "title": "When did wave energy converter research appear in the DOE catalogue?",
+      "label": "All matching OSTI records · catalogue records",
+      "note": "The OSTI title search is filtered locally to titles containing the phrase “wave energy converter”, including its plural. Count distinct OSTI record IDs by publication year and publisher-assigned product type. Journal articles and technical reports are subsets. Index coverage and retrospective additions affect the counts.",
+      "style": "bars",
+      "palette": "lagoon",
+      "next": "wave-energy-journal-articles"
+    },
+    {
+      "k": "ostiwaves",
+      "id": "journal",
+      "slug": "wave-energy-journal-articles",
+      "title": "How many wave energy converter journal articles did OSTI index by publication year?",
+      "label": "Journal articles · catalogue records",
+      "note": "The OSTI title search is filtered locally to titles containing the phrase “wave energy converter”, including its plural. Count distinct OSTI record IDs by publication year and publisher-assigned product type. Journal articles and technical reports are subsets. Index coverage and retrospective additions affect the counts.",
+      "style": "bars",
+      "palette": "lagoon",
+      "next": "wave-energy-technical-reports"
+    },
+    {
+      "k": "ostiwaves",
+      "id": "reports",
+      "slug": "wave-energy-technical-reports",
+      "title": "How many wave energy converter technical reports did OSTI index?",
+      "label": "Technical reports · catalogue records",
+      "note": "The OSTI title search is filtered locally to titles containing the phrase “wave energy converter”, including its plural. Count distinct OSTI record IDs by publication year and publisher-assigned product type. Journal articles and technical reports are subsets. Index coverage and retrospective additions affect the counts.",
+      "style": "bars",
+      "palette": "lagoon",
+      "next": "wave-energy-research-records"
     }
   ],
   "publicSources": {
@@ -4152,7 +4473,17 @@
     "imlsvisits": "https://www.imls.gov/research-evaluation/surveys/public-libraries-survey-pls",
     "encsource": "https://www.nauticalcharts.noaa.gov/learn/encdirect/",
     "noaacharts": "https://historicalcharts.noaa.gov/",
-    "uscismedians": "https://egov.uscis.gov/processing-times/historic-pt"
+    "uscismedians": "https://egov.uscis.gov/processing-times/historic-pt",
+    "phmsaincidents": "https://www.phmsa.dot.gov/data-and-statistics/pipeline/pipeline-incident-flagged-files",
+    "cerincidents": "https://open.canada.ca/data/en/dataset/fd17f08f-f14d-433f-91df-c90a34e1e9a6",
+    "cpscrecalls": "https://www.cpsc.gov/Recalls/CPSC-Recalls-Application-Program-Interface-API-Information",
+    "artsgrants": "https://www.grants.gov/api/common/search2",
+    "atlanticseasons": "https://www.nhc.noaa.gov/data/",
+    "ukrouteing": "https://www.admiralty.co.uk/access-data/marine-data",
+    "flunetcanada": "https://www.who.int/tools/flunet",
+    "ipedsheadcounts": "https://nces.ed.gov/ipeds/",
+    "studyenrol": "https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=3710027502",
+    "ostiwaves": "https://www.osti.gov/api/v1/docs"
   },
   "independentSources": {
     "papertitles": "https://openalex.org/",
@@ -4170,7 +4501,8 @@
     "releasecalendar": "https://deps.dev/",
     "hotdays": "https://open-meteo.com/en/docs/historical-weather-api",
     "wdtkmilestones": "https://www.mysociety.org/category/whatdotheyknow/",
-    "leiregistrations": "https://www.gleif.org/en/lei-data/gleif-api"
+    "leiregistrations": "https://www.gleif.org/en/lei-data/gleif-api",
+    "gmcentrants": "https://www.gmc-uk.org/about/what-we-do-and-why/data-and-research/the-state-of-medical-education-and-practice-in-the-uk/workforce-report"
   },
   "comparisons": {
     "usfood": {
@@ -4390,6 +4722,56 @@
       "default": "greencard",
       "kind": "USCIS filing class",
       "heading": "Compare national medians in the same US fiscal year"
+    },
+    "phmsaincidents": {
+      "default": "gas-serious",
+      "kind": "Pipeline measure",
+      "heading": "Compare PHMSA reports in the same calendar year"
+    },
+    "cerincidents": {
+      "default": "bc",
+      "kind": "Reporting group",
+      "heading": "Compare federal pipeline reports in the same reported year"
+    },
+    "cpscrecalls": {
+      "default": "canadian",
+      "kind": "Recall measure",
+      "heading": "Compare all notices with notices linking to Canada"
+    },
+    "artsgrants": {
+      "default": "NEA",
+      "kind": "Endowment",
+      "heading": "Compare opportunities by opening year"
+    },
+    "atlanticseasons": {
+      "default": "major",
+      "kind": "Storm threshold",
+      "heading": "Compare the number of storms reaching two thresholds"
+    },
+    "gmcentrants": {
+      "default": "plab",
+      "kind": "Registration route",
+      "heading": "Compare two routes to a first UK licence"
+    },
+    "flunetcanada": {
+      "default": "positive",
+      "kind": "Specimen measure",
+      "heading": "Compare processed and positive specimens in the same ISO year"
+    },
+    "ipedsheadcounts": {
+      "default": "western",
+      "kind": "Institution",
+      "heading": "Compare annual headcounts in the same reporting year"
+    },
+    "studyenrol": {
+      "default": "bccoll",
+      "kind": "Province and institution type",
+      "heading": "Compare enrolments in the same fall snapshot"
+    },
+    "ostiwaves": {
+      "default": "journal",
+      "kind": "Record type",
+      "heading": "Compare two OSTI record counts by publication year"
     }
   }
 }

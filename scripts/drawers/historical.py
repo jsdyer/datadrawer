@@ -49,6 +49,16 @@ def statewide(directory, fetch, url, temperature):
 def records(meta, fetch, *, offline=False):
     k = meta["id"]
     url = meta["feed"]
+    if meta.get("reader") == "public_programmes":
+        from drawers.public_programmes import records as public_programmes
+
+        yield from public_programmes(meta, fetch)
+        return
+    if meta.get("reader") == "marine_safety":
+        from drawers.marine_safety import records as marine_safety
+
+        yield from marine_safety(meta, fetch)
+        return
     if meta.get("reader") == "civic_files":
         from drawers.civic_files import records as civic_files
 
@@ -338,9 +348,11 @@ def records(meta, fetch, *, offline=False):
 
 
 def collect_source(meta, seed, index, errors):
-    def fetch(key, url, body=None):
+    def fetch(key, url, body=None, *, accept=None):
         if seed:
             return (seed / ("src-" + key)).read_bytes()
+        if accept:
+            return get(url, 120000000, body=body, accept=accept)
         return get(url, 120000000) if body is None else get(url, 120000000, body=body)
 
     groups = defaultdict(list)

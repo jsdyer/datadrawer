@@ -1,0 +1,60 @@
+{
+  "id": "phmsaincidents",
+  "name": "US gas distribution and hazardous liquid pipeline reports",
+  "question": "How many pipeline incidents did US operators report each year?",
+  "publisher": "Pipeline and Hazardous Materials Safety Administration (PHMSA)",
+  "url": "https://www.phmsa.dot.gov/data-and-statistics/pipeline/pipeline-incident-flagged-files",
+  "region": "United States",
+  "unit": "incident reports",
+  "labels": {
+    "gas-all": "Gas distribution · all reports",
+    "gas-serious": "Gas distribution · serious",
+    "liquid-all": "Hazardous liquid · all reports",
+    "liquid-serious": "Hazardous liquid · serious"
+  },
+  "default": "gas-all",
+  "notes": "National counts from two PHMSA flagged workbooks. Each system uses distinct report numbers and incident year. Serious follows PHMSA’s flag for a fatality or injury requiring in-patient hospitalization, subject to its published exclusions. Reporting criteria have changed. These series cover two system types and complete years from 2011.",
+  "terms": "US federal government data · PHMSA",
+  "licence": "https://www.usa.gov/government-works",
+  "attribution": "Pipeline and Hazardous Materials Safety Administration (PHMSA) · US gas distribution and hazardous liquid pipeline reports.",
+  "keywords": "US gas distribution and hazardous liquid pipeline reports Pipeline and Hazardous Materials Safety Administration (PHMSA) United States",
+  "period": "year",
+  "adapter": "historical",
+  "reader": "marine_safety",
+  "feed": "https://www.phmsa.dot.gov/sites/phmsa.dot.gov/files/data_statistics/pipeline/PHMSA_Pipeline_Safety_Flagged_Incidents.zip",
+  "minimum_periods": 12,
+  "minutes": 43200,
+  "cadence": "Checked every 30 days",
+  "retain_coverage": true,
+  "start_year": 2011,
+  "sheets": {
+    "gas": "gd2010toPresent",
+    "liquid": "hl2010toPresent"
+  },
+  "additional_requests": [
+    {
+      "name": "PHMSA flagged incident workbooks",
+      "url": "https://www.phmsa.dot.gov/sites/phmsa.dot.gov/files/data_statistics/pipeline/PHMSA_Pipeline_Safety_Flagged_Incidents.zip",
+      "documentation": "https://www.phmsa.dot.gov/data-and-statistics/pipeline/pipeline-incident-flagged-files",
+      "method": "GET",
+      "format": "ZIP containing XLSX",
+      "access": "No key",
+      "selection": "Read the two 2010-to-present workbooks by system, group unique REPORT_NUMBER by IYEAR, and count SERIOUS = YES. Export national counts only."
+    }
+  ],
+  "connections": [
+    {
+      "tool": "pipepulse",
+      "title": "Pipe Pulse",
+      "url": "https://coolcode.ca/pipepulse/",
+      "fields": [
+        "jurisdiction",
+        "pipeline system type",
+        "incident year"
+      ],
+      "status": "Proposed use",
+      "use": "Add a US safety history alongside Canadian pipeline transportation trends.",
+      "limit": "Throughput and incident reports have different denominators. Show the reporting criteria for each system and jurisdiction."
+    }
+  ]
+}

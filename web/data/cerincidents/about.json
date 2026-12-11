@@ -1,0 +1,68 @@
+{
+  "id": "cerincidents",
+  "name": "Incidents reported to the Canada Energy Regulator",
+  "question": "How many incidents did the federal regulator record, and how many were in B.C.?",
+  "publisher": "Canada Energy Regulator (CER)",
+  "url": "https://open.canada.ca/data/en/dataset/fd17f08f-f14d-433f-91df-c90a34e1e9a6",
+  "region": "Canada",
+  "unit": "reported incidents",
+  "labels": {
+    "national": "Canada · all reports",
+    "bc": "British Columbia · all reports",
+    "significant": "Canada · significant incidents"
+  },
+  "default": "national",
+  "notes": "Counts by the year reported under the federal Onshore Pipeline Regulations and Processing Plant Regulations. One incident number counts once, including open reports. B.C. is part of the national total. Provincially regulated systems are outside this collection.",
+  "terms": "Open Government Licence – Canada",
+  "licence": "https://open.canada.ca/en/open-government-licence-canada",
+  "attribution": "Canada Energy Regulator (CER) · Incidents reported to the Canada Energy Regulator.",
+  "keywords": "Incidents reported to the Canada Energy Regulator Canada Energy Regulator (CER) Canada",
+  "period": "year",
+  "adapter": "historical",
+  "reader": "marine_safety",
+  "feed": "https://open.canada.ca/data/api/3/action/package_show?id=fd17f08f-f14d-433f-91df-c90a34e1e9a6",
+  "minimum_periods": 14,
+  "minutes": 43200,
+  "cadence": "Checked every 30 days",
+  "retain_coverage": true,
+  "start_year": 2008,
+  "package": "fd17f08f-f14d-433f-91df-c90a34e1e9a6",
+  "resource": "c5d780f4-d025-4b0a-99d6-dc498e5e5f96",
+  "download_host": "www.cer-rec.gc.ca",
+  "request": {
+    "service": "Canada Open Government (CKAN)",
+    "method": "GET",
+    "url": "https://open.canada.ca/data/api/3/action/package_show?id=fd17f08f-f14d-433f-91df-c90a34e1e9a6",
+    "documentation": "https://open.canada.ca/data/en/dataset/fd17f08f-f14d-433f-91df-c90a34e1e9a6",
+    "format": "CKAN JSON",
+    "access": "No key",
+    "selection": "Resolve the English Pipeline Incidents CSV resource by its UUID. The linked dictionary explains the reported year and significant flag."
+  },
+  "additional_requests": [
+    {
+      "name": "Download the Canadian incident file",
+      "url": "https://www.cer-rec.gc.ca/open/incident/pipeline-incidents-data.csv",
+      "documentation": "https://open.canada.ca/data/en/dataset/fd17f08f-f14d-433f-91df-c90a34e1e9a6",
+      "method": "GET",
+      "format": "CSV",
+      "access": "No key",
+      "selection": "Group distinct Incident Number by reported Year. Count the province British Columbia and the Significant flag separately."
+    }
+  ],
+  "connections": [
+    {
+      "tool": "pipepulse",
+      "title": "Pipe Pulse",
+      "url": "https://coolcode.ca/pipepulse/",
+      "fields": [
+        "regulator",
+        "reported year",
+        "province",
+        "system coverage"
+      ],
+      "status": "Proposed use",
+      "use": "Show national and B.C. safety counts beside Canadian pipeline activity.",
+      "limit": "Federal incidents are only part of the Canadian network. An incident rate would also need matched exposure data."
+    }
+  ]
+}

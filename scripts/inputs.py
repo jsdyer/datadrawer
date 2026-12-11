@@ -13,10 +13,15 @@ SERVICES = {
     "CMS Medicare Data API": "medicare",
     "CMS Open Payments catalogue": "openpayments",
     "NHS England statistics publication directory": "nhsrtt",
-    "Canada Open Government (CKAN)": "jobbank provincialland standards publicjobs cropmaps castudypermits chsareas",
+    "Canada Open Government (CKAN)": "jobbank provincialland standards publicjobs cropmaps castudypermits chsareas cerincidents",
     "Agriculture Canada crop imagery (ArcGIS)": "cropmaps",
     "BC Data Catalogue (CKAN)": "bcsnow bclibvisits",
-    "Statistics Canada Web Data Service": "cacsi cahealthspend",
+    "Statistics Canada Web Data Service": "cacsi cahealthspend studyenrol",
+    "CPSC Recalls API": "cpscrecalls",
+    "Grants.gov Opportunity Search": "artsgrants",
+    "ADMIRALTY Marine Data Portal (ArcGIS)": "ukrouteing",
+    "WHO FluNet public xMart": "flunetcanada",
+    "DOE OSTI.GOV Records API": "ostiwaves",
     "Toronto Police Open Data (ArcGIS)": "torontocsi",
     "UK Police Data API": "uksearches",
     "CMS Medicaid data catalogue": "wamedicaid",
@@ -65,7 +70,7 @@ FILES = set(
     (
         "pop bcmun tpl loans cards temp co2 sun ustemp usrain move cal cstation eia gb gblocal "
         "honey maple ns nsbirth drivein movies music radio sam tapes tv particles lakeice pantry "
-        "hadcet islands ozone sown moonlight fremont dayclock gdprevisions solarplaces solarradio "
+        "hadcet islands ozone sown moonlight fremont dayclock gdprevisions solarplaces solarradio phmsaincidents atlanticseasons ipedsheadcounts "
         "webweight usfood mapanchors websize webprotocol webfetch weblanguages areacodes netnumbers gbroaddeaths gbvehicles ukgamingduty eeaindustry eucncodes imlsvisits"
     ).split()
 )
@@ -222,6 +227,8 @@ def inventory(drawers, cards):
             spec = d["request"]
             if spec["service"] not in links or spec["method"] not in {"GET", "POST"}:
                 raise ValueError(f"Request does not match the registered service for {k}")
+            if set(spec.get("headers", {})) - {"Accept"}:
+                raise ValueError(f"Only publish the response format header for {k}")
             result[k]["request"] = dict(spec, url=safe(spec["url"]), documentation=safe(spec["documentation"]))
             result[k]["links"][spec["service"]] = safe(spec["url"])
         if d.get("additional_requests"):
@@ -243,6 +250,36 @@ def inventory(drawers, cards):
     return result
 
 
+def api_register(directory, guides):
+    services = {}
+    for key, item in directory.items():
+        if item["method"] not in {"open", "key"}:
+            continue
+        for name, url in item["links"].items():
+            entry = services.setdefault(name, dict(name=name, access="No key" if item["method"] == "open"
+                                                   else "Credentials required", collections=[]))
+            collection = dict(id=key, name=item["collection"], region=item["region"], url=url,
+                              source=item["source"], terms=item["terms"], licence=item["licence"])
+            if item.get("request", {}).get("service") == name:
+                collection["request"] = item["request"]
+            for field in ("additional_requests", "connections"):
+                if item.get(field):
+                    collection[field] = item[field]
+            entry["collections"].append(collection)
+    candidates = []
+    for guide in guides:
+        if "candidate_api" in guide:
+            spec = dict(guide["candidate_api"])
+            if "url" in spec:
+                spec["url"] = safe(spec["url"])
+            if not spec["access"] or any(k not in directory for k in guide["collections"]):
+                raise ValueError("Incomplete candidate API registration")
+            candidates.append(dict(**spec, name=guide["title"], documentation=safe(guide["url"]),
+                                   use=guide["use"], collections=guide["collections"]))
+    return {"schema": "coolcode.api-register.v1", "active": [services[k] for k in sorted(services)],
+            "candidates": sorted(candidates, key=lambda item: item["name"])}
+
+
 def generate(stage):
     status = stage / "data/status.json"
     if status.exists():
@@ -251,9 +288,12 @@ def generate(stage):
         directory = inventory(drawers, cards)
         for key, d in drawers.items():
             if (d.get("reader") == "overseas" and d.get("table")) or key in (
-                    "bclibvisits", "castudypermits", "chsareas", "imlsvisits", "wamedicaid"):
+                    "bclibvisits", "castudypermits", "chsareas", "imlsvisits", "wamedicaid",
+                    "phmsaincidents", "cerincidents", "atlanticseasons", "ipedsheadcounts"):
                 folder = stage / "data" / key
                 latest = read(folder / "index.json")["latest"][d["last"]]
                 edition, = [e for e in read(folder / latest["file"]) if e["hash"] == latest["hash"]]
                 directory[key]["file"] = safe(edition["rows"][0]["source"])
         save(stage / "data/inputs.json", directory)
+        guides = read(stage / "data/source-guides.json", [])
+        save(stage / "data/api-register.json", api_register(directory, guides))

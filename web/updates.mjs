@@ -69,6 +69,20 @@ export function updates(data) {
   const matchesRegion = (item) => !region.value || (region.value === "international"
     ? isInternational(item?.region) : item?.region === region.value);
   const guideList = $("sourceGuideList");
+  const apiList = $("savedApiList");
+  $("savedApis").addEventListener("toggle", async () => {
+    if (!$("savedApis").open || apiList.childElementCount) return;
+    try {
+      const { candidates } = await get("./data/api-register.json");
+      apiList.replaceChildren(...candidates.map(api => {
+        const row = el("li");
+        row.append(link(api.name, api.documentation), " · " + api.access + ". " + api.use);
+        return row;
+      }));
+    } catch {
+      apiList.textContent = "The saved API register could not load.";
+    }
+  });
   $("sourceGuides").addEventListener("toggle", async () => {
     if (!$("sourceGuides").open || guideList.childElementCount) return;
     try {
@@ -223,6 +237,8 @@ export function updates(data) {
             body.style.cssText = "white-space:pre-wrap;overflow-wrap:anywhere";
             details.append(el("p", "Content-Type: application/json"), body);
           }
+          for (const [name, value] of Object.entries(req.headers || {}))
+            details.append(el("p", name + ": " + value));
           details.append(link("Publisher documentation", req.documentation));
           card.append(details);
         }

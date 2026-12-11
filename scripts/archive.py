@@ -47,8 +47,10 @@ def sha(b):
     return hashlib.sha256(b if isinstance(b, bytes) else b.encode()).hexdigest()
 
 
-def get(url, limit=55000000, *, body=None):
+def get(url, limit=55000000, *, body=None, accept=None):
     headers = {"User-Agent": "CoolCode.ca public archive (+https://coolcode.ca/about/)"}
+    if accept:
+        headers["Accept"] = accept
     if url.startswith("https://api.github.com/") and os.getenv("GH_READ_TOKEN"):
         headers["Authorization"] = "Bearer " + os.environ["GH_READ_TOKEN"]
     payload = None

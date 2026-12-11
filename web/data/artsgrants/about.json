@@ -1,0 +1,59 @@
+{
+  "id": "artsgrants",
+  "name": "US arts and humanities grant opportunities",
+  "question": "How many funding opportunities did the US arts and humanities endowments open?",
+  "publisher": "Grants.gov",
+  "url": "https://www.grants.gov/api/common/search2",
+  "region": "United States",
+  "unit": "funding opportunities",
+  "labels": {
+    "NEH": "National Endowment for the Humanities",
+    "NEA": "National Endowment for the Arts"
+  },
+  "default": "NEH",
+  "notes": "Distinct posted, closed and archived synopsis records, grouped by opening date for each agency. The totals describe funding opportunities in the current catalogue. A single notice can lead to several awards. Forecasts are excluded.",
+  "terms": "US federal government data · Grants.gov",
+  "licence": "https://www.usa.gov/government-works",
+  "attribution": "Grants.gov · US arts and humanities grant opportunities.",
+  "keywords": "US arts and humanities grant opportunities Grants.gov United States",
+  "period": "year",
+  "adapter": "historical",
+  "reader": "public_programmes",
+  "feed": "https://api.grants.gov/v1/api/search2",
+  "minimum_periods": 15,
+  "minutes": 43200,
+  "cadence": "Checked every 30 days",
+  "retain_coverage": true,
+  "start_year": 2008,
+  "request": {
+    "service": "Grants.gov Opportunity Search",
+    "method": "POST",
+    "url": "https://api.grants.gov/v1/api/search2",
+    "documentation": "https://www.grants.gov/api/common/search2",
+    "format": "JSON",
+    "access": "No key",
+    "selection": "Page by startRecordNum until hitCount is reached. Replace NEH with NEA for arts opportunities. Group the opening dates of distinct synopsis IDs.",
+    "body": {
+      "rows": 100,
+      "startRecordNum": 0,
+      "agencies": "NEH",
+      "oppStatuses": "posted|closed|archived",
+      "sortBy": "openDate|desc"
+    }
+  },
+  "connections": [
+    {
+      "tool": "granttrail",
+      "title": "Grant Trail",
+      "url": "https://coolcode.ca/granttrail/",
+      "fields": [
+        "funding opportunity number",
+        "agency code",
+        "opening date"
+      ],
+      "status": "Proposed use",
+      "use": "Link the opportunity to a later award when the awarding agency explicitly records the opportunity number.",
+      "limit": "Awards have their own identifiers. A shared agency or title cannot establish that an opportunity resulted in a particular award."
+    }
+  ]
+}

@@ -1,0 +1,82 @@
+{
+  "id": "studyenrol",
+  "name": "College and university enrolments in B.C. and Nova Scotia",
+  "question": "How do college and university enrolments compare in B.C. and Nova Scotia?",
+  "publisher": "Statistics Canada",
+  "url": "https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=3710027502",
+  "region": "Canada",
+  "unit": "program enrolments",
+  "labels": {
+    "bcuniv": "B.C. universities",
+    "bccoll": "B.C. colleges",
+    "nsuniv": "Nova Scotia universities",
+    "nscoll": "Nova Scotia colleges"
+  },
+  "default": "bcuniv",
+  "notes": "Postsecondary Student Information System fall snapshot. The displayed year starts the academic year. Each series includes all fields of study, registration statuses and genders. Enrolments count programs and can include a student more than once. Published counts are rounded to a multiple of three.",
+  "terms": "Statistics Canada Open Licence",
+  "licence": "https://www.statcan.gc.ca/en/reference/licence",
+  "attribution": "Statistics Canada · College and university enrolments in B.C. and Nova Scotia.",
+  "keywords": "College and university enrolments in B.C. and Nova Scotia Statistics Canada Canada",
+  "period": "year",
+  "adapter": "historical",
+  "reader": "public_programmes",
+  "feed": "https://www150.statcan.gc.ca/t1/wds/rest/getDataFromVectorsAndLatestNPeriods",
+  "minimum_periods": 12,
+  "minutes": 129600,
+  "cadence": "Checked every 90 days",
+  "retain_coverage": true,
+  "product": 37100275,
+  "scalar": 0,
+  "academic_year": true,
+  "stat_product": "Table 37-10-0275-02, Postsecondary enrolments, by detailed field of study",
+  "vectors": {
+    "bcuniv": 1605308693,
+    "bccoll": 1605308705,
+    "nsuniv": 1605126067,
+    "nscoll": 1605126079
+  },
+  "request": {
+    "service": "Statistics Canada Web Data Service",
+    "method": "POST",
+    "url": "https://www150.statcan.gc.ca/t1/wds/rest/getDataFromVectorsAndLatestNPeriods",
+    "documentation": "https://www.statcan.gc.ca/en/developers/wds/user-guide",
+    "format": "JSON",
+    "access": "No key",
+    "selection": "Request annual vectors for colleges and universities in B.C. and Nova Scotia. The two reference-period fields identify the academic year.",
+    "body": [
+      {
+        "vectorId": 1605308693,
+        "latestN": 100
+      },
+      {
+        "vectorId": 1605308705,
+        "latestN": 100
+      },
+      {
+        "vectorId": 1605126067,
+        "latestN": 100
+      },
+      {
+        "vectorId": 1605126079,
+        "latestN": 100
+      }
+    ]
+  },
+  "connections": [
+    {
+      "tool": "schoolcompass",
+      "title": "SchoolCompass",
+      "url": "https://coolcode.ca/schoolcompass/",
+      "fields": [
+        "province",
+        "institution type",
+        "academic year",
+        "reference period"
+      ],
+      "status": "Proposed use",
+      "use": "Add a provincial higher-education enrolment history alongside education directories.",
+      "limit": "College and university enrolments count programs in the fall snapshot. The IPEDS 12-month measure counts students."
+    }
+  ]
+}

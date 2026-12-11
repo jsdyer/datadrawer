@@ -1,0 +1,76 @@
+{
+  "id": "ukrouteing",
+  "name": "UKHO ships’ routeing measures",
+  "question": "What kinds of ships’ routeing features does the UK Hydrographic Office publish?",
+  "publisher": "UK Hydrographic Office (UKHO)",
+  "url": "https://www.admiralty.co.uk/access-data/marine-data",
+  "region": "United Kingdom",
+  "unit": "charted features",
+  "labels": {
+    "coverage": "Charted features"
+  },
+  "default": "coverage",
+  "notes": "A dated inventory of the UKHO’s published IMO ships’ routeing features. Choose points, lines or areas to see how UKHO classifies them. Several features can describe one routeing scheme. A blank type appears as “No type specified”. UKHO excludes use of this product for marine navigation.",
+  "terms": "UKHO · Open Government Licence v3.0",
+  "licence": "https://datahub.admiralty.co.uk/portal/home/item.html?id=fbf168cd00374802be438255513134a4",
+  "attribution": "Contains public sector information, licensed under the Open Government Licence v3.0, from the UK Hydrographic Office.",
+  "keywords": "UKHO ships’ routeing measures UK Hydrographic Office (UKHO) United Kingdom",
+  "period": "day",
+  "adapter": "experiments",
+  "feed": "https://datahub.admiralty.co.uk/server/rest/services/Hosted/Ships_Routeing_Measures/FeatureServer",
+  "minimum_periods": 1,
+  "minutes": 129600,
+  "cadence": "Checked every 90 days",
+  "retain_coverage": true,
+  "exhibit": "uk-ships-routeing",
+  "span": "UKHO feature inventory",
+  "measure": "Routeing features in the three layers",
+  "topic": "Travel",
+  "layers": {
+    "Areas": 2,
+    "Lines": 1,
+    "Points": 0
+  },
+  "statistics": [
+    {
+      "statisticType": "count",
+      "onStatisticField": "fid",
+      "outStatisticFieldName": "records"
+    }
+  ],
+  "request": {
+    "service": "ADMIRALTY Marine Data Portal (ArcGIS)",
+    "method": "GET",
+    "url": "https://datahub.admiralty.co.uk/server/rest/services/Hosted/Ships_Routeing_Measures/FeatureServer/2/query?where=1%3D1&groupByFieldsForStatistics=feature_ty&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22fid%22%2C%22outStatisticFieldName%22%3A%22records%22%7D%5D&returnGeometry=false&f=json",
+    "documentation": "https://datahub.admiralty.co.uk/portal/home/item.html?id=fbf168cd00374802be438255513134a4",
+    "format": "ArcGIS JSON",
+    "access": "No key",
+    "selection": "Group each layer by feature_ty and count fid. The collector requests no geometry. Repeat for layers 0 (points), 1 (lines), and 2 (areas)."
+  },
+  "additional_requests": [
+    {
+      "name": "Check the complete layer count",
+      "url": "https://datahub.admiralty.co.uk/server/rest/services/Hosted/Ships_Routeing_Measures/FeatureServer/2/query?where=1%3D1&returnCountOnly=true&f=json",
+      "documentation": "https://datahub.admiralty.co.uk/portal/home/item.html?id=fbf168cd00374802be438255513134a4",
+      "method": "GET",
+      "format": "ArcGIS JSON",
+      "access": "No key",
+      "selection": "Use returnCountOnly on each layer and reconcile it with the sum of its feature groups."
+    }
+  ],
+  "connections": [
+    {
+      "tool": "oceanobservatory",
+      "title": "Ocean Observatory",
+      "url": "https://coolcode.ca/oceanobservatory/",
+      "fields": [
+        "marine jurisdiction",
+        "observation or inventory date",
+        "feature class"
+      ],
+      "status": "Proposed use",
+      "use": "Add the dated UKHO inventory as context for an international marine-data section.",
+      "limit": "These counts describe chart features. They do not locate stations or provide navigational guidance."
+    }
+  ]
+}
