@@ -438,6 +438,8 @@ class Pictures:
             }
             if d.get("preliminary"):
                 self.groups[k]["preliminary"] = d["preliminary"]
+            if d.get("coverage_source"):
+                self.groups[k]["coverage_source"] = d["coverage_source"]
             self.groups[k].update(
                 topic=topic, rate=rate, credit=credit(d),
                 publicSource=bool(d.get("url")) and self.cfg.get("publicSources", {}).get(k) == d["url"],

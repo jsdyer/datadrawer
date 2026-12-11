@@ -1,0 +1,562 @@
+{
+  "id": "uspatents",
+  "name": "US patent grant records by type",
+  "question": "How many plant, design, utility and reissue grants appear in PatentsView each year?",
+  "publisher": "United States Patent and Trademark Office · PatentsView",
+  "url": "https://www.uspto.gov/ip-policy/economic-research/patentsview/data",
+  "edition_url": "https://zenodo.org/records/15783125",
+  "feed": "https://zenodo.org/records/15783125/files/g_patent.tsv.zip",
+  "source_md5": "f74fbde4b2adbf980b8e4ed5394f16d2",
+  "edition": "2024-12-31",
+  "unit": "grant records",
+  "default": "plant",
+  "period": "year",
+  "adapter": "reviewed",
+  "minutes": 10080,
+  "cadence": "Fixed December 2024 edition",
+  "related": "/patentattic/",
+  "terms": "Creative Commons Attribution 4.0 International",
+  "licence": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "US Patent and Trademark Office, PatentsView, December 31, 2024 edition (Zenodo 15783125), CC BY 4.0. CoolCode grouped grant records by year and patent type.",
+  "keywords": "USPTO American United States patents inventions plant varieties industrial design ornamental design technology utility grants reissue IP PatentsView intellectual property grant year patent history",
+  "notes": "Each point counts US grant records of the selected type by calendar year of issue, regardless of where the inventor lived. Records marked withdrawn in the December 2024 edition are excluded. The series starts in 1977 because the archive has only 14 qualifying plant grants and 298 design grants for 1976. USPTO’s calendar-year table reports 176 and 4,564 respectively.",
+  "labels": {
+    "plant": "Plant patents",
+    "design": "Design patents",
+    "utility": "Utility patents",
+    "reissue": "Reissue patents"
+  },
+  "figures": [
+    [
+      "1977-01",
+      "https://zenodo.org/records/15783125",
+      {
+        "plant": 173,
+        "design": 3926,
+        "utility": 65206,
+        "reissue": 411
+      },
+      "g_patent.tsv · patent_date in 1977, withdrawn = 0, grouped by patent_type"
+    ],
+    [
+      "1978-01",
+      "https://zenodo.org/records/15783125",
+      {
+        "plant": 186,
+        "design": 3862,
+        "utility": 66074,
+        "reissue": 375
+      },
+      "g_patent.tsv · patent_date in 1978, withdrawn = 0, grouped by patent_type"
+    ],
+    [
+      "1979-01",
+      "https://zenodo.org/records/15783125",
+      {
+        "plant": 131,
+        "design": 3119,
+        "utility": 48839,
+        "reissue": 310
+      },
+      "g_patent.tsv · patent_date in 1979, withdrawn = 0, grouped by patent_type"
+    ],
+    [
+      "1980-01",
+      "https://zenodo.org/records/15783125",
+      {
+        "plant": 117,
+        "design": 3948,
+        "utility": 61807,
+        "reissue": 290
+      },
+      "g_patent.tsv · patent_date in 1980, withdrawn = 0, grouped by patent_type"
+    ],
+    [
+      "1981-01",
+      "https://zenodo.org/records/15783125",
+      {
+        "plant": 183,
+        "design": 4744,
+        "utility": 65767,
+        "reissue": 364
+      },
+      "g_patent.tsv · patent_date in 1981, withdrawn = 0, grouped by patent_type"
+    ],
+    [
+      "1982-01",
+      "https://zenodo.org/records/15783125",
+      {
+        "plant": 173,
+        "design": 4943,
+        "utility": 57873,
+        "reissue": 271
+      },
+      "g_patent.tsv · patent_date in 1982, withdrawn = 0, grouped by patent_type"
+    ],
+    [
+      "1983-01",
+      "https://zenodo.org/records/15783125",
+      {
+        "plant": 197,
+        "design": 4563,
+        "utility": 56852,
+        "reissue": 361
+      },
+      "g_patent.tsv · patent_date in 1983, withdrawn = 0, grouped by patent_type"
+    ],
+    [
+      "1984-01",
+      "https://zenodo.org/records/15783125",
+      {
+        "plant": 211,
+        "design": 4939,
+        "utility": 67192,
+        "reissue": 298
+      },
+      "g_patent.tsv · patent_date in 1984, withdrawn = 0, grouped by patent_type"
+    ],
+    [
+      "1985-01",
+      "https://zenodo.org/records/15783125",
+      {
+        "plant": 241,
+        "design": 5069,
+        "utility": 71656,
+        "reissue": 271
+      },
+      "g_patent.tsv · patent_date in 1985, withdrawn = 0, grouped by patent_type"
+    ],
+    [
+      "1986-01",
+      "https://zenodo.org/records/15783125",
+      {
+        "plant": 224,
+        "design": 5526,
+        "utility": 70855,
+        "reissue": 257
+      },
+      "g_patent.tsv · patent_date in 1986, withdrawn = 0, grouped by patent_type"
+    ],
+    [
+      "1987-01",
+      "https://zenodo.org/records/15783125",
+      {
+        "plant": 228,
+        "design": 5960,
+        "utility": 82928,
+        "reissue": 247
+      },
+      "g_patent.tsv · patent_date in 1987, withdrawn = 0, grouped by patent_type"
+    ],
+    [
+      "1988-01",
+      "https://zenodo.org/records/15783125",
+      {
+        "plant": 425,
+        "design": 5679,
+        "utility": 77921,
+        "reissue": 243
+      },
+      "g_patent.tsv · patent_date in 1988, withdrawn = 0, grouped by patent_type"
+    ],
+    [
+      "1989-01",
+      "https://zenodo.org/records/15783125",
+      {
+        "plant": 587,
+        "design": 6091,
+        "utility": 95538,
+        "reissue": 317
+      },
+      "g_patent.tsv · patent_date in 1989, withdrawn = 0, grouped by patent_type"
+    ],
+    [
+      "1990-01",
+      "https://zenodo.org/records/15783125",
+      {
+        "plant": 318,
+        "design": 8023,
+        "utility": 90358,
+        "reissue": 370
+      },
+      "g_patent.tsv · patent_date in 1990, withdrawn = 0, grouped by patent_type"
+    ],
+    [
+      "1991-01",
+      "https://zenodo.org/records/15783125",
+      {
+        "plant": 353,
+        "design": 9568,
+        "utility": 96505,
+        "reissue": 262
+      },
+      "g_patent.tsv · patent_date in 1991, withdrawn = 0, grouped by patent_type"
+    ],
+    [
+      "1992-01",
+      "https://zenodo.org/records/15783125",
+      {
+        "plant": 321,
+        "design": 9269,
+        "utility": 97435,
+        "reissue": 360
+      },
+      "g_patent.tsv · patent_date in 1992, withdrawn = 0, grouped by patent_type"
+    ],
+    [
+      "1993-01",
+      "https://zenodo.org/records/15783125",
+      {
+        "plant": 442,
+        "design": 10632,
+        "utility": 98337,
+        "reissue": 329
+      },
+      "g_patent.tsv · patent_date in 1993, withdrawn = 0, grouped by patent_type"
+    ],
+    [
+      "1994-01",
+      "https://zenodo.org/records/15783125",
+      {
+        "plant": 499,
+        "design": 11095,
+        "utility": 101673,
+        "reissue": 317
+      },
+      "g_patent.tsv · patent_date in 1994, withdrawn = 0, grouped by patent_type"
+    ],
+    [
+      "1995-01",
+      "https://zenodo.org/records/15783125",
+      {
+        "plant": 387,
+        "design": 11705,
+        "utility": 101419,
+        "reissue": 314
+      },
+      "g_patent.tsv · patent_date in 1995, withdrawn = 0, grouped by patent_type"
+    ],
+    [
+      "1996-01",
+      "https://zenodo.org/records/15783125",
+      {
+        "plant": 360,
+        "design": 11410,
+        "utility": 109640,
+        "reissue": 278
+      },
+      "g_patent.tsv · patent_date in 1996, withdrawn = 0, grouped by patent_type"
+    ],
+    [
+      "1997-01",
+      "https://zenodo.org/records/15783125",
+      {
+        "plant": 394,
+        "design": 11412,
+        "utility": 111981,
+        "reissue": 276
+      },
+      "g_patent.tsv · patent_date in 1997, withdrawn = 0, grouped by patent_type"
+    ],
+    [
+      "1998-01",
+      "https://zenodo.org/records/15783125",
+      {
+        "plant": 561,
+        "design": 14764,
+        "utility": 147504,
+        "reissue": 297
+      },
+      "g_patent.tsv · patent_date in 1998, withdrawn = 0, grouped by patent_type"
+    ],
+    [
+      "1999-01",
+      "https://zenodo.org/records/15783125",
+      {
+        "plant": 420,
+        "design": 14732,
+        "utility": 153480,
+        "reissue": 444
+      },
+      "g_patent.tsv · patent_date in 1999, withdrawn = 0, grouped by patent_type"
+    ],
+    [
+      "2000-01",
+      "https://zenodo.org/records/15783125",
+      {
+        "plant": 548,
+        "design": 17413,
+        "utility": 157486,
+        "reissue": 524
+      },
+      "g_patent.tsv · patent_date in 2000, withdrawn = 0, grouped by patent_type"
+    ],
+    [
+      "2001-01",
+      "https://zenodo.org/records/15783125",
+      {
+        "plant": 584,
+        "design": 16871,
+        "utility": 166033,
+        "reissue": 480
+      },
+      "g_patent.tsv · patent_date in 2001, withdrawn = 0, grouped by patent_type"
+    ],
+    [
+      "2002-01",
+      "https://zenodo.org/records/15783125",
+      {
+        "plant": 1133,
+        "design": 15451,
+        "utility": 167328,
+        "reissue": 460
+      },
+      "g_patent.tsv · patent_date in 2002, withdrawn = 0, grouped by patent_type"
+    ],
+    [
+      "2003-01",
+      "https://zenodo.org/records/15783125",
+      {
+        "plant": 994,
+        "design": 16574,
+        "utility": 169022,
+        "reissue": 421
+      },
+      "g_patent.tsv · patent_date in 2003, withdrawn = 0, grouped by patent_type"
+    ],
+    [
+      "2004-01",
+      "https://zenodo.org/records/15783125",
+      {
+        "plant": 1016,
+        "design": 15695,
+        "utility": 164289,
+        "reissue": 298
+      },
+      "g_patent.tsv · patent_date in 2004, withdrawn = 0, grouped by patent_type"
+    ],
+    [
+      "2005-01",
+      "https://zenodo.org/records/15783125",
+      {
+        "plant": 716,
+        "design": 12951,
+        "utility": 143806,
+        "reissue": 245
+      },
+      "g_patent.tsv · patent_date in 2005, withdrawn = 0, grouped by patent_type"
+    ],
+    [
+      "2006-01",
+      "https://zenodo.org/records/15783125",
+      {
+        "plant": 1149,
+        "design": 20965,
+        "utility": 173770,
+        "reissue": 519
+      },
+      "g_patent.tsv · patent_date in 2006, withdrawn = 0, grouped by patent_type"
+    ],
+    [
+      "2007-01",
+      "https://zenodo.org/records/15783125",
+      {
+        "plant": 1047,
+        "design": 24062,
+        "utility": 157281,
+        "reissue": 508
+      },
+      "g_patent.tsv · patent_date in 2007, withdrawn = 0, grouped by patent_type"
+    ],
+    [
+      "2008-01",
+      "https://zenodo.org/records/15783125",
+      {
+        "plant": 1240,
+        "design": 25565,
+        "utility": 157771,
+        "reissue": 647
+      },
+      "g_patent.tsv · patent_date in 2008, withdrawn = 0, grouped by patent_type"
+    ],
+    [
+      "2009-01",
+      "https://zenodo.org/records/15783125",
+      {
+        "plant": 1009,
+        "design": 23116,
+        "utility": 167347,
+        "reissue": 453
+      },
+      "g_patent.tsv · patent_date in 2009, withdrawn = 0, grouped by patent_type"
+    ],
+    [
+      "2010-01",
+      "https://zenodo.org/records/15783125",
+      {
+        "plant": 981,
+        "design": 22799,
+        "utility": 219614,
+        "reissue": 947
+      },
+      "g_patent.tsv · patent_date in 2010, withdrawn = 0, grouped by patent_type"
+    ],
+    [
+      "2011-01",
+      "https://zenodo.org/records/15783125",
+      {
+        "plant": 823,
+        "design": 21356,
+        "utility": 224505,
+        "reissue": 1029
+      },
+      "g_patent.tsv · patent_date in 2011, withdrawn = 0, grouped by patent_type"
+    ],
+    [
+      "2012-01",
+      "https://zenodo.org/records/15783125",
+      {
+        "plant": 860,
+        "design": 21951,
+        "utility": 253154,
+        "reissue": 822
+      },
+      "g_patent.tsv · patent_date in 2012, withdrawn = 0, grouped by patent_type"
+    ],
+    [
+      "2013-01",
+      "https://zenodo.org/records/15783125",
+      {
+        "plant": 847,
+        "design": 23468,
+        "utility": 277834,
+        "reissue": 798
+      },
+      "g_patent.tsv · patent_date in 2013, withdrawn = 0, grouped by patent_type"
+    ],
+    [
+      "2014-01",
+      "https://zenodo.org/records/15783125",
+      {
+        "plant": 1072,
+        "design": 23657,
+        "utility": 300677,
+        "reissue": 626
+      },
+      "g_patent.tsv · patent_date in 2014, withdrawn = 0, grouped by patent_type"
+    ],
+    [
+      "2015-01",
+      "https://zenodo.org/records/15783125",
+      {
+        "plant": 1074,
+        "design": 25986,
+        "utility": 298408,
+        "reissue": 512
+      },
+      "g_patent.tsv · patent_date in 2015, withdrawn = 0, grouped by patent_type"
+    ],
+    [
+      "2016-01",
+      "https://zenodo.org/records/15783125",
+      {
+        "plant": 1235,
+        "design": 28873,
+        "utility": 303049,
+        "reissue": 426
+      },
+      "g_patent.tsv · patent_date in 2016, withdrawn = 0, grouped by patent_type"
+    ],
+    [
+      "2017-01",
+      "https://zenodo.org/records/15783125",
+      {
+        "plant": 1311,
+        "design": 30870,
+        "utility": 318828,
+        "reissue": 394
+      },
+      "g_patent.tsv · patent_date in 2017, withdrawn = 0, grouped by patent_type"
+    ],
+    [
+      "2018-01",
+      "https://zenodo.org/records/15783125",
+      {
+        "plant": 1208,
+        "design": 30497,
+        "utility": 307760,
+        "reissue": 528
+      },
+      "g_patent.tsv · patent_date in 2018, withdrawn = 0, grouped by patent_type"
+    ],
+    [
+      "2019-01",
+      "https://zenodo.org/records/15783125",
+      {
+        "plant": 1275,
+        "design": 34793,
+        "utility": 354428,
+        "reissue": 604
+      },
+      "g_patent.tsv · patent_date in 2019, withdrawn = 0, grouped by patent_type"
+    ],
+    [
+      "2020-01",
+      "https://zenodo.org/records/15783125",
+      {
+        "plant": 1398,
+        "design": 34876,
+        "utility": 351997,
+        "reissue": 576
+      },
+      "g_patent.tsv · patent_date in 2020, withdrawn = 0, grouped by patent_type"
+    ],
+    [
+      "2021-01",
+      "https://zenodo.org/records/15783125",
+      {
+        "plant": 1085,
+        "design": 33143,
+        "utility": 327321,
+        "reissue": 479
+      },
+      "g_patent.tsv · patent_date in 2021, withdrawn = 0, grouped by patent_type"
+    ],
+    [
+      "2022-01",
+      "https://zenodo.org/records/15783125",
+      {
+        "plant": 1072,
+        "design": 34151,
+        "utility": 322964,
+        "reissue": 476
+      },
+      "g_patent.tsv · patent_date in 2022, withdrawn = 0, grouped by patent_type"
+    ],
+    [
+      "2023-01",
+      "https://zenodo.org/records/15783125",
+      {
+        "plant": 689,
+        "design": 35193,
+        "utility": 312075,
+        "reissue": 418
+      },
+      "g_patent.tsv · patent_date in 2023, withdrawn = 0, grouped by patent_type"
+    ],
+    [
+      "2024-01",
+      "https://zenodo.org/records/15783125",
+      {
+        "plant": 803,
+        "design": 46952,
+        "utility": 324053,
+        "reissue": 484
+      },
+      "g_patent.tsv · patent_date in 2024, withdrawn = 0, grouped by patent_type"
+    ]
+  ],
+  "reviewed": "2026-12-11T04:02:38Z",
+  "first_year": 1977,
+  "coverage_source": "https://ptacts.uspto.gov/ptacts/public-informations/petitions/1557689/download-documents?artifactId=OXlNvIaeqwuuZHd-xgTz87lr1QkLBm-QB7LZryx6YaoJsaFSfzt1WJU"
+}

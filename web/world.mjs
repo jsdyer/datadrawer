@@ -29,7 +29,7 @@ export function comparePanel(c, d) {
   const { rate } = c.group;
   const { comparison } = d;
   const food = c.k === "usfood";
-  const kind = {weblanguages: "Language", webfetch: "Outcome", webprotocol: "Protocol", websize: "Measure",
+  const kind = {uspatents: "Patent type", weblanguages: "Language", webfetch: "Outcome", webprotocol: "Protocol", websize: "Measure",
     usagencies: "Measure", onlinesales: "Retail group", transitmodes: "Mode", releasecalendar: "Package"}[c.k];
   const panel = el("details", null, "worldCompare");
   const title = food

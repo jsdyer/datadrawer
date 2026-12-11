@@ -86,6 +86,8 @@ export function evidence(c, d) {
     area,
     el("p", c.group.notes),
   );
+  if (c.group.coverage_source)
+    panel.append(link("Compare with the published calendar-year totals", c.group.coverage_source));
   let selected = -1,
     timer,
     serial = 0;

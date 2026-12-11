@@ -126,7 +126,8 @@
       "signal5",
       "netnumbers",
       "routegrowth",
-      "releasecalendar"
+      "releasecalendar",
+      "uspatents"
     ],
     "Money & public life": [
       "jobbank",
@@ -310,7 +311,8 @@
     "hotdays": "The main chart counts days reaching 30 °C. Try a different threshold in the month tiles. These are model estimates for a nearby grid cell, grouped by UTC day.",
     "usagencies": "Payments can follow a commitment by years. Compare the size of those two flows, or pick another agency. Each year ends in September. Figures use the dollars of the time.",
     "leavinghome": "Compare two places in the same survey year. Gaps mean an estimate is missing. A survey break can affect changes over time.",
-    "onlinesales": "Compare the online share of sales for different kinds of shops. The groups overlap and each has its own total. Great Britain excludes Northern Ireland."
+    "onlinesales": "Compare the online share of sales for different kinds of shops. The groups overlap and each has its own total. Great Britain excludes Northern Ireland.",
+    "uspatents": "PatentsView grant records by issue year, 1977–2024. The 1976 file has partial coverage of plant and design grants. Counts exclude records marked withdrawn in the December 2024 edition."
   },
   "stories": [
     {
@@ -2699,6 +2701,55 @@
       "note": "Try the peak month and the latest month. Compare shops that mainly sell food with clothing stores. The percentages measure money spent and account for seasonal patterns.",
       "world": true,
       "next": "bread-bananas"
+    },
+    {
+      "k": "uspatents",
+      "id": "plant",
+      "slug": "us-plant-patents",
+      "title": "How many US plant patents appear in PatentsView each year?",
+      "note": "Each grant covers a plant variety. Move the slider to see the annual count, or open the comparison to see how it compares with design patents.",
+      "label": "US plant grant records per calendar year",
+      "style": "line",
+      "palette": "meadow",
+      "next": "us-design-patents",
+      "focus": "2024-01"
+    },
+    {
+      "k": "uspatents",
+      "id": "design",
+      "slug": "us-design-patents",
+      "title": "How did the number of US design patent records change after 1977?",
+      "note": "These grants cover ornamental designs. Pick a year to read its count and compare it with another patent type.",
+      "label": "US design grant records per calendar year",
+      "style": "line",
+      "palette": "orchid",
+      "next": "us-utility-patents",
+      "focus": "2024-01"
+    },
+    {
+      "k": "uspatents",
+      "id": "utility",
+      "slug": "us-utility-patents",
+      "title": "When did annual US utility patent records in PatentsView first reach 300,000?",
+      "note": "Find the first year the count reached 300,000. Each point uses the issue date on a utility patent grant.",
+      "label": "US utility grant records per calendar year",
+      "style": "line",
+      "palette": "lagoon",
+      "next": "us-reissue-patents",
+      "focus": "2024-01",
+      "milestone": 300000
+    },
+    {
+      "k": "uspatents",
+      "id": "reissue",
+      "slug": "us-reissue-patents",
+      "title": "How many reissue grants did PatentsView record each year?",
+      "note": "PatentsView records reissues as a separate grant type. The slider shows the year of reissue.",
+      "label": "US reissue grant records per calendar year",
+      "style": "line",
+      "palette": "night",
+      "next": "us-plant-patents",
+      "focus": "2024-01"
     }
   ],
   "publicSources": {
@@ -2834,7 +2885,8 @@
     "ukcomplaints": "https://www.fca.org.uk/data/complaints-data",
     "usagencies": "https://www.usaspending.gov/agency/national-aeronautics-and-space-administration",
     "leavinghome": "https://ec.europa.eu/eurostat/databrowser/view/yth_demo_030/default/table?lang=en",
-    "onlinesales": "https://www.ons.gov.uk/businessindustryandtrade/retailindustry/timeseries/ms6y/drsi"
+    "onlinesales": "https://www.ons.gov.uk/businessindustryandtrade/retailindustry/timeseries/ms6y/drsi",
+    "uspatents": "https://www.uspto.gov/ip-policy/economic-research/patentsview/data"
   },
   "independentSources": {
     "papertitles": "https://openalex.org/",
@@ -2975,6 +3027,9 @@
     },
     "onlinesales": {
       "default": "MS72"
+    },
+    "uspatents": {
+      "default": "design"
     }
   }
 }

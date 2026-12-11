@@ -9,6 +9,7 @@ Try Ontario births in 2023. Switch to Per calendar day and watch September overt
 Choose Endless scroll and move the slider to read a date. Public sources is the default. Open Filters to search, pick a time scale, see saved charts or include independent collections with All sources. Try Dune. Pin October 2021, jump to High and open Check this number to see the Seattle library records.
 Each chart names the publisher. Expand Chart details, links & downloads for related tools. On the Red River chart, select a day and follow Satellite images in The Feed to see that pass. The same idea works for historical grocery receipts, night maps and Toronto pet names.
 Search for economic history to find coffee and electricity prices, factory hours, the share of people with jobs, egg and gasoline prices, home construction, women’s participation in the labour force, the Canadian dollar, US unemployment, industrial production and Treasury yields. On the UBC charts, pick a school year to see exactly which computer science numbers changed in that range. Look below zero on the yield chart to find months when two-year yields were higher. Explore 15 Perimeter Institute annual reports. Pick a year to open its source, then try building a quantum circuit in Science Arcade. The report ending in 2025 covers eight months.
+Search for USPTO to compare US plant, design, utility and reissue patent grant records from 1977 through 2024. Pick a grant year to open the archived PatentsView source.
 Explore planets by discovery year. Compare transits with microlensing, then change the geometry in Science Arcade or inspect observations in Planet Papers.
 Play five charts a day. Name a mystery line, guess which of two records peaked first and draw the missing end of a real series. Follow Similar shapes to see what else rose and fell in the same pattern.
 Start with Shuffle, or search for Halifax to read a year of ferry traffic across each row. Choose 100+ years for longer stories. Guess first hides the last stretch of eligible charts until you make a prediction. Tap a chart or move its slider to inspect a date. Save keeps a favourite in this browser. Save image includes the source and a link back. Full archive opens the original search and comparisons.
@@ -312,6 +313,22 @@ To add another export, define its about.json, implement its period grouping in s
 * Census and HUD supply national housing starts. Read the United States total in the Seasonally Adjusted sheet. The annual rate is in thousands of housing units.
 
 These charts were rebuilt from fresh agency downloads. Earlier intermediary editions are excluded from the current archive. Keep the direct sources separate from any third-party copies or vintages. Review the publisher’s terms before adding a series. Set the file, citation, series identifiers, units and coverage threshold in its about.json. Extend scripts/drawers/economy.py and its tests for a different file format. Run `python scripts/collect.py --only loonie --force` (substitute the collection ID), check the figures and follow the publication steps below. Daily checks preserve the previous direct edition if validation fails.
+
+## US patent grants by type
+
+[Explore plant patents](https://coolcode.ca/datadrawer/?card=us-plant-patents), choose another type in the same year or search for USPTO to see all four charts. The archive and Yearbook also carry the annual counts.
+
+The [USPTO PatentsView program](https://www.uspto.gov/ip-policy/economic-research/patentsview/data) publishes information about granted US patents. These charts use the [December 31, 2024 edition archived on Zenodo](https://doi.org/10.5281/zenodo.15783125) under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). CoolCode counted rows in the grant table by issue year and patent type. The charts cover 1977 through 2024 and include grants to inventors in any country. A chart counts records with `withdrawn = 0` in this edition. A grant year can differ from the application year. The archive’s first year has partial coverage of plant and design grants. For 1976 it yields 14 plant and 298 design records, while the [USPTO calendar-year table](https://ptacts.uspto.gov/ptacts/public-informations/petitions/1557689/download-documents?artifactId=OXlNvIaeqwuuZHd-xgTz87lr1QkLBm-QB7LZryx6YaoJsaFSfzt1WJU) gives 176 and 4,564 respectively. Counts in later years also reflect the scope of this edition.
+
+To reproduce the counts, download [g_patent.tsv.zip](https://zenodo.org/records/15783125/files/g_patent.tsv.zip) from the archived edition and run the following commands from the repository root.
+
+```sh
+python scripts/review_patentsview.py /path/to/g_patent.tsv.zip
+python scripts/collect.py --only uspatents --force
+python scripts/build.py
+```
+
+The review script verifies the archive’s checksum against the published file record. It groups the selected types from the one-row-per-grant table by `patent_date`. The date slider, comparisons and downloads use these small annual totals. The archived edition requires a deliberate review to extend coverage. Its original ZIP stays outside the website.
 
 ## Reading the UBC calendars
 
