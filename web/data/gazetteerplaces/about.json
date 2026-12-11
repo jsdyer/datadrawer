@@ -1,0 +1,57 @@
+{
+  "id": "gazetteerplaces",
+  "name": "Populated places indexed by GeoNames",
+  "question": "How many populated-place entries does GeoNames index in each country?",
+  "publisher": "GeoNames",
+  "region": "Global",
+  "unit": "indexed place entries",
+  "labels": {
+    "CA": "Canada",
+    "BR": "Brazil",
+    "ZA": "South Africa",
+    "IN": "India"
+  },
+  "default": "CA",
+  "notes": "Each point is a dated capture of the catalogue’s populated-place feature class, including historical and other subtypes. Counts change as the gazetteer is edited. They do not measure population or the creation of new towns.",
+  "keywords": "Populated places indexed by GeoNames GeoNames Global",
+  "related": "",
+  "terms": "GeoNames · CC BY 4.0",
+  "licence": "https://www.geonames.org/about.html",
+  "attribution": "GeoNames · GeoNames · CC BY 4.0",
+  "adapter": "historical",
+  "reader": "provider_series",
+  "minutes": 43200,
+  "cadence": "Checked every 30 days",
+  "period": "day",
+  "minimum_periods": 1,
+  "retain_coverage": true,
+  "url": "https://www.geonames.org/",
+  "feed": "https://secure.geonames.org/searchJSON",
+  "api_access": "key",
+  "request": {
+    "service": "GeoNames Search",
+    "method": "GET",
+    "url": "https://secure.geonames.org/searchJSON",
+    "documentation": "https://www.geonames.org/export/geonames-search.html",
+    "format": "JSON",
+    "access": "Repository credential",
+    "selection": "Request one result per country and retain only totalResultsCount. Check monthly."
+  },
+  "connections": [
+    {
+      "tool": "census-lens",
+      "title": "Census Lens",
+      "url": "https://coolcode.ca/census-lens/",
+      "fields": [
+        "ISO country",
+        "capture date",
+        "feature class"
+      ],
+      "status": "Proposed use",
+      "use": "Find country-level gazetteer coverage for place-based tools.",
+      "limit": "A gazetteer entry and a census geography can describe different places."
+    }
+  ],
+  "credential_provider": "geonames",
+  "rolling_history": true
+}

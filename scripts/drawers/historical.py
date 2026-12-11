@@ -49,6 +49,10 @@ def statewide(directory, fetch, url, temperature):
 def records(meta, fetch, *, offline=False):
     k = meta["id"]
     url = meta["feed"]
+    if meta.get("reader") == "provider_series":
+        from drawers.provider_series import records as provider_series
+        yield from provider_series(meta, fetch)
+        return
     if meta.get("reader") == "catalogue_decades":
         from drawers.catalogue_decades import records as catalogue_decades
         yield from catalogue_decades(meta, fetch)
@@ -376,9 +380,12 @@ def records(meta, fetch, *, offline=False):
 
 
 def collect_source(meta, seed, index, errors):
-    def fetch(key, url, body=None, *, accept=None):
+    def fetch(key, url, body=None, *, accept=None, credential=None):
         if seed:
             return (seed / ("src-" + key)).read_bytes()
+        if credential:
+            from provider_access import fetch as provider_fetch
+            return provider_fetch(credential, url, body)
         if accept:
             return get(url, 120000000, body=body, accept=accept)
         return get(url, 120000000) if body is None else get(url, 120000000, body=body)

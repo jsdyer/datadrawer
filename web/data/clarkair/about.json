@@ -1,0 +1,59 @@
+{
+  "id": "clarkair",
+  "name": "Fine particles at Vancouver–Clark Drive",
+  "question": "How did monthly PM2.5 readings at Vancouver–Clark Drive change?",
+  "publisher": "OpenAQ · AirNow",
+  "region": "Canada",
+  "unit": "µg/m³",
+  "labels": {
+    "pm25": "PM2.5 · monthly mean of daily readings"
+  },
+  "default": "pm25",
+  "notes": "OpenAQ averages available daily means at this station. The current incomplete month is omitted. Open each point for source-reported coverage. A missing month is a gap in the archive. One station describes its own location.",
+  "keywords": "Fine particles at Vancouver–Clark Drive OpenAQ · AirNow Canada",
+  "related": "",
+  "terms": "OpenAQ · AirNow · station lists US Public Domain",
+  "licence": "https://explore.openaq.org/locations/2836782",
+  "attribution": "OpenAQ · AirNow · OpenAQ · AirNow · station lists US Public Domain",
+  "adapter": "historical",
+  "reader": "provider_series",
+  "minutes": 43200,
+  "cadence": "Checked every 30 days",
+  "period": "month",
+  "minimum_periods": 2,
+  "retain_coverage": true,
+  "url": "https://explore.openaq.org/locations/2836782",
+  "feed": "https://api.openaq.org/v3/sensors/9146190/days/monthly",
+  "api_access": "key",
+  "request": {
+    "service": "OpenAQ v3",
+    "method": "GET",
+    "url": "https://api.openaq.org/v3/sensors/9146190/days/monthly",
+    "documentation": "https://docs.openaq.org/resources/measurements",
+    "format": "JSON",
+    "access": "Repository credential",
+    "selection": "Verify the OpenAQ location, PM2.5 sensor and licence, then request daily-to-monthly aggregates in yearly windows starting in 2024."
+  },
+  "connections": [
+    {
+      "tool": "airpair",
+      "title": "Air Pair",
+      "url": "https://coolcode.ca/airpair/",
+      "fields": [
+        "OpenAQ sensor ID",
+        "station coordinates",
+        "month",
+        "PM2.5 unit"
+      ],
+      "status": "Proposed use",
+      "use": "Compare stations by location and period.",
+      "limit": "Instrument choice, observation coverage and averaging affect comparisons."
+    }
+  ],
+  "credential_provider": "openaq",
+  "station": 2836782,
+  "sensor": 9146190,
+  "licence_id": 33,
+  "start_year": 2024,
+  "signed": true
+}

@@ -27,5 +27,15 @@
     "learning": "machine learning",
     "climate": "climate change"
   },
-  "independent": true
+  "independent": true,
+  "api_access": "open",
+  "request": {
+    "service": "OpenAlex Works",
+    "method": "GET",
+    "url": "https://api.openalex.org/works",
+    "documentation": "https://developers.openalex.org/",
+    "format": "JSON",
+    "access": "Optional repository key for quota",
+    "selection": "Count work titles for six search phrases by publication year and Canadian institutional affiliation."
+  }
 }

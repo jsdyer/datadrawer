@@ -21,6 +21,7 @@ Start with Shuffle, or search for Halifax to read a year of ferry traffic across
 Put two years into the Yearbook to see what changed across collections. Try 2014 and 2024 for Great Lakes ice. Guess how the chart ends, then check the numbers or open the original NOAA table.
 Try a tool name and a place together, such as Gov Tracker Census Langley. Follow the link below a search result or open its chart for more CoolCode tools. Compare both Langleys in Census Lens, check departures from the selected Halifax ferry terminal or move the date slider on a government website chart to inspect that exact visit. Choose Surprise me for a mix of places and subjects, or search for coal, select One overtakes another and enter 2016. Open a card to see both readings, the full history and the original source.
 Try the Red River radar chart or compare Main Street with West Broadway, then open the same year in Licence Streets. Before you links one company name to five public searches. Monthly discoveries has a free RSS feed.
+Explore publication decades in the DigitalNZ catalogue and the years in which three L. M. Montgomery novels have a recorded Open Library edition. For a housing comparison, inspect the survey period and margin of error in the US Census rent collection. The API register links each selection to its original source and related CoolCode tool.
 <!-- /coolcode:guide -->
 
 [Browse the open API directory](https://coolcode.ca/datadrawer/?view=archive&inputs=open#updates) or [download the current source list](https://coolcode.ca/datadrawer/data/inputs.json). Both update on publication.
@@ -429,3 +430,25 @@ To extend the reviewed Justice series, use the national Overview pages of the ne
 One point counts distinct Computer Science course numbers listed at UBC Vancouver in the academic year starting on the axis date. Pick a year for additions and omissions within that chart’s number range. Open the list beneath the slider to see the exact numbers behind each total. The review script writes these numeric identifiers to scripts/course_numbers.json. The build checks each count against its list. A listing says nothing about enrolment, sections taught or permanent cancellation. The first calendar is a baseline.
 
 To extend the review, append a consecutive year, verified URL, empty object and empty object to figures in web/data/courses/about.json. Run `python scripts/review_courses.py` to recount headings and compare each band, inspect the diff against the calendars and check the editorial examples in web/stories.json. Then run `python scripts/collect.py --only courses --force`, rebuild and publish as above. Older archived editions retain their original department-wide notes.
+
+### Repository API credentials and reusable collections
+
+The Data Drawer workflow reads the following repository bindings only in the collection step on `main`. A push initializes empty collections. Scheduled and manual runs apply the interval in each collection’s `about.json`. In Actions, run **Data Drawer · Collect, check and publish** to retry a source. A failed response retains earlier observations. The public [API register](https://coolcode.ca/datadrawer/data/api-register.json) lists verified collections under `active` and configured collections awaiting real data under `awaiting_first_capture`. Each entry links its provider, selection and related tool. Public chart files contain the observations and source references.
+
+| Repository binding | Data Drawer selection |
+| --- | --- |
+| `OPENAQ_API_KEY` | Vancouver–Clark Drive fine particles, including reported monthly coverage |
+| `US_CENSUS_API_KEY` | Five-year median gross rent and its margin of error in Washington, Maine and New York |
+| `DATA_COMMONS_API_KEY` | World Bank population change per 1,000 residents in Canada, Brazil, South Africa and India through the hosted v2 API. It takes one API key |
+| `BLS_REGISTRATION_KEY` | US labour force participation, monthly |
+| `EIA_API_KEY` | Residential electricity prices by state |
+| `BEA_API_KEY` | Annual US nominal GDP |
+| `USDA_NASS_API_KEY` | State corn grain production in bushels |
+| `DATA_GOV_API_KEY` | openFDA drug recall enforcement report counts by classification and report year |
+| `OPENALEX_API_KEY` | Optional quota for the existing Canadian research titles collection |
+| `GEONAMES_USERNAME` | Dated counts of populated-place records. Accepts a repository variable or secret |
+| `EPA_AQS_EMAIL`, `EPA_AQS_API_KEY` | Seattle–Beacon Hill annual PM2.5 sample means |
+| `UN_POPULATION_TOKEN` | World Population Prospects 2024 historical life expectancy, by country |
+| `DOL_DATA_API_KEY` | Dated field counts in two compensation-programme data dictionaries |
+
+Each new selection lives in `web/data/<collection>/about.json`. To add a compatible state or country, edit that manifest’s labels and selection, run `python scripts/collect.py --only COLLECTION --force` with the corresponding provider binding, then run the normal tests and build. Receipts retain dates, units and qualifiers needed by other CoolCode tools. DigitalNZ and Open Library use lightweight monthly anonymous searches. The Australian Health Workforce Data Tool, UN Comtrade and the ADMIRALTY subscription have separate entries in the source guide with their remaining product or reuse questions.

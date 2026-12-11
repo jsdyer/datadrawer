@@ -228,6 +228,9 @@ def collect_source(meta, seed, index, errors):
     def fetch(key, url):
         if seed:
             return (seed / key).read_bytes()
+        if k == "papertitles" and os.getenv("OPENALEX_API_KEY"):
+            from provider_access import fetch as provider_fetch
+            return provider_fetch("openalex", url)
         return get(url)
 
     if k in SNAP:

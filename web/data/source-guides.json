@@ -784,5 +784,47 @@
       "poweraccess"
     ],
     "integration": "Documented for future use"
+  },
+  {
+    "title": "Australian Health Workforce Data Tool API",
+    "url": "https://www.hwd.health.gov.au/datatool/",
+    "kind": "API reference",
+    "use": "Use the account’s public NHWDS profession-by-year table when its database and field IDs are confirmed. Keep suppressed cells distinct from zero and headcount distinct from full-time equivalents.",
+    "collections": [
+      "healthyears"
+    ],
+    "integration": "Documented for future use",
+    "candidate_api": {
+      "access": "Account API key and a public table definition",
+      "method": "See provider documentation"
+    }
+  },
+  {
+    "title": "UN Comtrade subscription API",
+    "url": "https://comtradeplus.un.org/",
+    "kind": "API reference",
+    "use": "Compare Canada’s imports and exports with partner countries by commodity. Confirm the subscriber’s public redistribution terms, then retain HS revision, reporter, partner, flow, period and trade value.",
+    "collections": [
+      "realgrowth"
+    ],
+    "integration": "Documented for future use",
+    "candidate_api": {
+      "access": "Subscription key. Public reuse depends on the subscriber’s terms",
+      "method": "See provider documentation"
+    }
+  },
+  {
+    "title": "ADMIRALTY developer subscription",
+    "url": "https://www.admiralty.co.uk/access-data/apis",
+    "kind": "API reference",
+    "use": "Confirm the subscribed product and its public display and historical retention rights. The separately licensed UKHO data collection already links to its own source.",
+    "collections": [
+      "chsareas"
+    ],
+    "integration": "Documented for future use",
+    "candidate_api": {
+      "access": "Product-specific subscription and archive terms",
+      "method": "See provider documentation"
+    }
   }
 ]

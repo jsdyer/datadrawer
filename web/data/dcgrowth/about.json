@@ -1,0 +1,59 @@
+{
+  "id": "dcgrowth",
+  "name": "Annual population change per 1,000 residents",
+  "question": "How quickly did the populations of Canada, Brazil, India and South Africa change?",
+  "publisher": "Data Commons · World Bank, World Development Indicators",
+  "region": "Global",
+  "unit": "change per 1,000 residents",
+  "labels": {
+    "CAN": "Canada",
+    "BRA": "Brazil",
+    "ZAF": "South Africa",
+    "IND": "India"
+  },
+  "default": "CAN",
+  "notes": "CoolCode subtracts two consecutive annual population estimates and divides the difference by the earlier population, then multiplies by 1,000. The receipt records both estimates and the Data Commons source facet. Missing years do not form pairs.",
+  "keywords": "Annual population change per 1,000 residents Data Commons · World Bank, World Development Indicators Global",
+  "related": "",
+  "terms": "World Bank World Development Indicators · CC BY 4.0",
+  "licence": "https://datacatalog.worldbank.org/public-licenses",
+  "attribution": "Data Commons · World Bank, World Development Indicators · World Bank World Development Indicators · CC BY 4.0",
+  "adapter": "historical",
+  "reader": "provider_series",
+  "minutes": 43200,
+  "cadence": "Checked every 30 days",
+  "period": "year",
+  "minimum_periods": 2,
+  "retain_coverage": true,
+  "url": "https://data.worldbank.org/indicator/SP.POP.TOTL",
+  "feed": "https://api.datacommons.org/v2/observation",
+  "api_access": "key",
+  "request": {
+    "service": "Data Commons REST v2",
+    "method": "POST",
+    "url": "https://api.datacommons.org/v2/observation",
+    "documentation": "https://docs.datacommons.org/api/rest/v2/observation",
+    "format": "JSON",
+    "access": "Repository credential",
+    "selection": "Select Count_Person and the World Development Indicators facet for four country DCIDs. Use the preceding year as the denominator from 2000 onward."
+  },
+  "connections": [
+    {
+      "tool": "census-lens",
+      "title": "Census Lens",
+      "url": "https://coolcode.ca/census-lens/",
+      "fields": [
+        "ISO country",
+        "year",
+        "population"
+      ],
+      "status": "Proposed use",
+      "use": "Compare changes in population with Canadian census profiles.",
+      "limit": "The national estimates and Canadian census counts use different reference dates."
+    }
+  ],
+  "credential_provider": "datacommons",
+  "start_year": 2000,
+  "signed": true,
+  "facet": "3981252704"
+}

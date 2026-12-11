@@ -1,0 +1,54 @@
+{
+  "id": "usanominalgdp",
+  "name": "US economic output in current dollars",
+  "question": "How did the size of the US economy change in current dollars?",
+  "publisher": "US Bureau of Economic Analysis",
+  "region": "United States",
+  "unit": "billions of current US dollars",
+  "labels": {
+    "gdp": "Nominal gross domestic product"
+  },
+  "default": "gdp",
+  "notes": "BEA’s annual current-dollar GDP is published in millions of US dollars. CoolCode divides by 1,000. The level includes changes in output and prices and is subject to revision.",
+  "keywords": "US economic output in current dollars US Bureau of Economic Analysis United States",
+  "related": "",
+  "terms": "US government statistical data · credit the publishing agency",
+  "licence": "https://www.bea.gov/help/faq/21",
+  "attribution": "US Bureau of Economic Analysis · US government statistical data · credit the publishing agency",
+  "adapter": "historical",
+  "reader": "provider_series",
+  "minutes": 43200,
+  "cadence": "Checked every 30 days",
+  "period": "year",
+  "minimum_periods": 2,
+  "retain_coverage": true,
+  "url": "https://www.bea.gov/data/gdp/gross-domestic-product",
+  "feed": "https://apps.bea.gov/api/data/",
+  "api_access": "key",
+  "request": {
+    "service": "BEA Data API",
+    "method": "GET",
+    "url": "https://apps.bea.gov/api/data/",
+    "documentation": "https://apps.bea.gov/api/",
+    "format": "JSON",
+    "access": "Repository credential",
+    "selection": "Use annual NIPA table T10105, line 1, from 1990 onward. Validate units before converting."
+  },
+  "connections": [
+    {
+      "tool": "metroeconomy",
+      "title": "Metro Economy",
+      "url": "https://coolcode.ca/metroeconomy/",
+      "fields": [
+        "country",
+        "year",
+        "price basis"
+      ],
+      "status": "Proposed use",
+      "use": "Read US national output alongside Canadian regional indicators.",
+      "limit": "These levels are in US dollars at current prices."
+    }
+  ],
+  "credential_provider": "bea",
+  "start_year": 1990
+}

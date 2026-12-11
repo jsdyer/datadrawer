@@ -1,0 +1,55 @@
+{
+  "id": "beaconparticles",
+  "name": "Fine particles at Seattle–Beacon Hill",
+  "question": "How did average sampled PM2.5 at Seattle–Beacon Hill change?",
+  "publisher": "US Environmental Protection Agency, Air Quality System",
+  "region": "United States",
+  "unit": "µg/m³",
+  "labels": {
+    "pm25": "Annual sample mean · PM2.5"
+  },
+  "default": "pm25",
+  "notes": "Annual arithmetic mean of PM2.5 at site 53-033-0080 using monitor POC 1, 24-hour duration and the PM25 Annual 2012 summary. Includes events. Years without a matching summary are omitted. Sample counts accompany each mean.",
+  "keywords": "Fine particles at Seattle–Beacon Hill US Environmental Protection Agency, Air Quality System United States",
+  "related": "",
+  "terms": "US government statistical data · credit the publishing agency",
+  "licence": "https://www.epa.gov/web-policies-and-procedures/epa-disclaimers",
+  "attribution": "US Environmental Protection Agency, Air Quality System · US government statistical data · credit the publishing agency",
+  "adapter": "historical",
+  "reader": "provider_series",
+  "minutes": 43200,
+  "cadence": "Checked every 30 days",
+  "period": "year",
+  "minimum_periods": 2,
+  "retain_coverage": true,
+  "url": "https://www.epa.gov/outdoor-air-quality-data",
+  "feed": "https://aqs.epa.gov/data/api/annualData/bySite",
+  "api_access": "key",
+  "request": {
+    "service": "EPA Air Quality System API",
+    "method": "GET",
+    "url": "https://aqs.epa.gov/data/api/annualData/bySite",
+    "documentation": "https://aqs.epa.gov/aqsweb/documents/data_api.html",
+    "format": "JSON",
+    "access": "Repository credential",
+    "selection": "Request one year at a time beginning in 2016. Select a single monitor, duration, standard and event treatment."
+  },
+  "connections": [
+    {
+      "tool": "airpair",
+      "title": "Air Pair",
+      "url": "https://coolcode.ca/airpair/",
+      "fields": [
+        "AQS site ID",
+        "monitor POC",
+        "pollutant",
+        "year"
+      ],
+      "status": "Proposed use",
+      "use": "Explore the Vancouver and Seattle air monitoring records.",
+      "limit": "The Seattle annual sample mean and Vancouver monthly averages use different sampling schedules."
+    }
+  ],
+  "credential_provider": "epa",
+  "start_year": 2016
+}

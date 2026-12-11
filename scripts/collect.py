@@ -49,9 +49,10 @@ def add(folder, index, period, source, rows, observed, revision="", *, meta=None
     )
 
 
-def collect(seed=None, only=None, force=False):
+def collect(seed=None, only=None, force=False, initialize=False):
     old = read(DATA / "status.json", dict(drawers={}))
     at = datetime.now(timezone.utc)
+    processed = False
     for f in sorted(DATA.glob("*/about.json")):
         meta = read(f)
         k = f.parent.name
@@ -59,6 +60,9 @@ def collect(seed=None, only=None, force=False):
             continue
         path = f.parent / "index.json"
         index = read(path, dict(latest={}, errors=[]))
+        if initialize and (meta.get("reader") != "provider_series" or index.get("latest")):
+            continue
+        processed = True
         if index.get("attribution"):
             meta["attribution"] = index["attribution"]
         if not force and not due(meta, index, at):
@@ -142,6 +146,8 @@ def collect(seed=None, only=None, force=False):
             periods=len(periods),
             rows=sum(x["count"] for x in index["latest"].values())
         )
+    if initialize and not processed:
+        return
     if not any(d["periods"] for d in old["drawers"].values()):
         raise ValueError("No saved data")
     finish(old, [k + " · " + e for k, d in old["drawers"].items() for e in d["errors"]])
@@ -152,4 +158,5 @@ if __name__ == "__main__":
     p.add_argument("--seed", type=Path)
     p.add_argument("--only")
     p.add_argument("--force", action="store_true")
+    p.add_argument("--initialize", action="store_true", help="Collect only credentialed sources without any saved observations")
     collect(**vars(p.parse_args()))

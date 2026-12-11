@@ -1,0 +1,56 @@
+{
+  "id": "residentialpower",
+  "name": "Residential electricity prices in three US states",
+  "question": "What did households pay per kilowatt-hour in Washington, Maine and New York?",
+  "publisher": "US Energy Information Administration",
+  "region": "United States",
+  "unit": "US cents per kWh",
+  "labels": {
+    "WA": "Washington",
+    "ME": "Maine",
+    "NY": "New York"
+  },
+  "default": "WA",
+  "notes": "The monthly average retail price for the residential sector is calculated by EIA from utility revenue and sales. Prices are in nominal US cents per kWh. These statewide figures can differ from individual utility tariffs.",
+  "keywords": "Residential electricity prices in three US states US Energy Information Administration United States",
+  "related": "",
+  "terms": "US government statistical data · credit the publishing agency",
+  "licence": "https://www.eia.gov/about/copyrights_reuse.php",
+  "attribution": "US Energy Information Administration · US government statistical data · credit the publishing agency",
+  "adapter": "historical",
+  "reader": "provider_series",
+  "minutes": 43200,
+  "cadence": "Checked every 30 days",
+  "period": "month",
+  "minimum_periods": 2,
+  "retain_coverage": true,
+  "url": "https://www.eia.gov/electricity/data/browser/",
+  "feed": "https://api.eia.gov/v2/electricity/retail-sales/data/",
+  "api_access": "key",
+  "request": {
+    "service": "EIA Open Data v2",
+    "method": "GET",
+    "url": "https://api.eia.gov/v2/electricity/retail-sales/data/",
+    "documentation": "https://www.eia.gov/opendata/documentation.php",
+    "format": "JSON",
+    "access": "Repository credential",
+    "selection": "Read the residential sector price for three states, in monthly frequency, from 2019 onward."
+  },
+  "connections": [
+    {
+      "tool": "gridpulse",
+      "title": "Grid Pulse",
+      "url": "https://coolcode.ca/gridpulse/",
+      "fields": [
+        "state",
+        "month",
+        "energy unit"
+      ],
+      "status": "Proposed use",
+      "use": "Compare state retail price changes with periods of changing generation.",
+      "limit": "Retail prices and generation describe different measures."
+    }
+  ],
+  "credential_provider": "eia",
+  "start_year": 2019
+}

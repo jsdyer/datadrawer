@@ -1,0 +1,56 @@
+{
+  "id": "drugrecallreports",
+  "name": "US drug recall enforcement reports",
+  "question": "How many US drug enforcement records fell into each FDA recall classification?",
+  "publisher": "US Food and Drug Administration, openFDA",
+  "region": "United States",
+  "unit": "enforcement records",
+  "labels": {
+    "I": "Class I",
+    "II": "Class II",
+    "III": "Class III"
+  },
+  "default": "I",
+  "notes": "Counts are grouped by the year FDA issued the enforcement report and by recall classification. Multiple product records can belong to the same recall event. The source can revise classifications. Only completed calendar years are included.",
+  "keywords": "US drug recall enforcement reports US Food and Drug Administration, openFDA United States",
+  "related": "",
+  "terms": "openFDA · US government enforcement data",
+  "licence": "https://open.fda.gov/terms/",
+  "attribution": "US Food and Drug Administration, openFDA · openFDA · US government enforcement data",
+  "adapter": "historical",
+  "reader": "provider_series",
+  "minutes": 43200,
+  "cadence": "Checked every 30 days",
+  "period": "year",
+  "minimum_periods": 2,
+  "retain_coverage": true,
+  "url": "https://open.fda.gov/apis/drug/enforcement/",
+  "feed": "https://api.fda.gov/drug/enforcement.json",
+  "api_access": "key",
+  "request": {
+    "service": "openFDA drug enforcement API",
+    "method": "GET",
+    "url": "https://api.fda.gov/drug/enforcement.json",
+    "documentation": "https://open.fda.gov/apis/drug/enforcement/example-api-queries/",
+    "format": "JSON",
+    "access": "Repository credential",
+    "selection": "For each year since 2013 count the exact classification field by report date, retaining classes I, II and III."
+  },
+  "connections": [
+    {
+      "tool": "recallradar",
+      "title": "Recall Radar",
+      "url": "https://coolcode.ca/recallradar/",
+      "fields": [
+        "report year",
+        "jurisdiction",
+        "product category"
+      ],
+      "status": "Proposed use",
+      "use": "Compare annual reports with Canadian recall notices.",
+      "limit": "Classification and reporting rules differ between regulators."
+    }
+  ],
+  "credential_provider": "openfda",
+  "start_year": 2013
+}

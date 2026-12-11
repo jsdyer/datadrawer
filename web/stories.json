@@ -38,7 +38,10 @@
       "tristates",
       "canmethanol",
       "jmasakura",
-      "capedams"
+      "capedams",
+      "clarkair",
+      "cornstates",
+      "beaconparticles"
     ],
     "Everyday life": [
       "maple",
@@ -64,7 +67,9 @@
       "dinmarketdates",
       "npideactivations",
       "ausmedicare",
-      "englandae"
+      "englandae",
+      "acsborder",
+      "residentialpower"
     ],
     "Music & film": [
       "radio",
@@ -151,7 +156,10 @@
       "chinmuseums",
       "chinclasses",
       "nzdecades",
-      "anneeditions"
+      "anneeditions",
+      "dcgrowth",
+      "gazetteerplaces",
+      "wpplifespan"
     ],
     "Technology": [
       "internet",
@@ -244,7 +252,11 @@
       "cfpbnorthwest",
       "asicshorts",
       "ausliquidations",
-      "brazilpix"
+      "brazilpix",
+      "workshareus",
+      "usanominalgdp",
+      "drugrecallreports",
+      "dolfields"
     ],
     "Science & research": [
       "perimeter",
@@ -485,7 +497,19 @@
     "capedams": "The last dated row available in each month gives the percentage of gross capacity in storage. The six-dam total is the combined percentage published by the City. Blank fields indicate missing readings, and reservoirs can exceed nominal capacity. The selected point shows the exact date in the historical file. The City also publishes current weekly dam reports.",
     "brazilpix": "Banco Central do Brasil reports individuals and legal entities registered in the Pix identifier directory (DICT) on the last day of each month. Each total equals the two groups combined. A user can hold several Pix keys. Registration alone says nothing about payment volume or recent use.",
     "nzdecades": "Each date marks a whole decade. DigitalNZ supplies counts for records tagged with that decade and category. A record can have multiple dates or categories. Digitisation and cataloguing affect what appears. The collection includes aggregate counts only.",
-    "anneeditions": "A point counts distinct publication years listed for a selected work in a complete decade. Several editions in the same year count once. Years before first publication are excluded. Works split across catalogue records, undated editions and the current incomplete decade are outside this comparison."
+    "anneeditions": "A point counts distinct publication years listed for a selected work in a complete decade. Several editions in the same year count once. Years before first publication are excluded. Works split across catalogue records, undated editions and the current incomplete decade are outside this comparison.",
+    "acsborder": "Each point represents five survey years ending in the year shown. Gross rent includes contract rent and applicable utility costs. Dollar amounts use the final survey year’s purchasing power. Overlapping five-year estimates share survey years. Each receipt includes the published 90% margin of error.",
+    "dcgrowth": "CoolCode subtracts two consecutive annual population estimates and divides the difference by the earlier population, then multiplies by 1,000. The receipt records both estimates and the Data Commons source facet. Missing years do not form pairs.",
+    "clarkair": "OpenAQ averages available daily means at this station. The current incomplete month is omitted. Open each point for source-reported coverage. A missing month is a gap in the archive. One station describes its own location.",
+    "workshareus": "The seasonally adjusted civilian labour force as a share of the civilian noninstitutional population aged 16 and over. Monthly observations begin in 2000. BLS revises estimates.",
+    "residentialpower": "The monthly average retail price for the residential sector is calculated by EIA from utility revenue and sales. Prices are in nominal US cents per kWh. These statewide figures can differ from individual utility tariffs.",
+    "usanominalgdp": "BEA’s annual current-dollar GDP is published in millions of US dollars. CoolCode divides by 1,000. The level includes changes in output and prices and is subject to revision.",
+    "cornstates": "Annual surveyed corn grain production. The selection uses statewide totals in bushels. Suppressed observations are omitted. The series measures production, including changes in both harvested acreage and yield.",
+    "drugrecallreports": "Counts are grouped by the year FDA issued the enforcement report and by recall classification. Multiple product records can belong to the same recall event. The source can revise classifications. Only completed calendar years are included.",
+    "gazetteerplaces": "Each point is a dated capture of the catalogue’s populated-place feature class, including historical and other subtypes. Counts change as the gazetteer is edited. They do not measure population or the creation of new towns.",
+    "wpplifespan": "Period life expectancy at birth for both sexes, estimated under each year’s mortality rates. The selection includes the historical period through 2023 in the 2024 revision. The source also publishes projections beyond this selection.",
+    "beaconparticles": "Annual arithmetic mean of PM2.5 at site 53-033-0080 using monitor POC 1, 24-hour duration and the PM25 Annual 2012 summary. Includes events. Years without a matching summary are omitted. Sample counts accompany each mean.",
+    "dolfields": "A point counts dictionary entries supplied for the selected OWCP tables on the capture date. These are counts of documented fields. The dictionaries do not tell us how many workers or claims are represented."
   },
   "stories": [
     {
@@ -5551,7 +5575,19 @@
     "jmasakura": "https://www.data.jma.go.jp/sakura/data/index.html",
     "capedams": "https://odp-cctegis.opendata.arcgis.com/datasets/7a1dbdfa8d744c3691ce2539883bff05_13",
     "brazilpix": "https://dadosabertos.bcb.gov.br/dataset/pix",
-    "nzdecades": "https://digitalnz.org/"
+    "nzdecades": "https://digitalnz.org/",
+    "acsborder": "https://data.census.gov/table/ACSDT5Y2024.B25064",
+    "dcgrowth": "https://data.worldbank.org/indicator/SP.POP.TOTL",
+    "clarkair": "https://explore.openaq.org/locations/2836782",
+    "workshareus": "https://data.bls.gov/timeseries/LNS11300000",
+    "residentialpower": "https://www.eia.gov/electricity/data/browser/",
+    "usanominalgdp": "https://www.bea.gov/data/gdp/gross-domestic-product",
+    "cornstates": "https://quickstats.nass.usda.gov/",
+    "drugrecallreports": "https://open.fda.gov/apis/drug/enforcement/",
+    "gazetteerplaces": "https://www.geonames.org/",
+    "wpplifespan": "https://population.un.org/wpp/",
+    "beaconparticles": "https://www.epa.gov/outdoor-air-quality-data",
+    "dolfields": "https://data.dol.gov/"
   },
   "independentSources": {
     "papertitles": "https://openalex.org/",

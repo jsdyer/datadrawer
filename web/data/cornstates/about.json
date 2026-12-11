@@ -1,0 +1,56 @@
+{
+  "id": "cornstates",
+  "name": "Corn grown for grain in Iowa and Illinois",
+  "question": "How did the two states’ annual corn harvests compare?",
+  "publisher": "USDA National Agricultural Statistics Service",
+  "region": "United States",
+  "unit": "bushels",
+  "labels": {
+    "IA": "Iowa",
+    "IL": "Illinois"
+  },
+  "default": "IA",
+  "notes": "Annual surveyed corn grain production. The selection uses statewide totals in bushels. Suppressed observations are omitted. The series measures production, including changes in both harvested acreage and yield.",
+  "keywords": "Corn grown for grain in Iowa and Illinois USDA National Agricultural Statistics Service United States",
+  "related": "",
+  "terms": "US government statistical data · credit the publishing agency",
+  "licence": "https://www.usda.gov/about-usda/general-information/policies-and-links",
+  "attribution": "USDA National Agricultural Statistics Service · US government statistical data · credit the publishing agency",
+  "adapter": "historical",
+  "reader": "provider_series",
+  "minutes": 43200,
+  "cadence": "Checked every 30 days",
+  "period": "year",
+  "minimum_periods": 2,
+  "retain_coverage": true,
+  "url": "https://quickstats.nass.usda.gov/",
+  "feed": "https://quickstats.nass.usda.gov/api/api_GET/",
+  "api_access": "key",
+  "request": {
+    "service": "USDA NASS Quick Stats API",
+    "method": "GET",
+    "url": "https://quickstats.nass.usda.gov/api/api_GET/",
+    "documentation": "https://quickstats.nass.usda.gov/api",
+    "format": "JSON",
+    "access": "Repository credential",
+    "selection": "Query Quick Stats annual statewide survey totals for corn grain production measured in bushels from 1990."
+  },
+  "connections": [
+    {
+      "tool": "prairiegrain",
+      "title": "Prairie Grain",
+      "url": "https://coolcode.ca/prairiegrain/",
+      "fields": [
+        "crop",
+        "producing region",
+        "crop year",
+        "unit"
+      ],
+      "status": "Proposed use",
+      "use": "Compare harvest patterns with Canadian grain records.",
+      "limit": "Rail shipments and farm production cover different stages."
+    }
+  ],
+  "credential_provider": "usda",
+  "start_year": 1990
+}

@@ -1,0 +1,59 @@
+{
+  "id": "dolfields",
+  "name": "Fields published for US energy worker compensation statistics",
+  "question": "How much detail is documented in the historical and weekly programme tables?",
+  "publisher": "US Department of Labor, Office of Workers’ Compensation Programs",
+  "region": "United States",
+  "unit": "documented fields",
+  "labels": {
+    "historical": "Historical table",
+    "weekly": "Weekly table"
+  },
+  "default": "historical",
+  "notes": "A point counts dictionary entries supplied for the selected OWCP tables on the capture date. These are counts of documented fields. The dictionaries do not tell us how many workers or claims are represented.",
+  "keywords": "Fields published for US energy worker compensation statistics US Department of Labor, Office of Workers’ Compensation Programs United States",
+  "related": "",
+  "terms": "US government statistical data · credit the publishing agency",
+  "licence": "https://www.dol.gov/general/aboutdol/website-policies",
+  "attribution": "US Department of Labor, Office of Workers’ Compensation Programs · US government statistical data · credit the publishing agency",
+  "adapter": "historical",
+  "reader": "provider_series",
+  "minutes": 43200,
+  "cadence": "Checked every 30 days",
+  "period": "day",
+  "minimum_periods": 1,
+  "retain_coverage": true,
+  "url": "https://data.dol.gov/",
+  "feed": "https://apiprod.dol.gov/v4/get/OWCP",
+  "api_access": "key",
+  "request": {
+    "service": "US Department of Labor Open Data API v4",
+    "method": "GET",
+    "url": "https://apiprod.dol.gov/v4/get/OWCP",
+    "documentation": "https://data.dol.gov/pdf/dol-api-user-guide.pdf",
+    "format": "JSON",
+    "access": "Repository credential",
+    "selection": "Read each selected table’s published CSV metadata. Retain only its number of distinct field entries."
+  },
+  "connections": [
+    {
+      "tool": "metroeconomy",
+      "title": "Metro Economy",
+      "url": "https://coolcode.ca/metroeconomy/",
+      "fields": [
+        "agency",
+        "table ID",
+        "capture date"
+      ],
+      "status": "Proposed use",
+      "use": "Track schema changes before reusing the tables in a labour statistics tool.",
+      "limit": "A change in field count reflects the dictionary, not programme activity."
+    }
+  ],
+  "credential_provider": "dol",
+  "rolling_history": true,
+  "tables": {
+    "historical": "energy_statistics_historical_20190311_20251231",
+    "weekly": "energy_statistics_weekly_20260101_present"
+  }
+}

@@ -1,0 +1,60 @@
+{
+  "id": "wpplifespan",
+  "name": "Life expectancy in Canada, Brazil, India and South Africa",
+  "question": "How did estimated life expectancy at birth change from 2000 to 2023?",
+  "publisher": "United Nations, Department of Economic and Social Affairs, Population Division · World Population Prospects 2024",
+  "region": "Global",
+  "unit": "years",
+  "labels": {
+    "CAN": "Canada",
+    "BRA": "Brazil",
+    "ZAF": "South Africa",
+    "IND": "India"
+  },
+  "default": "CAN",
+  "notes": "Period life expectancy at birth for both sexes, estimated under each year’s mortality rates. The selection includes the historical period through 2023 in the 2024 revision. The source also publishes projections beyond this selection.",
+  "keywords": "Life expectancy in Canada, Brazil, India and South Africa United Nations, Department of Economic and Social Affairs, Population Division · World Population Prospects 2024 Global",
+  "related": "",
+  "terms": "World Population Prospects 2024 · CC BY 3.0 IGO",
+  "licence": "https://creativecommons.org/licenses/by/3.0/igo/",
+  "attribution": "United Nations, Department of Economic and Social Affairs, Population Division (2024). World Population Prospects: The 2024 Revision. Selected historical estimates charted by CoolCode. CC BY 3.0 IGO.",
+  "adapter": "historical",
+  "reader": "provider_series",
+  "minutes": 43200,
+  "cadence": "Checked every 30 days",
+  "period": "year",
+  "minimum_periods": 2,
+  "retain_coverage": true,
+  "url": "https://population.un.org/wpp/",
+  "feed": "https://population.un.org/dataportalapi/api/v1/data/indicators/61/locations",
+  "api_access": "key",
+  "request": {
+    "service": "UN Population Division Data Portal API",
+    "method": "GET",
+    "url": "https://population.un.org/dataportalapi/api/v1/data/indicators/61/locations",
+    "documentation": "https://population.un.org/dataportalapi/index.html",
+    "format": "JSON",
+    "access": "Repository credential",
+    "selection": "Verify indicator 61, its units, edition and sex dimension. Query one country at a time for the full historical selection."
+  },
+  "connections": [
+    {
+      "tool": "census-lens",
+      "title": "Census Lens",
+      "url": "https://coolcode.ca/census-lens/",
+      "fields": [
+        "ISO3",
+        "calendar year",
+        "sex",
+        "WPP revision"
+      ],
+      "status": "Proposed use",
+      "use": "Compare demographic indicators by country and year.",
+      "limit": "Period life expectancy differs from the lifespan of a specific birth cohort."
+    }
+  ],
+  "credential_provider": "unpopulation",
+  "start_year": 2000,
+  "end_year": 2023,
+  "catalogue": "https://population.un.org/dataportalapi/api/v1/Indicators/61?format=json"
+}

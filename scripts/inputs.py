@@ -179,6 +179,7 @@ def safe(url):
         "app_token",
         "$$app_token",
         "signature",
+        "username", "userid", "email", "x-api-key", "registrationkey",
     }
     if (
         parts.scheme != "https"
@@ -281,12 +282,11 @@ def inventory(drawers, cards):
 
 def api_register(directory, guides):
     services = {}
+    awaiting = []
     for key, item in directory.items():
         if item["method"] not in {"open", "key"}:
             continue
         for name, url in item["links"].items():
-            entry = services.setdefault(name, dict(name=name, access="No key" if item["method"] == "open"
-                                                   else "Credentials required", collections=[]))
             collection = dict(id=key, name=item["collection"], region=item["region"], url=url,
                               source=item["source"], terms=item["terms"], licence=item["licence"])
             if item.get("request", {}).get("service") == name:
@@ -294,6 +294,11 @@ def api_register(directory, guides):
             for field in ("additional_requests", "connections", "federal_agencies"):
                 if item.get(field):
                     collection[field] = item[field]
+            if item.get("request") and not item.get("first"):
+                awaiting.append(dict(service=name, **collection))
+                continue
+            access = item.get("request", {}).get("access") or ("No key" if item["method"] == "open" else "Credentials required")
+            entry = services.setdefault(name, dict(name=name, access=access, collections=[]))
             entry["collections"].append(collection)
     candidates = []
     for guide in guides:
@@ -306,7 +311,7 @@ def api_register(directory, guides):
             candidates.append(dict(**spec, name=guide["title"], documentation=safe(guide["url"]),
                                    use=guide["use"], collections=guide["collections"]))
     return {"schema": "coolcode.api-register.v1", "active": [services[k] for k in sorted(services)],
-            "candidates": sorted(candidates, key=lambda item: item["name"])}
+            "awaiting_first_capture": awaiting, "candidates": sorted(candidates, key=lambda item: item["name"])}
 
 
 def generate(stage):

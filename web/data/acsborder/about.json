@@ -1,0 +1,56 @@
+{
+  "id": "acsborder",
+  "name": "Gross rent in three US border states",
+  "question": "How did median gross rent change in Washington, Maine and New York?",
+  "publisher": "US Census Bureau",
+  "region": "United States",
+  "unit": "US dollars per month",
+  "labels": {
+    "53": "Washington",
+    "23": "Maine",
+    "36": "New York"
+  },
+  "default": "53",
+  "notes": "Each point represents five survey years ending in the year shown. Gross rent includes contract rent and applicable utility costs. Dollar amounts use the final survey year’s purchasing power. Overlapping five-year estimates share survey years. Each receipt includes the published 90% margin of error.",
+  "keywords": "Gross rent in three US border states US Census Bureau United States",
+  "related": "",
+  "terms": "US government statistical data · credit the publishing agency",
+  "licence": "https://www.census.gov/about/policies/open-gov/open-data.html",
+  "attribution": "US Census Bureau · US government statistical data · credit the publishing agency",
+  "adapter": "historical",
+  "reader": "provider_series",
+  "minutes": 43200,
+  "cadence": "Checked every 30 days",
+  "period": "year",
+  "minimum_periods": 2,
+  "retain_coverage": true,
+  "url": "https://data.census.gov/table/ACSDT5Y2024.B25064",
+  "feed": "https://api.census.gov/data.json",
+  "api_access": "key",
+  "request": {
+    "service": "US Census Bureau ACS Data API",
+    "method": "GET",
+    "url": "https://api.census.gov/data.json",
+    "documentation": "https://www.census.gov/data/developers/data-sets/acs-5year.html",
+    "format": "JSON",
+    "access": "Repository credential",
+    "selection": "Discover published ACS five-year vintages since 2018. Read state FIPS, B25064_001E and the matching margin B25064_001M for each vintage."
+  },
+  "connections": [
+    {
+      "tool": "census-lens",
+      "title": "Census Lens",
+      "url": "https://coolcode.ca/census-lens/",
+      "fields": [
+        "state FIPS",
+        "survey period",
+        "table B25064"
+      ],
+      "status": "Proposed use",
+      "use": "Compare housing costs across vintages.",
+      "limit": "Canadian and US shelter concepts and currencies differ."
+    }
+  ],
+  "credential_provider": "census",
+  "start_year": 2018
+}

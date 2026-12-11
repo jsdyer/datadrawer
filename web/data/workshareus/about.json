@@ -1,0 +1,54 @@
+{
+  "id": "workshareus",
+  "name": "US labour force participation",
+  "question": "What share of the US population aged 16 and older was in the labour force?",
+  "publisher": "US Bureau of Labor Statistics",
+  "region": "United States",
+  "unit": "%",
+  "labels": {
+    "LNS11300000": "Civilian labour force participation rate"
+  },
+  "default": "LNS11300000",
+  "notes": "The seasonally adjusted civilian labour force as a share of the civilian noninstitutional population aged 16 and over. Monthly observations begin in 2000. BLS revises estimates.",
+  "keywords": "US labour force participation US Bureau of Labor Statistics United States",
+  "related": "",
+  "terms": "US government statistical data · credit the publishing agency",
+  "licence": "https://www.bls.gov/opub/copyright-information.htm",
+  "attribution": "US Bureau of Labor Statistics · US government statistical data · credit the publishing agency",
+  "adapter": "historical",
+  "reader": "provider_series",
+  "minutes": 43200,
+  "cadence": "Checked every 30 days",
+  "period": "month",
+  "minimum_periods": 2,
+  "retain_coverage": true,
+  "url": "https://data.bls.gov/timeseries/LNS11300000",
+  "feed": "https://api.bls.gov/publicAPI/v2/timeseries/data/",
+  "api_access": "key",
+  "request": {
+    "service": "BLS Public Data API v2",
+    "method": "POST",
+    "url": "https://api.bls.gov/publicAPI/v2/timeseries/data/",
+    "documentation": "https://www.bls.gov/developers/api_signature_v2.htm",
+    "format": "JSON",
+    "access": "Repository credential",
+    "selection": "Retrieve monthly LNS11300000 in ten-year blocks. Exclude annual summary periods."
+  },
+  "connections": [
+    {
+      "tool": "metroeconomy",
+      "title": "Metro Economy",
+      "url": "https://coolcode.ca/metroeconomy/",
+      "fields": [
+        "series ID",
+        "calendar month",
+        "seasonal adjustment"
+      ],
+      "status": "Proposed use",
+      "use": "Compare labour-market participation with Canadian employment series.",
+      "limit": "Country survey populations and seasonal adjustments differ."
+    }
+  ],
+  "credential_provider": "bls",
+  "start_year": 2000
+}

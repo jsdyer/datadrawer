@@ -1,0 +1,90 @@
+import json
+import os
+from pathlib import Path
+import sys
+import unittest
+from unittest.mock import MagicMock, patch
+from urllib.error import HTTPError
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
+from archive import DATA, read
+from drawers import provider_series as series
+import provider_access
+from inputs import api_register
+
+
+class ProviderSeries(unittest.TestCase):
+    def test_only_configured_host_receives_key_and_errors_are_public(self):
+        canary = "test-value-for-redaction"
+        response = MagicMock()
+        response.__enter__.return_value.read.return_value = b'{"ok":true}'
+        opener = MagicMock()
+        opener.open.return_value = response
+        with patch.dict(os.environ, {"US_CENSUS_API_KEY": canary}), patch.object(provider_access, "build_opener", return_value=opener):
+            with self.assertRaisesRegex(ValueError, "destination"):
+                provider_access.fetch("census", "https://api.census.gov.example/data")
+            opener.open.assert_not_called()
+            url = "https://api.census.gov/data/2024/acs/acs5?get=NAME"
+            self.assertEqual(provider_access.fetch("census", url), b'{"ok":true}')
+            sent = opener.open.call_args.args[0]
+            self.assertIn("key=" + canary, sent.full_url)
+            opener.open.side_effect = HTTPError(sent.full_url, 403, canary, {}, None)
+            with self.assertRaisesRegex(ValueError, "^census returned HTTP 403$"):
+                provider_access.fetch("census", url)
+        redirect = provider_access.NoCredentialRedirect()
+        self.assertIsNone(redirect.redirect_request(None, None, 302, "", {}, "https://example.org"))
+
+    def test_population_needs_consecutive_years_and_expected_facet(self):
+        meta = read(DATA / "dcgrowth/about.json")
+        meta.update(labels={"CAN":"Canada"}, minimum_periods=1)
+        facet = meta["facet"]
+        value = {"facets":{facet:{"importName":"WorldDevelopmentIndicators"}}, "byVariable":{"Count_Person":{"byEntity":{
+            "country/CAN":{"orderedFacets":[{"facetId":facet,"observations":[{"date":"2000","value":90},
+                    {"date":"2002","value":100},{"date":"2003","value":98}]}]}}}}}
+        def get(key, url, body, *, credential):
+            self.assertEqual(credential, "datacommons")
+            self.assertEqual(body["filter"]["facet_ids"], [facet])
+            return json.dumps(value)
+        rows = list(series.datacommons(meta, get))
+        self.assertEqual([(y, r["value"], r["previous_population"]) for y,r in rows], [("2003",-20.0,100)])
+        value["facets"][facet]["importName"]="OtherSource"
+        with self.assertRaisesRegex(ValueError, "provenance"):
+            list(series.datacommons(meta, get))
+
+    def test_census_keeps_margin_and_rejects_suppression(self):
+        meta = read(DATA / "acsborder/about.json")
+        meta.update(start_year=2020,labels={"53":"Washington"})
+        table = [["NAME","B25064_001E","B25064_001M","state"],["Washington","1421","11","53"]]
+        def get(key, url, *args, **kwargs):
+            if key == "acs-vintages":
+                return json.dumps({"dataset":[{"c_vintage":2020,"c_dataset":["acs","acs5"]}]})
+            self.assertEqual(kwargs["credential"], "census")
+            return json.dumps(table)
+        year, point = list(series.census(meta,get))[0]
+        self.assertEqual((year,point["margin_of_error"],point["survey_start"]), ("2020",11,2016))
+        table[1][2]="-666666666"
+        with self.assertRaisesRegex(ValueError, "suppressed"):
+            list(series.census(meta,get))
+
+    def test_openaq_rights_checked_for_observation_month(self):
+        meta = read(DATA / "clarkair/about.json")
+        station={"id":meta["station"],"licenses":[{"id":meta["licence_id"],"dateFrom":None,"dateTo":None}],
+                 "sensors":[{"id":meta["sensor"],"parameter":{"id":2}}]}
+        item={"parameter":{"id":2,"units":"µg/m³"},"period":{"datetimeFrom":{"local":"2024-06-01T00:00:00-07:00"}},
+              "coverage":{"percentCoverage":71.5,"observedCount":21,"expectedCount":30},"value":3.0}
+        def get(key,*args,**kwargs):
+            return json.dumps({"results":[station] if key=="aq-station" else [item] if key=="aq-2024" else []})
+        self.assertEqual(list(series.openaq(meta,get))[0][1]["coverage_pct"],71.5)
+        station["licenses"][0]["dateTo"]="2024-06-01"
+        with self.assertRaisesRegex(ValueError,"licence"):
+            list(series.openaq(meta,get))
+
+    def test_register_does_not_promote_unseen_data(self):
+        item=dict(method="key",links={"API":"https://example.org/api"},collection="Example",region="Canada",
+                  source="https://example.org",terms="Terms",licence="https://example.org/terms",first="",
+                  request={"service":"API","access":"Repository credential"})
+        register=api_register({"test":item},[])
+        self.assertFalse(register["active"])
+        self.assertEqual(register["awaiting_first_capture"][0]["id"],"test")
+        item["first"]="2020-01"
+        self.assertEqual(api_register({"test":item},[])["active"][0]["collections"][0]["id"],"test")
