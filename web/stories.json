@@ -256,7 +256,8 @@
       "workshareus",
       "usanominalgdp",
       "drugrecallreports",
-      "dolfields"
+      "dolfields",
+      "canexportshares"
     ],
     "Science & research": [
       "perimeter",
@@ -509,7 +510,8 @@
     "gazetteerplaces": "Each point is a dated capture of the catalogue’s populated-place feature class, including historical and other subtypes. Counts change as the gazetteer is edited. They do not measure population or the creation of new towns.",
     "wpplifespan": "Period life expectancy at birth for both sexes, estimated under each year’s mortality rates. The selection includes the historical period through 2023 in the 2024 revision. The source also publishes projections beyond this selection.",
     "beaconparticles": "Annual arithmetic mean of PM2.5 at site 53-033-0080 using monitor POC 1, 24-hour duration and the PM25 Annual 2012 summary. Includes events. Years without a matching summary are omitted. Sample counts accompany each mean.",
-    "dolfields": "A point counts dictionary entries supplied for the selected OWCP tables on the capture date. These are counts of documented fields. The dictionaries do not tell us how many workers or claims are represented."
+    "dolfields": "A point counts dictionary entries supplied for the selected OWCP tables on the capture date. These are counts of documented fields. The dictionaries do not tell us how many workers or claims are represented.",
+    "canexportshares": "For each year and partner, CoolCode divides the value of Canada’s merchandise exports to that partner by Canada’s reported world export total. The four destinations are a selection and their shares need not add to 100%. The selection excludes services. Receipts identify the source classification revision."
   },
   "stories": [
     {
@@ -5587,7 +5589,8 @@
     "gazetteerplaces": "https://www.geonames.org/",
     "wpplifespan": "https://population.un.org/wpp/",
     "beaconparticles": "https://www.epa.gov/outdoor-air-quality-data",
-    "dolfields": "https://data.dol.gov/"
+    "dolfields": "https://data.dol.gov/",
+    "canexportshares": "https://comtradeplus.un.org/"
   },
   "independentSources": {
     "papertitles": "https://openalex.org/",

@@ -48,6 +48,7 @@ jobs:
           OPENALEX_API_KEY: ${{ secrets.OPENALEX_API_KEY }}
           EPA_AQS_EMAIL: ${{ secrets.EPA_AQS_EMAIL }}
           EPA_AQS_API_KEY: ${{ secrets.EPA_AQS_API_KEY }}
+          UN_COMTRADE_API_KEY: ${{ secrets.UN_COMTRADE_API_KEY }}
           UN_POPULATION_TOKEN: ${{ secrets.UN_POPULATION_TOKEN }}
           DOL_DATA_API_KEY: ${{ secrets.DOL_DATA_API_KEY }}
           GEONAMES_USERNAME: ${{ vars.GEONAMES_USERNAME || secrets.GEONAMES_USERNAME }}

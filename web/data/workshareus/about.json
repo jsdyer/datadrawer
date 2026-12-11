@@ -31,8 +31,8 @@
     "url": "https://api.bls.gov/publicAPI/v2/timeseries/data/",
     "documentation": "https://www.bls.gov/developers/api_signature_v2.htm",
     "format": "JSON",
-    "access": "Repository credential",
-    "selection": "Retrieve monthly LNS11300000 in ten-year blocks. Exclude annual summary periods."
+    "access": "Repository key with documented anonymous fallback",
+    "selection": "Retrieve monthly LNS11300000 in ten-year blocks. Exclude annual summary periods. When the registered request is declined, read the BLS public single-series endpoint and record that access method."
   },
   "connections": [
     {

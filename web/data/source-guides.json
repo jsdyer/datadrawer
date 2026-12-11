@@ -800,18 +800,14 @@
     }
   },
   {
-    "title": "UN Comtrade subscription API",
-    "url": "https://comtradeplus.un.org/",
-    "kind": "API reference",
-    "use": "Compare Canada’s imports and exports with partner countries by commodity. Confirm the subscriber’s public redistribution terms, then retain HS revision, reporter, partner, flow, period and trade value.",
+    "title": "UN Comtrade data reuse and attribution",
+    "url": "https://uncomtrade.org/docs/re-dissemination-of-data/",
+    "kind": "Official source terms",
+    "use": "Canada’s export series publishes four calculated partner shares from five annual aggregates. Download the API register for the source dimensions and the link to Export Neighbours.",
     "collections": [
-      "realgrowth"
+      "canexportshares"
     ],
-    "integration": "Documented for future use",
-    "candidate_api": {
-      "access": "Subscription key. Public reuse depends on the subscriber’s terms",
-      "method": "See provider documentation"
-    }
+    "integration": "Collection methodology"
   },
   {
     "title": "ADMIRALTY developer subscription",

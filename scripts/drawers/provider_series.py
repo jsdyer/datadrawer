@@ -53,17 +53,21 @@ def census(meta, fetch):
 
 
 def datacommons(meta, fetch):
-    facet = meta["facet"]
-    body = {"date": "", "entity": {"dcids": ["country/" + k for k in meta["labels"]]}, "variable": {"dcids": ["Count_Person"]},
-            "select": ["date", "entity", "variable", "value", "facet"], "filter": {"facet_ids": [facet]}}
-    data = response(meta, fetch, "population-change", meta["feed"], body)
-    require(not data.get("nextPageToken") and data["facets"][facet]["importName"] == "WorldDevelopmentIndicators",
-            "Review Data Commons population provenance")
+    params = {"variable.dcids": "Count_Person", "entity.dcids": ["country/" + k for k in meta["labels"]],
+              "select": ["entity", "variable", "date", "value", "facet"]}
+    data = response(meta, fetch, "population-change", query(meta["feed"], params))
+    require(not data.get("nextPageToken") and data.get("facets"), "Data Commons returned no population provenance")
+    source_facets = {key for key, item in data["facets"].items() if
+                     item.get("importName") == "WorldDevelopmentIndicators" and item.get("observationPeriod", "P1Y") == "P1Y"}
+    require(source_facets, "Review Data Commons population provenance")
     for code in meta["labels"]:
         ordered = data["byVariable"]["Count_Person"]["byEntity"]["country/" + code]["orderedFacets"]
-        require(len(ordered) == 1 and ordered[0]["facetId"] == facet, "Unexpected Data Commons facet")
-        observations = ordered[0]["observations"]
-        require(observations and len(observations) == ordered[0].get("obsCount", len(observations)), "Incomplete population response")
+        matches = [entry for entry in ordered if entry["facetId"] in source_facets]
+        require(len(matches) == 1, "Ambiguous or missing World Development Indicators series for " + code)
+        selected, = matches
+        facet = selected["facetId"]
+        observations = selected["observations"]
+        require(observations and len(observations) == selected.get("obsCount", len(observations)), "Incomplete population response")
         counts = {}
         for item in observations:
             year = item["date"]
@@ -122,10 +126,19 @@ def openaq(meta, fetch):
 def bls(meta, fetch):
     end = datetime.now(timezone.utc).year
     key = meta["default"]
+    use_public = False
     for year in range(meta["start_year"], end + 1, 10):
         body = {"seriesid": [key], "startyear": str(year), "endyear": str(min(end, year + 9))}
-        data = response(meta, fetch, "bls-" + str(year), meta["feed"], body)
-        require(data["status"] == "REQUEST_SUCCEEDED", "BLS did not accept the series request")
+        if not use_public:
+            data = response(meta, fetch, "bls-" + str(year), meta["feed"], body)
+            use_public = data["status"] != "REQUEST_SUCCEEDED"
+        access = "Repository credential"
+        if use_public:
+            # BLS also publishes this series anonymously in ten-year windows.
+            url = query(meta["feed"] + key, {"startyear": year, "endyear": min(end, year + 9)})
+            data = json.loads(fetch("bls-public-" + str(year), url))
+            require(data["status"] == "REQUEST_SUCCEEDED", "BLS could not return its registered or public series")
+            access = "Public API after BLS declined the registered request"
         series, = data["Results"]["series"]
         require(series["seriesID"] == key, "Unexpected BLS series")
         for item in series["data"]:
@@ -136,7 +149,7 @@ def bls(meta, fetch):
             value = float(item["value"])
             require(0 <= value <= 100, "Invalid participation percentage")
             footnotes = [n["text"] for n in item.get("footnotes", []) if n.get("text")]
-            yield item["year"] + "-" + item["period"][1:], reading(meta, key, value, " · ".join([key, *footnotes]))
+            yield item["year"] + "-" + item["period"][1:], reading(meta, key, value, " · ".join([key, *footnotes]), access=access)
 
 
 def eia(meta, fetch):
@@ -146,9 +159,11 @@ def eia(meta, fetch):
     data = response(meta, fetch, "eia-prices", query(meta["feed"], params))["response"]
     require(len(data["data"]) == int(data["total"]) > 0, "Incomplete EIA price response")
     for item in data["data"]:
-        require(item["sectorid"] == "RES" and item["stateid"] in meta["labels"] and
-                item["price-units"].lower().replace(" ", "") in {"centsperkilowatthour","centsperkwh"},
-                "Unexpected EIA retail price unit or selection")
+        require(str(item["sectorid"]).strip().upper() == "RES" and item["stateid"] in meta["labels"],
+                "EIA returned a different state or sector selection")
+        unit = re.sub(r"[\s-]", "", item["price-units"].lower())
+        require(unit in {"centsperkilowatthour", "centsperkwh", "cents/kwh", "cents/kilowatthour", "¢/kwh"},
+                "Review EIA residential price unit")
         if item["price"] is not None:
             yield item["period"], reading(meta, item["stateid"], float(item["price"]), "Residential sector · EIA retail sales")
 
@@ -209,12 +224,18 @@ def unpopulation(meta, fetch):
     info, = json.loads(fetch("un-life-indicator", meta["catalogue"]))
     require(info["id"] == 61 and info["sourceYear"] == 2024 and info["unitShortLabel"] == "years"
             and info["defaultSexId"] == 3 and info["defaultVariantId"] == 4, "Review UN indicator or WPP revision")
+    places = json.loads(fetch("un-country-ids", "https://population.un.org/dataportalapi/api/v1/locations/"
+                              + ",".join(meta["labels"]) + "?format=json"))
+    location_ids = {v["iso3"]: int(v["id"]) for v in places}
+    require(meta["labels"].keys() == location_ids.keys(), "Incomplete UN country dictionary")
     for key in meta["labels"]:
-        url = f"{meta['feed']}/{key}/start/{meta['start_year']}/end/{meta['end_year']}"
-        result = response(meta, fetch, "un-life-" + key, query(url, {"sexes": 3, "variants": 4, "pageSize": 100, "format": "json"}))
+        url = f"{meta['feed']}/{location_ids[key]}/start/{meta['start_year']}/end/{meta['end_year']}"
+        result = response(meta, fetch, "un-life-" + key, query(url, {"pageSize": 100, "format": "json"}))
         items = result if isinstance(result, list) else result["data"]
         seen = set()
         for item in items:
+            if int(item["sexId"]) != 3:
+                continue
             year = int(item["timeLabel"])
             require(item["iso3"] == key and int(item["indicatorId"]) == 61 and int(item["sexId"]) == 3
                     and int(item["variantId"]) == 4 and int(item["sourceId"]) == info["sourceId"]
@@ -262,7 +283,39 @@ def dol(meta, fetch):
         yield day, reading(meta, series, len(rows), "Published dictionary fields · " + endpoint, url)
 
 
-READERS = {"unpopulation": unpopulation, "epa": aqs, "dol": dol, "census": census, "datacommons": datacommons, "openaq": openaq, "bls": bls, "eia": eia,
+def comtrade(meta, fetch):
+    current = datetime.now(timezone.utc).year
+    partners = {"0", *meta["labels"]}
+    for year in range(meta["start_year"], current):
+        params = {"reporterCode": 124, "period": year, "cmdCode": "TOTAL", "flowCode": "X",
+                  "partnerCode": ",".join(sorted(partners, key=int)), "partner2Code": 0,
+                  "customsCode": "C00", "motCode": 0, "maxRecords": len(partners)+1}
+        data = response(meta, fetch, "comtrade-" + str(year), query(meta["feed"], params))
+        if not data.get("error") and not data["data"] and year == current-1:
+            continue
+        require(not data.get("error") and len(data["data"]) == int(data["count"]) == len(partners),
+                "Incomplete Comtrade partner selection")
+        values = {}
+        revisions = set()
+        for entry in data["data"]:
+            partner = str(entry["partnerCode"])
+            require(int(entry["reporterCode"]) == 124 and str(entry["period"]) == str(year)
+                    and entry["cmdCode"] == "TOTAL" and entry["flowCode"] == "X" and int(entry["partner2Code"]) == 0
+                    and entry["customsCode"] == "C00" and int(entry["motCode"]) == 0 and partner not in values,
+                    "Unexpected Comtrade dimensions")
+            values[partner] = Decimal(str(entry["primaryValue"]))
+            revisions.add(entry["classificationCode"])
+        require(values.keys() == partners and len(revisions) == 1 and values["0"] > 0
+                and all(0 <= v <= values["0"] for v in values.values()), "Invalid trade denominator or release")
+        revision, = revisions
+        for partner in meta["labels"]:
+            pct = round(100 * values[partner] / values["0"], 4)
+            yield str(year), reading(meta, partner, float(pct),
+                                     f"Canadian merchandise exports · partner {partner} / world total · HS {revision}",
+                                     hs_revision=revision, reporter_m49="124", partner_m49=partner)
+
+
+READERS = {"comtrade": comtrade, "unpopulation": unpopulation, "epa": aqs, "dol": dol, "census": census, "datacommons": datacommons, "openaq": openaq, "bls": bls, "eia": eia,
            "bea": bea, "usda": usda, "openfda": openfda, "geonames": geonames}
 
 

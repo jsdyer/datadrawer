@@ -60,12 +60,15 @@ def collect(seed=None, only=None, force=False, initialize=False):
             continue
         path = f.parent / "index.json"
         index = read(path, dict(latest={}, errors=[]))
-        if initialize and (meta.get("reader") != "provider_series" or index.get("latest")):
+        first_keyed_openalex = (k == "papertitles" and bool(os.getenv("OPENALEX_API_KEY"))
+                               and index.get("checked_access") != "Repository credential")
+        first_provider_capture = meta.get("reader") == "provider_series" and not index.get("latest")
+        if initialize and not (first_provider_capture or first_keyed_openalex):
             continue
         processed = True
         if index.get("attribution"):
             meta["attribution"] = index["attribution"]
-        if not force and not due(meta, index, at):
+        if not force and not first_keyed_openalex and not due(meta, index, at):
             # A source note can change between checks. Keep the true check time.
             if k in old["drawers"]:
                 old["drawers"][k].update(meta)
@@ -125,6 +128,13 @@ def collect(seed=None, only=None, force=False, initialize=False):
                 else ""
             )
             index["checked_run"] = run
+            if not seed and k == "papertitles":
+                index["checked_access"] = "Repository credential" if os.getenv("OPENALEX_API_KEY") else "Anonymous"
+            elif not seed and meta.get("reader") == "provider_series":
+                index["checked_access"] = "Repository credential"
+                if meta.get("credential_provider") == "bls":
+                    access = {r["access"] for _, _, rows, *_ in incoming for r in rows}
+                    index["checked_access"] = " / ".join(sorted(access))
             index["checked_method"] = (
                 "GitHub Actions"
                 if run
@@ -146,6 +156,8 @@ def collect(seed=None, only=None, force=False, initialize=False):
             periods=len(periods),
             rows=sum(x["count"] for x in index["latest"].values())
         )
+        if index.get("checked_access"):
+            old["drawers"][k]["checked_access"] = index["checked_access"]
     if initialize and not processed:
         return
     if not any(d["periods"] for d in old["drawers"].values()):

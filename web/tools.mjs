@@ -498,6 +498,7 @@ const guides = {
   wpplifespan: { "census-lens": "Compare demographic indicators by country and year." },
   beaconparticles: { "airpair": "Explore the Vancouver and Seattle air monitoring records." },
   dolfields: { "metroeconomy": "Track schema changes before reusing the tables in a labour statistics tool." },
+  canexportshares: { "exportneighbours": "Compare Canada’s destination shares with the partner countries in Export Neighbours." },
   nzdecades: { ephemeraatlas: "Explore the dates and holding institutions of individual catalogue items." },
   anneeditions: { bookgraveyard: "Read a Canadian classic and follow its dated edition record." },
   jmasakura: { weatherarchive: "Compare Canadian station weather, explore Christmas or a birthday across decades, and check the weather after Shubenacadie Sam’s predictions." },

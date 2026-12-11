@@ -21,7 +21,7 @@ Start with Shuffle, or search for Halifax to read a year of ferry traffic across
 Put two years into the Yearbook to see what changed across collections. Try 2014 and 2024 for Great Lakes ice. Guess how the chart ends, then check the numbers or open the original NOAA table.
 Try a tool name and a place together, such as Gov Tracker Census Langley. Follow the link below a search result or open its chart for more CoolCode tools. Compare both Langleys in Census Lens, check departures from the selected Halifax ferry terminal or move the date slider on a government website chart to inspect that exact visit. Choose Surprise me for a mix of places and subjects, or search for coal, select One overtakes another and enter 2016. Open a card to see both readings, the full history and the original source.
 Try the Red River radar chart or compare Main Street with West Broadway, then open the same year in Licence Streets. Before you links one company name to five public searches. Monthly discoveries has a free RSS feed.
-Explore publication decades in the DigitalNZ catalogue and the years in which three L. M. Montgomery novels have a recorded Open Library edition. For a housing comparison, inspect the survey period and margin of error in the US Census rent collection. The API register links each selection to its original source and related CoolCode tool.
+For a housing comparison, inspect the survey period and margin of error in the US Census rent collection. The API register links each selection to its original source and related CoolCode tool.
 <!-- /coolcode:guide -->
 
 [Browse the open API directory](https://coolcode.ca/datadrawer/?view=archive&inputs=open#updates) or [download the current source list](https://coolcode.ca/datadrawer/data/inputs.json). Both update on publication.
@@ -433,7 +433,7 @@ To extend the review, append a consecutive year, verified URL, empty object and 
 
 ### Repository API credentials and reusable collections
 
-The Data Drawer workflow reads the following repository bindings only in the collection step on `main`. A push initializes empty collections. Scheduled and manual runs apply the interval in each collection’s `about.json`. In Actions, run **Data Drawer · Collect, check and publish** to retry a source. A failed response retains earlier observations. The public [API register](https://coolcode.ca/datadrawer/data/api-register.json) lists verified collections under `active` and configured collections awaiting real data under `awaiting_first_capture`. Each entry links its provider, selection and related tool. Public chart files contain the observations and source references.
+The Data Drawer workflow reads the following repository bindings only in the collection step on `main`. A push initializes empty provider collections and checks the existing OpenAlex series once with its optional repository key. Scheduled and manual runs apply the interval in each collection’s `about.json`. In Actions, run **Data Drawer · Collect, check and publish** to retry a source. A failed response retains earlier observations. The public [API register](https://coolcode.ca/datadrawer/data/api-register.json) lists verified collections under `active` and configured collections awaiting real data under `awaiting_first_capture`. Each entry links its provider, selection and related tool. Public chart files contain the observations and source references.
 
 | Repository binding | Data Drawer selection |
 | --- | --- |
@@ -448,7 +448,8 @@ The Data Drawer workflow reads the following repository bindings only in the col
 | `OPENALEX_API_KEY` | Optional quota for the existing Canadian research titles collection |
 | `GEONAMES_USERNAME` | Dated counts of populated-place records. Accepts a repository variable or secret |
 | `EPA_AQS_EMAIL`, `EPA_AQS_API_KEY` | Seattle–Beacon Hill annual PM2.5 sample means |
+| `UN_COMTRADE_API_KEY` | Canada’s export shares for Brazil, Japan, South Africa and the United States. Source: UN Comtrade |
 | `UN_POPULATION_TOKEN` | World Population Prospects 2024 historical life expectancy, by country |
 | `DOL_DATA_API_KEY` | Dated field counts in two compensation-programme data dictionaries |
 
-Each new selection lives in `web/data/<collection>/about.json`. To add a compatible state or country, edit that manifest’s labels and selection, run `python scripts/collect.py --only COLLECTION --force` with the corresponding provider binding, then run the normal tests and build. Receipts retain dates, units and qualifiers needed by other CoolCode tools. DigitalNZ and Open Library use lightweight monthly anonymous searches. The Australian Health Workforce Data Tool, UN Comtrade and the ADMIRALTY subscription have separate entries in the source guide with their remaining product or reuse questions.
+Each new selection lives in `web/data/<collection>/about.json`. To add a compatible state or country, edit that manifest’s labels and selection, run `python scripts/collect.py --only COLLECTION --force` with the corresponding provider binding, then run the normal tests and build. Receipts retain dates, units and qualifiers needed by other CoolCode tools. DigitalNZ and Open Library use lightweight monthly anonymous searches. The Australian Health Workforce Data Tool and the ADMIRALTY subscription have separate entries in the source guide with their remaining product or reuse questions.

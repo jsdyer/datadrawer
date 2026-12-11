@@ -1,0 +1,59 @@
+{
+  "id": "canexportshares",
+  "name": "Canada’s export markets across four continents",
+  "question": "What share of Canadian merchandise exports went to each partner?",
+  "publisher": "United Nations Statistics Division · UN Comtrade",
+  "region": "Canada",
+  "unit": "% of Canada’s merchandise exports",
+  "labels": {
+    "76": "Brazil",
+    "392": "Japan",
+    "710": "South Africa",
+    "842": "United States"
+  },
+  "default": "76",
+  "notes": "For each year and partner, CoolCode divides the value of Canada’s merchandise exports to that partner by Canada’s reported world export total. The four destinations are a selection and their shares need not add to 100%. The selection excludes services. Receipts identify the source classification revision.",
+  "keywords": "Canada’s export markets across four continents United Nations Statistics Division · UN Comtrade Canada",
+  "related": "",
+  "terms": "UN Comtrade · limited free public visualisation of derived shares",
+  "licence": "https://uncomtrade.org/docs/re-dissemination-of-data/",
+  "attribution": "Source: UN Comtrade. Destination shares calculated by CoolCode.",
+  "adapter": "historical",
+  "reader": "provider_series",
+  "minutes": 43200,
+  "cadence": "Checked every 30 days",
+  "period": "year",
+  "minimum_periods": 2,
+  "retain_coverage": true,
+  "url": "https://comtradeplus.un.org/",
+  "feed": "https://comtradeapi.un.org/data/v1/get/C/A/HS",
+  "api_access": "key",
+  "request": {
+    "service": "UN Comtrade standard API",
+    "method": "GET",
+    "url": "https://comtradeapi.un.org/data/v1/get/C/A/HS",
+    "documentation": "https://comtrade.un.org/en/api-docs",
+    "format": "JSON",
+    "access": "Repository credential",
+    "selection": "Fetch one annual TOTAL exports aggregate per partner and the Canadian world total, with all modes and customs procedures. Publish only calculated shares."
+  },
+  "connections": [
+    {
+      "tool": "exportneighbours",
+      "title": "Export Neighbours",
+      "url": "https://coolcode.ca/exportneighbours/",
+      "fields": [
+        "reporter M49",
+        "partner M49",
+        "calendar year",
+        "HS revision",
+        "export flow"
+      ],
+      "status": "Proposed use",
+      "use": "Compare Canada’s destination shares with the partner countries in Export Neighbours.",
+      "limit": "These shares track merchandise value in current prices. They exclude services."
+    }
+  ],
+  "credential_provider": "comtrade",
+  "start_year": 2015
+}

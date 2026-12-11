@@ -37,13 +37,14 @@ class ProviderSeries(unittest.TestCase):
     def test_population_needs_consecutive_years_and_expected_facet(self):
         meta = read(DATA / "dcgrowth/about.json")
         meta.update(labels={"CAN":"Canada"}, minimum_periods=1)
-        facet = meta["facet"]
+        facet = "test-wdi-annual"
         value = {"facets":{facet:{"importName":"WorldDevelopmentIndicators"}}, "byVariable":{"Count_Person":{"byEntity":{
             "country/CAN":{"orderedFacets":[{"facetId":facet,"observations":[{"date":"2000","value":90},
                     {"date":"2002","value":100},{"date":"2003","value":98}]}]}}}}}
         def get(key, url, body, *, credential):
             self.assertEqual(credential, "datacommons")
-            self.assertEqual(body["filter"]["facet_ids"], [facet])
+            self.assertIn("variable.dcids=Count_Person", url)
+            self.assertIsNone(body)
             return json.dumps(value)
         rows = list(series.datacommons(meta, get))
         self.assertEqual([(y, r["value"], r["previous_population"]) for y,r in rows], [("2003",-20.0,100)])
@@ -88,3 +89,40 @@ class ProviderSeries(unittest.TestCase):
         self.assertEqual(register["awaiting_first_capture"][0]["id"],"test")
         item["first"]="2020-01"
         self.assertEqual(api_register({"test":item},[])["active"][0]["collections"][0]["id"],"test")
+
+    def test_comtrade_uses_world_not_sum_of_selected_partners(self):
+        meta=read(DATA/"canexportshares/about.json")
+        meta.update(labels={"392":"Japan"},start_year=2023)
+        data=[dict(partnerCode=partner,reporterCode=124,period="2023",cmdCode="TOTAL",flowCode="X",
+                   partner2Code=0,customsCode="C00",motCode=0,primaryValue=value,classificationCode="H6")
+              for partner,value in ((0,200),(392,10))]
+        def get(*args,**kwargs):
+            return json.dumps({"error":"","count":len(data),"data":data})
+        with patch.object(series,"datetime") as clock:
+            clock.now.return_value.year=2024
+            year, item=list(series.comtrade(meta,get))[0]
+            self.assertEqual((year,item["value"],item["hs_revision"]),("2023",5,"H6"))
+            data.pop(0)
+            with self.assertRaisesRegex(ValueError,"Incomplete"):
+                list(series.comtrade(meta,get))
+
+    def test_eia_preserves_units_and_bls_records_public_fallback(self):
+        meta=read(DATA/"residentialpower/about.json")
+        item={"stateid":"WA","sectorid":"RES","period":"2020-01","price":"10.1","price-units":"cents per kilowatt-hour"}
+        def fetch_eia(*args,**kwargs):
+            return json.dumps({"response":{"total":1,"data":[item]}})
+        self.assertEqual(list(series.eia(meta,fetch_eia))[0][1]["value"],10.1)
+        item["price-units"]="dollars per megawatt-hour"
+        with self.assertRaisesRegex(ValueError,"unit"):
+            list(series.eia(meta,fetch_eia))
+        bls=read(DATA/"workshareus/about.json")
+        def fetch_bls(key,*args,**kwargs):
+            if kwargs.get("credential"):
+                return json.dumps({"status":"REQUEST_NOT_PROCESSED"})
+            return json.dumps({"status":"REQUEST_SUCCEEDED","Results":{"series":[{"seriesID":bls["default"],"data":[
+                {"year":"2000","period":"M01","value":"67.3","footnotes":[{}]}]}]}})
+        with patch.object(series,"datetime") as clock:
+            clock.now.return_value.year=2000
+            y,r=list(series.bls(bls,fetch_bls))[0]
+            self.assertEqual((y,r["value"]),("2000-01",67.3))
+            self.assertIn("Public API",r["access"])

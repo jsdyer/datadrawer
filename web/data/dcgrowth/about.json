@@ -30,12 +30,12 @@
   "api_access": "key",
   "request": {
     "service": "Data Commons REST v2",
-    "method": "POST",
+    "method": "GET",
     "url": "https://api.datacommons.org/v2/observation",
     "documentation": "https://docs.datacommons.org/api/rest/v2/observation",
     "format": "JSON",
     "access": "Repository credential",
-    "selection": "Select Count_Person and the World Development Indicators facet for four country DCIDs. Use the preceding year as the denominator from 2000 onward."
+    "selection": "Request all annual Count_Person observations for the four countries. Select the single WorldDevelopmentIndicators source per country and keep its facet ID with each calculated change."
   },
   "connections": [
     {
@@ -54,6 +54,5 @@
   ],
   "credential_provider": "datacommons",
   "start_year": 2000,
-  "signed": true,
-  "facet": "3981252704"
+  "signed": true
 }
