@@ -45,7 +45,7 @@ By Jeffrey Dyer. Free access without an account. The public interface reads save
 
 ### New charts
 
-`/new-charts/` links the illustrated charts, individual monthly observations and original sources. Each collection’s `web/data/<id>/about.json` documents its API, units, geography and possible connections. The Earth Engine job uses the existing read-only Google workload identity to count USGS Landsat 8 scenes at two points and publishes only monthly counts. BLS supplies `LNS14000000`; EIA supplies the `IND` retail sector. Their registered collectors already run in the normal archive workflow.
+`/new-charts/` links the illustrated charts, individual monthly observations and original sources. Each collection’s `web/data/<id>/about.json` documents its API, units, geography and possible connections. The Earth Engine job uses the existing read-only Google workload identity to count USGS Landsat 8 scenes at two points and publishes only monthly counts. BLS supplies `LNS14000000`; EIA supplies the `IND` retail sector. Their registered collectors already run in the normal archive workflow. The downloadable API register also lists the eight companion tools’ endpoints, access methods, join fields and public views under `companion_tools`.
 
 ### Live API and source directory
 

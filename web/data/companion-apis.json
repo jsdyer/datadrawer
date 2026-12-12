@@ -1,0 +1,119 @@
+[
+  {
+    "tool": "bidwindow",
+    "name": "SAM.gov Opportunities API",
+    "endpoint": "https://api.sam.gov/opportunities/v2/search",
+    "view": "https://coolcode.ca/bidwindow/us-opportunities/",
+    "access": "Key",
+    "join_fields": "Notice ID, NAICS and posted date",
+    "use": "Follow active U.S. solicitations alongside tender research."
+  },
+  {
+    "tool": "bookgraveyard",
+    "name": "Google Books Volumes",
+    "endpoint": "https://www.googleapis.com/books/v1/volumes",
+    "view": "https://coolcode.ca/bookgraveyard/google-books/",
+    "access": "Key",
+    "join_fields": "ISBN-13",
+    "use": "Check edition-level ISBN matches against library catalogue records."
+  },
+  {
+    "tool": "broadbandatlas",
+    "name": "FCC Broadband Data Collection",
+    "endpoint": "https://broadbandmap.fcc.gov/api/public/map/listAsOfDates",
+    "view": "https://coolcode.ca/broadbandatlas/us-editions/",
+    "access": "FCC username and token",
+    "join_fields": "Filing edition, as-of date and data type",
+    "use": "Use FCC release dates when comparing coverage publications."
+  },
+  {
+    "tool": "charityflows",
+    "name": "Charity Commission for England and Wales",
+    "endpoint": "https://api.charitycommission.gov.uk/register/api/allcharitydetailsV2",
+    "view": "https://coolcode.ca/charityflows/england-wales/",
+    "access": "Key",
+    "join_fields": "Charity number and reporting period",
+    "use": "Link a firm-specific registration, including its jurisdiction."
+  },
+  {
+    "tool": "forecastreceipt",
+    "name": "Met Office Global Spot",
+    "endpoint": "https://data.hub.api.metoffice.gov.uk/sitespecific/v0/point/hourly",
+    "view": "https://coolcode.ca/forecastreceipt/?provider=metoffice-global-spot",
+    "access": "Key",
+    "join_fields": "Location, forecast issue time and valid hour",
+    "use": "Compare the first 24 hours of provider forecasts for one airport."
+  },
+  {
+    "tool": "govgrade",
+    "name": "Chrome UX Report History",
+    "endpoint": "https://chromeuxreport.googleapis.com/v1/records:queryHistoryRecord",
+    "view": "https://coolcode.ca/govgrade/performance/",
+    "access": "Key",
+    "join_fields": "Origin, form factor, collection window and LCP p75",
+    "use": "Compare real phone visits across overlapping 28-day windows."
+  },
+  {
+    "tool": "govgrade",
+    "name": "Google PageSpeed Insights",
+    "endpoint": "https://pagespeedonline.googleapis.com/pagespeedonline/v5/runPagespeed",
+    "view": "https://coolcode.ca/govgrade/performance/",
+    "access": "Key",
+    "join_fields": "Requested URL, mobile strategy and test timestamp",
+    "use": "Keep laboratory results distinct from CrUX field measurements."
+  },
+  {
+    "tool": "gridpulse",
+    "name": "Alberta Electric System Operator",
+    "endpoint": "https://apimgw.aeso.ca/public/poolprice-api/v1.1/price/poolPrice",
+    "view": "https://coolcode.ca/gridpulse/market-data/",
+    "access": "Key",
+    "join_fields": "Settlement date, UTC hour and CAD/MWh",
+    "use": "Compare hourly wholesale prices across dated records."
+  },
+  {
+    "tool": "gridpulse",
+    "name": "CODERS provincial demand",
+    "endpoint": "https://api.sesit.ca/provincial_demand",
+    "view": "https://coolcode.ca/gridpulse/market-data/bc/",
+    "access": "Key",
+    "join_fields": "Province, local hour and reporting year",
+    "use": "Compare monthly demand peaks against grid history."
+  },
+  {
+    "tool": "gridpulse",
+    "name": "ENTSO-E Transparency Platform",
+    "endpoint": "https://web-api.tp.entsoe.eu/api",
+    "view": "https://coolcode.ca/gridpulse/market-data/netherlands/",
+    "access": "Token",
+    "join_fields": "Bidding-zone EIC, UTC interval, MW and curve type",
+    "use": "Compare actual load within one complete date."
+  },
+  {
+    "tool": "gridpulse",
+    "name": "Fraunhofer ISE Energy-Charts",
+    "endpoint": "https://api.energy-charts.info/v2/public_power",
+    "view": "https://coolcode.ca/gridpulse/market-data/netherlands/",
+    "access": "Public API",
+    "join_fields": "Country, UTC interval, load series and unit",
+    "use": "Separately labelled Dutch load adjusted using Statistics Netherlands data when the direct service is unavailable."
+  },
+  {
+    "tool": "gridpulse",
+    "name": "Gas Infrastructure Europe Inside Information Platform",
+    "endpoint": "https://iip.gie.eu/api",
+    "view": "https://coolcode.ca/gridpulse/market-data/gas-notices/",
+    "access": "Key",
+    "join_fields": "Publication date and sampled page",
+    "use": "Track sampled publication counts while retaining the sample boundary."
+  },
+  {
+    "tool": "headlinevault",
+    "name": "Media Cloud Search API",
+    "endpoint": "https://search.mediacloud.org/api/search/count-over-time",
+    "view": "https://coolcode.ca/headlinevault/coverage/",
+    "access": "Token",
+    "join_fields": "Search term, collection ID and date",
+    "use": "Compare aggregate topic shares across completed weeks within the same collection."
+  }
+]

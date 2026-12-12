@@ -340,4 +340,10 @@ def generate(stage):
                     method=item["method"], charts=item["charts"], links=item["links"], licence=item["licence"]))
         save(stage / "data/canadian-agencies.json", dict(sorted(agencies.items())))
         guides = read(stage / "data/source-guides.json", [])
-        save(stage / "data/api-register.json", api_register(directory, guides))
+        register = api_register(directory, guides)
+        companions = read(stage / "data/companion-apis.json", [])
+        for api in companions:
+            safe(api["endpoint"])
+            safe(api["view"])
+        register["companion_tools"] = companions
+        save(stage / "data/api-register.json", register)

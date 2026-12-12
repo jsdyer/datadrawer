@@ -18,7 +18,7 @@
   "attribution": "Landsat imagery catalogue courtesy of the U.S. Geological Survey, accessed via Google Earth Engine.",
   "adapter": "historical",
   "reader": "provider_series",
-  "minutes": 1440,
+  "minutes": 20160,
   "cadence": "Monthly observations, with a catalogue recheck every two weeks",
   "period": "month",
   "minimum_periods": 3,
