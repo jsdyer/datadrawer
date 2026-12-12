@@ -79,7 +79,7 @@ export function updates(data) {
       function display() {
         const words = fold(search.value).trim().split(/\s+/);
         const matches = api => {
-          const term = fold([api.name, api.access, api.tool, api.join_fields, api.use, api.endpoint].join(" "));
+          const term = fold([api.name, api.access, api.refresh, api.tool, api.join_fields, api.use, api.endpoint].join(" "));
           return words.every(word => term.includes(word));
         };
         const active = companion_tools.filter(matches).sort((a,b) => a.name.localeCompare(b.name));
@@ -91,8 +91,8 @@ export function updates(data) {
         $("candidateHeading").hidden = !future.length;
         live.replaceChildren(...active.map(api => {
           const row = el("li"), info = el("details");
-          row.append(link(api.name, api.view), " · " + api.access, el("p",api.use));
-          info.append(el("summary", "Endpoint and fields"), el("code", api.endpoint), el("p", api.join_fields));
+          row.append(link(api.name, api.view), " · " + (api.refresh || api.access), el("p",api.use));
+          info.append(el("summary", "Endpoint and fields"), el("p", "Access via " + api.access), el("code", api.endpoint), el("p", api.join_fields));
           row.append(info);
           return row;
         }));

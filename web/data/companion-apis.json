@@ -6,7 +6,8 @@
     "view": "https://coolcode.ca/bidwindow/us-opportunities/",
     "access": "Key",
     "join_fields": "Notice ID, NAICS and posted date",
-    "use": "Follow active U.S. solicitations alongside tender research."
+    "use": "Follow active U.S. solicitations alongside tender research.",
+    "refresh": "Daily check"
   },
   {
     "tool": "bookgraveyard",
@@ -15,7 +16,8 @@
     "view": "https://coolcode.ca/bookgraveyard/google-books/",
     "access": "Key",
     "join_fields": "ISBN-13",
-    "use": "Check edition-level ISBN matches against library catalogue records."
+    "use": "Check edition-level ISBN matches against library catalogue records.",
+    "refresh": "Saved at publication"
   },
   {
     "tool": "broadbandatlas",
@@ -24,7 +26,8 @@
     "view": "https://coolcode.ca/broadbandatlas/us-editions/",
     "access": "FCC username and token",
     "join_fields": "Filing edition, as-of date and data type",
-    "use": "Use FCC release dates when comparing coverage publications."
+    "use": "Use FCC release dates when comparing coverage publications.",
+    "refresh": "Monthly check"
   },
   {
     "tool": "charityflows",
@@ -33,7 +36,8 @@
     "view": "https://coolcode.ca/charityflows/england-wales/",
     "access": "Key",
     "join_fields": "Charity number and reporting period",
-    "use": "Link a firm-specific registration, including its jurisdiction."
+    "use": "Link a firm-specific registration, including its jurisdiction.",
+    "refresh": "Monthly check"
   },
   {
     "tool": "forecastreceipt",
@@ -42,7 +46,8 @@
     "view": "https://coolcode.ca/forecastreceipt/?provider=metoffice-global-spot",
     "access": "Key",
     "join_fields": "Location, forecast issue time and valid hour",
-    "use": "Compare the first 24 hours of provider forecasts for one airport."
+    "use": "Compare the first 24 hours of provider forecasts for one airport.",
+    "refresh": "Every six hours"
   },
   {
     "tool": "govgrade",
@@ -51,7 +56,8 @@
     "view": "https://coolcode.ca/govgrade/performance/",
     "access": "Key",
     "join_fields": "Origin, form factor, collection window and LCP p75",
-    "use": "Compare phone LCP across the same 28-day periods. The directory keeps earlier weekly results. Visitor checks retrieve up to 40 periods on demand without changing the list."
+    "use": "Compare phone LCP across the same 28-day periods. The directory keeps earlier weekly results. Visitor checks retrieve up to 40 periods on demand without changing the list.",
+    "refresh": "Weekly collection and live search"
   },
   {
     "tool": "govgrade",
@@ -60,7 +66,8 @@
     "view": "https://coolcode.ca/govgrade/performance/",
     "access": "Key",
     "join_fields": "Requested URL, mobile strategy and test timestamp",
-    "use": "Track a separately dated mobile Lighthouse run for CoolCode. A visitor can open a custom page on Google without adding it to collection."
+    "use": "Track a separately dated mobile Lighthouse run for CoolCode. A visitor can open a custom page on Google without adding it to collection.",
+    "refresh": "Weekly check"
   },
   {
     "tool": "gridpulse",
@@ -69,7 +76,8 @@
     "view": "https://coolcode.ca/gridpulse/market-data/",
     "access": "Key",
     "join_fields": "Settlement date, UTC hour and CAD/MWh",
-    "use": "Compare hourly wholesale prices across dated records."
+    "use": "Compare hourly wholesale prices across dated records.",
+    "refresh": "Daily check"
   },
   {
     "tool": "gridpulse",
@@ -78,7 +86,8 @@
     "view": "https://coolcode.ca/gridpulse/market-data/bc/",
     "access": "Key",
     "join_fields": "Province, local hour and reporting year",
-    "use": "Compare the same month across completed B.C. years from 2018. Check each year for twelve months before plotting demand peaks."
+    "use": "Compare the same month across completed B.C. years from 2018. Check each year for twelve months before plotting demand peaks.",
+    "refresh": "Every 90 days"
   },
   {
     "tool": "gridpulse",
@@ -87,7 +96,8 @@
     "view": "https://coolcode.ca/gridpulse/market-data/europe/?kind=forecast",
     "access": "Token",
     "join_fields": "Bidding-zone EIC, UTC interval, MW, A65 document and A01 process",
-    "use": "Compare day-ahead total load forecasts by zone and date. Forecasts and measured demand have different coverage."
+    "use": "Compare day-ahead total load forecasts by zone and date. Forecasts and measured demand have different coverage.",
+    "refresh": "Daily check"
   },
   {
     "tool": "gridpulse",
@@ -96,7 +106,8 @@
     "view": "https://coolcode.ca/gridpulse/market-data/europe/",
     "access": "Public API",
     "join_fields": "Country, UTC interval, load series and unit",
-    "use": "Compare European electricity demand by country and day in MW. Dutch figures include adjustments using Statistics Netherlands data. Check source coverage before joining to bidding zones."
+    "use": "Compare European electricity demand by country and day in MW. Dutch figures include adjustments using Statistics Netherlands data. Check source coverage before joining to bidding zones.",
+    "refresh": "Daily rotation by country"
   },
   {
     "tool": "gridpulse",
@@ -105,7 +116,8 @@
     "view": "https://coolcode.ca/gridpulse/market-data/gas-notices/",
     "access": "Key",
     "join_fields": "Publication date and sampled page",
-    "use": "Track sampled publication counts while retaining the sample boundary."
+    "use": "Track sampled publication counts while retaining the sample boundary.",
+    "refresh": "Daily check"
   },
   {
     "tool": "headlinevault",
@@ -114,7 +126,8 @@
     "view": "https://coolcode.ca/headlinevault/coverage/?view=full",
     "access": "Token",
     "join_fields": "Search term, collection ID and date",
-    "use": "Look up a topic across 12 weeks of the U.S. national collection. Divide matches by indexed stories for the same week and collection. Keep weekly headline samples separate."
+    "use": "Look up a topic across 12 weeks of the U.S. national collection. Divide matches by indexed stories for the same week and collection. Keep weekly headline samples separate.",
+    "refresh": "Weekly collection and live search"
   },
   {
     "tool": "broadbandatlas",
@@ -123,7 +136,8 @@
     "view": "https://coolcode.ca/broadbandatlas/us-editions/",
     "access": "FCC username and token",
     "join_fields": "As-of date, state FIPS, technology and file ID",
-    "use": "Compare filing volume by state and technology. Counts can include the same location for different providers."
+    "use": "Compare filing volume by state and technology. Counts can include the same location for different providers.",
+    "refresh": "Monthly check"
   },
   {
     "tool": "charityflows",
@@ -132,7 +146,8 @@
     "view": "https://coolcode.ca/charityflows/england-wales/",
     "access": "Public bulk download",
     "join_fields": "Jurisdiction, registered charity number, organisation number and financial year end",
-    "use": "Compare reported income and expenditure in GBP for two registered main charities."
+    "use": "Compare reported income and expenditure in GBP for two registered main charities.",
+    "refresh": "Monthly check"
   },
   {
     "tool": "bookgraveyard",
@@ -141,7 +156,8 @@
     "view": "https://coolcode.ca/bookgraveyard/google-books/",
     "access": "Public lookup",
     "join_fields": "ISBN-10, ISBN-13 and Open Library edition key",
-    "use": "Resolve the ISBN printed on a book or supplied by an edition record."
+    "use": "Resolve the ISBN printed on a book or supplied by an edition record.",
+    "refresh": "Live lookup"
   },
   {
     "tool": "gridpulse",
@@ -150,7 +166,8 @@
     "view": "https://coolcode.ca/gridpulse/market-data/",
     "access": "Public derived JSON",
     "join_fields": "Alberta settlement date and UTC hour beginning",
-    "use": "Data Drawer reuses validated Alberta daily mean, low and high prices and links to hourly detail."
+    "use": "Data Drawer reuses validated Alberta daily mean, low and high prices and links to hourly detail.",
+    "refresh": "Daily check"
   },
   {
     "tool": "broadbandatlas",
@@ -159,7 +176,8 @@
     "view": "https://coolcode.ca/broadbandatlas/us-editions/?mode=share&state=53&speed=100_20",
     "access": "FCC username and token",
     "join_fields": "Edition, file ID, state FIPS, residential units, area, technology and speed tier",
-    "use": "Join the fixed geography summary file ID from the FCC release manifest. Compare residential availability within rural, urban or statewide areas. Never divide filing counts by population."
+    "use": "Join the fixed geography summary file ID from the FCC release manifest. Compare residential availability within rural, urban or statewide areas. Never divide filing counts by population.",
+    "refresh": "Monthly check"
   },
   {
     "tool": "charityflows",
@@ -168,7 +186,8 @@
     "view": "https://coolcode.ca/charityflows/england-wales/?register=sc",
     "access": "Public ZIP of register CSV",
     "join_fields": "SC registration number and financial year end",
-    "use": "Compare Scottish income and expenditure with UK filings. Preserve leading zeros and check for cross-border registrations."
+    "use": "Compare Scottish income and expenditure with UK filings. Preserve leading zeros and check for cross-border registrations.",
+    "refresh": "Monthly check"
   },
   {
     "tool": "charityflows",
@@ -177,7 +196,8 @@
     "view": "https://coolcode.ca/charityflows/england-wales/?register=ni",
     "access": "Public register CSV",
     "join_fields": "NIC registration number and financial period end",
-    "use": "Compare filed income and expenditure. Remove deregistered entries and distinguish missing returns from reported zeros."
+    "use": "Compare filed income and expenditure. Remove deregistered entries and distinguish missing returns from reported zeros.",
+    "refresh": "Monthly check"
   },
   {
     "tool": "headlinevault",
@@ -186,7 +206,8 @@
     "view": "https://coolcode.ca/headlinevault/coverage/",
     "access": "Token",
     "join_fields": "Collection ID, week starting Monday and normalized search words",
-    "use": "Compare two local queries by count, share and overlap over 4, 8 or 12 weeks of sampled US titles. Keep separate from full-collection searches."
+    "use": "Compare two local queries by count, share and overlap over 4, 8 or 12 weeks of sampled US titles. Keep separate from full-collection searches.",
+    "refresh": "Weekly check"
   },
   {
     "tool": "forecastreceipt",
@@ -195,7 +216,8 @@
     "view": "https://coolcode.ca/forecastreceipt/?station=halifax&provider=openweather",
     "access": "Key",
     "join_fields": "Coordinates, station, forecast capture UTC, valid UTC and provider",
-    "use": "Compare prospective forecast temperatures to unflagged airport readings. Only score a provider after its receipt is saved."
+    "use": "Compare prospective forecast temperatures to unflagged airport readings. Only score a provider after its receipt is saved.",
+    "refresh": "Every six hours"
   },
   {
     "tool": "govgrade",
@@ -204,7 +226,8 @@
     "view": "https://coolcode.ca/govgrade/performance/",
     "access": "Public HTML",
     "join_fields": "Department name and HTTPS .ca hostname",
-    "use": "Discover public hosts for CrUX. Departments sharing a host also share the same measurement."
+    "use": "Discover public hosts for CrUX. Departments sharing a host also share the same measurement.",
+    "refresh": "Weekly check"
   },
   {
     "tool": "museumdrawer",
@@ -213,7 +236,8 @@
     "view": "https://coolcode.ca/museumdrawer/library/",
     "access": "Public RIS archive",
     "join_fields": "Bibliography ID, publication year, title, subject and author",
-    "use": "Search BHL title metadata locally. Join the bibliography ID to TitleID for literature linked from a specimen. Check the separate rights statement for each scan."
+    "use": "Search BHL title metadata locally. Join the bibliography ID to TitleID for literature linked from a specimen. Check the separate rights statement for each scan.",
+    "refresh": "Monthly check"
   },
   {
     "tool": "museumdrawer",
@@ -222,7 +246,8 @@
     "view": "https://coolcode.ca/museumdrawer/library/",
     "access": "Key",
     "join_fields": "GBIF canonical scientific name, BHL TitleID, ItemID and PageID",
-    "use": "Look up scientific names in digitized literature. A mention does not establish an identification or a collection location."
+    "use": "Look up scientific names in digitized literature. A mention does not establish an identification or a collection location.",
+    "refresh": "Monthly check · names cached for 120 days"
   },
   {
     "tool": "patentattic",
@@ -231,7 +256,8 @@
     "view": "https://coolcode.ca/patentattic/?view=families",
     "access": "OAuth 2.0 client credentials",
     "join_fields": "Canadian application number as CA.number.A1, publication authority, document number, kind and date",
-    "use": "Compare family publication dates across offices using derived results. These links alone do not show a patent grant or current legal status."
+    "use": "Compare family publication dates across offices using derived results. These links alone do not show a patent grant or current legal status.",
+    "refresh": "Weekly check"
   },
   {
     "tool": "oceanobservatory",
@@ -240,7 +266,8 @@
     "view": "https://coolcode.ca/oceanobservatory/?view=world",
     "access": "Public WMTS",
     "join_fields": "Dataset cmems_obs-ins_glo_phy-temp-sal_nrt_oa_P1M, month, longitude, latitude, depth, TEMP and PSAL",
-    "use": "Use GetCapabilities, GetTile and GetFeatureInfo to explore monthly gridded ocean readings. Keep these analyses separate from measurements at a Canadian sensor."
+    "use": "Use GetCapabilities, GetTile and GetFeatureInfo to explore monthly gridded ocean readings. Keep these analyses separate from measurements at a Canadian sensor.",
+    "refresh": "Live lookup"
   },
   {
     "tool": "oceanobservatory",
@@ -249,7 +276,8 @@
     "view": "https://coolcode.ca/oceanobservatory/?view=world",
     "access": "Public catalogue, Marine account for Toolbox",
     "join_fields": "Dataset cmems_obs-ins_glo_phy-temp-sal_nrt_oa_P1M, grid cell, month and depth in metres",
-    "use": "Use the Marine Toolbox for optional archive refreshes of temperature and practical salinity. Product DOI 10.48670/moi-00037."
+    "use": "Use the Marine Toolbox for optional archive refreshes of temperature and practical salinity. Product DOI 10.48670/moi-00037.",
+    "refresh": "Manual archive"
   },
   {
     "tool": "radarscenes",
@@ -258,7 +286,8 @@
     "view": "https://coolcode.ca/radarscenes/?view=explore",
     "access": "Public",
     "join_fields": "Place, administrative area, country, latitude and longitude",
-    "use": "Choose between places with the same name before requesting nearby satellite scenes."
+    "use": "Choose between places with the same name before requesting nearby satellite scenes.",
+    "refresh": "Live lookup"
   },
   {
     "tool": "radarscenes",
@@ -267,7 +296,8 @@
     "view": "https://coolcode.ca/radarscenes/?view=explore",
     "access": "Public STAC",
     "join_fields": "WGS84 bounds, acquisition time, orbit and scene ID",
-    "use": "Find a radar pass over a flood or shoreline. Compare the same orbit and polarization when following changes."
+    "use": "Find a radar pass over a flood or shoreline. Compare the same orbit and polarization when following changes.",
+    "refresh": "Live lookup"
   },
   {
     "tool": "radarscenes",
@@ -276,7 +306,8 @@
     "view": "https://coolcode.ca/radarscenes/?view=explore",
     "access": "Public",
     "join_fields": "Collection, STAC item ID, polarization and bounds",
-    "use": "Render a selected radar scene over the same extent as the comparison layer."
+    "use": "Render a selected radar scene over the same extent as the comparison layer.",
+    "refresh": "Live lookup"
   },
   {
     "tool": "radarscenes",
@@ -285,7 +316,8 @@
     "view": "https://coolcode.ca/radarscenes/?view=explore",
     "access": "Public WMS",
     "join_fields": "Layer, UTC date and geographic bounds",
-    "use": "Check optical context for a radar pass. Clouds and different observation times affect the comparison."
+    "use": "Check optical context for a radar pass. Clouds and different observation times affect the comparison.",
+    "refresh": "Live lookup"
   },
   {
     "tool": "radarscenes",
@@ -294,7 +326,8 @@
     "view": "https://coolcode.ca/radarscenes/?view=terrain",
     "access": "OAuth 2.0",
     "join_fields": "Sentinel-1 GRD, acquisition interval, polarization, grid and bounds",
-    "use": "Align radar backscatter with elevation for the saved Canadian study areas. Dark pixels alone do not establish a flood."
+    "use": "Align radar backscatter with elevation for the saved Canadian study areas. Dark pixels alone do not establish a flood.",
+    "refresh": "Saved study"
   },
   {
     "tool": "radarscenes",
@@ -303,7 +336,8 @@
     "view": "https://coolcode.ca/radarscenes/?view=terrain",
     "access": "Public",
     "join_fields": "Collection, granule ID and geographic footprint",
-    "use": "Locate NASADEM tiles for the study grid before downloading elevations."
+    "use": "Locate NASADEM tiles for the study grid before downloading elevations.",
+    "refresh": "Saved study"
   },
   {
     "tool": "radarscenes",
@@ -312,7 +346,8 @@
     "view": "https://coolcode.ca/radarscenes/?view=terrain",
     "access": "Token",
     "join_fields": "Granule ID, tile coordinates, elevation units and vertical datum",
-    "use": "Compare heights across the study grid. Check the height reference before combining with water levels."
+    "use": "Compare heights across the study grid. Check the height reference before combining with water levels.",
+    "refresh": "Saved study"
   },
   {
     "tool": "radarscenes",
@@ -321,7 +356,8 @@
     "view": "https://coolcode.ca/radarscenes/?view=terrain",
     "access": "Key",
     "join_fields": "COP90, WGS84 bounds, grid spacing and vertical datum",
-    "use": "Check terrain around a scene against a second elevation model. Differences can reflect resolution or surface cover."
+    "use": "Check terrain around a scene against a second elevation model. Differences can reflect resolution or surface cover.",
+    "refresh": "Saved study"
   },
   {
     "tool": "recallradar",
@@ -330,7 +366,8 @@
     "view": "https://coolcode.ca/recallradar/us/",
     "access": "Public CSV",
     "join_fields": "Recall number, date, brand and product",
-    "use": "Look for the same model in Canadian notices. Confirm the affected product and market on both official pages."
+    "use": "Look for the same model in Canadian notices. Confirm the affected product and market on both official pages.",
+    "refresh": "Daily check"
   },
   {
     "tool": "recallradar",
@@ -339,7 +376,8 @@
     "view": "https://coolcode.ca/recallradar/us/",
     "access": "Public CSV",
     "join_fields": "Notice number, date and product",
-    "use": "Keep safety warnings separate from formal recalls in comparisons."
+    "use": "Keep safety warnings separate from formal recalls in comparisons.",
+    "refresh": "Daily check"
   },
   {
     "tool": "recallradar",
@@ -348,7 +386,8 @@
     "view": "https://coolcode.ca/recallradar/us/",
     "access": "Public RSS",
     "join_fields": "Notice URL and publication date",
-    "use": "Check recent notices between bulk editions and merge a headline with its full notice when available."
+    "use": "Check recent notices between bulk editions and merge a headline with its full notice when available.",
+    "refresh": "Daily check"
   },
   {
     "tool": "recallradar",
@@ -357,7 +396,8 @@
     "view": "https://coolcode.ca/recallradar/us/",
     "access": "Application key",
     "join_fields": "ProductCategoryId and ProductCategoryPublicName",
-    "use": "Attach published category names to aggregate incident counts."
+    "use": "Attach published category names to aggregate incident counts.",
+    "refresh": "Daily check"
   },
   {
     "tool": "recallradar",
@@ -366,7 +406,8 @@
     "view": "https://coolcode.ca/recallradar/us/",
     "access": "Application key",
     "join_fields": "Report ID, publication month and ProductCategoryId",
-    "use": "Compare report volumes by category. Reports do not establish a defect, a recall or risk per product sold."
+    "use": "Compare report volumes by category. Reports do not establish a defect, a recall or risk per product sold.",
+    "refresh": "Daily check"
   },
   {
     "tool": "recreationatlas",
@@ -375,7 +416,8 @@
     "view": "https://coolcode.ca/recreationatlas/?view=us",
     "access": "Public ZIP",
     "join_fields": "EntityType, EntityID, FacilityID, RecAreaID, state and coordinates",
-    "use": "Locate federal recreation facilities and areas. Use the entity type with its ID and check availability separately."
+    "use": "Locate federal recreation facilities and areas. Use the entity type with its ID and check availability separately.",
+    "refresh": "Weekly check"
   },
   {
     "tool": "recreationatlas",
@@ -384,7 +426,8 @@
     "view": "https://coolcode.ca/recreationatlas/?view=us",
     "access": "Key",
     "join_fields": "ActivityID, EntityType and EntityID",
-    "use": "Filter facilities by activity and compare recreation opportunities with park locations."
+    "use": "Filter facilities by activity and compare recreation opportunities with park locations.",
+    "refresh": "Weekly check"
   },
   {
     "tool": "recreationatlas",
@@ -393,7 +436,8 @@
     "view": "https://coolcode.ca/recreationatlas/?view=us",
     "access": "Key",
     "join_fields": "OrgID, EntityType and EntityID",
-    "use": "Identify each managing organization and group recreation areas without relying on name matches."
+    "use": "Identify each managing organization and group recreation areas without relying on name matches.",
+    "refresh": "Weekly check"
   },
   {
     "tool": "researchgrants",
@@ -402,7 +446,8 @@
     "view": "https://coolcode.ca/researchgrants/?view=europe",
     "access": "Public ZIP",
     "join_fields": "Project ID, organisation ID, role, country and start year",
-    "use": "Find projects with Canadian partners. Keep whole-project EU funding in euros separate from amounts received by each participant."
+    "use": "Find projects with Canadian partners. Keep whole-project EU funding in euros separate from amounts received by each participant.",
+    "refresh": "Monthly check"
   },
   {
     "tool": "researchgrants",
@@ -411,6 +456,7 @@
     "view": "https://coolcode.ca/researchgrants/?view=europe",
     "access": "Key",
     "join_fields": "Query scope, extraction status and edition date",
-    "use": "Check an authenticated search for Canada-linked projects against a dated bulk release. Allow for different update times."
+    "use": "Find Canadian participants across EU programmes in the December 2026 export. The account check reads existing extraction status only. The monthly Horizon Europe file covers a different period.",
+    "refresh": "Dated Canada export"
   }
 ]

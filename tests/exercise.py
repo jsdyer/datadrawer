@@ -107,6 +107,11 @@ def check(p, w):
     for term, page in [("RIDB", "recreationatlas"), ("SaferProducts", "recallradar"), ("NASADEM", "radarscenes"), ("CORDIS", "researchgrants")]:
         p.fill("#apiFilter", term)
         assert p.locator(f"#companionList a[href*='{page}']").count() >= 1
+    p.fill("#apiFilter", "weekly ridb")
+    assert "Weekly check" in p.inner_text("#companionList")
+    p.fill("#apiFilter", "live govgrade")
+    assert "Weekly collection and live search" in p.inner_text("#companionList")
+    assert "PageSpeed Insights" not in p.inner_text("#companionList")
     p.fill("#apiFilter", "xyz-no-such-service-here")
     assert "No matching" in p.inner_text("#apiMatches")
     p.fill("#apiFilter", "")
