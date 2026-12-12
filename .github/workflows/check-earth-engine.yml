@@ -1,0 +1,58 @@
+name: Check Earth Engine
+
+on:
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  read-public-asset:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      id-token: write
+    steps:
+      - name: Sign in to Google using the repository identity
+        id: auth
+        uses: google-github-actions/auth@7c6bc770dae815cd3e89ee6cdf493a5fab2cc093 # v3.0.0
+        with:
+          project_id: ${{ vars.EE_GCP_PROJECT }}
+          workload_identity_provider: ${{ vars.EE_WIF_PROVIDER }}
+          service_account: ${{ vars.EE_SERVICE_ACCOUNT }}
+          token_format: access_token
+          access_token_scopes: https://www.googleapis.com/auth/earthengine.readonly
+          access_token_lifetime: 300s
+          create_credentials_file: false
+          export_environment_variables: false
+
+      - name: Read NASA elevation dataset metadata
+        shell: python
+        env:
+          EE_TOKEN: ${{ steps.auth.outputs.access_token }}
+          EE_PROJECT: ${{ vars.EE_GCP_PROJECT }}
+        run: |
+          import json
+          import os
+          from urllib.error import HTTPError
+          from urllib.request import Request, urlopen
+
+          asset = "projects/earthengine-public/assets/USGS/SRTMGL1_003"
+          request = Request(
+              f"https://earthengine.googleapis.com/v1/{asset}",
+              headers={
+                  "Authorization": "Bearer " + os.environ["EE_TOKEN"],
+                  "X-Goog-User-Project": os.environ["EE_PROJECT"],
+              },
+          )
+          try:
+              with urlopen(request, timeout=30) as response:
+                  metadata = json.load(response)
+          except HTTPError as error:
+              raise SystemExit(
+                  f"Earth Engine returned HTTP {error.code}. Check project registration, "
+                  "API enablement and the two project roles on ee-reader."
+              ) from None
+
+          if metadata.get("name") != asset or metadata.get("type") != "IMAGE":
+              raise SystemExit("Earth Engine returned unexpected dataset metadata.")
+          print("Earth Engine connection verified. Read NASA SRTM elevation metadata.")
