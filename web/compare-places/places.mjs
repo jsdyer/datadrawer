@@ -8,12 +8,15 @@ const link = (url, label) => node('a', label, {href:url});
 const params = new URLSearchParams(location.search);
 const homes = params.get('topic') === 'homes';
 const world = params.get('topic')==='world';
-const key=world?String:monthKey, label=world?String:monthLabel, month=world?(v=>/^\d{4}$/.test(v)?Number(v):NaN):parseMonth;
-const step=world?1:12;
+const crops = params.get('topic')==='crops';
+const annual = world || crops;
+let harvest;
+const key=annual?String:monthKey, label=annual?String:monthLabel, month=annual?(v=>/^\d{4}$/.test(v)?Number(v):NaN):parseMonth;
+const step=annual?1:12;
 let metric='lifecsv';
-const topic = world?'world':homes ? 'homes' : 'airports';
+const topic = crops?'crops':world?'world':homes ? 'homes' : 'airports';
 let defaults = world?['CAN','GBR']:homes ? ['E12000007','E08000003'] : ['5100','169'];
-const root = world?'../international/':homes ? '/housing-pulse/uk/' : '/planehere/airport-traffic/';
+const root = crops?'/harvestcompare/':world?'../international/':homes ? '/housing-pulse/uk/' : '/planehere/airport-traffic/';
 let source = homes ? '/housing-pulse/data/uk/AveragePrice.json' : root + 'data/traffic.json';
 const selectors = [$('first'), $('second')];
 let unit = homes ? 'average price' : 'movements';
@@ -21,7 +24,7 @@ const format = new Intl.NumberFormat('en-GB');
 const pctFormat = new Intl.NumberFormat('en-GB',{maximumFractionDigits:1,signDisplay:'exceptZero'});
 const amount = v => v===null ? 'No figure' : (homes?'£':'') + format.format(v);
 const pct = v => v===null ? 'No figure' : pctFormat.format(v)+'%';
-const short = p => homes || world ? p.name : p.name.split(',')[0];
+const short = p => homes || annual ? p.name : p.name.split(',')[0];
 let topicName = homes ? 'UK home prices' : 'Canadian airports';
 const badge = i => node('b',i?'B':'A',{className:i?'cp-b':'cp-a'});
 const userMonth = name => month(params.get(name));
@@ -30,6 +33,43 @@ let all, pair, dates, from, to, series, index;
 let percent = params.get('view') !== 'amount';
 let challenge = params.get('challenge') === '1';
 $(topic).setAttribute('aria-current','page');
+if (challenge) document.querySelector('.cp-grid').classList.add('shared-quiz');
+
+function harvestControls(measures) {
+  const {source,catalogue,crop,checked}=harvest;
+  const ca=source==='ca';
+  topicName=crop.name+' · '+measures[metric][0].toLowerCase();
+  unit=measures[metric][1];
+  $('harvest').hidden=false;
+  $('region').value=source;
+  for(const c of catalogue.crops) $('crop').add(new Option(c.name,c.id,false,c.id===crop.id));
+  for(const [id,[name]] of Object.entries(measures)) $('harvestMetric').add(new Option(name,id,false,id===metric));
+  $('region').onchange=()=>{location.search=new URLSearchParams({topic,source:$('region').value});};
+  $('crop').onchange=$('harvestMetric').onchange=()=>{
+    const next=new URLSearchParams(location.search);
+    next.set('crop',$('crop').value);
+    next.set('metric',$('harvestMetric').value);
+    next.set('source',source);
+    next.delete('challenge');
+    location.search=next;
+  };
+  const shortcuts=$('shortcuts');
+  shortcuts.append(link('?topic=crops&source=fao&crop=656&a=21&b=238&metric=production&from=2000&to=2024&challenge=1','Guess coffee growth · Brazil or Ethiopia?'),
+    document.createElement('br'),link('?topic=crops&source=ca&crop=16&a=10&b=11&metric=yield','Canola yields · Saskatchewan and Alberta'));
+  put('amount',measures[metric][0]);
+  $('cursor').setAttribute('aria-label','Inspect a harvest year');
+  put('coverage',all.length+' places with at least two figures. Pick two with years in common.');
+  put('more','Compare harvests and rankings');
+  put('meaning','Production counts tonnes harvested. Yield divides tonnes by harvested hectares. More land can mean a larger crop even when each hectare produces less. The challenge compares percentage changes between years with figures for both places.');
+  put('dates','Source edition '+catalogue.edition+' · Checked '+checked+'. '+(ca?'Estimates can be revised. Canada includes the provinces.':'Coverage varies by crop. Some records are regional totals, estimates or historical territories.'));
+  put('credit',ca?
+    'Adapted from Statistics Canada, table 32-10-0359-01, Estimated areas, yield, production, average farm price and total farm value of principal field crops, '+catalogue.first+'–'+catalogue.last+'. This does not constitute an endorsement by Statistics Canada of this product.':
+    'FAO. '+catalogue.edition.slice(0,4)+'. FAOSTAT, Crops and livestock products. Accessed '+checked+'. Adapted by CoolCode under CC BY 4.0.');
+  $('sources').append(...(ca?
+    [link('https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=3210035901','Statistics Canada table'),link('https://www.statcan.gc.ca/en/terms-conditions/open-licence','Statistics Canada Open Licence')]:
+    [link('https://www.fao.org/faostat/en/#data/QCL','FAOSTAT QCL'),link('https://creativecommons.org/licenses/by/4.0/','CC BY 4.0')]),
+    link(root,'Harvest Compare'),link('../tool-apis/?scope=notes&apiQuery=harvestcompare','Source details'));
+}
 
 function explain(data) {
   if(world){
@@ -71,7 +111,8 @@ function explain(data) {
 
 function address(quiz) {
   const q = new URLSearchParams({topic,a:pair[0].id,b:pair[1].id,from:key(from),to:key(to)});
-  if (world) q.set('metric',metric);
+  if (annual) q.set('metric',metric);
+  if (crops) { q.set('source',harvest.source); q.set('crop',harvest.crop.id); }
   if (quiz) q.set('challenge','1');
   if (!percent) q.set('view','amount');
   if (!quiz && series[index].n!==to) q.set('at',key(series[index].n));
@@ -81,6 +122,10 @@ function links() {
   $('challenge').href = address(true);
   $('share').href = address(false);
   history.replaceState(null,'',address(challenge));
+  if(crops){
+    $('more').href=root+'#'+new URLSearchParams({source:harvest.source,crop:harvest.crop.id,metric,a:pair[0].id,b:pair[1].id,year:series[index].n});
+    return;
+  }
   if(world)return;
   const current = key(series[index].n);
   const extra = homes ? {metric:'AveragePrice',mode:'level',span:'all',end:key(to)} : {metric:'total'};
@@ -95,9 +140,10 @@ function inspect() {
   put('cursor-date',label(n));
   const cards = pair.map((p,i)=>{
     const card = node('article','');
-    card.append(node('b',(i?'B · ':'A · ')+short(p)),node('strong',percent?pct(changes[i]):amount(amounts[i])),
+    card.append(node('b',(i?'B · ':'A · ')+short(p)),node('strong',percent?pct(changes[i]):amount(amounts[i])+(crops&&amounts[i]!==null?' '+({yield:'t/ha',production:'t',area:'ha'})[metric]:'')),
       node('small',(i?'Dashed':'Solid')+' · '+amount(series[0].amounts[i])+' → '+amount(amounts[i])+
         (percent || changes[i]===null?'':' ('+pct(changes[i])+')')));
+    if(crops && p.notes[n-p.start]) card.append(node('small',p.notes[n-p.start]));
     return card;
   });
   $('cards').replaceChildren(...cards);
@@ -114,9 +160,10 @@ function render(guess=null) {
   $('game').hidden = !challenge;
   $('result').hidden = challenge;
   $('verdict').hidden = guess===null;
+  document.querySelector('.cp-jump a').textContent=challenge?'Go to the question':'Skip to results';
   put('guess',challenge?'Show chart':'Let me guess');
-  put('range',topicName+(world?' · '+unit:'')+' · '+label(from)+' – '+label(to));
-  put('question',world?'Which had the higher percentage change?':homes?'Where did home prices grow faster?':'Which airport saw more growth in movements?');
+  put('range',topicName+(annual?' · '+unit:'')+' · '+label(from)+' – '+label(to));
+  put('question',crops?'Where did '+({yield:'yield',production:'production',area:'harvested area'})[metric]+' grow faster?':annual?'Which had the higher percentage change?':homes?'Where did home prices grow faster?':'Which airport saw more growth in movements?');
   if (challenge) {
     $('cards').replaceChildren();
     $('lines').replaceChildren();
@@ -204,7 +251,13 @@ function find() {
   $('matches').replaceChildren(...(results.length ? results : [node('p','No matches. Try a shorter name.')]));
 }
 function download() {
-  const url = URL.createObjectURL(new Blob([csv(series,pair,homes,world?unit:'')],{type:'text/csv;charset=utf-8'}));
+  const text = csv(series,pair,homes,crops?topicName+' ('+unit+')':world?unit:'');
+  const output = crops ? text.split('\r\n').map((line,i)=>{
+    const quote=v=>'"'+v.replaceAll('"','""')+'"';
+    const fields=i?[...pair.map(p=>p.notes[series[i-1].n-p.start]),$('credit').textContent+' '+$('sources').querySelector('a').href]:['A source notes','B source notes','Source'];
+    return line+','+fields.map(quote).join(',');
+  }).join('\r\n'):text;
+  const url = URL.createObjectURL(new Blob([output],{type:'text/csv;charset=utf-8'}));
   const a = link(url,'');
   a.download='data-drawer-'+topic+'-'+key(from)+'-'+key(to)+'.csv';
   a.click();
@@ -257,17 +310,37 @@ async function init() {
       location.search=next;
     };
   }
-  const response=await fetch(source,{credentials:'omit',referrerPolicy:'no-referrer'});
-  if (!response.ok) throw Error('Missing data');
-  const data=await response.json();
-  all=places(data,homes,world);
+  let data;
+  if(crops) {
+    const {loadHarvest,measures}=await import('./harvest.mjs');
+    harvest=await loadHarvest(params);
+    ({all,metric,defaults}=harvest);
+    harvestControls(measures);
+    if(!defaults.length) {
+      $('progress').hidden=true;
+      $('experience').hidden=false;
+      for(const child of document.querySelector('.cp-picks').children) {
+        if(!['choose','shortcuts','harvest','coverage'].includes(child.id))child.hidden=true;
+      }
+      document.querySelector('.cp-results').replaceChildren(
+        node('h2','Too few shared years for a challenge'),
+        node('p','Try another crop or measure. You can still explore individual records.'),
+        link(root+'#'+new URLSearchParams({source:harvest.source,crop:harvest.crop.id,metric}),'See available harvests ↗'));
+      return;
+    }
+  } else {
+    const response=await fetch(source,{credentials:'omit',referrerPolicy:'no-referrer'});
+    if (!response.ok) throw Error('Missing data');
+    data=await response.json();
+    all=places(data,homes,world);
+  }
   if(world){
     const byCode=id=>all.find(p=>p.id===id);
     const a=byCode('CAN')||all[0];
     const b=byCode('GBR')||all.find(p=>p!==a&&overlap([a,p]).starts.length);
     defaults=[a.id,b.id];
   }
-  explain(data);
+  if(!crops) explain(data);
   bind();
   const chosen=['a','b'].map((k,i)=>all.find(p=>p.id===(params.get(k)||defaults[i])));
   $('experience').hidden=false;

@@ -1,6 +1,6 @@
 {
   "reviewed": "2026-12-12",
-  "catalogue": "https://github.com/jsdyer/jsdyer.github.io/blob/febe3e7c1ccef122a6dcd2a236ebafc5d54d690c/data/tools.json",
+  "catalogue": "https://github.com/jsdyer/jsdyer.github.io/blob/14c58c1b99555f5a30f7410e6ab571d21bcb261c/data/tools.json",
   "tools": {
     "abuse-kit": {
       "title": "Abuse Kit",
@@ -2788,6 +2788,31 @@
         }
       ]
     },
+    "harvestcompare": {
+      "title": "Harvest Compare",
+      "url": "/harvestcompare/",
+      "services": [
+        {
+          "name": "FAOSTAT · crop production catalogue",
+          "host": "bulks-faostat.fao.org",
+          "kind": "feed",
+          "evidence": [
+            "https://github.com/jsdyer/harvestcompare/blob/6b7cb0e509e16f209b80e1adb3cd522eb3d7dfa3/scripts/refresh.py#L16",
+            "https://github.com/jsdyer/harvestcompare/blob/6b7cb0e509e16f209b80e1adb3cd522eb3d7dfa3/scripts/refresh.py#L117"
+          ]
+        },
+        {
+          "name": "Statistics Canada · field crops",
+          "host": "www150.statcan.gc.ca",
+          "kind": "api",
+          "evidence": [
+            "https://github.com/jsdyer/harvestcompare/blob/6b7cb0e509e16f209b80e1adb3cd522eb3d7dfa3/scripts/refresh.py#L118",
+            "https://github.com/jsdyer/harvestcompare/blob/6b7cb0e509e16f209b80e1adb3cd522eb3d7dfa3/scripts/refresh.py#L119"
+          ]
+        }
+      ],
+      "revision": "6b7cb0e509e16f209b80e1adb3cd522eb3d7dfa3"
+    },
     "headerautopsy": {
       "title": "Header Autopsy",
       "url": "/headerautopsy/",
@@ -3889,7 +3914,7 @@
     "museumdrawer": {
       "title": "Museum Drawer",
       "url": "/museumdrawer/",
-      "revision": "c60f2831bbdccddb47329399a7c3eac467ddb8e5",
+      "revision": "b5eed16b295bbde445d13d5ecf56f2e40f74cc21",
       "services": [
         {
           "name": "Biodiversity Heritage Library GetNameMetadata",
@@ -3897,6 +3922,15 @@
           "kind": "api",
           "evidence": [
             "https://github.com/jsdyer/museumdrawer/blob/c60f2831bbdccddb47329399a7c3eac467ddb8e5/scripts/bhl_names.py#L14"
+          ]
+        },
+        {
+          "name": "Catalogue of Life · ChecklistBank names",
+          "host": "api.checklistbank.org",
+          "kind": "api",
+          "evidence": [
+            "https://github.com/jsdyer/museumdrawer/blob/b5eed16b295bbde445d13d5ecf56f2e40f74cc21/web/names/model.mjs#L1",
+            "https://github.com/jsdyer/museumdrawer/blob/b5eed16b295bbde445d13d5ecf56f2e40f74cc21/web/names/model.mjs#L15"
           ]
         },
         {
@@ -4075,7 +4109,7 @@
     "oceanobservatory": {
       "title": "Ocean Observatory",
       "url": "/oceanobservatory/",
-      "revision": "123edb357c403ab95e3eae72bb1555ad870603f0",
+      "revision": "d3573da7dd5703236dda2e9f6cbec07222ff374c",
       "services": [
         {
           "name": "Copernicus Marine Toolbox",
@@ -4099,6 +4133,15 @@
           "kind": "api",
           "evidence": [
             "https://github.com/jsdyer/oceanobservatory/blob/123edb357c403ab95e3eae72bb1555ad870603f0/scripts/collect.py#L13"
+          ]
+        },
+        {
+          "name": "Open-Meteo Marine · NOAA GFS Wave",
+          "host": "marine-api.open-meteo.com",
+          "kind": "api",
+          "evidence": [
+            "https://github.com/jsdyer/oceanobservatory/blob/d3573da7dd5703236dda2e9f6cbec07222ff374c/web/wave-config.mjs#L9",
+            "https://github.com/jsdyer/oceanobservatory/blob/d3573da7dd5703236dda2e9f6cbec07222ff374c/web/waves.mjs#L169"
           ]
         }
       ]
@@ -5632,14 +5675,33 @@
     "saraatlas": {
       "title": "SARA Atlas",
       "url": "/saraatlas/",
-      "revision": "acafdf730cc1840c534bee7969f33fdaeb2412f3",
+      "revision": "d1cfc8c6cde7922fc4b51bf5a87e7b8829cde103",
       "services": [
         {
+          "name": "GBIF · occurrence counts by year",
+          "host": "api.gbif.org",
+          "kind": "api",
+          "evidence": [
+            "https://github.com/jsdyer/saraatlas/blob/d1cfc8c6cde7922fc4b51bf5a87e7b8829cde103/web/gbif.mjs#L39",
+            "https://github.com/jsdyer/saraatlas/blob/d1cfc8c6cde7922fc4b51bf5a87e7b8829cde103/web/gbif.mjs#L45",
+            "https://github.com/jsdyer/saraatlas/blob/d1cfc8c6cde7922fc4b51bf5a87e7b8829cde103/web/gbif.mjs#L47"
+          ]
+        },
+        {
+          "name": "IUCN Red List · global categories",
+          "host": "api.iucnredlist.org",
+          "kind": "api",
+          "evidence": [
+            "https://github.com/jsdyer/saraatlas/blob/d1cfc8c6cde7922fc4b51bf5a87e7b8829cde103/scripts/red_list.py#L18",
+            "https://github.com/jsdyer/saraatlas/blob/d1cfc8c6cde7922fc4b51bf5a87e7b8829cde103/scripts/red_list.py#L94"
+          ]
+        },
+        {
           "name": "Justice Canada Species at Risk Act XML",
-          "host": "laws-lois.justice.gc.ca",
+          "host": "raw.githubusercontent.com",
           "kind": "feed",
           "evidence": [
-            "https://github.com/jsdyer/saraatlas/blob/acafdf730cc1840c534bee7969f33fdaeb2412f3/web/config.json#L116"
+            "https://github.com/jsdyer/saraatlas/blob/d1cfc8c6cde7922fc4b51bf5a87e7b8829cde103/web/config.json#L117"
           ]
         }
       ]
@@ -5871,6 +5933,39 @@
       "url": "/sessionharbour/",
       "revision": "d11943c59c735df0e8306795af0a569b82615382",
       "services": []
+    },
+    "setlistatlas": {
+      "title": "Setlist Atlas",
+      "url": "/setlistatlas/",
+      "services": [
+        {
+          "name": "Internet Archive · Live Music Archive",
+          "host": "archive.org",
+          "kind": "api",
+          "evidence": [
+            "https://github.com/jsdyer/setlistatlas/blob/51464cd526a5930bf8715e9d2cea70c861fced3e/web/model.mjs#L17",
+            "https://github.com/jsdyer/setlistatlas/blob/51464cd526a5930bf8715e9d2cea70c861fced3e/web/app.mjs#L206"
+          ]
+        },
+        {
+          "name": "Open-Meteo · concert cities",
+          "host": "geocoding-api.open-meteo.com",
+          "kind": "api",
+          "evidence": [
+            "https://github.com/jsdyer/setlistatlas/blob/51464cd526a5930bf8715e9d2cea70c861fced3e/web/app.mjs#L69"
+          ]
+        },
+        {
+          "name": "setlist.fm · concert setlists",
+          "host": "api.setlist.fm",
+          "kind": "api",
+          "evidence": [
+            "https://github.com/jsdyer/setlistatlas/blob/51464cd526a5930bf8715e9d2cea70c861fced3e/web/app.mjs#L28",
+            "https://github.com/jsdyer/jsdyer.github.io/blob/14c58c1b99555f5a30f7410e6ab571d21bcb261c/services/cloudflare-visitor/setlist-gateway.js#L10"
+          ]
+        }
+      ],
+      "revision": "51464cd526a5930bf8715e9d2cea70c861fced3e"
     },
     "shieldcheck": {
       "title": "Shield Check",
@@ -6984,7 +7079,7 @@
     "weatherarchive": {
       "title": "Weather Archive",
       "url": "/weatherarchive/",
-      "revision": "1239fb98f19583c9b6037095a4fdb5dd2abcce30",
+      "revision": "43bc6276f7461bf28b83751c9e6fb7aea825ead1",
       "services": [
         {
           "name": "Copernicus Climate Data Store ERA5",
@@ -7023,8 +7118,9 @@
           "host": "data.hub.api.metoffice.gov.uk",
           "kind": "api",
           "evidence": [
-            "https://github.com/jsdyer/weatherarchive/blob/1239fb98f19583c9b6037095a4fdb5dd2abcce30/scripts/met.py#L11",
-            "https://github.com/jsdyer/weatherarchive/blob/1239fb98f19583c9b6037095a4fdb5dd2abcce30/scripts/met.py#L346"
+            "https://github.com/jsdyer/weatherarchive/blob/43bc6276f7461bf28b83751c9e6fb7aea825ead1/scripts/met.py#L11",
+            "https://github.com/jsdyer/weatherarchive/blob/43bc6276f7461bf28b83751c9e6fb7aea825ead1/scripts/rain.py#L42",
+            "https://github.com/jsdyer/weatherarchive/blob/43bc6276f7461bf28b83751c9e6fb7aea825ead1/scripts/rain.py#L55"
           ]
         },
         {

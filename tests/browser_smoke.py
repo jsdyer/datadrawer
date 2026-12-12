@@ -133,6 +133,12 @@ with sync_playwright() as p:
         page.goto(url+"tool-apis/?scope=signup")
         page.wait_for_selector("#apiFilter:enabled")
         assert "DataStream" in page.inner_text("#companionList")
+        page.select_option("#scope","open")
+        page.fill("#apiFilter","FAOSTAT")
+        assert "Harvest Compare" in page.inner_text("#companionList")
+        page.fill("#apiFilter","setlist.fm")
+        assert page.locator("#companionList li").count()==0
+        page.fill("#apiFilter","")
         page.select_option("#scope","recent")
         assert "SunriseSunset.io" in page.inner_text("#companionList")
         assert not errors, errors

@@ -107,7 +107,8 @@
     "access": "Public API",
     "join_fields": "Country, UTC interval, load series and unit",
     "use": "Compare European electricity demand by country and day in MW. Dutch figures include adjustments using Statistics Netherlands data. Check source coverage before joining to bidding zones.",
-    "refresh": "Daily rotation by country"
+    "refresh": "Daily rotation by country",
+    "no_signup": true
   },
   {
     "tool": "gridpulse",
@@ -157,7 +158,8 @@
     "access": "Public lookup",
     "join_fields": "ISBN-10, ISBN-13 and Open Library edition key",
     "use": "Resolve the ISBN printed on a book or supplied by an edition record.",
-    "refresh": "Live lookup"
+    "refresh": "Live lookup",
+    "no_signup": true
   },
   {
     "tool": "gridpulse",
@@ -187,7 +189,8 @@
     "access": "Public ZIP of register CSV",
     "join_fields": "SC registration number and financial year end",
     "use": "Compare Scottish income and expenditure with UK filings. Preserve leading zeros and check for cross-border registrations.",
-    "refresh": "Monthly check"
+    "refresh": "Monthly check",
+    "no_signup": true
   },
   {
     "tool": "charityflows",
@@ -197,7 +200,8 @@
     "access": "Public register CSV",
     "join_fields": "NIC registration number and financial period end",
     "use": "Compare filed income and expenditure. Remove deregistered entries and distinguish missing returns from reported zeros.",
-    "refresh": "Monthly check"
+    "refresh": "Monthly check",
+    "no_signup": true
   },
   {
     "tool": "headlinevault",
@@ -237,7 +241,8 @@
     "access": "Public RIS archive",
     "join_fields": "Bibliography ID, publication year, title, subject and author",
     "use": "Search BHL title metadata locally. Join the bibliography ID to TitleID for literature linked from a specimen. Check the separate rights statement for each scan.",
-    "refresh": "Monthly check"
+    "refresh": "Monthly check",
+    "no_signup": true
   },
   {
     "tool": "museumdrawer",
@@ -267,7 +272,8 @@
     "access": "Public WMTS",
     "join_fields": "Dataset cmems_obs-ins_glo_phy-temp-sal_nrt_oa_P1M, month, longitude, latitude, depth, TEMP and PSAL",
     "use": "Use GetCapabilities, GetTile and GetFeatureInfo to explore monthly gridded ocean readings. Keep these analyses separate from measurements at a Canadian sensor.",
-    "refresh": "Live lookup"
+    "refresh": "Live lookup",
+    "no_signup": true
   },
   {
     "tool": "oceanobservatory",
@@ -287,7 +293,8 @@
     "access": "Public",
     "join_fields": "Place, administrative area, country, latitude and longitude",
     "use": "Choose between places with the same name before requesting nearby satellite scenes.",
-    "refresh": "Live lookup"
+    "refresh": "Live lookup",
+    "no_signup": true
   },
   {
     "tool": "radarscenes",
@@ -297,7 +304,8 @@
     "access": "Public STAC",
     "join_fields": "WGS84 bounds, acquisition time, orbit and scene ID",
     "use": "Find passes by place and dates. The search follows catalogue pages. Compare the same orbit and polarization and save matching scene IDs as CSV.",
-    "refresh": "Live lookup"
+    "refresh": "Live lookup",
+    "no_signup": true
   },
   {
     "tool": "radarscenes",
@@ -317,7 +325,8 @@
     "access": "Public WMS",
     "join_fields": "Layer, UTC date and geographic bounds",
     "use": "Compare a pass against same-day Terra MODIS or NOAA-20 VIIRS imagery. Cloud cover and different observation times can affect comparisons.",
-    "refresh": "Live lookup"
+    "refresh": "Live lookup",
+    "no_signup": true
   },
   {
     "tool": "radarscenes",
@@ -337,7 +346,8 @@
     "access": "Public",
     "join_fields": "Collection, granule ID and geographic footprint",
     "use": "Locate NASADEM tiles for the study grid before downloading elevations.",
-    "refresh": "Saved study"
+    "refresh": "Saved study",
+    "no_signup": true
   },
   {
     "tool": "radarscenes",
@@ -367,7 +377,8 @@
     "access": "Public CSV",
     "join_fields": "Recall number, date, brand and product",
     "use": "Look for the same model in Canadian notices. Confirm the affected product and market on both official pages.",
-    "refresh": "Daily check"
+    "refresh": "Daily check",
+    "no_signup": true
   },
   {
     "tool": "recallradar",
@@ -377,7 +388,8 @@
     "access": "Public CSV",
     "join_fields": "Notice number, date and product",
     "use": "Keep safety warnings separate from formal recalls in comparisons.",
-    "refresh": "Daily check"
+    "refresh": "Daily check",
+    "no_signup": true
   },
   {
     "tool": "recallradar",
@@ -387,7 +399,8 @@
     "access": "Public RSS",
     "join_fields": "Notice URL and publication date",
     "use": "Check recent notices between bulk editions and merge a headline with its full notice when available.",
-    "refresh": "Daily check"
+    "refresh": "Daily check",
+    "no_signup": true
   },
   {
     "tool": "recallradar",
@@ -417,7 +430,8 @@
     "access": "Public ZIP",
     "join_fields": "EntityType, EntityID, FacilityID, RecAreaID, state and coordinates",
     "use": "Locate federal recreation facilities and areas. Use the entity type with its ID and check availability separately.",
-    "refresh": "Weekly check"
+    "refresh": "Weekly check",
+    "no_signup": true
   },
   {
     "tool": "recreationatlas",
@@ -447,7 +461,8 @@
     "access": "Public ZIP",
     "join_fields": "Project ID, organisation ID, role, country and start year",
     "use": "Find projects with Canadian partners. Keep whole-project EU funding in euros separate from amounts received by each participant.",
-    "refresh": "Monthly check"
+    "refresh": "Monthly check",
+    "no_signup": true
   },
   {
     "tool": "researchgrants",
@@ -497,7 +512,8 @@
     "access": "Public",
     "refresh": "Weekly collection and live search",
     "join_fields": "DOI, reference DOI and publication year",
-    "use": "Search two papers by title or DOI and look for shared references. Keep distinct from grant awards."
+    "use": "Search two papers by title or DOI and look for shared references. Keep distinct from grant awards.",
+    "no_signup": true
   },
   {
     "tool": "roadpulse",
@@ -517,7 +533,8 @@
     "access": "Public",
     "refresh": "Live lookup",
     "join_fields": "StateRouteID, BorderCrossingDescription and BorderReadingTime",
-    "use": "Check the time of a northbound reading against the saved observations. A fresh lookup does not change the saved series."
+    "use": "Check the time of a northbound reading against the saved observations. A fresh lookup does not change the saved series.",
+    "no_signup": true
   },
   {
     "tool": "roadpulse",
@@ -537,7 +554,8 @@
     "access": "Public GeoJSON",
     "refresh": "Every six hours and live lookup",
     "join_fields": "Road event ID, route, direction, dates and geometry",
-    "use": "Explore projects on a trip from the Canadian border. A project may have separate records for each direction."
+    "use": "Explore projects on a trip from the Canadian border. A project may have separate records for each direction.",
+    "no_signup": true
   },
   {
     "tool": "routearchaeologist",
@@ -578,7 +596,8 @@
     "join_fields": "Programme, project ID, organisation ID, country code, role and project start date",
     "use": "Join Canadian teams across Horizon Europe, Horizon 2020 and FP1 to FP7. Retain additional published projects and count each grant once. The release register links all nine archives.",
     "refresh": "Monthly check",
-    "releases": "https://coolcode.ca/researchgrants/cordis/canada-status.json"
+    "releases": "https://coolcode.ca/researchgrants/cordis/canada-status.json",
+    "no_signup": true
   },
   {
     "tool": "transitreceipt",
@@ -641,7 +660,8 @@
     "access": "Public ZIP",
     "join_fields": "Route, trip, stop and service date",
     "use": "Look up Gatineau route names and stop schedules before comparing reported trips with planned service.",
-    "refresh": "Weekly check"
+    "refresh": "Weekly check",
+    "no_signup": true
   },
   {
     "tool": "transitreceipt",
@@ -672,7 +692,8 @@
     "access": "Public CSV",
     "join_fields": "Feed ID, country, region and municipality",
     "use": "Match timetable and real-time feed coverage by area. Count feeds separately from operators.",
-    "refresh": "Weekly check"
+    "refresh": "Weekly check",
+    "no_signup": true
   },
   {
     "tool": "transitreceipt",
@@ -749,7 +770,8 @@
     "use": "Find weather stations with temperature or precipitation records for a given period. The inventory gives year ranges and can contain gaps.",
     "refresh": "Weekly check",
     "inventory": "https://www.ncei.noaa.gov/pub/data/ghcn/daily/ghcnd-inventory.txt",
-    "countries": "https://www.ncei.noaa.gov/pub/data/ghcn/daily/ghcnd-countries.txt"
+    "countries": "https://www.ncei.noaa.gov/pub/data/ghcn/daily/ghcnd-countries.txt",
+    "no_signup": true
   },
   {
     "tool": "weatherarchive",
@@ -759,7 +781,8 @@
     "access": "Public station files",
     "join_fields": "Station ID, date, element, units and quality flags",
     "use": "Select a station and check its daily observations. The example file is for Seattle. Substitute another inventory station ID to follow a different location.",
-    "refresh": "Live lookup"
+    "refresh": "Live lookup",
+    "no_signup": true
   },
   {
     "tool": "weatherarchive",
@@ -779,7 +802,8 @@
     "access": "Public API",
     "join_fields": "Coordinates, day, timezone, temperature and precipitation",
     "use": "Compare reconstructed weather in an ERA5 grid cell with nearby station readings. Local topography and elevation can affect differences.",
-    "refresh": "Live lookup"
+    "refresh": "Live lookup",
+    "no_signup": true
   },
   {
     "tool": "weatherarchive",
@@ -789,7 +813,8 @@
     "access": "Public geocoder",
     "join_fields": "Place, country code, latitude and longitude",
     "use": "Locate UK stations near a town. Place names go to Open-Meteo when looking up a town online. Coordinates can be matched locally.",
-    "refresh": "Live lookup"
+    "refresh": "Live lookup",
+    "no_signup": true
   },
   {
     "tool": "weatherarchive",
@@ -859,18 +884,8 @@
     "access": "Public CSV",
     "join_fields": "Airport, month, movement type",
     "use": "Compare local and itinerant movements as shares or totals.",
-    "refresh": "Weekly check"
-  },
-  {
-    "tool": "weatherarchive",
-    "name": "Met Office · atmospheric models",
-    "endpoint": "https://data.hub.api.metoffice.gov.uk/atmospheric-models/1.0.0/runs?dataSpec=1.1.0",
-    "view": "https://coolcode.ca/weatherarchive/uk/#runs",
-    "access": "Atmospheric Models subscription key",
-    "join_fields": "Model identifier, UTC run start and map issue time",
-    "use": "Find a start shared by multiple forecast models. These are issuance times. Forecast values require a separate model order.",
-    "refresh": "Scheduled UK weather checks",
-    "review": "directories-2026-12"
+    "refresh": "Weekly check",
+    "no_signup": true
   },
   {
     "tool": "weatherarchive",
@@ -881,7 +896,8 @@
     "join_fields": "GeoNames ID, administrative area, country and city coordinates",
     "use": "Find the nearest monthly ERA5 grid point and reuse the same public city IDs in Sun Ledger. Credit GeoNames under CC BY 4.0.",
     "refresh": "Weekly public file and admin1CodesASCII.txt",
-    "review": "directories-2026-12"
+    "review": "directories-2026-12",
+    "no_signup": true
   },
   {
     "tool": "housing-pulse",
@@ -892,7 +908,8 @@
     "join_fields": "Table 18-10-0205-01, vector, market, year and month",
     "use": "Compare changes from a shared starting month with UK new builds. The Canadian index includes land and new houses. UK sales can include flats.",
     "refresh": "Monthly",
-    "review": "directories-2026-12"
+    "review": "directories-2026-12",
+    "no_signup": true
   },
   {
     "tool": "holidayclock",
@@ -903,7 +920,8 @@
     "join_fields": "Division, local date, holiday title and substitute note",
     "use": "Plan shared Monday to Friday workdays with a UK division. Also useful for transit or service calendars.",
     "refresh": "Monthly",
-    "review": "directories-2026-12"
+    "review": "directories-2026-12",
+    "no_signup": true
   },
   {
     "tool": "planehere",
@@ -914,7 +932,8 @@
     "join_fields": "IATA code, airport location, runway length in metres and surface",
     "use": "Compare runways at two airports. Airport distance describes the straight-line route. Passenger totals and aircraft movements stay separate.",
     "refresh": "Live on selection",
-    "review": "directories-2026-12"
+    "review": "directories-2026-12",
+    "no_signup": true
   },
   {
     "tool": "planehere",
@@ -925,7 +944,8 @@
     "join_fields": "IATA and ICAO codes, country, latitude, longitude and elevation",
     "use": "Search airports by city, country or code for use in flight and travel tools.",
     "refresh": "Weekly public download",
-    "review": "directories-2026-12"
+    "review": "directories-2026-12",
+    "no_signup": true
   },
   {
     "tool": "marinenames",
@@ -936,7 +956,8 @@
     "join_fields": "WoRMS taxon ID, geographic polygon, year and contributing dataset IDs",
     "use": "Compare sightings or samples across equal-sized coastal search areas. Check survey effort and licences in /v3/dataset before reuse. These counts cannot estimate population size.",
     "refresh": "On demand",
-    "review": "directories-2026-12"
+    "review": "directories-2026-12",
+    "no_signup": true
   },
   {
     "tool": "marinenames",
@@ -947,7 +968,8 @@
     "join_fields": "GeoNames ID, administrative area, country, latitude and longitude",
     "use": "Look up a place before choosing an area for OBIS. Retain source attribution and check non-commercial service terms.",
     "refresh": "On demand",
-    "review": "directories-2026-12"
+    "review": "directories-2026-12",
+    "no_signup": true
   },
   {
     "tool": "fossilneighbours",
@@ -958,7 +980,8 @@
     "join_fields": "Latitude, longitude, map ID, source ID, rock type and age interval",
     "use": "Check whether a local fossil record overlaps the mapped surface rock age. Source scale and mapped units can differ at the same point.",
     "refresh": "On demand",
-    "review": "directories-2026-12"
+    "review": "directories-2026-12",
+    "no_signup": true
   },
   {
     "tool": "researchledger",
@@ -969,7 +992,8 @@
     "join_fields": "Dataset DOI, publication year, related DOI and ROR affiliation country",
     "use": "Search by topic and compare dataset publication histories. The country refers to author affiliations. One record can count on both sides.",
     "refresh": "Weekly example and live queries",
-    "review": "directories-2026-12"
+    "review": "directories-2026-12",
+    "no_signup": true
   },
   {
     "tool": "tripbrief",
@@ -980,7 +1004,8 @@
     "join_fields": "Publication date and ISO currency codes using a common euro base",
     "use": "Compare the same travel budget in two currencies over time. These reference rates exclude card fees and exchange spreads.",
     "refresh": "Weekday rates checked by the hourly workflow",
-    "review": "directories-2026-12"
+    "review": "directories-2026-12",
+    "no_signup": true
   },
   {
     "tool": "wordweave",
@@ -991,7 +1016,8 @@
     "join_fields": "Language, headword, word class, pronunciation and source entry",
     "use": "Compare definitions, examples and pronunciations. Show credit and retain the CC BY-SA terms and link to Wiktionary.",
     "refresh": "On demand",
-    "review": "directories-2026-12"
+    "review": "directories-2026-12",
+    "no_signup": true
   },
   {
     "tool": "sunledger",
@@ -1002,6 +1028,147 @@
     "join_fields": "City coordinates, local date, sunrise, sunset and duration in seconds",
     "use": "Compare daylight across latitudes. Reuse seasonal windows for skywatching or travel tools, with a link to SunriseSunset.io.",
     "refresh": "On selection, one request per city-year or two in leap years",
+    "review": "directories-2026-12",
+    "no_signup": true
+  },
+  {
+    "tool": "weatherarchive",
+    "name": "Met Office · atmospheric models",
+    "endpoint": "https://data.hub.api.metoffice.gov.uk/atmospheric-models/1.0.0/runs?dataSpec=1.1.0",
+    "view": "https://coolcode.ca/weatherarchive/uk/#runs",
+    "access": "Atmospheric Models subscription key",
+    "join_fields": "Model, issue time UTC and actual file lead hours",
+    "use": "Compare issue times across models. The UK 2 km precipitation forecast has its own order within this subscription.",
+    "refresh": "Twice daily UK checks",
     "review": "directories-2026-12"
+  },
+  {
+    "tool": "weatherarchive",
+    "name": "Met Office · UK and Ireland precipitation rate",
+    "endpoint": "https://data.hub.api.metoffice.gov.uk/atmospheric-models/1.0.0/orders/{orderId}/latest",
+    "view": "https://coolcode.ca/weatherarchive/rain/",
+    "access": "Atmospheric Models key and active UK 2 km precipitation order",
+    "join_fields": "GeoNames ID, grid neighbourhood, 00 UTC run, lead hours and valid UTC time",
+    "use": "Compare instantaneous model rates in mm/h. A mean of nine grid values is a local estimate. Do not compare a rate directly with an accumulated rain gauge total. Powered by Met Office data.",
+    "refresh": "One midnight forecast per day, with two scheduled checks",
+    "review": "directories-2026-12"
+  },
+  {
+    "tool": "saraatlas",
+    "name": "Justice Canada Species at Risk Act XML",
+    "endpoint": "https://raw.githubusercontent.com/justicecanada/laws-lois-xml/main/eng/acts/S-15.3.xml",
+    "view": "https://coolcode.ca/saraatlas/",
+    "access": "No key",
+    "join_fields": "Act ID S-15.3, consolidation date and named population",
+    "use": "Search the legal schedules. Retain the exact Canadian population name when comparing assessments.",
+    "refresh": "Weekly",
+    "review": "directories-2026-12",
+    "no_signup": true
+  },
+  {
+    "tool": "saraatlas",
+    "name": "IUCN Red List · global categories",
+    "endpoint": "https://api.iucnredlist.org/api/v4/taxa/scientific_name",
+    "view": "https://coolcode.ca/saraatlas/results/global/",
+    "access": "Red List API token and IUCN use terms",
+    "join_fields": "Exact binomial, SIS taxon ID and global scope, latest assessment, Red List edition",
+    "use": "Compare a species globally with its named Canadian populations. Keep unmatched names and differing geographic scopes explicit. Credit IUCN and preserve assessment links.",
+    "refresh": "Weekly edition check, with category refresh on changes",
+    "review": "directories-2026-12"
+  },
+  {
+    "tool": "saraatlas",
+    "name": "GBIF · occurrence counts by year",
+    "endpoint": "https://api.gbif.org/v1/occurrence/search",
+    "view": "https://coolcode.ca/saraatlas/results/global/?species=Ursus+arctos",
+    "access": "No key",
+    "join_fields": "Accepted species usage key from v2/species/match, country and year facet, CC0 records marked present",
+    "use": "Look up a decade of public records alongside Canadian and global assessments. Counts depend on reporting effort and cannot tell us how many animals survive.",
+    "refresh": "On request",
+    "review": "directories-2026-12",
+    "no_signup": true
+  },
+  {
+    "tool": "museumdrawer",
+    "name": "Catalogue of Life · ChecklistBank names",
+    "endpoint": "https://api.checklistbank.org/dataset/3LR/nameusage/search",
+    "view": "https://coolcode.ca/museumdrawer/names/#q=Felis+concolor",
+    "access": "No key",
+    "join_fields": "Catalogue release key, name usage ID, accepted ID and kingdom",
+    "use": "Follow an old museum label to the accepted name and compare it with local GBIF specimen records. Cite the Catalogue of Life edition and its contributing datasets.",
+    "refresh": "On request with dated opening examples",
+    "review": "directories-2026-12",
+    "no_signup": true
+  },
+  {
+    "tool": "oceanobservatory",
+    "name": "Open-Meteo Marine · NOAA GFS Wave",
+    "endpoint": "https://marine-api.open-meteo.com/v1/marine",
+    "view": "https://coolcode.ca/oceanobservatory/?view=waves",
+    "access": "No key",
+    "join_fields": "Model ncep_gfswave025, returned grid coordinates, UTC hour and retrieval time",
+    "use": "Compare significant wave height, period and direction over 48 hours. Compare forecasts with buoy observations only after matching times and units. Credit Open-Meteo and NOAA NCEP, CC BY 4.0.",
+    "refresh": "On request with a dated example",
+    "review": "directories-2026-12",
+    "no_signup": true
+  },
+  {
+    "tool": "setlistatlas",
+    "name": "setlist.fm · concert setlists",
+    "endpoint": "https://api.setlist.fm/rest/1.0/search/setlists",
+    "view": "https://coolcode.ca/setlistatlas/",
+    "access": "Key on server, non-commercial display only",
+    "join_fields": "Concert ID, artist MBID, venue, GeoNames city ID and local show date",
+    "use": "Compare two concerts by song title and order. Use live server requests and display the original links. Keep API results out of archives.",
+    "refresh": "On request through the CoolCode Worker",
+    "review": "directories-2026-12"
+  },
+  {
+    "tool": "setlistatlas",
+    "name": "Open-Meteo · concert cities",
+    "endpoint": "https://geocoding-api.open-meteo.com/v1/search",
+    "view": "https://coolcode.ca/setlistatlas/",
+    "access": "No key",
+    "join_fields": "GeoNames city ID, name, region and country",
+    "use": "Choose a specific city before looking for live concerts. Matching the city ID avoids combining places with the same name.",
+    "refresh": "On request",
+    "review": "directories-2026-12",
+    "no_signup": true
+  },
+  {
+    "tool": "setlistatlas",
+    "name": "Internet Archive · Live Music Archive",
+    "endpoint": "https://archive.org/advancedsearch.php",
+    "view": "https://coolcode.ca/setlistatlas/#pair=gybe2025-05-10.mtx,gybe2025-05-11.mtx",
+    "access": "No key",
+    "join_fields": "Recording identifier, metadata, artist, date, venue and track names",
+    "use": "Compare track titles on two nights or find recordings by city. Check each recording’s rights. Two recordings can cover one concert.",
+    "refresh": "Search and /metadata/{identifier} on request",
+    "review": "directories-2026-12",
+    "no_signup": true
+  },
+  {
+    "tool": "harvestcompare",
+    "name": "FAOSTAT · crop production catalogue",
+    "endpoint": "https://bulks-faostat.fao.org/production/datasets_E.json",
+    "view": "https://coolcode.ca/harvestcompare/#source=fao&crop=15&a=33&b=229&metric=yield&year=2024",
+    "access": "No key",
+    "join_fields": "QCL dataset, area and item codes, year, production (5510), harvested area (5312), flags",
+    "use": "Compare yields using tonnes per harvested hectare. The Crop challenge in Data Drawer reads the same Harvest Compare files. Keep the FAOSTAT release, estimate flags and CC BY 4.0 credit.",
+    "refresh": "Weekly check of the catalogue and normalized QCL ZIP",
+    "review": "directories-2026-12",
+    "no_signup": true
+  },
+  {
+    "tool": "harvestcompare",
+    "name": "Statistics Canada · field crops",
+    "endpoint": "https://www150.statcan.gc.ca/t1/wds/rest/getFullTableDownloadCSV/32100359/en",
+    "view": "https://coolcode.ca/harvestcompare/#source=ca&crop=16&a=10&b=11&metric=production&year=2026",
+    "access": "No key",
+    "join_fields": "Table 32-10-0359-01, geography, crop, reference year, tonnes, harvested hectares and revision flags",
+    "use": "Compare Canadian provinces across the same years. Use table-specific crop codes. Harvest Compare supplies these records to Data Drawer. Credit Statistics Canada under its Open Licence.",
+    "refresh": "Weekly metadata and public CSV check",
+    "review": "directories-2026-12",
+    "no_signup": true
   }
 ]

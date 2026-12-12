@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Compare places and guess which grew faster | Data Drawer · CoolCode</title>
-<meta name="description" content="Compare countries, Canadian airports and UK housing markets over time. Guess which changed more, check the original figures and share your challenge.">
+<meta name="description" content="Compare crops, countries, Canadian airports and UK housing markets over time. Guess which changed more, check the original figures and share your challenge.">
 <link rel="canonical" href="https://coolcode.ca/datadrawer/compare-places/">
 <link rel="icon" href="../mark.svg"><link rel="stylesheet" href="../style.css"><link rel="stylesheet" href="../wall.css"><link rel="stylesheet" href="places.css">
 <script defer src="/assets/tool-layout.js" referrerpolicy="no-referrer"></script>
@@ -20,16 +20,23 @@
       <a href="?topic=airports" id="airports">Canadian airports</a>
       <a href="?topic=homes" id="homes">UK home prices</a>
       <a href="?topic=world" id="world">Countries</a>
-      <a href="../international/#cities">Cities worldwide ↗</a>
+      <a href="?topic=crops" id="crops">Crop challenge</a>
+      <a href="../international/#cities">Cities worldwide</a>
     </nav>
   </div>
   <p data-coolcode-commitments class="fine">No CoolCode account · No ads · <a href="/about/#our-commitments">How CoolCode works</a></p>
   <p id="progress" role="status">Opening the comparison…</p>
   <div id="experience" hidden>
+    <div class="cp-jump"><a href="#comparison">Skip to results</a><a href="#choose">Change places</a></div>
     <div class="cp-grid">
       <section class="panel cp-picks" aria-labelledby="choose">
         <h2 id="choose">Choose your pair</h2>
         <label hidden id="measureLabel">World Bank indicator<select id="measure"></select></label>
+        <div id="harvest" hidden>
+          <label>Compare within<select id="region"><option value="fao">World · FAOSTAT</option><option value="ca">Canada · Statistics Canada</option></select></label>
+          <label>Crop<select id="crop"></select></label>
+          <label>Measure<select id="harvestMetric"></select></label>
+        </div>
         <div class="fine" id="shortcuts"></div>
         <p id="coverage" class="fine"></p>
         <label><b class="cp-a">A</b> First place<select id="first"></select></label>
@@ -54,9 +61,10 @@
         <a id="challenge">Share a challenge</a>
         <p class="fine muted">This link hides the answer until your friend makes a guess.</p>
       </section>
-      <section class="panel cp-results" aria-labelledby="question">
+      <section class="panel cp-results" id="comparison" aria-labelledby="question">
         <p class="eyebrow" id="range"></p>
         <h2 id="question"></h2>
+        <a class="cp-change" href="#choose">Change the comparison</a>
         <div id="game" hidden>
           <p>Pick the larger relative change. If both fell, choose the smaller drop.</p>
           <div id="answers"></div>

@@ -19,6 +19,17 @@ class DirectoryTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             tool_register({'tools':{'datadrawer':{}}})
 
+    def test_matching_and_anonymous_access_are_specific_to_the_input(self):
+        notes=json.loads((HERE.parent/'web/data/companion-apis.json').read_text())
+        known={s['name'] for s in notes if s.get('no_signup') is True}
+        self.assertIn('Internet Archive · Live Music Archive',known)
+        self.assertIn('GBIF · occurrence counts by year',known)
+        self.assertNotIn('setlist.fm · concert setlists',known)
+        self.assertNotIn('IUCN Red List · global categories',known)
+        direct, refs, pending=split_charts({},dict(active=[],candidates=[],awaiting_first_capture=[]))
+        self.assertEqual(direct['counts']['apis'],0)
+        self.assertTrue(any(s['chart']=='compare-places/?topic=crops' for s in refs['saved_series']))
+
     def test_shared_chart_counts_once_and_feeds_are_separate(self):
         c={'id':'shared'}
         rows=[{'name':n,'collections':[dict(c)]} for n in ['API 1','API 2','BGS earthquake GeoRSS']]

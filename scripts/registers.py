@@ -12,6 +12,7 @@ OTHER_INPUTS = {
 }
 SNAPSHOTS = {"dropday", "dolfields", "gazetteerplaces", "provincialland"}
 SHARED = [
+    ("Crop production, harvested area and yield", "Harvest Compare", "harvestcompare/data/index.json", "compare-places/?topic=crops"),
     ("Hourly Alberta power prices", "Grid Pulse", "gridpulse/market-data/captures/aeso.json", "new-charts/#alberta-market"),
     ("Monthly aircraft movements", "Plane Here", "planehere/airport-traffic/data/traffic.json", "compare-places/?topic=airports"),
     ("Monthly UK home prices", "Housing Pulse", "housing-pulse/data/uk/AveragePrice.json", "compare-places/?topic=homes"),

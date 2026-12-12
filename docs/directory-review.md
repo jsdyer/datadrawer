@@ -29,6 +29,20 @@ We prioritized a useful comparison or search that visitors can control. Before a
 | [Weather Archive](https://coolcode.ca/weatherarchive/climate/cities/) | [GeoNames public city files](https://download.geonames.org/export/dump/) and existing ERA5 grids | Compare monthly temperatures near two cities. Sun Ledger reuses the same GeoNames IDs. [Met Office model schedules](https://coolcode.ca/weatherarchive/uk/#runs) use a separate authenticated service. |
 | [Data Drawer](https://coolcode.ca/datadrawer/compare-places/?topic=world&metric=internet&a=KEN&b=IND) | Existing [World Bank Indicators](https://data.worldbank.org/) | Compare Kenya and India over common years. Share a challenge or download the underlying annual points. |
 
+## More comparisons without a new account
+
+[Browse sources with anonymous access](https://coolcode.ca/datadrawer/tool-apis/?scope=open). This subset includes files and feeds. A successful request without credentials establishes access at the time of testing. It does not grant blanket reuse rights or guarantee uptime. Keep provider credit, rate limits and usage terms with each adapter.
+
+| Tool | No-registration input | What to try |
+| --- | --- | --- |
+| [Harvest Compare](https://coolcode.ca/harvestcompare/#source=fao&crop=15&a=33&b=229&metric=yield&year=2024) | [FAOSTAT QCL catalogue](https://bulks-faostat.fao.org/production/datasets_E.json) and [Statistics Canada field crops](https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=3210035901) | Change yield to harvested area, then production. FAOSTAT area and crop codes belong to that release. Use Statistics Canada coordinates for provincial comparisons. The [Data Drawer challenge](https://coolcode.ca/datadrawer/compare-places/?topic=crops&challenge=1) reads the same saved release. |
+| [Setlist Atlas](https://coolcode.ca/setlistatlas/) | [Internet Archive search](https://archive.org/advancedsearch.php), [recording metadata](https://archive.org/developers/md-read.html) and [Open-Meteo geocoding](https://open-meteo.com/en/docs/geocoding-api) | Compare titles on two Vancouver recordings. Use city IDs to resolve place names. The setlist.fm option uses a separate server-side key. |
+| [SARA Atlas](https://coolcode.ca/saraatlas/results/global/) | [GBIF occurrence API](https://techdocs.gbif.org/en/openapi/v1/occurrence) and [Justice Canada XML](https://github.com/justicecanada/laws-lois-xml) | Compare a decade of records marked present with a population’s listing. Occurrence totals depend on sampling. The IUCN global categories come from a separate authenticated check. |
+| [Museum Drawer](https://coolcode.ca/museumdrawer/names/#q=Felis+concolor) | [Catalogue of Life via ChecklistBank](https://www.catalogueoflife.org/tools/api) | Trace the name on an older label to an accepted name and see the specimens associated with it. Keep the release identifier with the match. |
+| [Ocean Observatory](https://coolcode.ca/oceanobservatory/?view=waves) | [Open-Meteo Marine](https://open-meteo.com/en/docs/marine-weather-api) | Pick two offshore points and compare 48 hours from the same NOAA GFS Wave model. Check both grid positions and UTC timestamps. |
+
+[Weather Archive](https://coolcode.ca/weatherarchive/rain/) uses the existing Met Office model subscription. Its scheduled job saves local precipitation rates from the midnight run. The map and chart use actual delivery times. A three-hour step describes spacing between forecast values. It does not establish a three-hour precipitation total.
+
 ## Keeping the lists separate
 
 - [Chart APIs](https://coolcode.ca/datadrawer/chart-apis/) lists direct calls with saved data. A new way of exploring World Bank observations adds no extra service.

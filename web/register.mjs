@@ -28,10 +28,13 @@ function initTools(reg, notes, queue) {
     groups[k]={rows,title:n.uses+(k==='api'?' API uses':' feed uses')+' across '+n.tools+' tools',
       meaning:'Reviewed '+reg.reviewed_tools+' other catalogue entries on '+reg.reviewed+'. The same service can appear under several tools.'};
   }
+  notes=notes.map(r=>({...r,title:reg.tools[r.tool]?.title||r.tool,keywords:reg.tools[r.tool]?.title}));
+  const publicNotes=notes.filter(r=>r.no_signup===true).reverse();
+  groups.open={rows:publicNotes,title:'No registration needed',meaning:'Selected endpoints and public files that work without a provider account or key. Read the matching fields and source terms before reuse. Other features in the same tool may need a key.'};
   groups.notes={rows:notes, title:'Selected reuse notes',meaning:'Examples of schedules, fields and joins. These notes include files and optional lookups and have their own search.'};
   groups.planned={rows:queue.candidates,title:'Research queue',meaning:'These are possibilities to investigate. They are excluded from the integration totals.'};
   groups.signup={rows:queue.candidates.filter(r=>r.review==='directories-2026-12'),title:'Optional registrations',meaning:'These sources could add a feature to an existing tool. Each entry describes what opening an account could unlock. They are excluded from active totals.'};
-  groups.recent={rows:notes.filter(r=>r.review==='directories-2026-12'),title:'New connections · December 2026',meaning:'Try the feature or expand the matching fields to reuse the connection. These notes also include public downloads.'};
+  groups.recent={rows:notes.filter(r=>r.review==='directories-2026-12').reverse(),title:'New connections · December 2026',meaning:'Try the feature or expand the matching fields to reuse the connection. These notes also include public downloads.'};
   return groups;
 }
 function rowLink(label, url){
@@ -83,7 +86,7 @@ function otherCard(r,node){
       node.append(rowLink('View code · '+file,path));
     }
   } else {
-    if(r.view)node.append(rowLink((r.documentation?'Current tool · ':'Open ')+r.tool+' →',r.view));
+    if(r.view)node.append(rowLink((r.documentation?'Current tool · ':'Open ')+(r.title||r.tool)+' →',r.view));
     if(r.review && r.documentation)node.append(rowLink('Registration and access ↗',r.documentation));
     node.append(el('p',[r.access,r.refresh].filter(Boolean).join(' · '),'category'),el('p',r.use));
     const more=el('details');more.append(el('summary','Source and matching fields'));

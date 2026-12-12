@@ -84,3 +84,17 @@
 #shortcuts:not(:empty){margin-top:.7rem}
 #measureLabel[hidden]{display:none}
 @media(max-width:38rem){#cards{grid-template-columns:1fr}#measureLabel{grid-column:1/-1}}
+
+#harvest{min-width:0}
+#harvest label{display:block}
+#harvest select{max-width:100%;min-width:0}
+#range,#question,#headline{overflow-wrap:anywhere}
+@media(max-width:38rem){.cp-topics a:last-child:nth-child(odd){grid-column:1/-1}}
+
+.cp-jump,.cp-change{display:none}
+@media(max-width:53rem){
+ .cp-jump{display:flex;gap:1rem;font-size:.93rem}
+ .cp-change{display:inline-block;margin:.55rem 0;font-size:.9rem}
+ #comparison,#choose{scroll-margin-top:7rem}
+ .cp-grid.shared-quiz .cp-results{grid-row:1}
+}
