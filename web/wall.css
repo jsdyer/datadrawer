@@ -817,3 +817,5 @@ body:has(main.stream) :is(#streamEnd, .nextPage, footer, cc-links) {
 .chart-entry { max-width:52rem; margin-block:1.2rem 2rem; scroll-margin-top:1rem }
 .chart-entry .printCard img { display:block; width:100%; height:auto }
 .chart-entry p { line-height:1.5 }
+
+.sat-pair{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(17rem,100%),1fr));gap:1rem}.sat-pair figure{margin:0}.sat-pair img{display:block;width:100%;height:auto}.sat-pair figcaption{margin:.4rem 0 1rem}

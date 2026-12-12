@@ -594,6 +594,9 @@ class Pictures:
                 else:
                     card = (f'<h2>{escape(story["title"])}</h2><p>Awaiting a verified chart series. '
                             f'<a href="{escape(meta["url"])}">{escape(meta["publisher"])}</a></p>')
+                if key == 'landsatscenes':
+                    from earth_pictures import gallery
+                    card += gallery(self.stage, meta['labels'])
                 sections.append(f'<section class="chart-entry" id="{key}">{card}</section>')
             shelf.write_text(shelf.read_text().replace("<!-- source-chart-cards -->", "".join(sections)))
         dump(self.folder / "shapes.json", self.shapes)

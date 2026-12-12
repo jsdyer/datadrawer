@@ -51,7 +51,9 @@ jobs:
         if: steps.capture.outcome == 'success'
         with:
           name: landsat-monthly-counts
-          path: web/data/landsatscenes/counts.json
+          path: |
+            web/data/landsatscenes/counts.json
+            web/data/landsatscenes/imagery/
           retention-days: 1
   build:
     needs: earth

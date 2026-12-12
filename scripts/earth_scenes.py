@@ -9,6 +9,7 @@ from urllib.parse import urlencode
 from urllib.request import Request, urlopen
 
 from archive import DATA, read, save
+from earth_pictures import latest_summer, refresh
 
 FOLDER = DATA / "landsatscenes"
 ASSET = "projects/earthengine-public/assets/LANDSAT/LC08/C02/T1_L2"
@@ -82,12 +83,15 @@ def main():
     args = parser.parse_args()
     now = datetime.now(timezone.utc)
     if args.due:
-        print("due=" + ("false" if current(read(FOLDER / "counts.json"), now) else "true"))
+        pictures = read(FOLDER / "imagery/index.json", {})
+        fresh = pictures.get("summer") == latest_summer(now.date()) and current(read(FOLDER / "counts.json"), now)
+        print("due=" + ("false" if fresh else "true"))
         return
     meta = read(FOLDER / "about.json")
     end = now.date().replace(day=1)
     start = date(meta["start_year"], 1, 1)
     places = {key: count_at(point, start, end, request_page) for key, point in meta["points"].items()}
+    refresh(FOLDER, meta["points"], ASSET, now.date(), request_page)
     save(FOLDER / "counts.json", dict(checked=now.isoformat(timespec="seconds"), end_exclusive=end.isoformat(), places=places))
     print(f"Read complete Landsat coverage for {len(places)} points through {max(next(iter(places.values())))}")
 
