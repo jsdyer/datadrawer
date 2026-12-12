@@ -1,12 +1,49 @@
 """Small measured series from other published CoolCode tools."""
 
 from drawers import *
+from datetime import date
+import re
 from collections import Counter, defaultdict
 from zoneinfo import ZoneInfo
 
 
 def series(k, doc, url):
-    if k == "radar":
+    if k in ("scititles", "medtitles"):
+        library = "SciX" if k == "scititles" else "PubMed"
+        years = doc["years"]
+        topics = doc["series"][library]
+        if (not years or not all(type(y) is int and 1800 <= y < 3000 for y in years)
+                or years != list(range(years[0], years[-1] + 1))
+                or not topics or any(len(v) != len(years) for v in topics.values())):
+            raise ValueError("Incomplete title history")
+        for i, year in enumerate(years):
+            rows = []
+            for title, counts in sorted(topics.items()):
+                key = re.sub("[^a-z0-9]+", "-", title.lower()).strip("-")
+                if type(counts[i]) is not int or counts[i] < 0 or not key:
+                    raise ValueError("Invalid title count or topic")
+                rows.append(row(key, title[0].upper() + title[1:], counts[i],
+                                f'{library} · “{title}” in the title · publication year {year}'))
+            yield f"{year}-01", url, rows
+    elif k == "routetables":
+        # Separate IPv6 views. A prefix may be visible at multiple collectors.
+        for stamp, sites in sorted(doc["observations"].items()):
+            if date.fromisoformat(stamp).isoformat() != stamp:
+                raise ValueError("Invalid collector date")
+            rows = []
+            for site, counts in sorted(sites.items()):
+                if (not re.fullmatch(r"[a-zA-Z0-9._-]{1,64}", site)
+                        or not isinstance(counts, list) or len(counts) != 4):
+                    raise ValueError("Invalid collector")
+                prefixes, peers = counts[1], counts[3]
+                if prefixes is None or peers in (None, 0):
+                    continue
+                if any(type(v) is not int or v < 0 for v in (prefixes, peers)):
+                    raise ValueError("Invalid RouteViews count")
+                rows.append(row(site, site, prefixes, f"{peers:,} IPv6 peers at midnight UTC"))
+            if rows:
+                yield stamp, url, rows
+    elif k == "radar":
         for x in doc:
             if x["valid"] <= 0 or not 0 <= x["dark"] <= 100:
                 raise ValueError("Invalid radar fraction")

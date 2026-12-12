@@ -221,6 +221,9 @@ def check(p, w):
         "document.querySelector('#legend').textContent.includes('target')"
     )
     for drawer, key, route in [
+        ("medtitles", "microplastics", "/researchledger/?view=trends"),
+        ("scititles", "wildfire", "/researchledger/?view=trends"),
+        ("routetables", "route-views.linx", "/routearchaeologist/?view=collectors"),
         ("radar", "weak", "/radarscenes/#"),
         ("streets", "MAIN+ST", "/licencestreets/#street=MAIN+ST"),
         ("mergers", "all", "/mergerdiary/#year="),

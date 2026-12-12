@@ -1,0 +1,20 @@
+{
+  "id": "medtitles",
+  "adapter": "companions",
+  "minutes": 10080,
+  "cadence": "Checked weekly",
+  "related": "",
+  "name": "PubMed research topics",
+  "question": "How often did PubMed titles mention microplastics?",
+  "publisher": "U.S. National Library of Medicine · PubMed · via Research Ledger",
+  "url": "https://pubmed.ncbi.nlm.nih.gov/",
+  "unit": "matching records",
+  "default": "microplastics",
+  "notes": "Counts of PubMed records by title phrase and publication year. Try microplastics and sea ice. The same paper can match more than one phrase. The two indexes cover different journals and use different search rules. A count can change as more papers are indexed.",
+  "keywords": "research publications citations science climate permafrost heat waves sea ice air pollution remote sensing solar radiation wildfire microplastics PubMed",
+  "terms": "Title search totals from U.S. National Library of Medicine · PubMed",
+  "licence": "https://www.ncbi.nlm.nih.gov/home/about/policies/",
+  "period": "year",
+  "region": "Cross-country / worldwide",
+  "feed": "https://coolcode.ca/researchledger/data/trails.json"
+}

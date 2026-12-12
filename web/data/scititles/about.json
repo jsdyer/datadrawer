@@ -1,0 +1,20 @@
+{
+  "id": "scititles",
+  "adapter": "companions",
+  "minutes": 10080,
+  "cadence": "Checked weekly",
+  "related": "",
+  "name": "SciX research topics",
+  "question": "How often did SciX titles mention wildfire?",
+  "publisher": "NASA Science Explorer (SciX) · via Research Ledger",
+  "url": "https://scixplorer.org/",
+  "unit": "matching records",
+  "default": "wildfire",
+  "notes": "Counts of SciX records by title phrase and publication year. Try microplastics and sea ice. The same paper can match more than one phrase. The two indexes cover different journals and use different search rules. A count can change as more papers are indexed.",
+  "keywords": "research publications citations science climate permafrost heat waves sea ice air pollution remote sensing solar radiation wildfire microplastics SciX",
+  "terms": "Title search totals from NASA Science Explorer (SciX)",
+  "licence": "https://scixplorer.org/scixhelp/policies-scix/terms",
+  "period": "year",
+  "region": "Cross-country / worldwide",
+  "feed": "https://coolcode.ca/researchledger/data/trails.json"
+}

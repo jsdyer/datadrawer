@@ -23,6 +23,7 @@ Put two years into the Yearbook to see what changed across collections. Try 2014
 Try a tool name and a place together, such as Gov Tracker Census Langley. Follow the link below a search result or open its chart for more CoolCode tools. Compare both Langleys in Census Lens, check departures from the selected Halifax ferry terminal or move the date slider on a government website chart to inspect that exact visit. Choose Surprise me for a mix of places and subjects, or search for coal, select One overtakes another and enter 2016. Open a card to see both readings, the full history and the original source.
 Try the Red River radar chart or compare Main Street with West Broadway, then open the same year in Licence Streets. Before you links one company name to five public searches. Monthly discoveries has a free RSS feed.
 For a housing comparison, inspect the survey period and margin of error in the US Census rent collection. The API register links each selection to its original source and related CoolCode tool.
+Search microplastics to compare yearly title counts in PubMed. Try IPv6 to compare snapshots from London and Singapore. Open Research Ledger or Route Archaeologist from a chart to explore the source.
 <!-- /coolcode:guide -->
 
 [Browse the open API directory](https://coolcode.ca/datadrawer/?view=archive&inputs=open#updates) or [download the current source list](https://coolcode.ca/datadrawer/data/inputs.json). Both update on publication.
@@ -96,6 +97,12 @@ The companion entries in the [API register](https://coolcode.ca/datadrawer/data/
 * CMS publishes a replacement NPPES deactivation file. The public v2.1 lookup is recorded separately for current organization or identifier searches. Crossref charts count journal-article records in two Canadian journals. EPA ECHO counts major individual permits with loadings in Washington and Oregon. OONI charts count monthly measurements in Canada and the US under CC BY-NC-SA 4.0. The CFPB regional charts use receipt-year counts with a consumer-state filter.
 
 **Expand or customize these collections.** Edit the corresponding `web/data/<id>/about.json`. Examples include `federalworkforce.places` for province-of-work labels, `npriprovince.places` and its CAS number for a provincial air collection, `crossrefjournals.journals` for ISSNs, or `cfpbnorthwest.states` for US state codes. Keep the series labels, chart definitions in `web/stories.json`, terms and evidence consistent. Use a new collection ID when changing the substantive definition of a historical series. Supply `federal_agencies` for a new Canadian federal source. Run `python scripts/collect.py --only <id> --force`, inspect the source receipts and any reported errors, run the tests and offline build, then publish from main. Review Transport Canada’s next annual publication and update its dated figures and source together. Fixed-study captures retain their original observation period when rechecked.
+
+### Explore research and Internet routing
+
+[PubMed](https://coolcode.ca/datadrawer/?drawer=medtitles&id=microplastics#explore) and [NASA SciX](https://coolcode.ca/datadrawer/?drawer=scititles&id=wildfire#explore) read the title totals in Research Ledger's weekly export. The charts keep each database separate. The [IPv6 chart](https://coolcode.ca/datadrawer/?drawer=routetables&id=route-views.linx#explore) reads the RouteViews Project counts published by Route Archaeologist. A collector with no contributing IPv6 peer has no chart value that day.
+
+To expand the topics, edit the Research Ledger collector's TOPICS list and publish a fresh capture. The charts discover topics and collectors from the exports. Run `python scripts/collect.py --only medtitles --force` or substitute `scititles` or `routetables`. These three sources use public CoolCode exports with no extra key. Rebuild with `python scripts/build.py`.
 
 ### Saved APIs and publisher files
 

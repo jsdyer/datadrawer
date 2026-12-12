@@ -86,7 +86,7 @@ FILES = set(
 PAGES = set("uswaterfreight asrsintake asrssamples checkpointtime eclipse usnotes gaobids firecost ukcomplaints oshainspections federalturnout".split())
 COPIES = set(
     (
-        "webeditions webcookies webdomains ports radar mergers outages petitions streets glow "
+        "webeditions webcookies webdomains ports radar mergers outages petitions streets glow scititles medtitles routetables "
         "clocks christmassnow parkcounts petlicences fees grocer"
     ).split()
 )

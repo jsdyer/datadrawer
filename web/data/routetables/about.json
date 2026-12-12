@@ -1,0 +1,20 @@
+{
+  "id": "routetables",
+  "adapter": "companions",
+  "minutes": 10080,
+  "cadence": "Checked weekly",
+  "related": "",
+  "name": "IPv6 routes seen around the world",
+  "question": "How many IPv6 address blocks could each collector see?",
+  "publisher": "University of Oregon RouteViews Project · via Route Archaeologist",
+  "url": "https://www.routeviews.org/",
+  "unit": "IPv6 prefixes",
+  "default": "route-views.linx",
+  "notes": "A prefix is a block of addresses that can share a route. Compare route-views.linx in London with route-views.sg in Singapore. These midnight UTC snapshots are more frequent in later years. Different networks contribute to each collector. Missing readings are omitted. Counts can overlap across collectors and cannot measure internet traffic.",
+  "keywords": "internet routing BGP RouteViews IPv6 network prefixes London Singapore collector",
+  "terms": "Source credit to the University of Oregon RouteViews Project",
+  "licence": "https://www.routeviews.org/",
+  "period": "day",
+  "region": "Cross-country / worldwide",
+  "feed": "https://coolcode.ca/routearchaeologist/collectors/history.json"
+}

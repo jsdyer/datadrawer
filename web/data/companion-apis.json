@@ -56,7 +56,7 @@
     "view": "https://coolcode.ca/govgrade/performance/",
     "access": "Key",
     "join_fields": "Origin, form factor, collection window and LCP p75",
-    "use": "Compare phone LCP across the same 28-day periods. The directory keeps earlier weekly results. Visitor checks retrieve up to 40 periods on demand without changing the list.",
+    "use": "Sort the weekly directory by changes between 28-day windows 4, 12 or 24 weeks apart. Check other sites live without adding them to the schedule.",
     "refresh": "Weekly collection and live search"
   },
   {
@@ -126,7 +126,7 @@
     "view": "https://coolcode.ca/headlinevault/coverage/?view=full",
     "access": "Token",
     "join_fields": "Search term, collection ID and date",
-    "use": "Look up a topic across 12 weeks of the U.S. national collection. Divide matches by indexed stories for the same week and collection. Keep weekly headline samples separate.",
+    "use": "Keep a topic in the current tab and compare another over the same 12 weeks. The chart checks matching indexed totals and dates. Stories may match both topics.",
     "refresh": "Weekly collection and live search"
   },
   {
@@ -316,7 +316,7 @@
     "view": "https://coolcode.ca/radarscenes/?view=explore",
     "access": "Public WMS",
     "join_fields": "Layer, UTC date and geographic bounds",
-    "use": "Check optical context for a radar pass. Clouds and different observation times affect the comparison.",
+    "use": "Compare a pass against same-day Terra MODIS or NOAA-20 VIIRS imagery. Cloud cover and different observation times can affect comparisons.",
     "refresh": "Live lookup"
   },
   {
@@ -458,5 +458,115 @@
     "join_fields": "Query scope, extraction status and edition date",
     "use": "Find Canadian participants across EU programmes in the December 2026 export. The account check reads existing extraction status only. The monthly Horizon Europe file covers a different period.",
     "refresh": "Dated Canada export"
+  },
+  {
+    "tool": "researchledger",
+    "name": "NASA SciX · title counts",
+    "endpoint": "https://api.adsabs.harvard.edu/v1/search/query",
+    "view": "https://coolcode.ca/researchledger/?view=trends",
+    "access": "Bearer token",
+    "refresh": "Weekly check",
+    "join_fields": "Title phrase and publication year",
+    "use": "Compare research terms within SciX. Topic counts can overlap. Data Drawer also charts these as SciX research topics."
+  },
+  {
+    "tool": "researchledger",
+    "name": "NCBI PubMed · ESearch",
+    "endpoint": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi",
+    "view": "https://coolcode.ca/researchledger/?view=trends",
+    "access": "Key for scheduled checks, public for live queries",
+    "refresh": "Weekly collection and live search",
+    "join_fields": "Title phrase, publication year and database",
+    "use": "Try your own topic in PubMed. Compare years within one database because SciX and PubMed index different publications."
+  },
+  {
+    "tool": "researchledger",
+    "name": "Semantic Scholar · paper batch",
+    "endpoint": "https://api.semanticscholar.org/graph/v1/paper/batch",
+    "view": "https://coolcode.ca/researchledger/?view=trails",
+    "access": "Key",
+    "refresh": "Weekly check",
+    "join_fields": "Normalized DOI and reference count",
+    "use": "Identify promising starting points internally and verify links independently in Crossref. Missing reference lists can reflect publisher coverage."
+  },
+  {
+    "tool": "researchledger",
+    "name": "Crossref · works and references",
+    "endpoint": "https://api.crossref.org/works",
+    "view": "https://coolcode.ca/researchledger/?view=trails",
+    "access": "Public",
+    "refresh": "Weekly collection and live search",
+    "join_fields": "DOI, reference DOI and publication year",
+    "use": "Search two papers by title or DOI and look for shared references. Keep distinct from grant awards."
+  },
+  {
+    "tool": "roadpulse",
+    "name": "WSDOT · border crossing times",
+    "endpoint": "https://apps.wsdot.wa.gov/traffic/api/BorderCrossings/BorderCrossingsREST.svc/GetBorderCrossingsAsJson",
+    "view": "https://coolcode.ca/roadpulse/?view=washington",
+    "access": "Access code",
+    "refresh": "Every six hours",
+    "join_fields": "Crossing, lane, direction and reading time",
+    "use": "Compare sampled waits heading from Washington into British Columbia. Separate closed lanes from zero-minute readings."
+  },
+  {
+    "tool": "roadpulse",
+    "name": "WSDOT · border map readings",
+    "endpoint": "https://data.wsdot.wa.gov/arcgis/rest/services/TravelInformation/TravelInfoBorderCrossingTimes/FeatureServer/0/query",
+    "view": "https://coolcode.ca/roadpulse/?view=washington",
+    "access": "Public",
+    "refresh": "Live lookup",
+    "join_fields": "StateRouteID, BorderCrossingDescription and BorderReadingTime",
+    "use": "Check the time of a northbound reading against the saved observations. A fresh lookup does not change the saved series."
+  },
+  {
+    "tool": "roadpulse",
+    "name": "WSDOT · travel times",
+    "endpoint": "https://apps.wsdot.wa.gov/traffic/api/TravelTimes/TravelTimesREST.svc/GetTravelTimesAsJson",
+    "view": "https://coolcode.ca/roadpulse/?view=routes",
+    "access": "Access code",
+    "refresh": "Every six hours",
+    "join_fields": "Travel time route ID, direction and reading time",
+    "use": "Compare reported and usual minutes on a route. Missing observations are unknown."
+  },
+  {
+    "tool": "roadpulse",
+    "name": "Washington Work Zone Data Exchange · WZDx",
+    "endpoint": "https://wzdx.wsdot.wa.gov/api/v4/WorkZoneFeed",
+    "view": "https://coolcode.ca/roadpulse/?view=work-zones",
+    "access": "Public GeoJSON",
+    "refresh": "Every six hours and live lookup",
+    "join_fields": "Road event ID, route, direction, dates and geometry",
+    "use": "Explore projects on a trip from the Canadian border. A project may have separate records for each direction."
+  },
+  {
+    "tool": "routearchaeologist",
+    "name": "RouteViews · historical routing tables",
+    "endpoint": "https://api.routeviews.org/timeseries/",
+    "view": "https://coolcode.ca/routearchaeologist/?view=collectors",
+    "access": "Key",
+    "refresh": "Weekly check",
+    "join_fields": "Collector, date at midnight UTC and IP version",
+    "use": "Compare IPv4 and IPv6 prefix counts at two observation points. Route visibility cannot measure traffic."
+  },
+  {
+    "tool": "routearchaeologist",
+    "name": "RouteViews · collectors",
+    "endpoint": "https://api.routeviews.org/collector/",
+    "view": "https://coolcode.ca/routearchaeologist/?view=collectors",
+    "access": "Key",
+    "refresh": "Weekly check",
+    "join_fields": "Collector name and location code",
+    "use": "Label the observation point. Its location does not establish the country of all advertised routes."
+  },
+  {
+    "tool": "skygeometry",
+    "name": "AAVSO Target Tool · observing targets",
+    "endpoint": "https://targettool.aavso.org/TargetTool/api/v1/targets",
+    "view": "https://coolcode.ca/skygeometry/?view=variables",
+    "access": "Key",
+    "refresh": "Daily check",
+    "join_fields": "Target name, J2000 right ascension and declination, constellation and observing section",
+    "use": "Explore variable stars and compare their altitude during darkness. Use coordinates to check aliases. Sky Geometry computes visibility locally."
   }
 ]

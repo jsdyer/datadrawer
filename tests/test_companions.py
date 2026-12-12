@@ -64,3 +64,25 @@ class Companion(unittest.TestCase):
             )
         )
         self.assertEqual([x[2][0]["value"] for x in r], [0, 3])
+
+class ResearchAndRoutes(unittest.TestCase):
+    def test_separate_indexes(self):
+        doc = {"years": [2020, 2021], "series": {
+            "PubMed": {"ice cores": [0, 2]}, "SciX": {"ice cores": [4, 6]}}}
+        for key, expected in [("medtitles", 0), ("scititles", 4)]:
+            obs = list(series(key, doc, "url"))
+            self.assertEqual(obs[0][0], "2020-01")
+            self.assertEqual(obs[0][2][0]["id"], "ice-cores")
+            self.assertEqual(obs[0][2][0]["value"], expected)
+        doc["years"] = [2018, 2020]
+        with self.assertRaises(ValueError):
+            list(series("medtitles", doc, "url"))
+
+    def test_no_peers_does_not_imply_zero_routes(self):
+        data = {"observations": {"2025-01-01": {"a": [50, 9, 4, 2], "b": [10, 0, 2, 0],
+                                                "c": [10, None, 2, 1]}}}
+        obs = list(series("routetables", data, "url"))
+        self.assertEqual([(r["id"], r["value"]) for r in obs[0][2]], [("a", 9)])
+        data["observations"]["2025-01-01"]["a"][1] = -5
+        with self.assertRaises(ValueError):
+            list(series("routetables", data, "url"))

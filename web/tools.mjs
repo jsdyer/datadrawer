@@ -1,5 +1,6 @@
 // Reviewed public destinations. Only carry identifiers supported by the receiving tool.
 const titles = {
+  routearchaeologist: "Route Archaeologist",
   paperchequetrail: "Paper Cheque Trail",
   insolvencyatlas: "Insolvency Atlas",
   strangeskies: "Strange Skies Canada",
@@ -151,6 +152,9 @@ const titles = {
 // Only identify a supplying tool when the collector actually reads its export.
 // Keep related suggestions independent of this register.
 const suppliers = {
+  medtitles: "researchledger",
+  scititles: "researchledger",
+  routetables: "routearchaeologist",
   petlicences: "petnamewaves",
   parkcounts: "parkvisits",
   fees: "tuitiontrail",
@@ -173,6 +177,9 @@ export function origin(k) {
   return typeof id === "string" ? { id, title: titles[id] } : null;
 }
 const guides = {
+  medtitles: {researchledger: "Check your own topic in PubMed and follow references between papers."},
+  scititles: {researchledger: "Compare the same title phrase in SciX and PubMed."},
+  routetables: {routearchaeologist: "Replay snapshots and compare two collectors across IPv4 and IPv6."},
   freezing: {weatherarchive: "Look up a date in Weather Archive.", rinkweather: "Compare outdoor rink conditions in Montréal."},
   dayclock: {
     clockchanges: "Explore how local clocks change during the year.",
@@ -1146,6 +1153,8 @@ export function destinations(k, id, other = "", period = "") {
     }
     if (tool === "petitionpulse" && id)
       path += "#" + new URLSearchParams({ id });
+    if (tool === "researchledger" && ["medtitles", "scititles"].includes(k)) path += "?view=trends";
+    if (tool === "routearchaeologist" && k === "routetables") path += "?view=collectors";
     if (tool === "radarscenes" && k === "radar" && period)
       path +=
         "#" +
