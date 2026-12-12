@@ -822,23 +822,6 @@
     }
   },
   {
-    "title": "STM Montréal · direct GTFS-RT",
-    "url": "https://www.stm.info/a-propos/documents-donnees/donnees-ouvertes",
-    "kind": "API reference",
-    "use": "Transit Receipt uses the Transitland copy while direct STM access remains unverified. Pair vehiclePositions with tripUpdates for the same service day.",
-    "collections": [],
-    "integration": "Documented for future use",
-    "candidate_api": {
-      "access": "STM GTFS-RT subscription key required",
-      "method": "GET",
-      "url": "https://api.stm.info/pub/od/gtfs-rt/ic/v2/vehiclePositions",
-      "tool": "transitreceipt",
-      "view": "https://coolcode.ca/transitreceipt/?view=routes&city=stm",
-      "join_fields": "Route, trip, stop and reading time",
-      "trip_updates": "https://api.stm.info/pub/od/gtfs-rt/ic/v2/tripUpdates"
-    }
-  },
-  {
     "title": "Met Office · atmospheric models",
     "url": "https://datahub.metoffice.gov.uk/",
     "kind": "API reference",

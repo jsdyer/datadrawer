@@ -612,6 +612,18 @@
   },
   {
     "tool": "transitreceipt",
+    "name": "STM Montréal · direct GTFS-RT",
+    "endpoint": "https://api.stm.info/pub/od/gtfs-rt/ic/v2/vehiclePositions",
+    "view": "https://coolcode.ca/transitreceipt/?view=routes&city=stm",
+    "access": "STM API key in the apiKey header",
+    "join_fields": "Route ID, trip ID, stop ID, service date and GTFS-RT timestamp",
+    "use": "Compare reported bus occupancy by route with stop predictions and scheduled service. Count each bus once. Missing occupancy is unknown. Transitland supplies a backup for each feed.",
+    "refresh": "Hourly check",
+    "trip_updates": "https://api.stm.info/pub/od/gtfs-rt/ic/v2/tripUpdates",
+    "documentation": "https://www.stm.info/a-propos/documents-donnees/donnees-ouvertes"
+  },
+  {
+    "tool": "transitreceipt",
     "name": "Transitland · STM Montréal vehicles and trip updates",
     "endpoint": "https://transit.land/api/v2/rest/feeds/f-f25d-socitdetransportdemontral~rt/download_latest_rt/vehicle_positions.pb",
     "view": "https://coolcode.ca/transitreceipt/?view=routes&city=stm",

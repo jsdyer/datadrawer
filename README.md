@@ -110,7 +110,7 @@ The searchable `refresh` field identifies the check interval, live lookups and f
 
 ### Transit, weather and research sources
 
-Try **STM** in the [companion register](https://coolcode.ca/datadrawer/?view=archive&apis=1#updates). Transit Receipt connects Montréal’s timetable to its real-time data via Transitland. The direct STM service has a separate access requirement. For Gatineau, match route and stop IDs within the STO feed. Compare reported vehicle counts within the same system and time of day. A TfL disruption notice, a BODS timetable, a feed and a passenger boarding each describe a different thing.
+Try **STM** in the [companion register](https://coolcode.ca/datadrawer/?view=archive&apis=1#updates). Transit Receipt checks STM directly for vehicle positions, reported occupancy and stop predictions each hour. It uses Transitland as a backup for each feed and credits the source used. The timetable refreshes weekly. For Gatineau, match route and stop IDs within the STO feed. Compare reported vehicle counts within the same system and time of day. A TfL disruption notice, a BODS timetable, a feed and a passenger boarding each describe a different thing.
 
 Search for **NSWWS** to distinguish hourly UK warning publications from the Met Office Library archive. Compare issue times and regions with Weather Archive station readings. **GHCN** links NOAA station files and the separate CDO service. **ERA5** distinguishes a reconstruction at a grid point from a station observation. **CORDIS** links the monthly programme releases, the list of [file dates and source URLs](https://coolcode.ca/researchgrants/cordis/canada-status.json) and a separate account check. Radar Scenes can follow multiple pages of satellite results for a chosen place and date range.
 

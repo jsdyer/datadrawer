@@ -108,6 +108,7 @@ def check(p, w):
         p.fill("#apiFilter", term)
         assert p.locator(f"#companionList a[href*='{page}']").count() >= 1
     for term, path in [("NSWWS", "warningreplay/?view=uk"),
+                       ("direct GTFS-RT", "transitreceipt/?view=routes&city=stm"),
                        ("Transitland STM", "transitreceipt/?view=routes&city=stm"),
                        ("GHCN-Daily", "weatherarchive/climate/"),
                        ("monthly CORDIS", "researchgrants/?view=europe&eu=canada")]:
