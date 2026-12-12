@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en-CA">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Snapshot comparisons | Data Drawer · CoolCode</title>
+<meta name="description" content="Explore .ca domain release results, GeoNames entries, US labour data dictionaries and BC government properties.">
+<link rel="canonical" href="https://coolcode.ca/datadrawer/snapshots/">
+<link rel="icon" href="../mark.svg"><link rel="stylesheet" href="../style.css"><link rel="stylesheet" href="../wall.css"><link rel="stylesheet" href="snapshots.css">
+<script defer src="/assets/tool-layout.js" referrerpolicy="no-referrer"></script>
+<script type="module" src="snapshots.mjs"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the comparison</a>
+<header class="mast"><div class="wrap"><a href="/">CoolCode.ca</a> / <a href="../">Data Drawer</a><a class="right" href="https://github.com/jsdyer/datadrawer">Source code</a></div></header>
+<nav class="wrap drawer-views" aria-label="Data Drawer views"><a href="../">Chart wall</a><a href="../new-charts/">New charts</a><a href="../compare-places/">Compare places</a><a href="./" aria-current="page">Snapshot comparisons</a><a href="../international/">International sources</a><a href="../chart-apis/">Chart APIs</a></nav>
+<main class="wrap" id="main">
+  <h1>Snapshot comparisons</h1>
+  <p>Choose a collection, then select a bar to see the numbers behind it.</p>
+  <nav class="snap-tabs" aria-label="Collections">
+    <a href="?drawer=dropday" id="dropday">.ca domain releases</a>
+    <a href="?drawer=gazetteerplaces" id="gazetteerplaces">Place names</a>
+    <a href="?drawer=provincialland" id="provincialland">BC properties</a>
+    <a href="?drawer=dolfields" id="dolfields">US labour tables</a>
+  </nav>
+  <p data-coolcode-commitments class="fine">No CoolCode account · No ads · <a href="/about/#our-commitments">How CoolCode works</a></p>
+  <p id="loading" role="status">Reading saved records…</p>
+  <div id="snapshot" hidden>
+    <section class="panel">
+      <p class="eyebrow" id="stamp"></p>
+      <h2 id="question"></h2>
+      <p id="headline"></p>
+      <div class="snap-actions">
+        <label id="pick" hidden>Saved date<select id="date"></select></label>
+        <label id="previous" hidden>Compare with<select id="past"></select></label>
+        <label id="tenure" hidden>Count properties<select id="type"></select></label>
+        <label id="find" hidden>Find a town<input type="search" id="search" placeholder="Victoria"></label>
+        <label>Order by<select id="sort"><option value="value">Largest first</option><option value="name">Name A–Z</option></select></label>
+      </div>
+      <p id="snap-legend"></p>
+      <div class="snap-body">
+        <div id="bars" aria-label="Choose a row"></div>
+        <aside id="detail" aria-live="polite"></aside>
+      </div>
+      <div class="snap-actions snap-footer">
+        <a id="archive">Explore the archive</a>
+        <a id="share">Link to this comparison</a>
+        <button id="download">Download CSV</button>
+      </div>
+    </section>
+    <section class="panel snap-notes">
+      <h2>How to read this snapshot</h2>
+      <p id="notes"></p>
+      <p id="credit"></p>
+      <p id="sources"></p>
+    </section>
+  </div>
+</main></body></html>

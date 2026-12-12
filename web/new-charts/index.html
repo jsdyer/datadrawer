@@ -5,13 +5,14 @@
 <link rel="canonical" href="https://coolcode.ca/datadrawer/new-charts/"><link rel="icon" href="../mark.svg"><link rel="stylesheet" href="../style.css"><link rel="stylesheet" href="../wall.css">
 <script defer src="/assets/tool-layout.js" referrerpolicy="no-referrer"></script>
 </head><body><a class="skip" href="#main">Skip to the charts</a><header class="mast"><div class="wrap"><a href="/">CoolCode.ca</a> / <a href="../">Data Drawer</a><a class="right" href="https://github.com/jsdyer/datadrawer">Source code</a></div></header>
-<nav class="wrap drawer-views" aria-label="Data Drawer views"><a href="../">Chart wall</a><a href="./" aria-current="page">New charts</a><a href="../international/">International sources</a></nav>
+<nav class="wrap drawer-views" aria-label="Data Drawer views"><a href="../">Chart wall</a><a href="./" aria-current="page">New charts</a><a href="../compare-places/">Compare places</a><a href="../international/">International sources</a><a href="../chart-apis/">Chart APIs</a></nav>
 <main class="wrap" id="main"><h1>New charts</h1>
 <nav class="chart-contents" aria-label="Choose a chart"><a href="#landsatscenes">Canadian satellite coverage</a><a href="#usunemployment">U.S. unemployment</a><a href="#alberta-market">Alberta wholesale prices</a><a href="#industrialpower">Industrial power prices</a></nav>
+<p><a href="../snapshots/">Compare snapshots</a> · Explore domain drops, place names, property counts and reporting fields.</p>
 <!-- source-chart-cards -->
 <section class="chart-entry" id="alberta-market"><h2>How far did Alberta’s electricity price swing each day?</h2><p>Vertical bars span the lowest and highest hourly wholesale prices. The dot marks the daily mean. All prices are Canadian dollars per megawatt-hour.</p>
 <svg hidden viewBox="0 0 430 184" role="img" aria-label="Seven days of Alberta pool prices" style="width:100%;max-width:43rem;height:auto"></svg>
 <p class="market-controls" hidden><label>Alberta settlement date <select></select></label></p><p><output aria-live="polite">Loading the latest complete seven-day price window…</output></p>
 <p><a href="https://coolcode.ca/gridpulse/market-data/">Inspect the hourly prices and complete daily table in Grid Pulse</a> · <a href="https://www.aeso.ca/market/market-and-system-reporting/">AESO market reports</a> · <a href="/gridpulse/market-data/captures/aeso.json">Download the public data</a></p></section><script type="module" src="market.mjs"></script>
-<p><a href="../data/api-register.json">API register for Data Drawer and related CoolCode tools (JSON)</a></p>
+<p><a href="../chart-apis/">APIs behind Data Drawer charts</a> · <a href="../tool-apis/">Other tools’ APIs</a></p>
 </main></body></html>

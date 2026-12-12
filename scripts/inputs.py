@@ -105,10 +105,10 @@ ALIASES = {
     "fireballs": "CNEOS",
 }
 SPECIAL = {
-    "hotdays": "https://open-meteo.com/en/docs/historical-weather-api",
+    "hotdays": "https://archive-api.open-meteo.com/v1/archive",
     "usagencies": "https://api.usaspending.gov/api/v2/agency/080/budgetary_resources/",
     "onlinesales": "https://www.ons.gov.uk/businessindustryandtrade/retailindustry/timeseries/ms6y/drsi/data",
-    "releasecalendar": "https://docs.deps.dev/api/v3/",
+    "releasecalendar": "https://api.deps.dev/v3/systems/",
     "dropday": "https://api.ca.fury.ca/api/tbr/lastSessionResults",
     "licences": "https://opendata.vancouver.ca/api/explore/v2.1/catalog/datasets/business-licences/records",
     "parkingspaces": "https://fn-dbpkdta-g5is5uz3rgyo2.azurewebsites.net/api/GetParkadesData",
@@ -345,5 +345,5 @@ def generate(stage):
         for api in companions:
             safe(api["endpoint"])
             safe(api["view"])
-        register["companion_tools"] = companions
-        save(stage / "data/api-register.json", register)
+        from registers import publish
+        publish(stage, directory, register)

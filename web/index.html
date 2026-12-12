@@ -7,13 +7,13 @@
 <link rel="stylesheet" href="./wall.css"><script>if(new URLSearchParams(location.search).has("guess"))document.documentElement.classList.add("conceal")</script><script type="module" src="./entry.mjs"></script>{{VISIT_COUNTER}}</head>
 <body data-tool-id="{{TOOL_ID}}"><a class="skip" href="#main">Skip to the tool</a>
 <header class="mast"><div class="wrap"><a href="/">CoolCode.ca</a> / <a href="./">{{TITLE}}</a><a class="right" href="{{SOURCE_URL}}">Source code</a></div></header>
-<nav class="wrap drawer-views" aria-label="Data Drawer views"><a href="./">Chart wall</a><a href="./new-charts/">New charts</a><a id="international" href="./international/">International sources</a></nav>
+<nav class="wrap drawer-views" aria-label="Data Drawer views"><a href="./">Chart wall</a><a href="./new-charts/">New charts</a><a href="./compare-places/">Compare places</a><a id="international" href="./international/">International sources</a><a href="./chart-apis/">Chart APIs</a></nav>
 <main id="main" class="wrap wall" data-no-coolcode-discovery>
 <div class="wallIntro"><div><h1>Data Drawer</h1><p>Scroll through history, one chart at a time. Play <a href="?card=canada-day">a day in Canada</a>, inspect <a href="?card=fraser-fields">fields from space</a> or try <a href="?card=dial-up">today’s web on dial-up</a>.</p>
 <p><a href="?stream=1&amp;shelf=world"><strong>Take a world tour →</strong></a> Compare countries, trace <a href="?card=bank-failures">bank failures</a> or <a href="?card=bread-bananas">spend US$10 in 1980</a>.</p>
 <p><a href="?stream=1&amp;shelf=interactive">Scroll hands-on charts →</a> · <a href="?stream=1&amp;shelf=interactive&amp;sources=all">Include independent collections</a></p>
 
-<p><a href="?view=archive&amp;inputs=open#updates"><strong>Browse the open APIs →</strong></a> · <a href="./data/api-register.json" download="coolcode-api-register.json">Download the API register (JSON)</a></p>
+<p><a href="./chart-apis/"><strong>Explore APIs behind these charts →</strong></a> · <a href="./data/api-register.json" download="coolcode-api-register.json">Download chart APIs (JSON)</a></p>
 <details class="discover" id="canadian-sources"><summary>Canadian and local data</summary>
 <p><a href="?card=canadian-road-deaths">Road deaths</a> · <a href="?card=canadian-vehicle-recall-campaigns">Vehicle recall campaigns</a> · <a href="?card=canadian-recall-notice-updates">Recall and safety alert updates</a> · <a href="?card=bc-antifraud-reports">B.C. fraud reports</a></p>
 <p><a href="?card=canadian-museum-collections-online">Museum collections online</a> · <a href="?card=bilingual-museum-object-classes">Bilingual museum vocabulary</a> · <a href="?card=canadian-community-radio-stations">Community radio stations</a></p>
@@ -100,7 +100,7 @@
 <div id="streamEnd" hidden><p>That’s the last chart in this mix.</p><button type="button" id="restartStream">Start a new shuffle</button> <a href="?stream=1">All subjects</a></div>
 <div class="nextPage"><button id="loadMore" hidden>Show more charts ↓</button><a href="#main">Back to top ↑</a></div>
 <footer><p>Explore <a href="?q=economic+history">US economic history and the Canadian dollar</a> using records from the publishing agencies.</p><p>Charts use the latest saved edition for each date. Each graph has its own scale. For collections checked throughout the day, the feed shows the latest saved month. Open the full archive for earlier checks, single readings, revisions and downloads.</p>
-<p><a href="/facts/data-drawer/">Facts and quiz</a> · <a id="archiveSearch" href="./?view=archive#find">Search the full archive</a> · <a href="./?view=archive#updates">Sources and update schedules</a> · <a href="./?view=archive&amp;apis=1#updates">Search companion APIs</a> · <a href="./changes/">Monthly discoveries and RSS</a> · <a href="./?view=archive#before">Before you move, buy or travel</a></p>
+<p><a href="/facts/data-drawer/">Facts and quiz</a> · <a id="archiveSearch" href="./?view=archive#find">Search the full archive</a> · <a href="./?view=archive#updates">Sources and update schedules</a> · <a href="./tool-apis/">Other tools’ APIs</a> · <a href="./changes/">Monthly discoveries and RSS</a> · <a href="./?view=archive#before">Before you move, buy or travel</a></p>
 <p>Search runs here. Filtered URLs can include your words. Saved charts stay in this browser when storage is available. Guesses stay on this page. Opening a source visits its publisher.</p>
 <p>By Jeffrey Dyer · <a href="{{SOURCE_URL}}">Source code</a> · <a href="{{SOURCE_URL}}#readme">How the charts work</a> · {{ISSUE_LINK}}</p></footer>
 </main>
@@ -164,14 +164,7 @@
 <h2>Where Data Drawer gets its numbers</h2>
 <p id="inputTotals" aria-live="polite">Loading the source directory…</p>
 <p><a href="./data/canadian-agencies.json" download="coolcode-canadian-agencies.json">Download the Canadian federal agency directory (JSON)</a></p>
-<details id="savedApis"><summary>Saved APIs for other CoolCode tools</summary>
-<p><a href="./data/api-register.json" download="coolcode-api-register.json">Download the API register (JSON)</a> · <a href="?view=archive&amp;inputs=open#updates">Browse services used by the charts</a></p>
-<p>Scheduled checks refresh saved data. Live lookups run once. Searching does not add anything to the schedule.</p>
-<label>Search tools, sources and schedules<input type="search" id="apiFilter" placeholder="Try weekly, live or RIDB" autocomplete="off" disabled></label>
-<p id="apiMatches" role="status">Loading the API register…</p>
-<a id="apiShare" hidden>Link to this API search</a>
-<h3 id="companionHeading">In use by other CoolCode tools</h3><ul id="companionList"></ul>
-<h3 id="candidateHeading">Recorded for future use</h3><ul id="savedApiList"></ul></details>
+<p><a href="./chart-apis/">Data Drawer chart APIs</a> · <a href="./tool-apis/">Separate directory for other tools</a></p>
 <details id="sourceGuides"><summary>Companion directories and reuse guidance</summary>
 <p>These links help locate individual records, related data and publisher terms. Collection and API totals count the sources used in the charts.</p>
 <ul id="sourceGuideList"></ul><p><a href="./data/source-guides.json" download>Download companion links (JSON)</a></p></details>
@@ -189,7 +182,7 @@
 <label>Filter by collection, publisher, schedule or terms<input id="updateFilter" type="search" placeholder="Try weekly, Calgary or non-commercial"></label>
 <p><a id="inputShare" href="?view=archive#updates">Link to this selection</a> · <a href="./data/inputs.json" download="datadrawer-sources.json">Download directory (JSON)</a> · <a href="?view=archive#updates">Clear filters</a></p>
 <details><summary>How we count services and check for updates</summary>
-<p>Each API counts once even when it supplies hundreds of charts. A collection can use two services. “No key” means our collector can read it without registering. Check each publisher’s reuse terms. Some services are public feeds with no guarantee of continued access.</p>
+<p>Each API or feed counts once even when it supplies hundreds of charts. A collection can use two services. “No key” means our collector can read it without registering. Check each publisher’s reuse terms. Some services are public feeds with no guarantee of continued access.</p>
 <p><a href="https://github.com/jsdyer/datadrawer/actions/workflows/pages.yml">GitHub Actions</a> is scheduled at 13 and 43 minutes past each hour. Each run checks the collections that are due. Delayed or missed runs are possible. A separate watchdog can request a catch-up run.</p>
 <p>A successful check can find the same figures again. Coverage shows the dates in the data. Check times are in UTC. A run link appears once a collection has a recorded Actions run ID. Older checks may have no run link.</p>
 <p>Follow the publisher’s terms before reusing a download. In particular, CATSA’s free reproduction terms cover public non-commercial use. CoolCode is independent of the publishers.</p>

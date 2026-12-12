@@ -179,7 +179,12 @@
     "Radar Scenes",
     "City Glow",
     "Toronto pet names",
-    "satellite imagery"
+    "satellite imagery",
+    "monthly airport movements",
+    "UK house prices",
+    "compare places",
+    "chart APIs",
+    "snapshot comparisons"
   ],
   "icon": "database",
   "url": "/datadrawer/",

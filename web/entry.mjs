@@ -25,7 +25,12 @@ function archive() {
 }
 const old = archive();
 const template = document.getElementById("archiveView");
-if (old) {
+const legacy = new URLSearchParams(location.search);
+if (legacy.get("apis")==="1") {
+  const q = new URLSearchParams({scope:"notes"});
+  if (legacy.get("apiQuery")) q.set("apiQuery",legacy.get("apiQuery"));
+  location.replace("./tool-apis/?"+q);
+} else if (old) {
   document.querySelector("main").remove();
   template.replaceWith(template.content);
   await import("./app.mjs");

@@ -732,12 +732,12 @@
   {
     "tool": "weatherarchive",
     "name": "Met Office · map image runs",
-    "endpoint": "https://data.hub.api.metoffice.gov.uk/map-images/1.0.0/runs",
-    "view": "https://coolcode.ca/weatherarchive/uk/",
+    "endpoint": "https://data.hub.api.metoffice.gov.uk/map-images/1.0.0/orders",
+    "view": "https://coolcode.ca/weatherarchive/europe/",
     "access": "API key",
     "join_fields": "Model ID, run time in UTC and product",
-    "use": "Check which forecast runs are available. A run listing does not include licensed map images.",
-    "refresh": "Daily check"
+    "use": "Compare two forecast runs, or follow rain, pressure, temperature and cloud cover over the next 24 hours.",
+    "refresh": "Twice daily"
   },
   {
     "tool": "weatherarchive",
@@ -790,5 +790,75 @@
     "join_fields": "Place, country code, latitude and longitude",
     "use": "Locate UK stations near a town. Place names go to Open-Meteo when looking up a town online. Coordinates can be matched locally.",
     "refresh": "Live lookup"
+  },
+  {
+    "tool": "weatherarchive",
+    "name": "Copernicus Climate Data Store · ERA5 monthly means",
+    "endpoint": "https://cds.climate.copernicus.eu/api",
+    "view": "https://coolcode.ca/weatherarchive/climate/#layers",
+    "access": "Account token",
+    "join_fields": "Latitude, longitude, month",
+    "use": "Compare global air temperatures at a chosen point.",
+    "refresh": "Weekly check"
+  },
+  {
+    "tool": "firefootprints",
+    "name": "NASA FIRMS · VIIRS thermal detections",
+    "endpoint": "https://firms.modaps.eosdis.nasa.gov/api/area/",
+    "view": "https://coolcode.ca/firefootprints/hotspots/",
+    "access": "Map key",
+    "join_fields": "Coordinate, UTC overpass, instrument",
+    "use": "Compare thermal detections by day and night. Repeat passes can detect the same heat source.",
+    "refresh": "Daily check"
+  },
+  {
+    "tool": "housing-pulse",
+    "name": "HM Land Registry · company title file catalogue",
+    "endpoint": "https://use-land-property-data.service.gov.uk/api/v1/datasets/ccod",
+    "view": "https://coolcode.ca/housing-pulse/uk/#company-files",
+    "access": "API key",
+    "join_fields": "Dataset code and edition",
+    "use": "Compare CCOD and OCOD file metadata for England and Wales. House price charts use the separate public UK HPI file.",
+    "refresh": "Monthly check"
+  },
+  {
+    "tool": "orbitalcensus",
+    "name": "Space-Track GP",
+    "endpoint": "https://www.space-track.org/basicspacedata/query/class/gp/",
+    "view": "https://coolcode.ca/orbitalcensus/?view=periods",
+    "access": "Account",
+    "join_fields": "Launch year and orbital period bin",
+    "use": "Compare the number of catalogued objects across orbital period ranges. Only grouped results are retained.",
+    "refresh": "Daily check"
+  },
+  {
+    "tool": "patchsignal",
+    "name": "NIST NVD · publication counts",
+    "endpoint": "https://services.nvd.nist.gov/rest/json/cves/2.0",
+    "view": "https://coolcode.ca/patchsignal/?view=history",
+    "access": "Public with optional key",
+    "join_fields": "Publication month",
+    "use": "Compare non-rejected publication totals and daily averages with CISA catalogue additions.",
+    "refresh": "Weekly check"
+  },
+  {
+    "tool": "sanctionsledger",
+    "name": "OpenSanctions · public bulk index",
+    "endpoint": "https://data.opensanctions.org/datasets/latest/index.json",
+    "view": "https://coolcode.ca/sanctionsledger/?view=world",
+    "access": "Bulk file, noncommercial terms",
+    "join_fields": "List identifier and edition",
+    "use": "Compare aggregate overlap between lists using public bulk data. No hosted search requested.",
+    "refresh": "Daily check"
+  },
+  {
+    "tool": "planehere",
+    "name": "Statistics Canada · monthly aircraft movements",
+    "endpoint": "https://www150.statcan.gc.ca/n1/tbl/csv/23100296-eng.zip",
+    "view": "https://coolcode.ca/planehere/airport-traffic/",
+    "access": "Public CSV",
+    "join_fields": "Airport, month, movement type",
+    "use": "Compare local and itinerant movements as shares or totals.",
+    "refresh": "Weekly check"
   }
 ]

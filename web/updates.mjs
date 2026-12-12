@@ -64,7 +64,7 @@ export function filterApis(rows, query) {
   const index = rows.map(api => ({
     api, title: fold(api.name),
     text: fold([api.name, api.access, api.refresh, api.tool, api.join_fields,
-                api.use, api.endpoint, api.trip_updates].join(" ")),
+                api.use, api.endpoint, api.trip_updates, api.keywords].join(" ")),
   }));
   // If a short query is a named provider, match it as a word. For example,
   // STM should find Montréal transit without matching "adjustments".
@@ -87,47 +87,6 @@ export function updates(data) {
   const matchesRegion = (item) => !region.value || (region.value === "international"
     ? isInternational(item?.region) : item?.region === region.value);
   const guideList = $("sourceGuideList");
-  const apiList = $("savedApiList");
-  $("savedApis").addEventListener("toggle", async () => {
-    if (!$("savedApis").open || !$("apiFilter").disabled) return;
-    try {
-      const { candidates, companion_tools = [] } = await get("./data/api-register.json");
-      const search = $("apiFilter"), live = $("companionList");
-      search.value = params.get("apiQuery") || "";
-      function display() {
-        const active = filterApis(companion_tools, search.value);
-        const future = filterApis(candidates, search.value);
-        const selected = new URLSearchParams({view:"archive",apis:"1"});
-        if (search.value.trim()) selected.set("apiQuery", search.value.trim());
-        $("apiShare").href = "?" + selected + "#updates";
-        $("apiShare").hidden = !search.value.trim();
-        live.scrollTop = apiList.scrollTop = 0;
-        $("apiMatches").textContent = active.length || future.length
-          ? active.length + " in use · " + future.length + " recorded for later"
-          : "No matching services. Try a tool name or a different term.";
-        $("companionHeading").hidden = !active.length;
-        $("candidateHeading").hidden = !future.length;
-        live.replaceChildren(...active.map(api => {
-          const row = el("li"), info = el("details");
-          row.append(link(api.name, api.view), " · " + (api.refresh || api.access), el("p",api.use));
-          info.append(el("summary", "Endpoint and fields"), el("p", "Access via " + api.access), el("code", api.endpoint), el("p", api.join_fields));
-          if (api.trip_updates) info.append(el("p","Trip updates"),el("code",api.trip_updates));
-          row.append(info);
-          return row;
-        }));
-        apiList.replaceChildren(...future.map(api => {
-          const row = el("li");
-          row.append(link(api.name, api.documentation), " · " + api.access + ". " + api.use);
-          return row;
-        }));
-      }
-      search.disabled = false;
-      search.oninput = display;
-      display();
-    } catch {
-      $("apiMatches").textContent = "The API register could not load. Close and reopen to try again.";
-    }
-  });
   $("sourceGuides").addEventListener("toggle", async () => {
     if (!$("sourceGuides").open || guideList.childElementCount) return;
     try {
@@ -215,7 +174,7 @@ export function updates(data) {
     for (const [k,v] of Object.entries({inputs:method.value, service:service.value,
         region:region.value, agency:agency.value, health:health.value, tool:tool.value, sourceQuery:q.value.trim()})) if (v) selected.set(k,v);
     $("inputShare").href = "?" + selected + "#updates";
-    if (location.hash === "#updates" && Object.keys(directory).length && params.get("view") === "archive" && !$("savedApis").open)
+    if (location.hash === "#updates" && Object.keys(directory).length && params.get("view") === "archive")
       history.replaceState(null, "", $("inputShare").href);
     list.replaceChildren();
     for (const [k, d] of entries) {
@@ -346,8 +305,8 @@ export function updates(data) {
     if ([...region.options].some(o => o.value === params.get("region"))) region.value = params.get("region");
     region.disabled = false;
     const counts = indexServices();
-    $("inputTotals").textContent = counts.open + " services without a key · " +
-      counts.key + " with a key · " + entries.length + " collections in total. " + internationalCount + " cover places outside Canada or multiple countries. Menu counts show collections per service.";
+    $("inputTotals").textContent = counts.open + " open APIs and feeds · " +
+      counts.key + " with configured access · " + entries.length + " collections in total. " + internationalCount + " cover places outside Canada or multiple countries. Menu counts show collections per service.";
     method.querySelector('option[value="key"]').hidden = !counts.key;
     method.disabled = false;
     if (methods.has(params.get("inputs")) && (counts.key || params.get("inputs") !== "key")) method.value = params.get("inputs");
@@ -363,8 +322,7 @@ export function updates(data) {
   function reveal() {
     if (location.hash === "#updates") {
       section.open = true;
-      if (params.get("apis") === "1") $("savedApis").open = true;
-      ($("savedApis").open ? $("savedApis") : section).scrollIntoView();
+      section.scrollIntoView();
     }
   }
   addEventListener("hashchange", reveal);

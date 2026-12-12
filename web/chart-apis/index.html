@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en-CA"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Data Drawer chart APIs · CoolCode</title>
+<meta name="description" content="Search by provider, place or subject to open a chart or inspect its source. Data Drawer collects these figures on a schedule.">
+<link rel="canonical" href="https://coolcode.ca/datadrawer/chart-apis/">
+<link rel="icon" href="../mark.svg"><link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="../wall.css"><link rel="stylesheet" href="../register.css">
+<script defer src="/assets/tool-layout.js" referrerpolicy="no-referrer"></script>
+<script type="module" src="../register.mjs"></script>
+</head><body data-directory="chart-apis"><a class="skip" href="#main">Skip to directory</a>
+<header class="mast"><div class="wrap"><a href="/">CoolCode.ca</a> / <a href="../">Data Drawer</a><a class="right" href="https://github.com/jsdyer/datadrawer">Source code</a></div></header>
+<nav class="wrap drawer-views" aria-label="Data Drawer views"><a href="../">Chart wall</a><a href="../new-charts/">New charts</a><a href="../compare-places/">Compare places</a><a href="../international/">International sources</a><a href="./" aria-current="page">Chart APIs</a></nav>
+<main id="main" class="wrap directory" data-no-coolcode-discovery>
+<h1>Data Drawer chart APIs</h1>
+<p>Search by provider, place or subject to open a chart or inspect its source. Data Drawer collects these figures on a schedule.</p>
+<p class="reg-actions"><a href="../tool-apis/">Other tools’ APIs →</a> <a href="../data/api-register.json" download>Download chart APIs (JSON)</a></p>
+<div class="reg-filter">
+<label>List<select id="scope" disabled><option value="api">Chart APIs</option><option value="other">Feeds and HTML searches</option><option value="shared">Saved by other tools</option></select></label>
+<label>Search this list<input type="search" id="apiFilter" placeholder="Try GeoNames or Brazil" maxlength="160" autocomplete="off" disabled></label>
+<label id="facetLabel"><span>Collector access</span><select id="facet" disabled><option value="">All</option></select></label>
+<button type="button" id="clearFilter">Reset</button>
+</div>
+<p class="reg-examples">Try <a href="?apiQuery=Google+Earth+Engine">Satellite scenes</a> · <a href="?apiQuery=GeoNames">Place names</a> · <a href="?apiQuery=World+Bank">World Bank</a></p>
+<p id="totals"></p><p id="meaning"></p>
+<div class="reg-actions"><span id="apiMatches" role="status">Loading the directory…</span><a id="apiShare" hidden>Link to this search</a></div>
+<ol id="companionList"></ol>
+<button type="button" id="more" hidden>Show more</button>
+<footer><p>Some APIs provide figures directly. Others locate the current release of a dataset. One chart can use several services. Counts include each wall card once. Open an entry for its source, access method and check date.</p><p><a href="../?view=archive#updates">All source files and schedules</a> · <a href="../data/chart-references.json" download>Other chart inputs (JSON)</a></p></footer>
+</main></body></html>

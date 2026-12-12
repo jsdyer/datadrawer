@@ -836,24 +836,5 @@
       "view": "https://coolcode.ca/weatherarchive/uk/",
       "join_fields": "Model ID, run time and forecast valid time"
     }
-  },
-  {
-    "title": "Copernicus Climate Data Store · ERA5 monthly means",
-    "url": "https://cds.climate.copernicus.eu/datasets/reanalysis-era5-single-levels-monthly-means",
-    "kind": "API reference",
-    "use": "Weather Archive can compare monthly temperatures at the same point across years once data access is approved. The live daily comparison uses Open-Meteo.",
-    "collections": [
-      "temp"
-    ],
-    "integration": "Documented for future use",
-    "candidate_api": {
-      "access": "CDS account and accepted dataset terms required",
-      "method": "POST",
-      "url": "https://cds.climate.copernicus.eu/api",
-      "tool": "weatherarchive",
-      "view": "https://coolcode.ca/weatherarchive/climate/",
-      "join_fields": "Grid cell, calendar month and 2 m temperature",
-      "dataset": "reanalysis-era5-single-levels-monthly-means"
-    }
   }
 ]

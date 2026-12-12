@@ -1,0 +1,24 @@
+.directory{max-width:72rem;padding-bottom:3rem}
+.directory h1{font-size:clamp(1.8rem,5vw,3.2rem);line-height:1.06;margin:1.1rem 0 .6rem}
+.directory p{max-width:80ch;margin:.55rem 0}
+.directory a{color:#105363;text-underline-offset:.16em}
+.directory .reg-actions{max-width:none;display:flex;gap:.35rem 1rem;flex-wrap:wrap;justify-content:space-between;font-weight:650;margin:.8rem 0}
+.reg-filter{display:grid;grid-template-columns:1fr 1.6fr 1fr auto;align-items:end;gap:.9rem;background:var(--ink);border-radius:1rem;padding:1rem;color:white}
+.reg-filter label{min-width:0;color:white;font-size:.92rem;display:grid;gap:.3rem}
+.reg-filter select,.reg-filter input,.reg-filter button{min-width:0;width:100%;font:inherit;background:white;color:var(--ink);min-height:2.9rem;border-radius:.45rem;padding:.55rem}
+.reg-filter button{background:var(--gold);font-size:1rem;font-weight:700}
+.reg-filter :focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+#totals{font-weight:700;color:var(--ink)}
+#meaning,.reg-examples{font-size:.96rem}
+.directory #companionList{list-style:none;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:start;gap:.85rem;max-height:none;overflow:visible}
+.directory #companionList li{margin:0;background:#fffdf8;padding:1rem 1.15rem;border-radius:.75rem;border:1px solid #adbfbb;min-width:0}
+.directory #companionList p{font-size:.95rem;line-height:1.4}
+.directory h2{font-size:1.18rem;line-height:1.2;letter-spacing:-.01em;margin:.2rem 0 .55rem;color:var(--ink)}
+.directory .category{font-weight:700;font-size:.84rem;color:#28595c}
+.directory details{background:transparent;margin-top:.65rem;padding:.6rem 0 0;border:0;border-top:1px solid #adbfbb;border-radius:0}
+.directory summary{color:var(--ink);cursor:pointer;font-weight:700}
+.directory .subsource{padding-top:.4rem;margin-top:.45rem;border-top:1px dashed #c4d1d0}
+.directory code{white-space:pre-wrap;overflow-wrap:anywhere}
+.directory footer{margin-top:1.7rem;font-size:.96rem}
+@media(max-width:800px){.reg-filter{grid-template-columns:repeat(2,minmax(0,1fr))}.reg-filter label:nth-child(2){grid-column:1/-1;grid-row:1}.reg-filter button{grid-column:1/-1}.directory #companionList{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:430px){.reg-filter{grid-template-columns:minmax(0,1fr);gap:.5rem}.reg-filter select,.reg-filter input{font-size:1rem}}

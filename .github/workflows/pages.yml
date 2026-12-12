@@ -111,6 +111,9 @@ jobs:
           else
             python scripts/collect.py
           fi
+      - name: Flag catalogue changes for API review
+        if: github.event_name != 'pull_request'
+        run: python scripts/check_register.py --scheduled
       - name: Test the application
         run: node --test tests/*.test.mjs
       - name: Test the builder
