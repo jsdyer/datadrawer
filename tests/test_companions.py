@@ -86,3 +86,42 @@ class ResearchAndRoutes(unittest.TestCase):
         data["observations"]["2025-01-01"]["a"][1] = -5
         with self.assertRaises(ValueError):
             list(series("routetables", data, "url"))
+
+
+class CompanionRegister(unittest.TestCase):
+    def test_companions_and_optional_services_have_distinct_public_endpoints(self):
+        import json
+        from urllib.parse import urlsplit, parse_qs
+        from inputs import safe
+        data = pathlib.Path(__file__).resolve().parents[1] / 'web' / 'data'
+        rows = json.loads((data / 'companion-apis.json').read_text())
+        self.assertEqual(len(rows), len({x['name'] for x in rows}))
+        for record in rows:
+            self.assertTrue(all(record[field].strip() for field in
+                                ('refresh','use','join_fields','access','name','view','endpoint')))
+            self.assertTrue(record['view'].startswith('https://coolcode.ca/'+record['tool']+'/'))
+            for value in record.values():
+                for link in value if isinstance(value, list) else [value]:
+                    if isinstance(link, str) and link.startswith('https:'):
+                        safe(link)
+                        self.assertFalse({'hash', 'secret', 'x-amz-signature', 'app_key'} &
+                                         {k.lower() for k in parse_qs(urlsplit(link).query)})
+        urls = {x['endpoint'] for x in rows}
+        guides = json.loads((data / 'source-guides.json').read_text())
+        for guide in guides:
+            candidate = guide.get('candidate_api', {})
+            if candidate.get('tool'):
+                self.assertNotIn(candidate['url'], urls)
+                self.assertTrue(candidate['join_fields'])
+                safe(candidate['url'])
+                safe(candidate['view'])
+
+    def test_canada_uses_monthly_public_cordis_releases(self):
+        import json
+        path = pathlib.Path(__file__).resolve().parents[1] / 'web/data/companion-apis.json'
+        rows = [x for x in json.loads(path.read_text()) if x['tool']=='researchgrants']
+        self.assertTrue(any(x['view'].endswith('&eu=canada') and 'Monthly' in x['refresh']
+                            and x['endpoint'].endswith('.zip') for x in rows))
+        for entry in rows:
+            if 'listExtractions' in entry['endpoint']:
+                self.assertNotIn('Monthly', entry['refresh'])

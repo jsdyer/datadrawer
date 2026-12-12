@@ -293,10 +293,10 @@
     "tool": "radarscenes",
     "name": "Microsoft Planetary Computer · Sentinel-1 RTC search",
     "endpoint": "https://planetarycomputer.microsoft.com/api/stac/v1/search",
-    "view": "https://coolcode.ca/radarscenes/?view=explore",
+    "view": "https://coolcode.ca/radarscenes/",
     "access": "Public STAC",
     "join_fields": "WGS84 bounds, acquisition time, orbit and scene ID",
-    "use": "Find a radar pass over a flood or shoreline. Compare the same orbit and polarization when following changes.",
+    "use": "Find passes by place and dates. The search follows catalogue pages. Compare the same orbit and polarization and save matching scene IDs as CSV.",
     "refresh": "Live lookup"
   },
   {
@@ -453,11 +453,11 @@
     "tool": "researchgrants",
     "name": "CORDIS · Data Extraction Tool",
     "endpoint": "https://cordis.europa.eu/api/dataextractions/listExtractions",
-    "view": "https://coolcode.ca/researchgrants/?view=europe",
+    "view": "https://coolcode.ca/researchgrants/?view=europe&eu=canada",
     "access": "Key",
     "join_fields": "Query scope, extraction status and edition date",
-    "use": "Find Canadian participants across EU programmes in the December 2026 export. The account check reads existing extraction status only. The monthly Horizon Europe file covers a different period.",
-    "refresh": "Dated Canada export"
+    "use": "Compare the original Canadian export count against existing extraction jobs. Monthly updates use the public programme files and never request a new email.",
+    "refresh": "Optional account check"
   },
   {
     "tool": "researchledger",
@@ -568,5 +568,205 @@
     "refresh": "Daily check",
     "join_fields": "Target name, J2000 right ascension and declination, constellation and observing section",
     "use": "Explore variable stars and compare their altitude during darkness. Use coordinates to check aliases. Sky Geometry computes visibility locally."
+  },
+  {
+    "tool": "researchgrants",
+    "name": "CORDIS · Canadian participation across EU programmes",
+    "endpoint": "https://cordis.europa.eu/data/cordis-h2020projects-csv.zip",
+    "view": "https://coolcode.ca/researchgrants/?view=europe&eu=canada",
+    "access": "Public CSV archives",
+    "join_fields": "Programme, project ID, organisation ID, country code, role and project start date",
+    "use": "Join Canadian teams across Horizon Europe, Horizon 2020 and FP1 to FP7. Retain additional published projects and count each grant once. The release register links all nine archives.",
+    "refresh": "Monthly check",
+    "releases": "https://coolcode.ca/researchgrants/cordis/canada-status.json"
+  },
+  {
+    "tool": "transitreceipt",
+    "name": "MTA Bus Time · New York City vehicles",
+    "endpoint": "https://gtfsrt.prod.obanyc.com/vehiclePositions",
+    "view": "https://coolcode.ca/transitreceipt/?view=routes&city=nyc",
+    "access": "API key",
+    "join_fields": "GTFS route ID, direction and observation time",
+    "use": "Compare reported buses by route over seven days. A bus count measures feed coverage and service activity. It cannot tell you how many passengers boarded.",
+    "refresh": "Hourly check"
+  },
+  {
+    "tool": "transitreceipt",
+    "name": "Transport for London · TfL line status",
+    "endpoint": "https://api.tfl.gov.uk/Line/Mode/tube,overground,dlr,elizabeth-line,tram,bus/Status",
+    "view": "https://coolcode.ca/transitreceipt/?view=routes&city=london",
+    "access": "API key",
+    "join_fields": "Line ID, mode, status and check time",
+    "use": "Compare service notices across London buses, rail and trams. Line notices and bus counts measure different things.",
+    "refresh": "Hourly check"
+  },
+  {
+    "tool": "transitreceipt",
+    "name": "STM Montréal · GTFS schedules",
+    "endpoint": "https://www.stm.info/a-propos/documents-donnees/donnees-ouvertes",
+    "view": "https://coolcode.ca/transitreceipt/?view=routes&city=stm",
+    "access": "Public schedule download",
+    "join_fields": "Route, trip, stop, service date and local time",
+    "use": "Attach route and stop names to Montréal bus observations and compare scheduled trips with service reports.",
+    "refresh": "Weekly check"
+  },
+  {
+    "tool": "transitreceipt",
+    "name": "Transitland · STM Montréal vehicles and trip updates",
+    "endpoint": "https://transit.land/api/v2/rest/feeds/f-f25d-socitdetransportdemontral~rt/download_latest_rt/vehicle_positions.pb",
+    "view": "https://coolcode.ca/transitreceipt/?view=routes&city=stm",
+    "access": "API key",
+    "join_fields": "Route ID, trip ID, stop ID and GTFS-RT timestamp",
+    "use": "Use Transitland’s copy of the STM feeds when direct access is unavailable. Match the vehicle and trip files by route and time without counting the same buses twice.",
+    "refresh": "Hourly check",
+    "trip_updates": "https://transit.land/api/v2/rest/feeds/f-f25d-socitdetransportdemontral~rt/download_latest_rt/trip_updates.pb"
+  },
+  {
+    "tool": "transitreceipt",
+    "name": "STO Gatineau · GTFS schedules",
+    "endpoint": "https://contenu.sto.ca/GTFS/GTFS.zip",
+    "view": "https://coolcode.ca/transitreceipt/?view=routes&city=sto",
+    "access": "Public ZIP",
+    "join_fields": "Route, trip, stop and service date",
+    "use": "Look up Gatineau route names and stop schedules before comparing reported trips with planned service.",
+    "refresh": "Weekly check"
+  },
+  {
+    "tool": "transitreceipt",
+    "name": "STO Gatineau · vehicle positions and trip updates",
+    "endpoint": "https://gtfs.sto.ca/download.php",
+    "view": "https://coolcode.ca/transitreceipt/?view=routes&city=sto",
+    "access": "Signed request",
+    "join_fields": "Route ID, trip ID, stop ID and GTFS-RT timestamp",
+    "use": "Group reported vehicles by route and compare with STO timetables. Arrival predictions may change before a bus arrives.",
+    "refresh": "Hourly check"
+  },
+  {
+    "tool": "transitreceipt",
+    "name": "Mobility Database · feed directory",
+    "endpoint": "https://api.mobilitydatabase.org/v1/feeds",
+    "view": "https://coolcode.ca/transitreceipt/?view=networks",
+    "access": "Refresh token exchanged for a short-lived token",
+    "join_fields": "Feed ID, provider, country, municipality and feed type",
+    "use": "Find public transit feeds serving a place. Multiple feeds can describe a single agency.",
+    "refresh": "Weekly check",
+    "token_endpoint": "https://api.mobilitydatabase.org/v1/tokens"
+  },
+  {
+    "tool": "transitreceipt",
+    "name": "Mobility Database · GTFS catalogue",
+    "endpoint": "https://files.mobilitydatabase.org/feeds_v2.csv",
+    "view": "https://coolcode.ca/transitreceipt/?view=networks",
+    "access": "Public CSV",
+    "join_fields": "Feed ID, country, region and municipality",
+    "use": "Match timetable and real-time feed coverage by area. Count feeds separately from operators.",
+    "refresh": "Weekly check"
+  },
+  {
+    "tool": "transitreceipt",
+    "name": "Transitland · public transport operators",
+    "endpoint": "https://transit.land/api/v2/rest/operators",
+    "view": "https://coolcode.ca/transitreceipt/?view=networks",
+    "access": "API key",
+    "join_fields": "Operator ID, name and country",
+    "use": "Explore operator coverage by country alongside the Mobility Database feed counts. Avoid equating directory size with service frequency.",
+    "refresh": "Weekly check"
+  },
+  {
+    "tool": "transitreceipt",
+    "name": "BODS · England Bus Open Data Service",
+    "endpoint": "https://data.bus-data.dft.gov.uk/api/v1/dataset/",
+    "view": "https://coolcode.ca/transitreceipt/?view=england",
+    "access": "API key",
+    "join_fields": "Timetable dataset ID, operator, line, locality and publication date",
+    "use": "Find published English bus timetable coverage by place or operator. One publication can cover multiple lines.",
+    "refresh": "Weekly check"
+  },
+  {
+    "tool": "warningreplay",
+    "name": "Met Office · UK severe weather warning publications",
+    "endpoint": "https://data.hub.api.metoffice.gov.uk/nswws/v1.1/objects/feed",
+    "view": "https://coolcode.ca/warningreplay/?view=uk",
+    "access": "API key",
+    "join_fields": "NSWWS publication date, weather type combination and region",
+    "use": "Track publication counts using feed entries and linked updates. Warning text is not archived. One event can prompt several publications.",
+    "refresh": "Hourly check"
+  },
+  {
+    "tool": "warningreplay",
+    "name": "Met Office Library · UK warning archive",
+    "endpoint": "https://digital.nmla.metoffice.gov.uk/SO_c66eb279-2339-4b4a-930d-2bcbe70e99dd/",
+    "view": "https://coolcode.ca/warningreplay/?view=uk",
+    "access": "Public archive metadata",
+    "join_fields": "Archive ID, issue date, severity, weather type and region",
+    "use": "Compare archived NSWWS records from 2016 onward. Keep the library totals separate from the hourly service to avoid counting warnings twice.",
+    "refresh": "Weekly check",
+    "archive_roots": [
+      "https://digital.nmla.metoffice.gov.uk/SO_52cee778-30ef-4081-8689-5ff02c8dbe27/",
+      "https://digital.nmla.metoffice.gov.uk/SO_13704a82-ee83-4e81-88da-1e69524a64bb/"
+    ]
+  },
+  {
+    "tool": "weatherarchive",
+    "name": "Met Office · UK land observations",
+    "endpoint": "https://data.hub.api.metoffice.gov.uk/observation-land/1/nearest",
+    "view": "https://coolcode.ca/weatherarchive/uk/",
+    "access": "API key",
+    "join_fields": "Station geohash, hourly observation time in UTC, variable and units",
+    "use": "Discover nearby stations and compare 48 hours of temperature, wind and pressure. The collector checks station locations every 28 days.",
+    "refresh": "Daily check",
+    "station_template": "https://data.hub.api.metoffice.gov.uk/observation-land/1/{geohash}"
+  },
+  {
+    "tool": "weatherarchive",
+    "name": "Met Office · map image runs",
+    "endpoint": "https://data.hub.api.metoffice.gov.uk/map-images/1.0.0/runs",
+    "view": "https://coolcode.ca/weatherarchive/uk/",
+    "access": "API key",
+    "join_fields": "Model ID, run time in UTC and product",
+    "use": "Check which forecast runs are available. A run listing does not include licensed map images.",
+    "refresh": "Daily check"
+  },
+  {
+    "tool": "weatherarchive",
+    "name": "NOAA GHCN-Daily · station inventory",
+    "endpoint": "https://www.ncei.noaa.gov/pub/data/ghcn/daily/ghcnd-stations.txt",
+    "view": "https://coolcode.ca/weatherarchive/climate/",
+    "access": "Public files",
+    "join_fields": "Station ID, country, coordinates, element, first year and last year",
+    "use": "Find weather stations with temperature or precipitation records for a given period. The inventory gives year ranges and can contain gaps.",
+    "refresh": "Weekly check",
+    "inventory": "https://www.ncei.noaa.gov/pub/data/ghcn/daily/ghcnd-inventory.txt",
+    "countries": "https://www.ncei.noaa.gov/pub/data/ghcn/daily/ghcnd-countries.txt"
+  },
+  {
+    "tool": "weatherarchive",
+    "name": "NOAA GHCN-Daily · station observations",
+    "endpoint": "https://www.ncei.noaa.gov/pub/data/ghcn/daily/all/USW00024233.dly",
+    "view": "https://coolcode.ca/weatherarchive/climate/",
+    "access": "Public station files",
+    "join_fields": "Station ID, date, element, units and quality flags",
+    "use": "Select a station and check its daily observations. The example file is for Seattle. Substitute another inventory station ID to follow a different location.",
+    "refresh": "Live lookup"
+  },
+  {
+    "tool": "weatherarchive",
+    "name": "Open-Meteo · historical ERA5",
+    "endpoint": "https://archive-api.open-meteo.com/v1/archive?models=era5",
+    "view": "https://coolcode.ca/weatherarchive/climate/",
+    "access": "Public API",
+    "join_fields": "Coordinates, day, timezone, temperature and precipitation",
+    "use": "Compare reconstructed weather in an ERA5 grid cell with nearby station readings. Local topography and elevation can affect differences.",
+    "refresh": "Live lookup"
+  },
+  {
+    "tool": "weatherarchive",
+    "name": "Open-Meteo · UK weather station search",
+    "endpoint": "https://geocoding-api.open-meteo.com/v1/search?countryCode=GB",
+    "view": "https://coolcode.ca/weatherarchive/uk/",
+    "access": "Public geocoder",
+    "join_fields": "Place, country code, latitude and longitude",
+    "use": "Locate UK stations near a town. Place names go to Open-Meteo when looking up a town online. Coordinates can be matched locally.",
+    "refresh": "Live lookup"
   }
 ]

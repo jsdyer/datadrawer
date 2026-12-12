@@ -820,5 +820,75 @@
     "candidate_api": {
       "access": "Product-specific subscription and archive terms"
     }
+  },
+  {
+    "title": "STM Montréal · direct GTFS-RT",
+    "url": "https://www.stm.info/a-propos/documents-donnees/donnees-ouvertes",
+    "kind": "API reference",
+    "use": "Transit Receipt uses the Transitland copy while direct STM access remains unverified. Pair vehiclePositions with tripUpdates for the same service day.",
+    "collections": [],
+    "integration": "Documented for future use",
+    "candidate_api": {
+      "access": "STM GTFS-RT subscription key required",
+      "method": "GET",
+      "url": "https://api.stm.info/pub/od/gtfs-rt/ic/v2/vehiclePositions",
+      "tool": "transitreceipt",
+      "view": "https://coolcode.ca/transitreceipt/?view=routes&city=stm",
+      "join_fields": "Route, trip, stop and reading time",
+      "trip_updates": "https://api.stm.info/pub/od/gtfs-rt/ic/v2/tripUpdates"
+    }
+  },
+  {
+    "title": "Met Office · atmospheric models",
+    "url": "https://datahub.metoffice.gov.uk/",
+    "kind": "API reference",
+    "use": "Weather Archive can compare model run metadata once access is enabled. Compare forecasts with readings at the same valid time.",
+    "collections": [],
+    "integration": "Documented for future use",
+    "candidate_api": {
+      "access": "Model subscription required",
+      "method": "GET",
+      "url": "https://data.hub.api.metoffice.gov.uk/atmospheric-models/1.0.0/runs?dataSpec=1.1.0",
+      "tool": "weatherarchive",
+      "view": "https://coolcode.ca/weatherarchive/uk/",
+      "join_fields": "Model ID, run time and forecast valid time"
+    }
+  },
+  {
+    "title": "NOAA Climate Data Online · GHCND",
+    "url": "https://www.ncei.noaa.gov/cdo-web/webservices/v2",
+    "kind": "API reference",
+    "use": "Weather Archive uses public station files. The optional CDO comparison for monthly summaries requires separate access.",
+    "collections": [
+      "ustemp"
+    ],
+    "integration": "Documented for future use",
+    "candidate_api": {
+      "access": "CDO token required",
+      "method": "GET",
+      "url": "https://www.ncei.noaa.gov/cdo-web/api/v2/data?datasetid=GHCND",
+      "tool": "weatherarchive",
+      "view": "https://coolcode.ca/weatherarchive/climate/",
+      "join_fields": "Station ID, observation date and data type"
+    }
+  },
+  {
+    "title": "Copernicus Climate Data Store · ERA5 monthly means",
+    "url": "https://cds.climate.copernicus.eu/datasets/reanalysis-era5-single-levels-monthly-means",
+    "kind": "API reference",
+    "use": "Weather Archive can compare monthly temperatures at the same point across years once data access is approved. The live daily comparison uses Open-Meteo.",
+    "collections": [
+      "temp"
+    ],
+    "integration": "Documented for future use",
+    "candidate_api": {
+      "access": "CDS account and accepted dataset terms required",
+      "method": "POST",
+      "url": "https://cds.climate.copernicus.eu/api",
+      "tool": "weatherarchive",
+      "view": "https://coolcode.ca/weatherarchive/climate/",
+      "join_fields": "Grid cell, calendar month and 2 m temperature",
+      "dataset": "reanalysis-era5-single-levels-monthly-means"
+    }
   }
 ]

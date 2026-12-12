@@ -107,6 +107,15 @@ def check(p, w):
     for term, page in [("RIDB", "recreationatlas"), ("SaferProducts", "recallradar"), ("NASADEM", "radarscenes"), ("CORDIS", "researchgrants")]:
         p.fill("#apiFilter", term)
         assert p.locator(f"#companionList a[href*='{page}']").count() >= 1
+    for term, path in [("NSWWS", "warningreplay/?view=uk"),
+                       ("Transitland STM", "transitreceipt/?view=routes&city=stm"),
+                       ("GHCN-Daily", "weatherarchive/climate/"),
+                       ("monthly CORDIS", "researchgrants/?view=europe&eu=canada")]:
+        p.fill("#apiFilter", term)
+        assert p.locator(f"#companionList a[href*='{path}']").count() >= 1
+    p.fill("#apiFilter", "Transitland STM")
+    p.locator("#companionList summary").first.click()
+    assert p.evaluate("document.documentElement.scrollWidth <= innerWidth")
     p.fill("#apiFilter", "weekly ridb")
     assert "Weekly check" in p.inner_text("#companionList")
     p.fill("#apiFilter", "live govgrade")
