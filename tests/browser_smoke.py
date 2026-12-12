@@ -124,6 +124,17 @@ with sync_playwright() as p:
         )
         assert "id=JPN" in page.locator("#line-values a").first.get_attribute("href")
         assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+        page.goto(url+"compare-places/?topic=world&metric=internet&a=KEN&b=IND&challenge=1")
+        page.locator("#answers button").first.click()
+        assert page.locator("#cards article").count() == 2
+        assert page.locator("#measure option").count() >= 19
+        assert not page.locator("#feedback").is_visible()
+        assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+        page.goto(url+"tool-apis/?scope=signup")
+        page.wait_for_selector("#apiFilter:enabled")
+        assert "DataStream" in page.inner_text("#companionList")
+        page.select_option("#scope","recent")
+        assert "SunriseSunset.io" in page.inner_text("#companionList")
         assert not errors, errors
         c.close()
     b.close()

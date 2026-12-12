@@ -79,3 +79,8 @@
  .cp-chart-head{justify-content:flex-start}
  .cp-window select{font-size:.92rem}
 }
+
+#cards article,#measureLabel{min-width:0;overflow-wrap:anywhere}
+#shortcuts:not(:empty){margin-top:.7rem}
+#measureLabel[hidden]{display:none}
+@media(max-width:38rem){#cards{grid-template-columns:1fr}#measureLabel{grid-column:1/-1}}

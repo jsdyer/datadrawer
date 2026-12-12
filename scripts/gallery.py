@@ -19,6 +19,7 @@ def generate(stage):
     result = {}
     discoveries = {}
     annual = defaultdict(dict)
+    comparisons = {}
     for k, d in read(root / "status.json")["drawers"].items():
         if not d["periods"]:
             continue
@@ -56,6 +57,26 @@ def generate(stage):
                 names[r["id"]] = r
                 if r["value"] is not None:
                     rows[r["id"]][i] = r["value"]
+        if (d.get("indicator") and d.get("period") == "year" and
+                d.get("url", "").startswith("https://data.worldbank.org/indicator/")):
+            # Use all archived readings. Chart preview paths are deliberately thinned.
+            start, end = int(periods[0][:4]), int(periods[-1][:4])
+            dates = {int(t[:4]): i for i, t in enumerate(periods)}
+            areas = {}
+            for code, row in names.items():
+                if len(rows[code]) < 2:
+                    continue
+                if row.get("unit", d["unit"]) != d["unit"]:
+                    raise ValueError("Mixed units for annual comparison " + k)
+                areas[code] = {"name": row["name"], "start": start,
+                               "values": [rows[code].get(dates.get(year)) for year in range(start, end+1)]}
+            if len(areas) > 1:
+                comparisons[k] = d["name"]
+                target = root / "pairs"
+                target.mkdir(exist_ok=True)
+                meta = {key: d[key] for key in ["url", "name", "notes", "unit", "indicator", "terms", "checked"]}
+                (target/(k + ".json")).write_text(json.dumps(dict(meta, areas=areas),
+                    separators=(",", ":"), ensure_ascii=False, allow_nan=False))
         units = {key: r.get("unit", d["unit"]) for key, r in names.items()}
         # Use the selected archived edition, so a revised document follows its own point.
         documents = {}
@@ -179,6 +200,8 @@ def generate(stage):
             )
         )
         result[k] = {"dates": periods, "cards": cards}
+    if comparisons:
+        (root / "pairs" / "index.json").write_text(json.dumps(comparisons, ensure_ascii=False))
     pictures.finish()
     # Match World Bank economy codes only. Keep missing years distinct from zero.
     lines = {}

@@ -11,9 +11,19 @@ export const value = (place, n) => place.values[n - place.start] ?? null;
 export const fold = s => s.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
 export const range = (a, b) => Array.from({length:b-a+1}, (_,i) => a+i);
 
-export function places(data, homes) {
-  const list = homes
-    ? Object.entries(data.areas).map(([id, a]) => ({...a, id, start:month(a.start)}))
+const scots = {S12000049:'Glasgow', S12000036:'Edinburgh'};
+export const matchName = (p, term) => {
+  const terms = fold(term).split(' ');
+  const text = fold([p.name,p.id,p.alias].filter(Boolean).join(' '));
+  return terms.every(k=>text.includes(k));
+};
+export function places(data, homes, world=false) {
+  const list = homes || world
+    ? Object.entries(data.areas).map(([id, a]) => ({
+        ...a, id, start:world?a.start:month(a.start),
+        name:scots[id]||a.name,
+        alias:/^S12/.test(id)?'Scotland '+a.name+' '+(scots[id]?'City of '+scots[id]:''):a.name
+      }))
     : data.airports.map(a => ({
         id:String(a.id), name:a.name, vector:a.vectors[0],
         start:month(data.months[0]), values:a.values.map(row => row?.[0] ?? null)
@@ -28,13 +38,13 @@ export function overlap(pair) {
   const starts = reported.slice(0,-1).filter(m => pair.every(a => value(a,m) > 0));
   return {starts, ends:reported.filter(m => m > starts[0])};
 }
-export function windowFor({starts, ends}, requestedStart, requestedEnd) {
+export function windowFor({starts, ends}, requestedStart, requestedEnd, step=12) {
   if (!starts.length) return null;
   const end = ends.includes(requestedEnd) ? requestedEnd : ends.at(-1);
   const valid = starts.filter(m => m < end);
   const start = valid.includes(requestedStart) ? requestedStart :
-    valid.find(m => m >= end - 60 && (end - m) % 12 === 0) ??
-    valid.find(m => m >= end - 60) ?? valid.at(-1);
+    valid.find(m => m >= end - step*5 && (end - m) % step === 0) ??
+    valid.find(m => m >= end - step*5) ?? valid.at(-1);
   return [start,end];
 }
 export function rows(pair, from, to) {
@@ -44,10 +54,11 @@ export function rows(pair, from, to) {
     return {n, amounts, changes};
   });
 }
-export function csv(series, pair, homes) {
-  const unit = homes ? 'average price GBP' : 'total movements';
-  const header = ['Month', ...pair.map(p => p.name + ' ' + unit + ' (' + (p.vector || p.id) + ')'),
-    ...pair.map(p => p.name + ' change from ' + key(series[0].n) + ' (%)')];
-  return [header, ...series.map(row => [key(row.n), ...row.amounts, ...row.changes.map(x => x?.toFixed(4))])]
+export function csv(series, pair, homes, annualUnit='') {
+  const stamp = annualUnit ? String : key;
+  const unit = annualUnit || (homes ? 'average price GBP' : 'total movements');
+  const header = [annualUnit?'Year':'Month', ...pair.map(p => p.name + ' ' + unit + ' (' + (p.vector || p.id) + ')'),
+    ...pair.map(p => p.name + ' change from ' + stamp(series[0].n) + ' (%)')];
+  return [header, ...series.map(row => [stamp(row.n), ...row.amounts, ...row.changes.map(x => x?.toFixed(4))])]
     .map(line => line.map(x => '"' + String(x ?? '').replaceAll('"','""') + '"').join(',')).join('\r\n');
 }

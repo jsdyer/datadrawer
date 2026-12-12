@@ -2321,8 +2321,16 @@
     "fossilneighbours": {
       "title": "Fossil Neighbours",
       "url": "/fossilneighbours/",
-      "revision": "d93e9c40f62bcc00609514b8f78ff2c4f5a6be66",
+      "revision": "1b7d55c0148d9ca3cee93b55e06823b20e8ebef9",
       "services": [
+        {
+          "name": "Macrostrat · geological map units",
+          "host": "macrostrat.org",
+          "kind": "api",
+          "evidence": [
+            "https://github.com/jsdyer/fossilneighbours/blob/1b7d55c0148d9ca3cee93b55e06823b20e8ebef9/web/rock-model.mjs#L1"
+          ]
+        },
         {
           "name": "Paleobiology Database",
           "host": "paleobiodb.org",
@@ -2961,7 +2969,7 @@
     "holidayclock": {
       "title": "Holiday Clock",
       "url": "/holidayclock/",
-      "revision": "d99152de26544fb4666ea4f3b4b41f5c9e3b63bf",
+      "revision": "69bb26154c646b350a967e4b1c38f33e390b9169",
       "services": [
         {
           "name": "Canada Holidays",
@@ -2969,6 +2977,14 @@
           "kind": "api",
           "evidence": [
             "https://github.com/jsdyer/holidayclock/blob/d99152de26544fb4666ea4f3b4b41f5c9e3b63bf/web/config.json#L13"
+          ]
+        },
+        {
+          "name": "GOV.UK · bank holidays",
+          "host": "gov.uk",
+          "kind": "api",
+          "evidence": [
+            "https://github.com/jsdyer/holidayclock/blob/69bb26154c646b350a967e4b1c38f33e390b9169/scripts/refresh_uk.py#L10"
           ]
         }
       ]
@@ -3014,7 +3030,7 @@
     "housing-pulse": {
       "title": "Housing Pulse",
       "url": "/housing-pulse/",
-      "revision": "e9d0ed64b8779ea4898b61cb661e5aaff5a90031",
+      "revision": "4101ad859a748631fc32a6075441a69ea3f4001c",
       "services": [
         {
           "name": "BC Data Catalogue CKAN",
@@ -3030,6 +3046,14 @@
           "kind": "api",
           "evidence": [
             "https://github.com/jsdyer/housing-pulse/blob/e9d0ed64b8779ea4898b61cb661e5aaff5a90031/scripts/uk_registry.py#L10"
+          ]
+        },
+        {
+          "name": "Statistics Canada · New Housing Price Index",
+          "host": "www150.statcan.gc.ca",
+          "kind": "api",
+          "evidence": [
+            "https://github.com/jsdyer/housing-pulse/blob/4101ad859a748631fc32a6075441a69ea3f4001c/scripts/new_homes.py#L13"
           ]
         }
       ]
@@ -3670,8 +3694,24 @@
     "marinenames": {
       "title": "Marine Names",
       "url": "/marinenames/",
-      "revision": "754e87c4ad7d0705e9e99419e0c2e9daeab4fe5f",
+      "revision": "b85c2afc5ff8947694a8ba1c25bd794f7a9b4973",
       "services": [
+        {
+          "name": "OBIS · marine occurrence records",
+          "host": "api.obis.org",
+          "kind": "api",
+          "evidence": [
+            "https://github.com/jsdyer/marinenames/blob/b85c2afc5ff8947694a8ba1c25bd794f7a9b4973/web/coast-model.mjs#L3"
+          ]
+        },
+        {
+          "name": "Open-Meteo · coastal place search",
+          "host": "geocoding-api.open-meteo.com",
+          "kind": "api",
+          "evidence": [
+            "https://github.com/jsdyer/marinenames/blob/b85c2afc5ff8947694a8ba1c25bd794f7a9b4973/web/coast-model.mjs#L76"
+          ]
+        },
         {
           "name": "World Register of Marine Species",
           "host": "marinespecies.org",
@@ -4488,7 +4528,7 @@
     "planehere": {
       "title": "Plane Here",
       "url": "/planehere/",
-      "revision": "3139186b5b82e6c75327a13aa35cf8287fe58c15",
+      "revision": "102c77c5f4c60270d3c52833b8eb44dbaf1260f0",
       "services": [
         {
           "name": "ADSB.lol",
@@ -4497,6 +4537,14 @@
           "evidence": [
             "https://github.com/jsdyer/planehere/blob/3139186b5b82e6c75327a13aa35cf8287fe58c15/services/gateway.js#L105",
             "https://github.com/jsdyer/jsdyer.github.io/blob/febe3e7c1ccef122a6dcd2a236ebafc5d54d690c/services/cloudflare-visitor/planehere-gateway.js#L105"
+          ]
+        },
+        {
+          "name": "AirportMiles · runway profiles",
+          "host": "airportmiles.com",
+          "kind": "api",
+          "evidence": [
+            "https://github.com/jsdyer/planehere/blob/102c77c5f4c60270d3c52833b8eb44dbaf1260f0/web/world-airports/world.mjs#L84"
           ]
         },
         {
@@ -5250,7 +5298,7 @@
     "researchledger": {
       "title": "Research Ledger",
       "url": "/researchledger/",
-      "revision": "a72b67dc8f81f3648967dccd3856f795ce4d27fc",
+      "revision": "9f004ae79e237724a49cc910629d00c1b258ff42",
       "services": [
         {
           "name": "Crossref",
@@ -5258,6 +5306,14 @@
           "kind": "api",
           "evidence": [
             "https://github.com/jsdyer/researchledger/blob/a72b67dc8f81f3648967dccd3856f795ce4d27fc/scripts/collect.py#L70"
+          ]
+        },
+        {
+          "name": "DataCite · research datasets",
+          "host": "api.datacite.org",
+          "kind": "api",
+          "evidence": [
+            "https://github.com/jsdyer/researchledger/blob/9f004ae79e237724a49cc910629d00c1b258ff42/web/dataset-model.mjs#L25"
           ]
         },
         {
@@ -6200,7 +6256,7 @@
     "sunledger": {
       "title": "Sun Ledger",
       "url": "/sunledger/",
-      "revision": "79b839bd155ba7915e10546bb109de81ae35f23a",
+      "revision": "584b5b53fec10a71f7ef6103fb817d925db11b29",
       "services": [
         {
           "name": "NASA POWER",
@@ -6208,6 +6264,14 @@
           "kind": "api",
           "evidence": [
             "https://github.com/jsdyer/sunledger/blob/79b839bd155ba7915e10546bb109de81ae35f23a/scripts/refresh.py#L74"
+          ]
+        },
+        {
+          "name": "SunriseSunset.io · annual daylight",
+          "host": "api.sunrisesunset.io",
+          "kind": "api",
+          "evidence": [
+            "https://github.com/jsdyer/sunledger/blob/584b5b53fec10a71f7ef6103fb817d925db11b29/web/daylight/model.mjs#L9"
           ]
         }
       ]
@@ -6711,8 +6775,16 @@
     "tripbrief": {
       "title": "Trip Brief",
       "url": "/tripbrief/",
-      "revision": "61771a8ca96be12436b0f2eb5655c0817593577b",
+      "revision": "deddcbc6e3d250ecc45cb4162b69d2f0f22e2da4",
       "services": [
+        {
+          "name": "Frankfurter · ECB reference rates",
+          "host": "api.frankfurter.dev",
+          "kind": "api",
+          "evidence": [
+            "https://github.com/jsdyer/tripbrief/blob/deddcbc6e3d250ecc45cb4162b69d2f0f22e2da4/scripts/travel_money.py#L9"
+          ]
+        },
         {
           "name": "Global Affairs Canada travel advisories",
           "host": "data.international.gc.ca",
@@ -6912,7 +6984,7 @@
     "weatherarchive": {
       "title": "Weather Archive",
       "url": "/weatherarchive/",
-      "revision": "fcfee56c41d39e0aaa7609bb85947226ae90777f",
+      "revision": "1239fb98f19583c9b6037095a4fdb5dd2abcce30",
       "services": [
         {
           "name": "Copernicus Climate Data Store ERA5",
@@ -6944,6 +7016,15 @@
           "kind": "api",
           "evidence": [
             "https://github.com/jsdyer/weatherarchive/blob/fcfee56c41d39e0aaa7609bb85947226ae90777f/scripts/met.py#L247"
+          ]
+        },
+        {
+          "name": "Met Office · atmospheric models",
+          "host": "data.hub.api.metoffice.gov.uk",
+          "kind": "api",
+          "evidence": [
+            "https://github.com/jsdyer/weatherarchive/blob/1239fb98f19583c9b6037095a4fdb5dd2abcce30/scripts/met.py#L11",
+            "https://github.com/jsdyer/weatherarchive/blob/1239fb98f19583c9b6037095a4fdb5dd2abcce30/scripts/met.py#L346"
           ]
         },
         {
@@ -7058,7 +7139,7 @@
     "wordweave": {
       "title": "Word Weave",
       "url": "/wordweave/",
-      "revision": "b4135da0dda4ab11cc2d495c473ec2697828ad04",
+      "revision": "927887e6dce40b0b485d333f0c4e0464108bcb81",
       "services": [
         {
           "name": "Datamuse",
@@ -7066,6 +7147,14 @@
           "kind": "api",
           "evidence": [
             "https://github.com/jsdyer/wordweave/blob/b4135da0dda4ab11cc2d495c473ec2697828ad04/cloudflare/functions/api/words.js#L107"
+          ]
+        },
+        {
+          "name": "FreeDictionaryAPI.com · Wiktionary entries",
+          "host": "freedictionaryapi.com",
+          "kind": "api",
+          "evidence": [
+            "https://github.com/jsdyer/wordweave/blob/927887e6dce40b0b485d333f0c4e0464108bcb81/web/dictionary.mjs#L1"
           ]
         }
       ]

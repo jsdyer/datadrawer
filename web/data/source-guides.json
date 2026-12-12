@@ -822,22 +822,6 @@
     }
   },
   {
-    "title": "Met Office · atmospheric models",
-    "url": "https://datahub.metoffice.gov.uk/",
-    "kind": "API reference",
-    "use": "Weather Archive can compare model run metadata once access is enabled. Compare forecasts with readings at the same valid time.",
-    "collections": [],
-    "integration": "Documented for future use",
-    "candidate_api": {
-      "access": "Model subscription required",
-      "method": "GET",
-      "url": "https://data.hub.api.metoffice.gov.uk/atmospheric-models/1.0.0/runs?dataSpec=1.1.0",
-      "tool": "weatherarchive",
-      "view": "https://coolcode.ca/weatherarchive/uk/",
-      "join_fields": "Model ID, run time and forecast valid time"
-    }
-  },
-  {
     "title": "OpenSky Network REST API",
     "url": "https://opensky-network.org/about/terms-of-use",
     "kind": "API reference",
@@ -883,6 +867,148 @@
       "tool": "sanctionsledger",
       "view": "https://coolcode.ca/sanctionsledger/?view=world",
       "join_fields": "Dataset identifier and edition"
+    }
+  },
+  {
+    "title": "DataStream · Canadian water quality",
+    "url": "https://github.com/datastreamapp/api-docs/blob/main/docs/README.md",
+    "kind": "API reference",
+    "documentation": "https://datastreamapp.github.io/api-docs/",
+    "use": "Lake Profiles could show how dissolved oxygen changes with depth in more Canadian lakes. Compare the same season and units, then open the original monitoring project.",
+    "collections": [],
+    "integration": "Documented for future use",
+    "candidate_api": {
+      "access": "Free beta key by project request. Up to two requests per second, one at a time. Preserve each dataset’s licence, citation and DOI link.",
+      "method": "GET",
+      "url": "https://api.datastream.org/v1/odata/v4/Observations",
+      "tool": "lakeprofiles",
+      "view": "https://coolcode.ca/lakeprofiles/",
+      "join_fields": "Dataset DOI, location ID, sample date, depth and unit, characteristic and result unit",
+      "review": "directories-2026-12"
+    }
+  },
+  {
+    "title": "AEMET OpenData · Spanish weather stations",
+    "url": "https://opendata.aemet.es/centrodedescargas/inicio",
+    "kind": "API reference",
+    "documentation": "https://opendata.aemet.es/centrodedescargas/docs/FAQs130917.pdf",
+    "use": "Weather Archive could compare a birthday in Vancouver and Valencia using station readings. Show rain, daily highs and lows, and which years both stations reported.",
+    "collections": [],
+    "integration": "Documented for future use",
+    "candidate_api": {
+      "access": "Free OpenData key by email. Confirm the request within five days. Credit AEMET and check observation periods before comparing stations.",
+      "method": "GET",
+      "url": "https://opendata.aemet.es/dist/",
+      "tool": "weatherarchive",
+      "view": "https://coolcode.ca/weatherarchive/",
+      "join_fields": "AEMET station ID, station coordinates, observation date, measurement period and units",
+      "review": "directories-2026-12"
+    }
+  },
+  {
+    "title": "Open Charge Map · charging locations",
+    "url": "https://openchargemap.org/profile",
+    "kind": "API reference",
+    "documentation": "https://github.com/openchargemap/ocm-docs/blob/master/Model/schema/ocm-openapi-spec.yaml",
+    "use": "Charge Gaps could show where UK charging stops thin out for a selected connector. Keep the North American source visible separately and flag possible duplicates across networks.",
+    "collections": [],
+    "integration": "Documented for future use",
+    "candidate_api": {
+      "access": "Free key by app registration for API lookups. Check the licence and credit for each data provider. The experimental bulk export has separate coverage.",
+      "method": "GET",
+      "url": "https://api.openchargemap.io/v3/poi/",
+      "tool": "chargegaps",
+      "view": "https://coolcode.ca/chargegaps/",
+      "join_fields": "Provider and site IDs, country, coordinates, operator and connector type",
+      "review": "directories-2026-12"
+    }
+  },
+  {
+    "title": "Singapore LTA DataMall · bus arrivals",
+    "url": "https://datamall.lta.gov.sg/content/datamall/en/request-for-api.html",
+    "kind": "API reference",
+    "documentation": "https://datamall.lta.gov.sg/content/dam/datamall/datasets/LTA_DataMall_API_User_Guide.pdf",
+    "use": "Transit Receipt could show the next three buses at a Singapore stop, how each prediction shifted and the estimated crowding. A prediction alone cannot confirm an arrival.",
+    "collections": [],
+    "integration": "Documented for future use",
+    "candidate_api": {
+      "access": "Account key by request with contact details and intended use. Singapore Open Data Licence and API terms apply. Pricing and quota unconfirmed.",
+      "method": "GET",
+      "url": "https://datamall2.mytransport.sg/ltaodataservice/v3/BusArrival",
+      "tool": "transitreceipt",
+      "view": "https://coolcode.ca/transitreceipt/",
+      "join_fields": "Stop code, service number, operator, direction, estimate time and retrieval time",
+      "review": "directories-2026-12"
+    }
+  },
+  {
+    "title": "Swedavia · Swedish airport wait times",
+    "url": "https://apideveloper.swedavia.se/products",
+    "kind": "API reference",
+    "documentation": "https://apideveloper.swedavia.se/",
+    "use": "Terminal Pulse could give travellers a separate view of current security waits at Swedish airports. Show the checkpoint and update time so visitors can distinguish minutes in line from monthly passenger counts.",
+    "collections": [],
+    "integration": "Documented for future use",
+    "candidate_api": {
+      "access": "WaitTime Free subscription key. Up to 10,000 requests per 30 days. Check retention rights before recording history.",
+      "method": "GET",
+      "url": "https://api.swedavia.se/waittimepublic/v1/airports/{airport}",
+      "tool": "terminalpulse",
+      "view": "https://coolcode.ca/terminalpulse/",
+      "join_fields": "Airport IATA code, security checkpoint and update timestamp",
+      "review": "directories-2026-12"
+    }
+  },
+  {
+    "title": "Stormglass · wave forecasts",
+    "url": "https://stormglass.io/pricing/",
+    "kind": "API reference",
+    "documentation": "https://stormglass.io/marine-weather/",
+    "use": "Buoy Bench could put wave height forecasts from different models beside an offshore buoy reading for the same hour. Show the forecast source and how far ahead it was saved.",
+    "collections": [],
+    "integration": "Documented for future use",
+    "candidate_api": {
+      "access": "A free key allows 10 requests per day for evaluation and non-commercial use. Check storage and display terms before publishing saved forecasts.",
+      "method": "GET",
+      "url": "https://api.stormglass.io/v2/weather/point",
+      "tool": "buoybench",
+      "view": "https://coolcode.ca/buoybench/",
+      "join_fields": "Buoy coordinates, model, forecast capture time, valid UTC hour, observation time and significant wave height in metres",
+      "review": "directories-2026-12"
+    }
+  },
+  {
+    "title": "Ticketmaster · Discovery",
+    "url": "https://developer.ticketmaster.com/products-and-docs/apis/getting-started/",
+    "kind": "API reference",
+    "use": "Event Radar could compare concerts in Vancouver and Glasgow by weekend. Label ticketed inventory separately from free local calendars and deduplicate rescheduled shows.",
+    "collections": [],
+    "integration": "Documented for future use",
+    "candidate_api": {
+      "access": "Developer registration. Default quota of 5,000 calls a day and five per second. Review event display and caching terms.",
+      "method": "GET",
+      "url": "https://app.ticketmaster.com/discovery/v2/events.json",
+      "tool": "eventradar",
+      "view": "https://coolcode.ca/eventradar/",
+      "join_fields": "Event and venue ID, local date, coordinates, city and timezone",
+      "review": "directories-2026-12"
+    }
+  },
+  {
+    "title": "The Guardian · Open Platform",
+    "url": "https://open-platform.theguardian.com/access/",
+    "kind": "API reference",
+    "use": "Headline Vault could compare the share of stories mentioning the same subject in a UK publication over time. Show the outlet name and a link to each original story.",
+    "collections": [],
+    "integration": "Documented for future use",
+    "candidate_api": {
+      "access": "Free developer key for non-commercial use. Up to 500 requests per day and one per second. Check publication terms and required credit.",
+      "method": "GET",
+      "url": "https://content.guardianapis.com/search",
+      "tool": "headlinevault",
+      "view": "https://coolcode.ca/headlinevault/",
+      "join_fields": "Query, section, article ID and UTC publication date",
+      "review": "directories-2026-12"
     }
   }
 ]

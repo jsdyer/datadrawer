@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Compare places and guess which grew faster | Data Drawer · CoolCode</title>
-<meta name="description" content="Compare two Canadian airports or UK housing markets over time. Guess which changed more, check the original figures and share your challenge.">
+<meta name="description" content="Compare countries, Canadian airports and UK housing markets over time. Guess which changed more, check the original figures and share your challenge.">
 <link rel="canonical" href="https://coolcode.ca/datadrawer/compare-places/">
 <link rel="icon" href="../mark.svg"><link rel="stylesheet" href="../style.css"><link rel="stylesheet" href="../wall.css"><link rel="stylesheet" href="places.css">
 <script defer src="/assets/tool-layout.js" referrerpolicy="no-referrer"></script>
@@ -19,6 +19,8 @@
     <nav class="cp-topics" aria-label="Choose a comparison">
       <a href="?topic=airports" id="airports">Canadian airports</a>
       <a href="?topic=homes" id="homes">UK home prices</a>
+      <a href="?topic=world" id="world">Countries</a>
+      <a href="../international/#cities">Cities worldwide ↗</a>
     </nav>
   </div>
   <p data-coolcode-commitments class="fine">No CoolCode account · No ads · <a href="/about/#our-commitments">How CoolCode works</a></p>
@@ -27,6 +29,8 @@
     <div class="cp-grid">
       <section class="panel cp-picks" aria-labelledby="choose">
         <h2 id="choose">Choose your pair</h2>
+        <label hidden id="measureLabel">World Bank indicator<select id="measure"></select></label>
+        <div class="fine" id="shortcuts"></div>
         <p id="coverage" class="fine"></p>
         <label><b class="cp-a">A</b> First place<select id="first"></select></label>
         <label><b class="cp-b">B</b> Second place<select id="second"></select></label>
@@ -54,7 +58,7 @@
         <p class="eyebrow" id="range"></p>
         <h2 id="question"></h2>
         <div id="game" hidden>
-          <p>Pick the higher percentage change. If both fell, choose the smaller drop.</p>
+          <p>Pick the larger relative change. If both fell, choose the smaller drop.</p>
           <div id="answers"></div>
           <button id="show">Just show me the chart</button>
         </div>
@@ -70,7 +74,7 @@
             <svg id="lines" role="img" aria-label="Monthly comparison"></svg>
             <input type="range" min="0" step="1" id="cursor" aria-label="Inspect a month">
           </div>
-          <p class="fine muted">Drag across the lines or use the arrow keys to inspect each month. Gaps mark unavailable figures.</p>
+          <p class="fine muted">Drag the slider or use the arrow keys to inspect each point. Gaps mark unavailable figures.</p>
           <div class="cp-actions cp-links"><a id="more">Explore the full tool</a><a id="share">Link to this chart</a><button id="csv">Download CSV</button></div>
         </div>
       </section>

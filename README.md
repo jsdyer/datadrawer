@@ -3,7 +3,7 @@
 Shuffle illustrated histories by subject or place. Inspect a date, guess the ending or open the full record to compare dates and download the source data.
 
 <!-- coolcode:guide -->
-Open Compare places to race two airports or compare home prices across the UK. Try the hidden result challenge. Chart APIs shows which sources feed a collection. Other tools have their own directory.
+Open Compare places to explore 19 World Bank indicators, race two airports or compare home prices across the UK. Try the hidden result challenge. Chart APIs shows which sources feed a collection. Other tools have their own directory.
 Open **New charts** at the top to compare Landsat 8 images from two summers at Vancouver and Halifax airports, inspect a week of Alberta wholesale electricity prices, trace U.S. unemployment since 2000, or compare industrial electricity prices in Washington, Texas and California.
 Data Drawer shows charts. Choose a subject above the first chart or leave All subjects selected for a surprise. The Feed is a separate page for tools, news, experiments and pictures.
 Play a day in Canada to compare sleep on weekdays and weekends. Follow one point on the Fraser Valley crop map through the years, or compare solar estimates for two towns. Choose All sources in the scroll for Google Books, HTTP Archive and OpenAlex.
@@ -104,6 +104,12 @@ The [reuse notes](https://coolcode.ca/datadrawer/tool-apis/?scope=notes) include
 [PubMed](https://coolcode.ca/datadrawer/?drawer=medtitles&id=microplastics#explore) and [NASA SciX](https://coolcode.ca/datadrawer/?drawer=scititles&id=wildfire#explore) read the title totals in Research Ledger's weekly export. The charts keep each database separate. The [IPv6 chart](https://coolcode.ca/datadrawer/?drawer=routetables&id=route-views.linx#explore) reads the RouteViews Project counts published by Route Archaeologist. A collector with no contributing IPv6 peer has no chart value that day. Move the chart cursor and follow the link below it to open the selected year and topic or the selected date and collectors. Comparisons carry over, too.
 
 To expand the topics, edit the Research Ledger collector's TOPICS list and publish a fresh capture. The charts discover topics and collectors from the exports. Run `python scripts/collect.py --only medtitles --force` or substitute `scititles` or `routetables`. These three sources use public CoolCode exports with no extra key. Rebuild with `python scripts/build.py`.
+
+### Directory review and international comparisons
+
+[Compare countries](https://coolcode.ca/datadrawer/compare-places/?topic=world) uses the full archived annual observations from World Bank Indicators. Choose two economies or regional groups, pick a span and switch between values and relative change. The chart leaves missing years blank. It needs positive baseline values for both series. [Glasgow and Edinburgh](https://coolcode.ca/datadrawer/compare-places/?topic=homes&a=S12000049&b=S12000036) appear under G and E. Search for Scotland to see its council areas.
+
+See the [directory review](docs/directory-review.md), [new connections](https://coolcode.ca/datadrawer/tool-apis/?scope=recent) and [optional registrations](https://coolcode.ca/datadrawer/tool-apis/?scope=signup). The chart register counts only direct Data Drawer calls.
 
 ### Saved APIs and publisher files
 

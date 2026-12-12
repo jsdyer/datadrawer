@@ -9,7 +9,7 @@ const svg = (tag, attrs, text='') => {
 };
 
 // Render one path per place, restarting after each gap. Use the same scale for both.
-export function plot(el, series, index, percent, homes) {
+export function plot(el, series, index, percent, homes, tick=label) {
   const w = el.clientWidth, h = el.clientHeight;
   if (!w || !series.length) return;
   const rows = series.map(row => percent ? row.changes : row.amounts);
@@ -38,7 +38,7 @@ export function plot(el, series, index, percent, homes) {
   const labels = Math.max(1,Math.min(series.length-1,Math.floor((right-left)/105)));
   for (let i=0; i<=labels; i++) {
     const n = Math.round(i*(series.length-1)/labels);
-    text(x(n),h-5,label(series[n].n), i===0?'start':i===labels?'end':'middle');
+    text(x(n),h-5,tick(series[n].n), i===0?'start':i===labels?'end':'middle');
   }
   el.append(svg('line',{x1:x(index),x2:x(index),y1:7,y2:h-25,stroke:'#243944','stroke-dasharray':'3 3'}));
   for (const i of [0,1]) {

@@ -15,7 +15,7 @@ class DirectoryTests(unittest.TestCase):
         self.assertGreater(r['counts']['api']['tools'],200)
         self.assertTrue(any(r['host']=='firms.modaps.eosdis.nasa.gov' for r in r['tools']['firefootprints']['services']))
         self.assertFalse(any('opensky' in r['host'] for r in r['tools']['planehere']['services']))
-        self.assertFalse(any('atmospheric models' in r['name'] for r in r['tools']['weatherarchive']['services']))
+        self.assertTrue(any('atmospheric models' in r['name'].lower() for r in r['tools']['weatherarchive']['services']))
         with self.assertRaises(ValueError):
             tool_register({'tools':{'datadrawer':{}}})
 

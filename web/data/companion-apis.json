@@ -860,5 +860,148 @@
     "join_fields": "Airport, month, movement type",
     "use": "Compare local and itinerant movements as shares or totals.",
     "refresh": "Weekly check"
+  },
+  {
+    "tool": "weatherarchive",
+    "name": "Met Office · atmospheric models",
+    "endpoint": "https://data.hub.api.metoffice.gov.uk/atmospheric-models/1.0.0/runs?dataSpec=1.1.0",
+    "view": "https://coolcode.ca/weatherarchive/uk/#runs",
+    "access": "Atmospheric Models subscription key",
+    "join_fields": "Model identifier, UTC run start and map issue time",
+    "use": "Find a start shared by multiple forecast models. These are issuance times. Forecast values require a separate model order.",
+    "refresh": "Scheduled UK weather checks",
+    "review": "directories-2026-12"
+  },
+  {
+    "tool": "weatherarchive",
+    "name": "GeoNames · world city index",
+    "endpoint": "https://download.geonames.org/export/dump/cities15000.zip",
+    "view": "https://coolcode.ca/weatherarchive/climate/cities/",
+    "access": "No key",
+    "join_fields": "GeoNames ID, administrative area, country and city coordinates",
+    "use": "Find the nearest monthly ERA5 grid point and reuse the same public city IDs in Sun Ledger. Credit GeoNames under CC BY 4.0.",
+    "refresh": "Weekly public file and admin1CodesASCII.txt",
+    "review": "directories-2026-12"
+  },
+  {
+    "tool": "housing-pulse",
+    "name": "Statistics Canada · New Housing Price Index",
+    "endpoint": "https://www150.statcan.gc.ca/t1/wds/rest/getFullTableDownloadCSV/18100205/en",
+    "view": "https://coolcode.ca/housing-pulse/international/",
+    "access": "No key",
+    "join_fields": "Table 18-10-0205-01, vector, market, year and month",
+    "use": "Compare changes from a shared starting month with UK new builds. The Canadian index includes land and new houses. UK sales can include flats.",
+    "refresh": "Monthly",
+    "review": "directories-2026-12"
+  },
+  {
+    "tool": "holidayclock",
+    "name": "GOV.UK · bank holidays",
+    "endpoint": "https://www.gov.uk/bank-holidays.json",
+    "view": "https://coolcode.ca/holidayclock/#vancouver-scotland",
+    "access": "No key",
+    "join_fields": "Division, local date, holiday title and substitute note",
+    "use": "Plan shared Monday to Friday workdays with a UK division. Also useful for transit or service calendars.",
+    "refresh": "Monthly",
+    "review": "directories-2026-12"
+  },
+  {
+    "tool": "planehere",
+    "name": "AirportMiles · runway profiles",
+    "endpoint": "https://airportmiles.com/api/v1/airports/{iata}.json",
+    "view": "https://coolcode.ca/planehere/world-airports/?a=YVR&b=GLA",
+    "access": "No key",
+    "join_fields": "IATA code, airport location, runway length in metres and surface",
+    "use": "Compare runways at two airports. Airport distance describes the straight-line route. Passenger totals and aircraft movements stay separate.",
+    "refresh": "Live on selection",
+    "review": "directories-2026-12"
+  },
+  {
+    "tool": "planehere",
+    "name": "AirportMiles · public airport directory",
+    "endpoint": "https://airportmiles.com/downloads/airports.json",
+    "view": "https://coolcode.ca/planehere/world-airports/",
+    "access": "No key",
+    "join_fields": "IATA and ICAO codes, country, latitude, longitude and elevation",
+    "use": "Search airports by city, country or code for use in flight and travel tools.",
+    "refresh": "Weekly public download",
+    "review": "directories-2026-12"
+  },
+  {
+    "tool": "marinenames",
+    "name": "OBIS · marine occurrence records",
+    "endpoint": "https://api.obis.org/v3/statistics/years",
+    "view": "https://coolcode.ca/marinenames/#coasts",
+    "access": "No key",
+    "join_fields": "WoRMS taxon ID, geographic polygon, year and contributing dataset IDs",
+    "use": "Compare sightings or samples across equal-sized coastal search areas. Check survey effort and licences in /v3/dataset before reuse. These counts cannot estimate population size.",
+    "refresh": "On demand",
+    "review": "directories-2026-12"
+  },
+  {
+    "tool": "marinenames",
+    "name": "Open-Meteo · coastal place search",
+    "endpoint": "https://geocoding-api.open-meteo.com/v1/search",
+    "view": "https://coolcode.ca/marinenames/#coasts",
+    "access": "No key",
+    "join_fields": "GeoNames ID, administrative area, country, latitude and longitude",
+    "use": "Look up a place before choosing an area for OBIS. Retain source attribution and check non-commercial service terms.",
+    "refresh": "On demand",
+    "review": "directories-2026-12"
+  },
+  {
+    "tool": "fossilneighbours",
+    "name": "Macrostrat · geological map units",
+    "endpoint": "https://macrostrat.org/api/geologic_units/map",
+    "view": "https://coolcode.ca/fossilneighbours/#rocks-28069",
+    "access": "No key",
+    "join_fields": "Latitude, longitude, map ID, source ID, rock type and age interval",
+    "use": "Check whether a local fossil record overlaps the mapped surface rock age. Source scale and mapped units can differ at the same point.",
+    "refresh": "On demand",
+    "review": "directories-2026-12"
+  },
+  {
+    "tool": "researchledger",
+    "name": "DataCite · research datasets",
+    "endpoint": "https://api.datacite.org/dois",
+    "view": "https://coolcode.ca/researchledger/?view=datasets",
+    "access": "No key",
+    "join_fields": "Dataset DOI, publication year, related DOI and ROR affiliation country",
+    "use": "Search by topic and compare dataset publication histories. The country refers to author affiliations. One record can count on both sides.",
+    "refresh": "Weekly example and live queries",
+    "review": "directories-2026-12"
+  },
+  {
+    "tool": "tripbrief",
+    "name": "Frankfurter · ECB reference rates",
+    "endpoint": "https://api.frankfurter.dev/v2/rates?providers=ECB&base=EUR",
+    "view": "https://coolcode.ca/tripbrief/#money",
+    "access": "No key",
+    "join_fields": "Publication date and ISO currency codes using a common euro base",
+    "use": "Compare the same travel budget in two currencies over time. These reference rates exclude card fees and exchange spreads.",
+    "refresh": "Weekday rates checked by the hourly workflow",
+    "review": "directories-2026-12"
+  },
+  {
+    "tool": "wordweave",
+    "name": "FreeDictionaryAPI.com · Wiktionary entries",
+    "endpoint": "https://freedictionaryapi.com/api/v1/entries/{language}/{word}",
+    "view": "https://coolcode.ca/wordweave/#dictionary",
+    "access": "No key",
+    "join_fields": "Language, headword, word class, pronunciation and source entry",
+    "use": "Compare definitions, examples and pronunciations. Show credit and retain the CC BY-SA terms and link to Wiktionary.",
+    "refresh": "On demand",
+    "review": "directories-2026-12"
+  },
+  {
+    "tool": "sunledger",
+    "name": "SunriseSunset.io · annual daylight",
+    "endpoint": "https://api.sunrisesunset.io/json",
+    "view": "https://coolcode.ca/sunledger/daylight/",
+    "access": "No key",
+    "join_fields": "City coordinates, local date, sunrise, sunset and duration in seconds",
+    "use": "Compare daylight across latitudes. Reuse seasonal windows for skywatching or travel tools, with a link to SunriseSunset.io.",
+    "refresh": "On selection, one request per city-year or two in leap years",
+    "review": "directories-2026-12"
   }
 ]
