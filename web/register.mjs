@@ -86,7 +86,7 @@ function otherCard(r,node){
     const more=el('details');more.append(el('summary','Source and matching fields'));
     if(r.join_fields) more.append(el('p',r.join_fields));
     if(r.documentation)more.append(rowLink('Documentation',r.documentation));
-    for(const s of [r.endpoint||r.url,r.trip_updates].filter(Boolean))more.append(el('p',s));
+    for(const s of [r.endpoint||r.url,r.trip_updates].filter(s=>s && s!==r.documentation))more.append(el('p',s));
     node.append(more);
   }
 }
@@ -112,6 +112,20 @@ function render(){
   if(facet.value)url.searchParams.set('filter',facet.value);
   $('apiShare').href=url.href;$('apiShare').hidden=!url.search;
   history.replaceState(null,'',url);
+  const related=$('otherLists');
+  related.replaceChildren();
+  if(search.value.trim()){
+    for(const option of scope.options){
+      if(option.value===scope.value)continue;
+      const matches=filterApis(groups[option.value].rows,search.value);
+      if(!matches.length)continue;
+      const target=new URL(url);
+      target.searchParams.set('scope',option.value);
+      target.searchParams.delete('filter');
+      related.append(related.childElementCount?' · ':'Search other lists · ',link(option.text+' ('+matches.length+')',target.href));
+    }
+  }
+  related.hidden=!related.childElementCount;
   list.replaceChildren();limit=0;append();
 }
 function selectGroup(filter){

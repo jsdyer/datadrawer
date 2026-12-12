@@ -100,6 +100,7 @@ test("short provider names match whole words while ordinary queries keep partial
   assert.deepEqual(filterApis(apis,"Transitland STM"),[apis[2]]);
   assert.deepEqual(filterApis(apis,"tripupdates"),[apis[1]]);
   assert.equal(filterApis(apis,"").length,3);
+  assert.deepEqual(filterApis([{name:"Christmas snow",tool:"weatherarchive"}],"STM"),[]);
 });
 test("show actual collection intervals separately from observation dates and attribution", () => {
   assert.deepEqual([0, 720, 1440, 10080, 40320].map(schedule), [

@@ -836,5 +836,53 @@
       "view": "https://coolcode.ca/weatherarchive/uk/",
       "join_fields": "Model ID, run time and forecast valid time"
     }
+  },
+  {
+    "title": "OpenSky Network REST API",
+    "url": "https://opensky-network.org/about/terms-of-use",
+    "kind": "API reference",
+    "use": "Assess a separate traffic summary. The current monthly airport charts use Statistics Canada.",
+    "collections": [],
+    "integration": "Documented for future use",
+    "candidate_api": {
+      "access": "Written agreement required for operational REST use",
+      "method": "GET",
+      "url": "https://opensky-network.org/about/terms-of-use",
+      "tool": "planehere",
+      "view": "https://coolcode.ca/planehere/airport-traffic/",
+      "join_fields": "Airport and time window if agreed"
+    }
+  },
+  {
+    "title": "AlienVault OTX · Open Threat Exchange",
+    "url": "https://www.levelblue.com/legal/otx-eula-terms",
+    "kind": "API reference",
+    "use": "Explore sharing monthly publication counts if permitted. The current chart compares public NVD and CISA data.",
+    "collections": [],
+    "integration": "Documented for future use",
+    "candidate_api": {
+      "access": "Check aggregate publication rights before use",
+      "method": "GET",
+      "url": "https://www.levelblue.com/legal/otx-eula-terms",
+      "tool": "patchsignal",
+      "view": "https://coolcode.ca/patchsignal/?view=history",
+      "join_fields": "Calendar month"
+    }
+  },
+  {
+    "title": "OpenSanctions hosted API",
+    "url": "https://www.opensanctions.org/docs/commercial/exemption/",
+    "kind": "API reference",
+    "use": "Evaluate hosted access independently. The existing overlap comparison uses public bulk files.",
+    "collections": [],
+    "integration": "Documented for future use",
+    "candidate_api": {
+      "access": "Separate hosted access to be confirmed",
+      "method": "GET",
+      "url": "https://www.opensanctions.org/docs/commercial/exemption/",
+      "tool": "sanctionsledger",
+      "view": "https://coolcode.ca/sanctionsledger/?view=world",
+      "join_fields": "Dataset identifier and edition"
+    }
   }
 ]

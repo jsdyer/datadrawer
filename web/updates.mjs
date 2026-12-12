@@ -69,7 +69,7 @@ export function filterApis(rows, query) {
   // If a short query is a named provider, match it as a word. For example,
   // STM should find Montréal transit without matching "adjustments".
   const exact = new Set(words.filter(w => /^[a-z0-9]{2,5}$/.test(w) &&
-    index.some(r => r.title.split(/[^a-z0-9]+/).includes(w))));
+    (w === "stm" || index.some(r => r.title.split(/[^a-z0-9]+/).includes(w)))));
   const matches = index.filter(({text}) => words.every(w =>
     exact.has(w) ? text.split(/[^a-z0-9]+/).includes(w) : text.includes(w)));
   const score = r => words.filter(w => r.title.includes(w)).length;
