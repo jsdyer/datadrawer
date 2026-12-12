@@ -163,7 +163,9 @@ function render(guess=null) {
   document.querySelector('.cp-jump a').textContent=challenge?'Go to the question':'Skip to results';
   put('guess',challenge?'Show chart':'Let me guess');
   put('range',topicName+(annual?' · '+unit:'')+' · '+label(from)+' – '+label(to));
-  put('question',crops?'Where did '+({yield:'yield',production:'production',area:'harvested area'})[metric]+' grow faster?':annual?'Which had the higher percentage change?':homes?'Where did home prices grow faster?':'Which airport saw more growth in movements?');
+  const quantity=crops?({yield:'yield',production:'production',area:'harvested area'})[metric]:
+    homes?'home prices':world?'':'aircraft movements';
+  put('question','Which place had the higher percentage change'+(quantity?' in '+quantity:'')+'?');
   if (challenge) {
     $('cards').replaceChildren();
     $('lines').replaceChildren();
@@ -182,7 +184,7 @@ function render(guess=null) {
   const winner = a>b ? 0:1;
   const showPct = n => !tie && pct(a)===pct(b) ? n.toFixed(3)+'%' : pct(n);
   put('headline', tie ? 'Both changed by '+pct(a)+'.' :
-    short(pair[winner])+(Math.max(a,b)<0?' fell less':' had the higher percentage change')+' over this period. '+
+    short(pair[winner])+(Math.max(a,b)<0?' had the smaller percentage drop':' had the higher percentage change')+' over this period. '+
     short(pair[0])+' '+showPct(a)+' vs '+short(pair[1])+' '+showPct(b)+'.');
   put('verdict',guess===null?'':tie?'It’s a tie. Both choices count.':guess===winner?'You got it!':'The other place had the higher percentage change.');
   inspect();

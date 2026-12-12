@@ -125,7 +125,11 @@ with sync_playwright() as p:
         assert "id=JPN" in page.locator("#line-values a").first.get_attribute("href")
         assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
         page.goto(url+"compare-places/?topic=world&metric=internet&a=KEN&b=IND&challenge=1")
+        page.locator("#answers button").first.wait_for()
+        assert "higher percentage change" in page.inner_text("#question")
+        assert "smaller percentage drop" in page.inner_text("#game")
         page.locator("#answers button").first.click()
+        assert page.evaluate("document.activeElement.id") == "question"
         assert page.locator("#cards article").count() == 2
         assert page.locator("#measure option").count() >= 19
         assert not page.locator("#feedback").is_visible()
