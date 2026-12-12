@@ -102,6 +102,21 @@ def world_fact(k, name, points, labels):
 def insight(points, labels, unit, slug, legend, breaks=(), variant=0):
     # Specific comparisons are recomputed from the selected edition.
     first, last = points[0][1], points[-1][1]
+    if slug in ("airport-local-flying", "canola-by-province"):
+        for label, (_, left, right) in reversed(list(zip(labels, points))):
+            if left is None or right is None:
+                continue
+            if slug == "airport-local-flying":
+                return (f"In {label}, local flying accounted for {left:.1f}% of movements "
+                        f"at Langley and {right:.1f}% at Vancouver International.")
+            return (f"In {label}, Saskatchewan produced {left:.1f}% of Canada’s canola "
+                    f"and Alberta produced {right:.1f}%.")
+    if slug == "canada-eu-projects":
+        return (f"In {labels[-1]}, {points[-1][2]:,} of {last:,} projects starting with "
+                "Canadian participation listed at least two Canadian organisations.")
+    if slug == "us-lobbying-disclosures":
+        return (f"In {labels[-1]}, {last:,} filings declared no activity. "
+                f"The register also lists {points[-1][2]:,} standard amendments for that quarter.")
     if slug == "ferry-months":
         readings = dict(points)
         a, b = readings.get("2019-04"), readings.get("2020-04")
