@@ -553,6 +553,12 @@ summary {
 #updates summary {
   font-size: 1.2rem;
 }
+#savedApis {overflow-wrap:anywhere}
+#apiFilter {width:100%;max-width:32rem;display:block}
+#companionList,#savedApiList {max-height:26rem;overflow:auto;padding:0 1rem 0 1.5rem}
+#companionList li,#savedApiList li {margin:.75rem 0}
+#companionList p {margin:.3rem 0}
+#companionList summary {font-size:1rem}
 #serviceIndex ul {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));

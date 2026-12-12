@@ -51,7 +51,7 @@
     "view": "https://coolcode.ca/govgrade/performance/",
     "access": "Key",
     "join_fields": "Origin, form factor, collection window and LCP p75",
-    "use": "Compare phone loading time across Canadian public sites over overlapping 28-day windows. Each point is a site-wide 75th percentile."
+    "use": "Compare phone LCP at the 75th percentile across two sites using identical 28-day periods. Weekly refreshes merge up to 40 periods with older dates."
   },
   {
     "tool": "govgrade",
@@ -60,7 +60,7 @@
     "view": "https://coolcode.ca/govgrade/performance/",
     "access": "Key",
     "join_fields": "Requested URL, mobile strategy and test timestamp",
-    "use": "Keep laboratory results distinct from CrUX field measurements."
+    "use": "Track a separately dated mobile Lighthouse run for CoolCode. A visitor can open a custom page on Google without adding it to collection."
   },
   {
     "tool": "gridpulse",
@@ -84,19 +84,19 @@
     "tool": "gridpulse",
     "name": "ENTSO-E Transparency Platform",
     "endpoint": "https://web-api.tp.entsoe.eu/api",
-    "view": "https://coolcode.ca/gridpulse/market-data/netherlands/",
+    "view": "https://coolcode.ca/gridpulse/market-data/europe/?kind=forecast",
     "access": "Token",
-    "join_fields": "Bidding-zone EIC, UTC interval, MW and curve type",
-    "use": "Compare actual load within one complete date."
+    "join_fields": "Bidding-zone EIC, UTC interval, MW, A65 document and A01 process",
+    "use": "Compare day-ahead total load forecasts by zone and date. Forecasts and measured demand have different coverage."
   },
   {
     "tool": "gridpulse",
     "name": "Fraunhofer ISE Energy-Charts",
     "endpoint": "https://api.energy-charts.info/v2/public_power",
-    "view": "https://coolcode.ca/gridpulse/market-data/netherlands/",
+    "view": "https://coolcode.ca/gridpulse/market-data/europe/",
     "access": "Public API",
     "join_fields": "Country, UTC interval, load series and unit",
-    "use": "Separately labelled Dutch load adjusted using Statistics Netherlands data when the direct service is unavailable."
+    "use": "Compare European electricity demand by country and day in MW. Dutch figures include adjustments using Statistics Netherlands data. Check source coverage before joining to bidding zones."
   },
   {
     "tool": "gridpulse",
@@ -186,7 +186,7 @@
     "view": "https://coolcode.ca/headlinevault/coverage/",
     "access": "Token",
     "join_fields": "Collection ID, week starting Monday and normalized search words",
-    "use": "Compare whole-word counts on sampled titles. Keep separate from full-collection story searches and avoid identifying stories or visitors."
+    "use": "Compare two local queries by count, share and overlap over 4, 8 or 12 weeks of sampled US titles. Keep separate from full-collection searches."
   },
   {
     "tool": "forecastreceipt",
@@ -196,5 +196,59 @@
     "access": "Key",
     "join_fields": "Coordinates, station, forecast capture UTC, valid UTC and provider",
     "use": "Compare prospective forecast temperatures to unflagged airport readings. Only score a provider after its receipt is saved."
+  },
+  {
+    "tool": "govgrade",
+    "name": "Departments and agencies of Canada",
+    "endpoint": "https://www.canada.ca/en/government/dept.html",
+    "view": "https://coolcode.ca/govgrade/performance/",
+    "access": "Public HTML",
+    "join_fields": "Department name and HTTPS .ca hostname",
+    "use": "Discover public hosts for CrUX. Departments sharing a host also share the same measurement."
+  },
+  {
+    "tool": "museumdrawer",
+    "name": "Biodiversity Heritage Library title catalogue",
+    "endpoint": "https://www.biodiversitylibrary.org/Data/RIS/bhltitle.ris.zip",
+    "view": "https://coolcode.ca/museumdrawer/library/",
+    "access": "Public RIS archive",
+    "join_fields": "Bibliography ID, publication year, title, subject and author",
+    "use": "Search BHL title metadata locally. Join the bibliography ID to TitleID for literature linked from a specimen. Check the separate rights statement for each scan."
+  },
+  {
+    "tool": "museumdrawer",
+    "name": "Biodiversity Heritage Library GetNameMetadata",
+    "endpoint": "https://www.biodiversitylibrary.org/api3?op=GetNameMetadata",
+    "view": "https://coolcode.ca/museumdrawer/library/",
+    "access": "Key",
+    "join_fields": "GBIF canonical scientific name, BHL TitleID, ItemID and PageID",
+    "use": "Look up scientific names in digitized literature. A mention does not establish an identification or a collection location."
+  },
+  {
+    "tool": "patentattic",
+    "name": "European Patent Office Open Patent Services",
+    "endpoint": "https://ops.epo.org/3.2/rest-services/family/publication/docdb/",
+    "view": "https://coolcode.ca/patentattic/?view=families",
+    "access": "OAuth 2.0 client credentials",
+    "join_fields": "Canadian application number as CA.number.A1, publication authority, document number, kind and date",
+    "use": "Compare family publication dates across offices using derived results. These links alone do not show a patent grant or current legal status."
+  },
+  {
+    "tool": "oceanobservatory",
+    "name": "Copernicus Marine global temperature and salinity maps",
+    "endpoint": "https://wmts.marine.copernicus.eu/teroWmts/",
+    "view": "https://coolcode.ca/oceanobservatory/?view=world",
+    "access": "Public WMTS",
+    "join_fields": "Dataset cmems_obs-ins_glo_phy-temp-sal_nrt_oa_P1M, month, longitude, latitude, depth, TEMP and PSAL",
+    "use": "Use GetCapabilities, GetTile and GetFeatureInfo to explore monthly gridded ocean readings. Keep these analyses separate from measurements at a Canadian sensor."
+  },
+  {
+    "tool": "oceanobservatory",
+    "name": "Copernicus Marine monthly analysis catalogue",
+    "endpoint": "https://stac.marine.copernicus.eu/metadata/INSITU_GLO_PHY_TS_OA_NRT_013_002/product.stac.json",
+    "view": "https://coolcode.ca/oceanobservatory/?view=world",
+    "access": "Public catalogue, Marine account for Toolbox",
+    "join_fields": "Dataset cmems_obs-ins_glo_phy-temp-sal_nrt_oa_P1M, grid cell, month and depth in metres",
+    "use": "Use the Marine Toolbox for optional archive refreshes of temperature and practical salinity. Product DOI 10.48670/moi-00037."
   }
 ]

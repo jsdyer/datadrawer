@@ -72,16 +72,41 @@ export function updates(data) {
   const guideList = $("sourceGuideList");
   const apiList = $("savedApiList");
   $("savedApis").addEventListener("toggle", async () => {
-    if (!$("savedApis").open || apiList.childElementCount) return;
+    if (!$("savedApis").open || !$("apiFilter").disabled) return;
     try {
-      const { candidates } = await get("./data/api-register.json");
-      apiList.replaceChildren(...candidates.map(api => {
-        const row = el("li");
-        row.append(link(api.name, api.documentation), " · " + api.access + ". " + api.use);
-        return row;
-      }));
+      const { candidates, companion_tools = [] } = await get("./data/api-register.json");
+      const search = $("apiFilter"), live = $("companionList");
+      function display() {
+        const words = fold(search.value).trim().split(/\s+/);
+        const matches = api => {
+          const term = fold([api.name, api.access, api.tool, api.join_fields, api.use, api.endpoint].join(" "));
+          return words.every(word => term.includes(word));
+        };
+        const active = companion_tools.filter(matches).sort((a,b) => a.name.localeCompare(b.name));
+        const future = candidates.filter(matches);
+        $("apiMatches").textContent = active.length || future.length
+          ? active.length + " in use · " + future.length + " recorded for later"
+          : "No matching services. Try a tool name or a different term.";
+        $("companionHeading").hidden = !active.length;
+        $("candidateHeading").hidden = !future.length;
+        live.replaceChildren(...active.map(api => {
+          const row = el("li"), info = el("details");
+          row.append(link(api.name, api.view), " · " + api.access, el("p",api.use));
+          info.append(el("summary", "Endpoint and fields"), el("code", api.endpoint), el("p", api.join_fields));
+          row.append(info);
+          return row;
+        }));
+        apiList.replaceChildren(...future.map(api => {
+          const row = el("li");
+          row.append(link(api.name, api.documentation), " · " + api.access + ". " + api.use);
+          return row;
+        }));
+      }
+      search.disabled = false;
+      search.oninput = display;
+      display();
     } catch {
-      apiList.textContent = "The saved API register could not load.";
+      $("apiMatches").textContent = "The API register could not load. Close and reopen to try again.";
     }
   });
   $("sourceGuides").addEventListener("toggle", async () => {
@@ -319,6 +344,7 @@ export function updates(data) {
   function reveal() {
     if (location.hash === "#updates") {
       section.open = true;
+      if (params.get("apis") === "1") $("savedApis").open = true;
       section.scrollIntoView();
     }
   }

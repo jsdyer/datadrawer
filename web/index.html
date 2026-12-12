@@ -100,7 +100,7 @@
 <div id="streamEnd" hidden><p>That’s the last chart in this mix.</p><button type="button" id="restartStream">Start a new shuffle</button> <a href="?stream=1">All subjects</a></div>
 <div class="nextPage"><button id="loadMore" hidden>Show more charts ↓</button><a href="#main">Back to top ↑</a></div>
 <footer><p>Explore <a href="?q=economic+history">US economic history and the Canadian dollar</a> using records from the publishing agencies.</p><p>Charts use the latest saved edition for each date. Each graph has its own scale. For collections checked throughout the day, the feed shows the latest saved month. Open the full archive for earlier checks, single readings, revisions and downloads.</p>
-<p><a href="/facts/data-drawer/">Facts and quiz</a> · <a id="archiveSearch" href="./?view=archive#find">Search the full archive</a> · <a href="./?view=archive#updates">Sources and update schedules</a> · <a href="./changes/">Monthly discoveries and RSS</a> · <a href="./?view=archive#before">Before you move, buy or travel</a></p>
+<p><a href="/facts/data-drawer/">Facts and quiz</a> · <a id="archiveSearch" href="./?view=archive#find">Search the full archive</a> · <a href="./?view=archive#updates">Sources and update schedules</a> · <a href="./?view=archive&amp;apis=1#updates">Search companion APIs</a> · <a href="./changes/">Monthly discoveries and RSS</a> · <a href="./?view=archive#before">Before you move, buy or travel</a></p>
 <p>Search runs here. Filtered URLs can include your words. Saved charts stay in this browser when storage is available. Guesses stay on this page. Opening a source visits its publisher.</p>
 <p>By Jeffrey Dyer · <a href="{{SOURCE_URL}}">Source code</a> · <a href="{{SOURCE_URL}}#readme">How the charts work</a> · {{ISSUE_LINK}}</p></footer>
 </main>
@@ -166,7 +166,10 @@
 <p><a href="./data/canadian-agencies.json" download="coolcode-canadian-agencies.json">Download the Canadian federal agency directory (JSON)</a></p>
 <details id="savedApis"><summary>Saved APIs for other CoolCode tools</summary>
 <p><a href="./data/api-register.json" download="coolcode-api-register.json">Download the API register (JSON)</a> · <a href="?view=archive&amp;inputs=open#updates">Browse services used by the charts</a></p>
-<h3>APIs recorded for future use</h3><ul id="savedApiList"></ul></details>
+<label>Search tools and sources<input type="search" id="apiFilter" placeholder="Try patents, marine or Media Cloud" autocomplete="off" disabled></label>
+<p id="apiMatches" role="status">Loading the API register…</p>
+<h3 id="companionHeading">In use by other CoolCode tools</h3><ul id="companionList"></ul>
+<h3 id="candidateHeading">Recorded for future use</h3><ul id="savedApiList"></ul></details>
 <details id="sourceGuides"><summary>Companion directories and reuse guidance</summary>
 <p>These links help locate individual records, related data and publisher terms. Collection and API totals count the sources used in the charts.</p>
 <ul id="sourceGuideList"></ul><p><a href="./data/source-guides.json" download>Download companion links (JSON)</a></p></details>
