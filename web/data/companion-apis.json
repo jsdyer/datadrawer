@@ -578,16 +578,6 @@
     "use": "Label the observation point. Its location does not establish the country of all advertised routes."
   },
   {
-    "tool": "skygeometry",
-    "name": "AAVSO Target Tool · observing targets",
-    "endpoint": "https://targettool.aavso.org/TargetTool/api/v1/targets",
-    "view": "https://coolcode.ca/skygeometry/?view=variables",
-    "access": "Key",
-    "refresh": "Daily check",
-    "join_fields": "Target name, J2000 right ascension and declination, constellation and observing section",
-    "use": "Explore variable stars and compare their altitude during darkness. Use coordinates to check aliases. Sky Geometry computes visibility locally."
-  },
-  {
     "tool": "researchgrants",
     "name": "CORDIS · Canadian participation across EU programmes",
     "endpoint": "https://cordis.europa.eu/data/cordis-h2020projects-csv.zip",

@@ -6482,17 +6482,8 @@
     "skygeometry": {
       "title": "Sky Geometry",
       "url": "/skygeometry/",
-      "revision": "dc498e52857d7ee912ae7ce5690ebf90a20b4e09",
-      "services": [
-        {
-          "name": "AAVSO Target Tool",
-          "host": "targettool.aavso.org",
-          "kind": "api",
-          "evidence": [
-            "https://github.com/jsdyer/skygeometry/blob/dc498e52857d7ee912ae7ce5690ebf90a20b4e09/scripts/variables.py#L72"
-          ]
-        }
-      ]
+      "revision": "3ec342ad5d4eebbf4535ad700364843ee3f27afd",
+      "services": []
     },
     "slowweb": {
       "title": "Slow Web",

@@ -19,6 +19,17 @@ class DirectoryTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             tool_register({'tools':{'datadrawer':{}}})
 
+    def test_sky_wheel_has_no_target_catalogue(self):
+        register=tool_register(json.loads((HERE/'tool-sources.json').read_text()))
+        sky=register['tools']['skygeometry']
+        self.assertEqual(sky['url'],'/skygeometry/')
+        self.assertFalse(any('targettool' in item['host'] for item in sky['services']))
+        notes=json.loads((HERE.parent/'web/data/companion-apis.json').read_text())
+        for item in notes:
+            if item['tool']=='skygeometry':
+                self.assertNotIn('view=variables',item.get('view',''))
+                self.assertNotIn('targettool',item.get('endpoint',''))
+
     def test_matching_and_anonymous_access_are_specific_to_the_input(self):
         notes=json.loads((HERE.parent/'web/data/companion-apis.json').read_text())
         known={s['name'] for s in notes if s.get('no_signup') is True}
