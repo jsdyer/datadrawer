@@ -33,13 +33,7 @@
     "documentation": "https://developers.google.com/earth-engine/reference/rest/v1alpha/projects.assets/listImages",
     "format": "JSON",
     "access": "Read-only Google workload identity",
-    "selection": "Enumerate every page of scene metadata intersecting each airport point. Count distinct scene names by UTC acquisition month from January 2024.",
-    "imagery": {
-      "method": "POST",
-      "url": "https://earthengine.googleapis.com/v1/{asset}:getPixels",
-      "documentation": "https://developers.google.com/earth-engine/reference/rest/v1/projects.assets/getPixels",
-      "selection": "True-colour SR_B4/B3/B2 previews from two completed summers, using the lowest scene-wide cloud estimate at each airport."
-    }
+    "selection": "Enumerate every page of scene metadata intersecting each airport point. Count distinct scene names by UTC acquisition month from January 2024."
   },
   "connections": [
     {
@@ -67,5 +61,14 @@
       -63.509,
       44.881
     ]
-  }
+  },
+  "additional_requests": [
+    {
+      "method": "POST",
+      "url": "https://earthengine.googleapis.com/v1/projects/earthengine-public/assets/LANDSAT/LC08/C02/T1_L2",
+      "documentation": "https://developers.google.com/earth-engine/reference/rest/v1/projects.assets/getPixels",
+      "selection": "True-colour SR_B4/B3/B2 previews from two completed summers, using the lowest scene-wide cloud estimate at each airport.",
+      "name": "True-colour Landsat airport previews"
+    }
+  ]
 }

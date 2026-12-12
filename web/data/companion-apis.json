@@ -115,5 +115,41 @@
     "access": "Token",
     "join_fields": "Search term, collection ID and date",
     "use": "Compare aggregate topic shares across completed weeks within the same collection."
+  },
+  {
+    "tool": "broadbandatlas",
+    "name": "FCC state location-coverage manifest",
+    "endpoint": "https://broadbandmap.fcc.gov/api/public/map/downloads/listAvailabilityData/",
+    "view": "https://coolcode.ca/broadbandatlas/us-editions/",
+    "access": "FCC username and token",
+    "join_fields": "As-of date, state FIPS, technology and file ID",
+    "use": "Compare filing volume by state and technology. Counts can include the same location for different providers."
+  },
+  {
+    "tool": "charityflows",
+    "name": "Charity Commission full register extract",
+    "endpoint": "https://register-of-charities.charitycommission.gov.uk/register/full-register-download",
+    "view": "https://coolcode.ca/charityflows/england-wales/",
+    "access": "Public bulk download",
+    "join_fields": "Jurisdiction, registered charity number, organisation number and financial year end",
+    "use": "Compare reported income and expenditure in GBP for two registered main charities."
+  },
+  {
+    "tool": "bookgraveyard",
+    "name": "Open Library ISBN edition lookup",
+    "endpoint": "https://openlibrary.org/isbn/",
+    "view": "https://coolcode.ca/bookgraveyard/google-books/",
+    "access": "Public lookup",
+    "join_fields": "ISBN-10, ISBN-13 and Open Library edition key",
+    "use": "Resolve the ISBN printed on a book or supplied by an edition record."
+  },
+  {
+    "tool": "gridpulse",
+    "name": "Grid Pulse public AESO price capture",
+    "endpoint": "https://coolcode.ca/gridpulse/market-data/captures/aeso.json",
+    "view": "https://coolcode.ca/gridpulse/market-data/",
+    "access": "Public derived JSON",
+    "join_fields": "Alberta settlement date and UTC hour beginning",
+    "use": "Data Drawer reuses validated Alberta daily mean, low and high prices and links to hourly detail."
   }
 ]
