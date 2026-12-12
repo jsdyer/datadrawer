@@ -146,25 +146,27 @@ def bls(meta, fetch):
             if str(item["value"]).strip() in ("-", "–", "--", "", "N/A"):
                 continue
             value = float(item["value"])
-            require(0 <= value <= 100, "Invalid participation percentage")
+            require(0 <= value <= 100, "Invalid BLS percentage")
             footnotes = [n["text"] for n in item.get("footnotes", []) if n.get("text")]
             yield item["year"] + "-" + item["period"][1:], reading(meta, key, value, " · ".join([key, *footnotes]), access=access)
 
 
 def eia(meta, fetch):
-    params = {"frequency": "monthly", "data[0]": "price", "facets[sectorid][]": "RES",
+    sector = meta.get("sector", "RES")
+    sector_name = {"RES": "Residential", "IND": "Industrial"}[sector]
+    params = {"frequency": "monthly", "data[0]": "price", "facets[sectorid][]": sector,
               "facets[stateid][]": list(meta["labels"]), "start": str(meta["start_year"]) + "-01",
               "sort[0][column]": "period", "sort[0][direction]": "asc", "length": 5000}
     data = response(meta, fetch, "eia-prices", query(meta["feed"], params))["response"]
     require(len(data["data"]) == int(data["total"]) > 0, "Incomplete EIA price response")
     for item in data["data"]:
-        require(str(item["sectorid"]).strip().upper() == "RES" and item["stateid"] in meta["labels"],
+        require(str(item["sectorid"]).strip().upper() == sector and item["stateid"] in meta["labels"],
                 "EIA returned a different state or sector selection")
         unit = re.sub(r"[\s-]", "", item["price-units"].lower())
         require(unit in {"centsperkilowatthour", "centsperkwh", "cents/kwh", "cents/kilowatthour", "¢/kwh"},
-                "Review EIA residential price unit")
+                "Review EIA retail price unit")
         if item["price"] is not None:
-            yield item["period"], reading(meta, item["stateid"], float(item["price"]), "Residential sector · EIA retail sales")
+            yield item["period"], reading(meta, item["stateid"], float(item["price"]), f"{sector_name} sector · EIA retail sales")
 
 
 def bea(meta, fetch):
@@ -323,4 +325,8 @@ READERS = {"comtrade": comtrade, "unpopulation": unpopulation, "epa": aqs, "dol"
 
 
 def records(meta, fetch):
-    yield from READERS[meta["credential_provider"]](meta, fetch)
+    if meta["credential_provider"] == "earthengine":
+        from earth_scenes import collect
+        yield from collect(meta, fetch)
+    else:
+        yield from READERS[meta["credential_provider"]](meta, fetch)

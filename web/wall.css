@@ -808,3 +808,12 @@ body:has(main.stream) :is(#streamEnd, .nextPage, footer, cc-links) {
 .worldCompare a {color: #00546b}
 .worldTrack {position: relative}
 .worldTrack::after {content: ""; position: absolute; top: -.1rem; bottom: -.1rem; left: var(--zero); border-left: 2px solid #153b42}
+
+.drawer-views, .chart-contents { display:flex; flex-wrap:wrap; align-items:center; gap:.35rem .65rem }
+.drawer-views { margin-block:.7rem; padding-block:.2rem; border-bottom:1px solid currentColor }
+.drawer-views a, .chart-contents a { display:inline-block; padding:.45rem .35rem }
+.drawer-views [aria-current] { font-weight:bold; text-decoration-thickness:.18em }
+.chart-contents { margin-bottom:1.25rem }
+.chart-entry { max-width:52rem; margin-block:1.2rem 2rem; scroll-margin-top:1rem }
+.chart-entry .printCard img { display:block; width:100%; height:auto }
+.chart-entry p { line-height:1.5 }

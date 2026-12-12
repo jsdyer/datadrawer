@@ -1,0 +1,65 @@
+{
+  "id": "landsatscenes",
+  "name": "Landsat 8 coverage at Vancouver and Halifax airports",
+  "question": "How many Landsat 8 scenes covered Vancouver and Halifax airports each month?",
+  "publisher": "U.S. Geological Survey via Google Earth Engine",
+  "region": "Canada",
+  "unit": "scenes",
+  "labels": {
+    "YVR": "Vancouver (YVR)",
+    "YHZ": "Halifax (YHZ)"
+  },
+  "default": "YVR",
+  "notes": "Each count is a distinct USGS Landsat 8 Tier 1 Level-2 scene whose footprint intersects the airport point. Cloudy scenes count. The current UTC month is excluded and earlier months may be revised.",
+  "keywords": "Landsat satellite Earth Engine Canada Vancouver Halifax cloud coverage imagery archive",
+  "related": "",
+  "terms": "USGS Landsat data are in the public domain",
+  "licence": "https://www.usgs.gov/landsat-missions/landsat-data-access",
+  "attribution": "Landsat imagery catalogue courtesy of the U.S. Geological Survey, accessed via Google Earth Engine.",
+  "adapter": "historical",
+  "reader": "provider_series",
+  "minutes": 1440,
+  "cadence": "Monthly observations, with a catalogue recheck every two weeks",
+  "period": "month",
+  "minimum_periods": 3,
+  "retain_coverage": true,
+  "url": "https://developers.google.com/earth-engine/datasets/catalog/LANDSAT_LC08_C02_T1_L2",
+  "feed": "https://earthengine.googleapis.com/v1alpha/projects/earthengine-public/assets/LANDSAT/LC08/C02/T1_L2:listImages",
+  "api_access": "key",
+  "request": {
+    "service": "Google Earth Engine",
+    "method": "GET",
+    "url": "https://earthengine.googleapis.com/v1alpha/projects/earthengine-public/assets/LANDSAT/LC08/C02/T1_L2:listImages",
+    "documentation": "https://developers.google.com/earth-engine/reference/rest/v1alpha/projects.assets/listImages",
+    "format": "JSON",
+    "access": "Read-only Google workload identity",
+    "selection": "Enumerate every page of scene metadata intersecting each airport point. Count distinct scene names by UTC acquisition month from January 2024."
+  },
+  "connections": [
+    {
+      "tool": "radarscenes",
+      "title": "Radar Scenes",
+      "url": "https://coolcode.ca/radarscenes/",
+      "fields": [
+        "longitude",
+        "latitude",
+        "acquisition month"
+      ],
+      "status": "Proposed use",
+      "use": "Compare the timing of optical and radar acquisitions over a shared point.",
+      "limit": "The sensors and coverage footprints differ."
+    }
+  ],
+  "credential_provider": "earthengine",
+  "start_year": 2024,
+  "points": {
+    "YVR": [
+      -123.184,
+      49.195
+    ],
+    "YHZ": [
+      -63.509,
+      44.881
+    ]
+  }
+}

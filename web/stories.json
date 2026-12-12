@@ -8,7 +8,8 @@
       "solarradio",
       "telescopeweek",
       "fireballs",
-      "orbitpace"
+      "orbitpace",
+      "landsatscenes"
     ],
     "Weather & nature": [
       "lakeice",
@@ -257,7 +258,9 @@
       "usanominalgdp",
       "drugrecallreports",
       "dolfields",
-      "canexportshares"
+      "canexportshares",
+      "usunemployment",
+      "industrialpower"
     ],
     "Science & research": [
       "perimeter",
@@ -511,7 +514,10 @@
     "wpplifespan": "Period life expectancy at birth for both sexes, estimated under each year’s mortality rates. The selection includes the historical period through 2023 in the 2024 revision. The source also publishes projections beyond this selection.",
     "beaconparticles": "Annual arithmetic mean of PM2.5 at site 53-033-0080 using monitor POC 1, 24-hour duration and the PM25 Annual 2012 summary. Includes events. Years without a matching summary are omitted. Sample counts accompany each mean.",
     "dolfields": "A point counts dictionary entries supplied for the selected OWCP tables on the capture date. These are counts of documented fields. The dictionaries do not tell us how many workers or claims are represented.",
-    "canexportshares": "For each year and partner, CoolCode divides the value of Canada’s merchandise exports to that partner by Canada’s reported world export total. The four destinations are a selection and their shares need not add to 100%. The selection excludes services. Receipts identify the source classification revision."
+    "canexportshares": "For each year and partner, CoolCode divides the value of Canada’s merchandise exports to that partner by Canada’s reported world export total. The four destinations are a selection and their shares need not add to 100%. The selection excludes services. Receipts identify the source classification revision.",
+    "landsatscenes": "Each count is a distinct USGS Landsat 8 Tier 1 Level-2 scene whose footprint intersects the airport point. Cloudy scenes count. The current UTC month is excluded and earlier months may be revised.",
+    "usunemployment": "Monthly seasonally adjusted share of the U.S. civilian labour force aged 16 and over who were unemployed. The Current Population Survey series begins here in January 2000.",
+    "industrialpower": "Monthly industrial utility revenue divided by industrial sales. Statewide averages are in nominal U.S. cents per kWh and can differ from an individual customer’s tariff."
   },
   "stories": [
     {
@@ -5361,6 +5367,52 @@
       "style": "bars",
       "palette": "lagoon",
       "next": "new-zealand-catalogue-decades"
+    },
+    {
+      "k": "landsatscenes",
+      "id": "YVR",
+      "slug": "landsat-vancouver-halifax",
+      "title": "When did Landsat 8 pass over Vancouver and Halifax airports?",
+      "label": "Scenes per completed month · YVR and YHZ",
+      "style": "line",
+      "palette": "lagoon",
+      "note": "Each count is a distinct USGS Landsat 8 Tier 1 Level-2 scene whose footprint intersects the airport point. Cloudy scenes count. The current UTC month is excluded and earlier months may be revised.",
+      "next": "us-unemployment-rate",
+      "new_chart": true,
+      "other": "YHZ",
+      "names": [
+        "Vancouver",
+        "Halifax"
+      ]
+    },
+    {
+      "k": "usunemployment",
+      "id": "LNS14000000",
+      "slug": "us-unemployment-rate",
+      "title": "How has U.S. unemployment changed since 2000?",
+      "label": "Seasonally adjusted unemployment · % of the U.S. labour force",
+      "style": "line",
+      "palette": "paper",
+      "note": "Monthly seasonally adjusted share of the U.S. civilian labour force aged 16 and over who were unemployed. The Current Population Survey series begins here in January 2000.",
+      "next": "industrial-power-prices",
+      "new_chart": true
+    },
+    {
+      "k": "industrialpower",
+      "id": "WA",
+      "slug": "industrial-power-prices",
+      "title": "What do industrial customers pay for electricity?",
+      "label": "Average retail price · nominal U.S. cents per kWh",
+      "style": "line",
+      "palette": "lagoon",
+      "note": "Monthly industrial utility revenue divided by industrial sales. Statewide averages are in nominal U.S. cents per kWh and can differ from an individual customer’s tariff.",
+      "next": "landsat-vancouver-halifax",
+      "new_chart": true,
+      "other": "CA",
+      "names": [
+        "Washington",
+        "California"
+      ]
     }
   ],
   "publicSources": {
@@ -5590,7 +5642,10 @@
     "wpplifespan": "https://population.un.org/wpp/",
     "beaconparticles": "https://www.epa.gov/outdoor-air-quality-data",
     "dolfields": "https://data.dol.gov/",
-    "canexportshares": "https://comtradeplus.un.org/"
+    "canexportshares": "https://comtradeplus.un.org/",
+    "landsatscenes": "https://developers.google.com/earth-engine/datasets/catalog/LANDSAT_LC08_C02_T1_L2",
+    "usunemployment": "https://data.bls.gov/timeseries/LNS14000000",
+    "industrialpower": "https://www.eia.gov/electricity/data/browser/"
   },
   "independentSources": {
     "papertitles": "https://openalex.org/",
@@ -6007,6 +6062,9 @@
       "default": "people",
       "kind": "Registration group",
       "heading": "Compare individual and legal-entity registrations"
+    },
+    "industrialpower": {
+      "default": "WA"
     }
   }
 }

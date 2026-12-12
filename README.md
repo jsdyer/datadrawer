@@ -3,6 +3,7 @@
 Shuffle illustrated histories by subject or place. Inspect a date, guess the ending or open the full record to compare dates and download the source data.
 
 <!-- coolcode:guide -->
+Open **New charts** at the top to compare Landsat 8 coverage at Vancouver and Halifax airports, trace U.S. unemployment since 2000, or compare industrial electricity prices in Washington, Texas and California.
 Data Drawer shows charts. Choose a subject above the first chart or leave All subjects selected for a surprise. The Feed is a separate page for tools, news, experiments and pictures.
 Play a day in Canada to compare sleep on weekdays and weekends. Follow one point on the Fraser Valley crop map through the years, or compare solar estimates for two towns. Choose All sources in the scroll for Google Books, HTTP Archive and OpenAlex.
 Try Ontario births in 2023. Switch to Per calendar day and watch September overtake October. On the Moon chart, compare two almost full Moons on the same scale or pick your birthday. On Seattle’s Fremont Bridge, compare a weekday with a weekend hour by hour. On US bills, switch between counting notes and counting dollars.
@@ -41,6 +42,10 @@ For a new location, crop window, telescope week or search term, extend the match
 By Jeffrey Dyer. Free access without an account. The public interface reads saved files. Searches stay in the browser. Shared URLs can contain the selection.
 
 ## Expand or customize
+
+### New charts
+
+`/new-charts/` links the illustrated charts, individual monthly observations and original sources. Each collection’s `web/data/<id>/about.json` documents its API, units, geography and possible connections. The Earth Engine job uses the existing read-only Google workload identity to count USGS Landsat 8 scenes at two points and publishes only monthly counts. BLS supplies `LNS14000000`; EIA supplies the `IND` retail sector. Their registered collectors already run in the normal archive workflow.
 
 ### Live API and source directory
 

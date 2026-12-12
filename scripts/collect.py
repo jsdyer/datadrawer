@@ -144,6 +144,8 @@ def collect(seed=None, only=None, force=False, initialize=False):
                 index["checked_access"] = "Repository credential" if os.getenv("OPENALEX_API_KEY") else "Anonymous"
             elif not seed and meta.get("reader") == "provider_series":
                 index["checked_access"] = "Repository credential"
+                if meta.get("credential_provider") == "earthengine":
+                    index["checked_access"] = "Google workload identity (read-only)"
                 if meta.get("credential_provider") == "bls":
                     access = {r["access"] for _, _, rows, *_ in incoming for r in rows}
                     index["checked_access"] = " / ".join(sorted(access))

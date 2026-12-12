@@ -205,13 +205,14 @@ def insight(points, labels, unit, slug, legend, breaks=(), variant=0):
     return f"Highest shown  ·  {number(peak)} {unit} ({hits[0]}{extra})"
 
 
-def static_card(r):
+def static_card(r, prefix=""):
+    base = prefix or "./"
     e = escape
     return f"""<article class="printCard"><div class="ink"><div class="caption">{e(r['topic'])} · {e(r['range'])}</div>
-    <h2><a href="?card={r['slug']}">{e(r['title'])}</a></h2><div>{e(r['label'])}</div></div>
-    <img width="540" height="260" src="./feed/{r['slug']}.svg" alt="Chart for {e(r['range'])}. Open the full record for individual values.">
+    <h2><a href="{prefix}?card={r['slug']}">{e(r['title'])}</a></h2><div>{e(r['label'])}</div></div>
+    <img width="540" height="260" src="{base}feed/{r['slug']}.svg" alt="Chart for {e(r['range'])}. Open the full record for individual values.">
     <div class="ink"><strong>{e(r['fact'])}</strong><p>{e(r['note'])}</p>
-    <a href="{e(r['record'])}">Open full record</a> · <a href="{e(r['source'])}">{e(r['publisher'])}</a>
+    <a href="{prefix}{e(r['record'])}">Open full record</a> · <a href="{e(r['source'])}">{e(r['publisher'])}</a>
     <small>{e(r['credit'])} · <a href="{e(r['licence'])}">{e(r['terms'])}</a></small></div></article>"""
 
 
@@ -577,6 +578,24 @@ class Pictures:
             for s in self.cfg["stories"]
             if s["slug"] in self.front
         ]
+        shelf = self.stage / "new-charts" / "index.html"
+        if shelf.exists():
+            sections = []
+            for story in self.cfg["stories"]:
+                if not story.get("new_chart"):
+                    continue
+                key, slug = story["k"], story["slug"]
+                meta = json.loads((self.stage / "data" / key / "about.json").read_text())
+                if slug in self.front:
+                    card = static_card(self.front[slug], "../")
+                    links = [f'<a href="../?drawer={key}&amp;id={code}#explore">{escape(name)}</a>'
+                             for code, name in meta["labels"].items()]
+                    card += '<p>Explore individual records · ' + " · ".join(links) + '</p>'
+                else:
+                    card = (f'<h2>{escape(story["title"])}</h2><p>Awaiting a verified chart series. '
+                            f'<a href="{escape(meta["url"])}">{escape(meta["publisher"])}</a></p>')
+                sections.append(f'<section class="chart-entry" id="{key}">{card}</section>')
+            shelf.write_text(shelf.read_text().replace("<!-- source-chart-cards -->", "".join(sections)))
         dump(self.folder / "shapes.json", self.shapes)
         dump(self.folder / "front.json", front)
         dump(self.folder / "index.json", dict(groups=self.groups, cards=self.cards))

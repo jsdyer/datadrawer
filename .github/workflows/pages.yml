@@ -12,7 +12,50 @@ concurrency:
 permissions:
   contents: read
 jobs:
+  earth:
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      id-token: write
+    outputs:
+      captured: ${{ steps.capture.outcome == 'success' }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ github.ref }}
+          persist-credentials: false
+      - id: due
+        run: python scripts/earth_scenes.py --due >> "$GITHUB_OUTPUT"
+      - uses: google-github-actions/auth@7c6bc770dae815cd3e89ee6cdf493a5fab2cc093 # v3
+        id: google
+        if: steps.due.outputs.due == 'true'
+        with:
+          project_id: ${{ vars.EE_GCP_PROJECT }}
+          workload_identity_provider: ${{ vars.EE_WIF_PROVIDER }}
+          service_account: ${{ vars.EE_SERVICE_ACCOUNT }}
+          token_format: access_token
+          access_token_scopes: https://www.googleapis.com/auth/earthengine.readonly
+          access_token_lifetime: 300s
+          create_credentials_file: false
+          export_environment_variables: false
+      - name: Count public Landsat scenes
+        id: capture
+        if: steps.due.outputs.due == 'true'
+        env:
+          EE_TOKEN: ${{ steps.google.outputs.access_token }}
+          EE_PROJECT: ${{ vars.EE_GCP_PROJECT }}
+        run: python scripts/earth_scenes.py
+      - uses: actions/upload-artifact@v7
+        if: steps.capture.outcome == 'success'
+        with:
+          name: landsat-monthly-counts
+          path: web/data/landsatscenes/counts.json
+          retention-days: 1
   build:
+    needs: earth
+    if: ${{ !cancelled() }}
     runs-on: ubuntu-latest
     timeout-minutes: 42
     permissions:
@@ -32,6 +75,14 @@ jobs:
           node-version: '24'
       - name: Install collection dependencies
         run: python -m pip install -r requirements.txt
+      - uses: actions/download-artifact@v7
+        if: needs.earth.result == 'success' && needs.earth.outputs.captured == 'true'
+        with:
+          name: landsat-monthly-counts
+          path: web/data/landsatscenes
+      - name: Ingest the new Landsat counts
+        if: needs.earth.result == 'success' && needs.earth.outputs.captured == 'true'
+        run: python scripts/collect.py --only landsatscenes --force
       - name: Collect and validate public records
         id: refresh
         if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'

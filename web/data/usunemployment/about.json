@@ -1,0 +1,54 @@
+{
+  "id": "usunemployment",
+  "name": "U.S. unemployment rate",
+  "question": "What share of the U.S. labour force was unemployed?",
+  "publisher": "US Bureau of Labor Statistics",
+  "region": "United States",
+  "unit": "%",
+  "labels": {
+    "LNS14000000": "U.S. unemployment rate"
+  },
+  "default": "LNS14000000",
+  "notes": "Monthly seasonally adjusted share of the U.S. civilian labour force aged 16 and over who were unemployed. The Current Population Survey series begins here in January 2000.",
+  "keywords": "U.S. unemployment rate employment labour labor jobs BLS",
+  "related": "",
+  "terms": "US government statistical data · credit the publishing agency",
+  "licence": "https://www.bls.gov/opub/copyright-information.htm",
+  "attribution": "US Bureau of Labor Statistics · US government statistical data · credit the publishing agency",
+  "adapter": "historical",
+  "reader": "provider_series",
+  "minutes": 43200,
+  "cadence": "Checked every 30 days",
+  "period": "month",
+  "minimum_periods": 2,
+  "retain_coverage": true,
+  "url": "https://data.bls.gov/timeseries/LNS14000000",
+  "feed": "https://api.bls.gov/publicAPI/v2/timeseries/data/",
+  "api_access": "key",
+  "request": {
+    "service": "BLS Public Data API v2",
+    "method": "POST",
+    "url": "https://api.bls.gov/publicAPI/v2/timeseries/data/",
+    "documentation": "https://www.bls.gov/developers/api_signature_v2.htm",
+    "format": "JSON",
+    "access": "Repository key with documented anonymous fallback",
+    "selection": "Retrieve monthly LNS14000000 in ten-year blocks. Exclude annual summary periods. When the registered request is declined, read the BLS public single-series endpoint and record that access method."
+  },
+  "connections": [
+    {
+      "tool": "metroeconomy",
+      "title": "Metro Economy",
+      "url": "https://coolcode.ca/metroeconomy/",
+      "fields": [
+        "series ID",
+        "calendar month",
+        "seasonal adjustment"
+      ],
+      "status": "Proposed use",
+      "use": "Compare the timing of changes in unemployment with Canadian labour-market data.",
+      "limit": "Country survey populations and seasonal adjustments differ."
+    }
+  ],
+  "credential_provider": "bls",
+  "start_year": 2000
+}

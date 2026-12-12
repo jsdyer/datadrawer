@@ -1,0 +1,57 @@
+{
+  "id": "industrialpower",
+  "name": "Industrial electricity prices in three U.S. states",
+  "question": "How much do industrial customers pay for electricity in Washington, Texas and California?",
+  "publisher": "US Energy Information Administration",
+  "region": "United States",
+  "unit": "US cents per kWh",
+  "labels": {
+    "WA": "Washington",
+    "TX": "Texas",
+    "CA": "California"
+  },
+  "default": "WA",
+  "notes": "Monthly industrial utility revenue divided by industrial sales. Statewide averages are in nominal U.S. cents per kWh and can differ from an individual customer’s tariff.",
+  "keywords": "industrial electricity retail energy prices EIA manufacturing Washington Texas California",
+  "related": "",
+  "terms": "US government statistical data · credit the publishing agency",
+  "licence": "https://www.eia.gov/about/copyrights_reuse.php",
+  "attribution": "US Energy Information Administration · US government statistical data · credit the publishing agency",
+  "adapter": "historical",
+  "reader": "provider_series",
+  "minutes": 43200,
+  "cadence": "Checked every 30 days",
+  "period": "month",
+  "minimum_periods": 2,
+  "retain_coverage": true,
+  "url": "https://www.eia.gov/electricity/data/browser/",
+  "feed": "https://api.eia.gov/v2/electricity/retail-sales/data/",
+  "api_access": "key",
+  "request": {
+    "service": "EIA Open Data v2",
+    "method": "GET",
+    "url": "https://api.eia.gov/v2/electricity/retail-sales/data/",
+    "documentation": "https://www.eia.gov/opendata/documentation.php",
+    "format": "JSON",
+    "access": "Repository credential",
+    "selection": "Read monthly industrial retail electricity prices for WA, TX and CA from January 2019."
+  },
+  "connections": [
+    {
+      "tool": "gridpulse",
+      "title": "Grid Pulse",
+      "url": "https://coolcode.ca/gridpulse/",
+      "fields": [
+        "state",
+        "month",
+        "energy unit"
+      ],
+      "status": "Proposed use",
+      "use": "Compare state retail price changes with periods of changing generation.",
+      "limit": "Retail prices and generation describe different measures."
+    }
+  ],
+  "credential_provider": "eia",
+  "start_year": 2019,
+  "sector": "IND"
+}
