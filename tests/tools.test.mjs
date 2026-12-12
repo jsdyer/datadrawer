@@ -133,3 +133,19 @@ test("the tool supplying a reading is distinct from a related link", () => {
     "/tuitiontrail/?field=Law&left=Ontario&right=British+Columbia&year=2025%2F2026#fees",
   );
 });
+
+test("saved research and IPv6 links carry the cursor and comparison", () => {
+  assert.equal(
+    destinations("scititles", "sea-ice", "wildfire", "2020-01")[0].path,
+    "/researchledger/?view=trends&index=SciX&topic=sea-ice&other=wildfire&year=2020",
+  );
+  assert.equal(
+    destinations("medtitles", "microplastics", "", "2021-01")[0].path,
+    "/researchledger/?view=trends&index=PubMed&topic=microplastics&year=2021",
+  );
+  assert.equal(
+    destinations("routetables", "route-views.sg", "route-views.linx", "2017-01-01")[0].path,
+    "/routearchaeologist/?view=collectors&measure=v6&a=route-views.sg&b=route-views.linx&date=2017-01-01",
+  );
+  assert.equal(destinations("medtitles", "private text")[0].path, "/researchledger/?view=trends");
+});

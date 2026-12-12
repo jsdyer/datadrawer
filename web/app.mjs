@@ -378,6 +378,15 @@ async function start() {
       b = editions[$("b").selectedIndex];
     $("results").hidden = true;
     $("share").removeAttribute("href");
+    if (k === "medtitles" || k === "scititles") {
+      const indexName = k === "medtitles" ? "PubMed" : "SciX";
+      const phrases = [id, $("other").value]
+        .filter(Boolean)
+        .map((x) => "“" + names.get(x).name.toLowerCase() + "”");
+      $("question").textContent = phrases.length
+        ? "How often did " + indexName + " titles mention " + phrases.join(" versus ") + "?"
+        : d.name;
+    }
     if (!id || !a || !b || a.period > b.period) {
       $("message").textContent = !id
         ? "No matches. Try a shorter name."
@@ -834,7 +843,7 @@ async function start() {
     const { e, r, other } = displayed[i];
     if (
       visitMeasures[k] ||
-      ["tapes", "radar", "mergers", "streets"].includes(k)
+      ["tapes", "radar", "mergers", "streets", "medtitles", "scititles", "routetables"].includes(k)
     )
       deeper(e);
     $("guide").setAttribute("x1", xs[i]);

@@ -100,7 +100,7 @@ The companion entries in the [API register](https://coolcode.ca/datadrawer/data/
 
 ### Explore research and Internet routing
 
-[PubMed](https://coolcode.ca/datadrawer/?drawer=medtitles&id=microplastics#explore) and [NASA SciX](https://coolcode.ca/datadrawer/?drawer=scititles&id=wildfire#explore) read the title totals in Research Ledger's weekly export. The charts keep each database separate. The [IPv6 chart](https://coolcode.ca/datadrawer/?drawer=routetables&id=route-views.linx#explore) reads the RouteViews Project counts published by Route Archaeologist. A collector with no contributing IPv6 peer has no chart value that day.
+[PubMed](https://coolcode.ca/datadrawer/?drawer=medtitles&id=microplastics#explore) and [NASA SciX](https://coolcode.ca/datadrawer/?drawer=scititles&id=wildfire#explore) read the title totals in Research Ledger's weekly export. The charts keep each database separate. The [IPv6 chart](https://coolcode.ca/datadrawer/?drawer=routetables&id=route-views.linx#explore) reads the RouteViews Project counts published by Route Archaeologist. A collector with no contributing IPv6 peer has no chart value that day. Move the chart cursor and follow the link below it to open the selected year and topic or the selected date and collectors. Comparisons carry over, too.
 
 To expand the topics, edit the Research Ledger collector's TOPICS list and publish a fresh capture. The charts discover topics and collectors from the exports. Run `python scripts/collect.py --only medtitles --force` or substitute `scititles` or `routetables`. These three sources use public CoolCode exports with no extra key. Rebuild with `python scripts/build.py`.
 

@@ -234,6 +234,15 @@ def check(p, w):
         a = p.locator("#toolLinks a").first
         a.wait_for()
         assert route in a.get_attribute("href"), a.get_attribute("href")
+        if drawer in ("medtitles", "scititles"):
+            p.select_option("#series", "sea-ice")
+            p.select_option("#other", "wildfire")
+            assert "sea ice" in p.inner_text("#question") and "wildfire" in p.inner_text("#question")
+            p.locator("#cursor").press("Home")
+            assert "topic=sea-ice&other=wildfire&year=2016" in a.get_attribute("href")
+        if drawer == "routetables":
+            p.locator("#cursor").press("Home")
+            assert "measure=v6&a=route-views.linx&date=2017-01-01" in a.get_attribute("href")
         if drawer in ("radar", "streets", "mergers"):
             p.locator("#cursor").press("Home")
             assert p.locator("#cursor").input_value() == "0"

@@ -1153,8 +1153,23 @@ export function destinations(k, id, other = "", period = "") {
     }
     if (tool === "petitionpulse" && id)
       path += "#" + new URLSearchParams({ id });
-    if (tool === "researchledger" && ["medtitles", "scititles"].includes(k)) path += "?view=trends";
-    if (tool === "routearchaeologist" && k === "routetables") path += "?view=collectors";
+    if (tool === "researchledger" && ["medtitles", "scititles"].includes(k)) {
+      const params = new URLSearchParams({ view: "trends" });
+      if (/^[a-z0-9-]+$/.test(id)) {
+        params.set("index", k === "medtitles" ? "PubMed" : "SciX");
+        params.set("topic", id);
+        if (/^[a-z0-9-]+$/.test(other)) params.set("other", other);
+        if (/^\d{4}$/.test(year)) params.set("year", year);
+      }
+      path += "?" + params;
+    }
+    if (tool === "routearchaeologist" && k === "routetables") {
+      const params = new URLSearchParams({ view: "collectors", measure: "v6" });
+      if (/^[a-z0-9._-]+$/i.test(id)) params.set("a", id);
+      if (/^[a-z0-9._-]+$/i.test(other)) params.set("b", other);
+      if (/^\d{4}-\d{2}-\d{2}$/.test(period)) params.set("date", period);
+      path += "?" + params;
+    }
     if (tool === "radarscenes" && k === "radar" && period)
       path +=
         "#" +
