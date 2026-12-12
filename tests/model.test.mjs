@@ -91,7 +91,16 @@ test("same names connect comparable places while Georgia the state stays separat
     ["forest"],
   );
 });
-import { schedule, coverage, credit } from "../web/updates.mjs";
+import { schedule, coverage, credit, filterApis } from "../web/updates.mjs";
+test("short provider names match whole words while ordinary queries keep partial matches", () => {
+  const apis = [{name:"Grid", use:"Price adjustments"}, {name:"STM Montréal",trip_updates:"example/tripUpdates"},
+                {name:"Transitland",use:"STM backup"}];
+  assert.deepEqual(filterApis(apis,"stm"),apis.slice(1));
+  assert.deepEqual(filterApis(apis,"montre"),[apis[1]]);
+  assert.deepEqual(filterApis(apis,"Transitland STM"),[apis[2]]);
+  assert.deepEqual(filterApis(apis,"tripupdates"),[apis[1]]);
+  assert.equal(filterApis(apis,"").length,3);
+});
 test("show actual collection intervals separately from observation dates and attribution", () => {
   assert.deepEqual([0, 720, 1440, 10080, 40320].map(schedule), [
     "Every run",

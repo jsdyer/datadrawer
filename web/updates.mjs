@@ -59,6 +59,23 @@ export function verification(d) {
     );
   return box;
 }
+export function filterApis(rows, query) {
+  const words = fold(query).trim().split(/\s+/).filter(Boolean);
+  const index = rows.map(api => ({
+    api, title: fold(api.name),
+    text: fold([api.name, api.access, api.refresh, api.tool, api.join_fields,
+                api.use, api.endpoint, api.trip_updates].join(" ")),
+  }));
+  // If a short query is a named provider, match it as a word. For example,
+  // STM should find Montréal transit without matching "adjustments".
+  const exact = new Set(words.filter(w => /^[a-z0-9]{2,5}$/.test(w) &&
+    index.some(r => r.title.split(/[^a-z0-9]+/).includes(w))));
+  const matches = index.filter(({text}) => words.every(w =>
+    exact.has(w) ? text.split(/[^a-z0-9]+/).includes(w) : text.includes(w)));
+  const score = r => words.filter(w => r.title.includes(w)).length;
+  return matches.sort((a,b) => score(b)-score(a) || a.api.name.localeCompare(b.api.name))
+    .map(r => r.api);
+}
 export function updates(data) {
   const section = $("updates"),
     list = $("updateList"),
@@ -76,14 +93,15 @@ export function updates(data) {
     try {
       const { candidates, companion_tools = [] } = await get("./data/api-register.json");
       const search = $("apiFilter"), live = $("companionList");
+      search.value = params.get("apiQuery") || "";
       function display() {
-        const words = fold(search.value).trim().split(/\s+/);
-        const matches = api => {
-          const term = fold([api.name, api.access, api.refresh, api.tool, api.join_fields, api.use, api.endpoint].join(" "));
-          return words.every(word => term.includes(word));
-        };
-        const active = companion_tools.filter(matches).sort((a,b) => a.name.localeCompare(b.name));
-        const future = candidates.filter(matches);
+        const active = filterApis(companion_tools, search.value);
+        const future = filterApis(candidates, search.value);
+        const selected = new URLSearchParams({view:"archive",apis:"1"});
+        if (search.value.trim()) selected.set("apiQuery", search.value.trim());
+        $("apiShare").href = "?" + selected + "#updates";
+        $("apiShare").hidden = !search.value.trim();
+        live.scrollTop = apiList.scrollTop = 0;
         $("apiMatches").textContent = active.length || future.length
           ? active.length + " in use · " + future.length + " recorded for later"
           : "No matching services. Try a tool name or a different term.";
@@ -93,6 +111,7 @@ export function updates(data) {
           const row = el("li"), info = el("details");
           row.append(link(api.name, api.view), " · " + (api.refresh || api.access), el("p",api.use));
           info.append(el("summary", "Endpoint and fields"), el("p", "Access via " + api.access), el("code", api.endpoint), el("p", api.join_fields));
+          if (api.trip_updates) info.append(el("p","Trip updates"),el("code",api.trip_updates));
           row.append(info);
           return row;
         }));
@@ -196,7 +215,7 @@ export function updates(data) {
     for (const [k,v] of Object.entries({inputs:method.value, service:service.value,
         region:region.value, agency:agency.value, health:health.value, tool:tool.value, sourceQuery:q.value.trim()})) if (v) selected.set(k,v);
     $("inputShare").href = "?" + selected + "#updates";
-    if (location.hash === "#updates" && Object.keys(directory).length && params.get("view") === "archive")
+    if (location.hash === "#updates" && Object.keys(directory).length && params.get("view") === "archive" && !$("savedApis").open)
       history.replaceState(null, "", $("inputShare").href);
     list.replaceChildren();
     for (const [k, d] of entries) {
@@ -345,7 +364,7 @@ export function updates(data) {
     if (location.hash === "#updates") {
       section.open = true;
       if (params.get("apis") === "1") $("savedApis").open = true;
-      section.scrollIntoView();
+      ($("savedApis").open ? $("savedApis") : section).scrollIntoView();
     }
   }
   addEventListener("hashchange", reveal);

@@ -114,6 +114,12 @@ def check(p, w):
                        ("monthly CORDIS", "researchgrants/?view=europe&eu=canada")]:
         p.fill("#apiFilter", term)
         assert p.locator(f"#companionList a[href*='{path}']").count() >= 1
+    p.fill("#apiFilter", "STM")
+    assert "apiQuery=STM" in p.locator("#apiShare").get_attribute("href")
+    assert "Energy-Charts" not in p.inner_text("#companionList")
+    p.fill("#apiFilter", "direct GTFS-RT")
+    p.locator("#companionList summary").first.click()
+    assert "tripUpdates" in p.inner_text("#companionList")
     p.fill("#apiFilter", "Transitland STM")
     p.locator("#companionList summary").first.click()
     assert p.evaluate("document.documentElement.scrollWidth <= innerWidth")
