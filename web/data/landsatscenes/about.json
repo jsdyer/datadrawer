@@ -65,10 +65,11 @@
   "additional_requests": [
     {
       "method": "POST",
-      "url": "https://earthengine.googleapis.com/v1/projects/earthengine-public/assets/LANDSAT/LC08/C02/T1_L2",
+      "url": "https://earthengine.googleapis.com/v1/projects/earthengine-public/assets/LANDSAT/LC08/C02/T1_L2/LC08_007029_20260807:getPixels",
       "documentation": "https://developers.google.com/earth-engine/reference/rest/v1/projects.assets/getPixels",
-      "selection": "True-colour SR_B4/B3/B2 previews from two completed summers, using the lowest scene-wide cloud estimate at each airport.",
-      "name": "True-colour Landsat airport previews"
+      "selection": "Use the scene asset name from listImages. Render SR_B4, SR_B3 and SR_B2 at the same airport bounds for each of the two summers. The example URL identifies the Halifax scene acquired on 2026-08-07.",
+      "name": "True-colour Landsat airport previews",
+      "path_template": "https://earthengine.googleapis.com/v1/{scene_asset_name}:getPixels"
     }
   ]
 }
