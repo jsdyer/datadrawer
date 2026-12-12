@@ -23,6 +23,23 @@ class Archive(unittest.TestCase):
         with self.assertRaises(ValueError):
             c.validate([row("a", "A", 0), row("a", "B", 2)])
 
+    def test_parking_bad_counter_does_not_drop_other_parkades(self):
+        counts = [0, 10, 11, -1, None, True, "6"]
+        records = [
+            dict(lotID=i, name=str(i), address="A", valid=True, empty=v, total=10)
+            for i, v in enumerate(counts)
+        ]
+        readings = parkingspaces.rows(records)
+        self.assertEqual([r["value"] for r in readings], [0, 10] + [None] * 5)
+        self.assertTrue(all(r["capacity"] is None for r in readings[2:]))
+
+    def test_no_usable_parking_feed_keeps_last_capture(self):
+        from unittest.mock import patch
+        bad = '[{"lotID":1,"name":"A","address":"A","valid":true,"empty":11,"total":10}]'
+        with patch.object(parkingspaces, "get", return_value=bad):
+            with self.assertRaisesRegex(ValueError, "No valid parking readings"):
+                list(parkingspaces.collect(None, {}, []))
+
     def test_feeds(self):
         self.assertIsNone(
             parkingspaces.rows([dict(valid=False, lotID=1, name="A", address="A")])[0][

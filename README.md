@@ -60,6 +60,10 @@ By Jeffrey Dyer. Free access without an account. The public interface reads save
 
 ## Expand or customize
 
+### Victoria parking
+
+The city can flag an out-of-range counter as valid. Show that parkade as unavailable and keep the other readings. Zero empty spaces is a valid reading. If no counter is usable, keep the previous capture and report a failed check. The scheduled collector checks the city on each run. To verify just this source, run `python scripts/collect.py --only parkingspaces` before the normal build.
+
 ### New charts
 
 `/new-charts/` links the illustrated charts, individual monthly observations and original sources. Each collection’s `web/data/<id>/about.json` documents its API, units, geography and possible connections. The market chart reuses Grid Pulse’s public AESO capture at /gridpulse/market-data/captures/aeso.json. Its join key is Alberta settlement date, with mean, low and high in CAD/MWh. The Earth Engine job uses the existing read-only Google workload identity to count USGS Landsat 8 scenes at two airports. It also renders true-colour summer pairs from the original red, green and blue bands. Each saved PNG records its scene identifier, date and whole-scene cloud estimate in the adjacent imagery index. BLS supplies `LNS14000000`; EIA supplies the `IND` retail sector. Their registered collectors already run in the normal archive workflow. The downloadable API register also lists the eight companion tools’ endpoints, access methods, join fields and public views under `companion_tools`.
