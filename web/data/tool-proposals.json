@@ -1,0 +1,38 @@
+[
+  {
+    "proposal": "prizepaths",
+    "directory_id": "nobel-prize",
+    "name": "Prize Paths · Nobel Prize",
+    "access": "Public data API",
+    "documentation": "https://data.nobelprize.org/",
+    "use": "Pick a birthplace and follow laureates to institutions listed at award time. Compare categories and decades. Keep unknown places, organisations and multiple affiliations visible.",
+    "join_fields": "Laureate ID, award year, category, birth place and affiliation. Show historical and current place labels separately."
+  },
+  {
+    "proposal": "chordsteps",
+    "directory_id": "open-guitar-chords",
+    "name": "Chord Steps · Open Guitar Chords",
+    "access": "Public JSON files, no key",
+    "documentation": "https://openguitarchords.com/data",
+    "use": "Enter two chords or a short progression. See which fingers can stay put and which notes change, then compare the same chords higher up the neck.",
+    "join_fields": "Root, chord quality, fret position and string. Preserve open strings and muted strings separately. Credit Open Guitar Chords."
+  },
+  {
+    "proposal": "openingdiary",
+    "directory_id": "chess-com",
+    "name": "Opening Diary · Chess.com",
+    "access": "Public read-only API",
+    "documentation": "https://support.chess.com/en/articles/9650547-what-is-the-pubapi-and-how-do-i-use-it",
+    "use": "Enter a public player name. See which openings they tried each month and compare results by colour and time control. Show how many games support each percentage.",
+    "join_fields": "Public username, archive month, game URL, colour, time class and opening code. Use completed public games only."
+  },
+  {
+    "proposal": "pinballyears",
+    "directory_id": "pinball-map",
+    "name": "Pinball Years · Pinball Map",
+    "access": "Token application required. Check the data use agreement before building.",
+    "documentation": "https://pinballmap.com/api_token",
+    "use": "Compare the decades represented by playable machines in two regions. Where years are known, find the oldest reported machine. Show how recently each listing was confirmed.",
+    "join_fields": "Region, venue, machine ID, release year and last confirmation. Account for duplicate tables and missing years."
+  }
+]

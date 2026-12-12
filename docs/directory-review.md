@@ -1,6 +1,6 @@
 # Public API directory review · 12 December 2026
 
-[Open new connections](https://coolcode.ca/datadrawer/tool-apis/?scope=recent) · [Consider registrations](https://coolcode.ca/datadrawer/tool-apis/?scope=signup) · [Explore 19 country indicators](https://coolcode.ca/datadrawer/compare-places/?topic=world)
+[Public APIs Live review and examples](public-apis-live.md) · [Open new connections](https://coolcode.ca/datadrawer/tool-apis/?scope=recent) · [Consider registrations](https://coolcode.ca/datadrawer/tool-apis/?scope=signup) · [Explore 19 country indicators](https://coolcode.ca/datadrawer/compare-places/?topic=world)
 
 | Catalogue reviewed | API table rows | README blob |
 | --- | ---: | --- |

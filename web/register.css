@@ -30,3 +30,8 @@
   .directory .reg-actions{gap:.25rem .65rem;font-size:.95rem}
   .directory h1{margin-top:.6rem}
 }
+
+#tryTools:not([hidden]){display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,15rem),1fr));gap:.45rem;margin:1rem 0 1.4rem}
+#tryTools a{display:block;padding:.68rem .82rem;background:#e2eee8;border-radius:.5rem;font-size:.94rem;text-decoration:none;line-height:1.35}
+#tryTools span{display:block;font-size:.82rem;font-weight:750;color:var(--ink);margin-bottom:.14rem}
+#tryTools a:hover,#tryTools a:focus-visible{background:var(--gold);text-decoration:underline}

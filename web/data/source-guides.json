@@ -624,17 +624,12 @@
     "title": "NHTSA vPIC vehicle type lookup",
     "url": "https://vpic.nhtsa.dot.gov/api/",
     "kind": "US vehicle make and type identifiers",
-    "use": "A public make lookup returns make and vehicle type identifiers. A partial name can match multiple manufacturers. Use the exact make ID before connecting to a vehicle tool.",
+    "use": "Resolve the exact make ID before comparing US model names. The vehicle type filter can narrow the two lists. Recall records require a separate check by make, model and year.",
     "collections": [
       "usmodelrecalls",
       "tcvehiclefile"
     ],
-    "integration": "Documented for future use",
-    "candidate_api": {
-      "access": "No key on the verified public lookup",
-      "method": "GET",
-      "url": "https://vpic.nhtsa.dot.gov/api/vehicles/GetVehicleTypesForMake/Honda?format=json"
-    }
+    "integration": "Maple Garage uses the make directory and model-year endpoints."
   },
   {
     "title": "NASA ASRS public database search and exports",
@@ -1009,6 +1004,150 @@
       "view": "https://coolcode.ca/headlinevault/",
       "join_fields": "Query, section, article ID and UTC publication date",
       "review": "directories-2026-12"
+    }
+  },
+  {
+    "title": "AirNow · US air quality",
+    "url": "https://docs.airnowapi.org/webservices",
+    "kind": "API reference",
+    "use": "Compare a US reporting area’s official air quality outlook with the observation for that date. Label forecasts, preliminary observations and their scales.",
+    "collections": [],
+    "integration": "Documented for future use",
+    "candidate_api": {
+      "access": "AirNow API account and key. Observe the hourly limits for each service.",
+      "url": "https://docs.airnowapi.org/webservices",
+      "tool": "airpair",
+      "view": "https://coolcode.ca/airpair/",
+      "join_fields": "Reporting area, pollutant and local date. Keep the US AQI and Canadian AQHI scales separate.",
+      "review": "directories-2026-12",
+      "batch": "public-apis-live",
+      "directory_id": "airnow"
+    }
+  },
+  {
+    "title": "Last.fm · top tracks",
+    "url": "https://www.last.fm/api/show/artist.getTopTracks",
+    "kind": "API reference",
+    "use": "Which audience favourites did an artist leave out? Show Last.fm popularity beside a user-selected concert. Keep the current ranking distinct from popularity on the show date.",
+    "collections": [],
+    "integration": "Documented for future use",
+    "candidate_api": {
+      "access": "API account and key. Check display and attribution terms before publication.",
+      "url": "https://www.last.fm/api/show/artist.getTopTracks",
+      "tool": "setlistatlas",
+      "view": "https://coolcode.ca/setlistatlas/",
+      "join_fields": "Artist MBID, track MBID where available, and normalized title with manual confirmation for ambiguous versions.",
+      "review": "directories-2026-12",
+      "batch": "public-apis-live",
+      "directory_id": "lastfm"
+    }
+  },
+  {
+    "title": "Chicago CTA · Train Tracker",
+    "url": "https://www.transitchicago.com/developers/traintrackerapply/",
+    "kind": "API reference",
+    "use": "Follow two Chicago L stations and see when a train’s predicted arrival changes. Label the last prediction separately from a confirmed arrival.",
+    "collections": [],
+    "integration": "Documented for future use",
+    "candidate_api": {
+      "access": "Request a developer key and accept CTA terms.",
+      "url": "https://www.transitchicago.com/developers/traintrackerapply/",
+      "tool": "transitreceipt",
+      "view": "https://coolcode.ca/transitreceipt/",
+      "join_fields": "Station ID, stop ID, run number, destination and prediction time in Chicago local time.",
+      "review": "directories-2026-12",
+      "batch": "public-apis-live",
+      "directory_id": "transport-for-chicago-us"
+    }
+  },
+  {
+    "title": "São Paulo · SPTrans Olho Vivo",
+    "url": "https://www.sptrans.com.br/desenvolvedores/api-do-olho-vivo-guia-de-referencia/",
+    "kind": "API reference",
+    "use": "Pick a São Paulo bus route and follow gaps between buses at a stop. Show which stop and direction supplied each estimate.",
+    "collections": [],
+    "integration": "Documented for future use",
+    "candidate_api": {
+      "access": "Register in DevPlace and get an application token. Keep the authenticated session on the server.",
+      "url": "https://www.sptrans.com.br/desenvolvedores/api-do-olho-vivo-guia-de-referencia/",
+      "tool": "transitreceipt",
+      "view": "https://coolcode.ca/transitreceipt/",
+      "join_fields": "Route code, direction, stop code and local observation time.",
+      "review": "directories-2026-12",
+      "batch": "public-apis-live",
+      "directory_id": "transport-for-sao-paulo-brazil"
+    }
+  },
+  {
+    "title": "Schiphol · public flight information",
+    "url": "https://developer.schiphol.nl/",
+    "kind": "API reference",
+    "use": "Build a live Amsterdam departures board with destination and time filters. Keep historical traffic charts separate and avoid counting codeshares twice.",
+    "collections": [],
+    "integration": "Documented for future use",
+    "candidate_api": {
+      "access": "Developer account and approved app. Use OAuth 2.0 and check current display rules. Limit storage to 24 hours or less.",
+      "url": "https://developer.schiphol.nl/",
+      "tool": "planehere",
+      "view": "https://coolcode.ca/planehere/",
+      "join_fields": "Schiphol flight ID, scheduled date, direction and codeshare group.",
+      "review": "directories-2026-12",
+      "batch": "public-apis-live",
+      "directory_id": "schiphol-airport"
+    }
+  },
+  {
+    "title": "Flickr · historical photographs",
+    "url": "https://www.flickrhelp.com/hc/en-us/articles/4404070036884-Flickr-API",
+    "kind": "API reference",
+    "use": "Explore two decades in one neighbourhood with an optional photo source. Offer the original photo page and indicate when only an upload date is available.",
+    "collections": [],
+    "integration": "Documented for future use",
+    "candidate_api": {
+      "access": "A new key requires a Flickr Pro account. Verify each photograph’s licence and attribution before display.",
+      "url": "https://www.flickrhelp.com/hc/en-us/articles/4404070036884-Flickr-API",
+      "tool": "commonslens",
+      "view": "https://coolcode.ca/commonslens/",
+      "join_fields": "Photo ID, photographer, date taken, location precision and licence identifier.",
+      "review": "directories-2026-12",
+      "batch": "public-apis-live",
+      "directory_id": "flickr"
+    }
+  },
+  {
+    "title": "Solar System OpenData · planet and moon measurements",
+    "url": "https://api.le-systeme-solaire.net/en/generatekey.html",
+    "kind": "API reference",
+    "use": "Compare an exoplanet’s dimensions and orbit with a familiar planet or moon. Use consistent radius units and flag missing measurements.",
+    "collections": [],
+    "integration": "Documented for future use",
+    "candidate_api": {
+      "access": "Request a free token by email.",
+      "url": "https://api.le-systeme-solaire.net/en/generatekey.html",
+      "tool": "planetpapers",
+      "view": "https://coolcode.ca/planetpapers/",
+      "join_fields": "Stable body ID, parent body, radius in kilometres and orbital period in days. Keep discovery estimates and uncertainty ranges visible.",
+      "review": "directories-2026-12",
+      "batch": "public-apis-live",
+      "directory_id": "solar-system-opendata"
+    }
+  },
+  {
+    "title": "Météo-France · station observations",
+    "url": "https://www.data.gouv.fr/dataservices/api-donnees-dobservation",
+    "kind": "API reference",
+    "use": "Compare the last 24 hours in France with a Canadian station. Offer six-minute readings separately so hourly comparisons stay consistent.",
+    "collections": [],
+    "integration": "Documented for future use",
+    "candidate_api": {
+      "access": "Requires a Météo-France account and access to the observations product.",
+      "url": "https://www.data.gouv.fr/dataservices/api-donnees-dobservation",
+      "tool": "weatherarchive",
+      "view": "https://coolcode.ca/weatherarchive/",
+      "join_fields": "Station identifier, UTC observation hour, variable, unit and quality flag.",
+      "review": "directories-2026-12",
+      "batch": "public-apis-live",
+      "directory_id": "m-t-o-france"
     }
   }
 ]

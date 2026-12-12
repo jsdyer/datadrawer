@@ -16,13 +16,14 @@
 <p>Find an existing integration to reuse. Each entry links to the tool and the exact revision of its code. This directory excludes Data Drawer.</p>
 <p class="reg-actions"><a href="?scope=open">Browse no-signup sources</a> <a href="../chart-apis/">← Data Drawer chart APIs</a> <a href="../data/tool-apis.json" download>Download other tools’ APIs and feeds (JSON)</a></p>
 <div class="reg-filter">
-<label>List<select id="scope" disabled><option value="api">API integrations</option><option value="feed">Data feeds and tiles</option><option value="notes">Reuse notes and files</option><option value="recent">New connections</option><option value="open">No registration needed</option><option value="signup">Optional registrations</option><option value="planned">All research ideas</option></select></label>
+<label>List<select id="scope" disabled><option value="api">API integrations</option><option value="feed">Data feeds and tiles</option><option value="notes">Reuse notes and files</option><option value="picks">Public APIs Live picks</option><option value="ideas">Future tool ideas</option><option value="recent">New connections</option><option value="open">No registration needed</option><option value="access">Public APIs Live registrations</option><option value="signup">All optional registrations</option><option value="planned">All research ideas</option></select></label>
 <label>Search this list<input type="search" id="apiFilter" placeholder="Try Transit Receipt or NASA" maxlength="160" autocomplete="off" disabled></label>
 <label id="facetLabel"><span>Tool</span><select id="facet" disabled><option value="">All</option></select></label>
 <button type="button" id="clearFilter">Reset</button>
 </div>
-<p class="reg-examples"><a href="?scope=recent">New connections</a> · <a href="?scope=signup">Optional registrations</a> · <a href="https://github.com/jsdyer/datadrawer/blob/main/docs/directory-review.md">Directory review</a> · <a href="?apiQuery=FIRMS">FIRMS</a> · <a href="?scope=feed&amp;apiQuery=STM">STM feeds</a> · <a href="?scope=notes&amp;apiQuery=STM">STM reuse notes</a></p>
+<p class="reg-examples"><a href="?scope=picks">Public APIs Live picks</a> · <a href="?scope=ideas">Future tool ideas</a> · <a href="?scope=recent">New connections</a> · <a href="?scope=access">New registration options</a> · <a href="https://github.com/jsdyer/datadrawer/blob/main/docs/public-apis-live.md">Directory review</a> · <a href="?apiQuery=FIRMS">FIRMS</a> · <a href="?scope=feed&amp;apiQuery=STM">STM feeds</a> · <a href="?scope=notes&amp;apiQuery=STM">STM reuse notes</a></p>
 <p id="totals"></p><p id="meaning"></p>
+<nav id="tryTools" aria-label="Try the comparisons" hidden></nav>
 <div class="reg-actions"><span id="apiMatches" role="status">Loading the directory…</span><a id="apiShare" hidden>Link to this search</a></div>
 <p id="otherLists" hidden></p>
 <ol id="companionList"></ol>

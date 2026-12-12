@@ -1,6 +1,6 @@
 {
   "reviewed": "2026-12-12",
-  "catalogue": "https://github.com/jsdyer/jsdyer.github.io/blob/14c58c1b99555f5a30f7410e6ab571d21bcb261c/data/tools.json",
+  "catalogue": "https://github.com/jsdyer/jsdyer.github.io/blob/46f06de4c895e78870963be57fe092fce8eb69e2/data/tools.json",
   "tools": {
     "abuse-kit": {
       "title": "Abuse Kit",
@@ -582,7 +582,7 @@
     "bookgraveyard": {
       "title": "Book Graveyard",
       "url": "/bookgraveyard/",
-      "revision": "165a7dad32ff67c828759c7dcea46f4c9331fcfd",
+      "revision": "7f48b78a5f092c71f8418abc97b244ceb6062def",
       "services": [
         {
           "name": "Google Books",
@@ -614,6 +614,22 @@
           "kind": "api",
           "evidence": [
             "https://github.com/jsdyer/bookgraveyard/blob/165a7dad32ff67c828759c7dcea46f4c9331fcfd/scripts/refresh_data.py#L52"
+          ]
+        },
+        {
+          "name": "PoetryDB · poem text",
+          "host": "poetrydb.org",
+          "kind": "api",
+          "evidence": [
+            "https://github.com/jsdyer/bookgraveyard/blob/7f48b78a5f092c71f8418abc97b244ceb6062def/web/poetry/model.mjs#L7"
+          ]
+        },
+        {
+          "name": "Project Gutenberg · poetry shelf",
+          "host": "gutenberg.org",
+          "kind": "feed",
+          "evidence": [
+            "https://github.com/jsdyer/bookgraveyard/blob/7f48b78a5f092c71f8418abc97b244ceb6062def/scripts/poetry_shelf.py#L15"
           ]
         }
       ]
@@ -915,7 +931,7 @@
     "carbench": {
       "title": "Car Bench",
       "url": "/carbench/",
-      "revision": "7d7b40163cab68fdfa6765d9f2dd802d48adce46",
+      "revision": "888cddbc8f3d1d59c433e28333a19a51706505cc",
       "services": [
         {
           "name": "Canada Open Government CKAN",
@@ -923,6 +939,30 @@
           "kind": "api",
           "evidence": [
             "https://github.com/jsdyer/carbench/blob/7d7b40163cab68fdfa6765d9f2dd802d48adce46/config/sources.json#L1"
+          ]
+        },
+        {
+          "name": "FuelEconomy.gov · US ratings",
+          "host": "fueleconomy.gov",
+          "kind": "feed",
+          "evidence": [
+            "https://github.com/jsdyer/carbench/blob/888cddbc8f3d1d59c433e28333a19a51706505cc/scripts/us.py#L17"
+          ]
+        },
+        {
+          "name": "NHTSA · recalls by vehicle",
+          "host": "api.nhtsa.gov",
+          "kind": "api",
+          "evidence": [
+            "https://github.com/jsdyer/carbench/blob/888cddbc8f3d1d59c433e28333a19a51706505cc/web/us/model.mjs#L28"
+          ]
+        },
+        {
+          "name": "Opendatasoft · EPA catalogue fallback",
+          "host": "public.opendatasoft.com",
+          "kind": "api",
+          "evidence": [
+            "https://github.com/jsdyer/carbench/blob/888cddbc8f3d1d59c433e28333a19a51706505cc/scripts/us.py#L18"
           ]
         }
       ]
@@ -1529,8 +1569,35 @@
     "datasetexplorer": {
       "title": "The Government Dataset Explorer",
       "url": "/datasetexplorer/",
-      "revision": "9d027b9d944ab8b8aa47a64446c16e339456cbf7",
+      "revision": "63db89ba53885ab37046f3fd584452448fdb2e9d",
       "services": [
+        {
+          "name": "British Columbia · CKAN catalogue",
+          "host": "catalogue.data.gov.bc.ca",
+          "kind": "api",
+          "evidence": [
+            "https://github.com/jsdyer/datasetexplorer/blob/63db89ba53885ab37046f3fd584452448fdb2e9d/web/portals/catalogues.mjs#L9",
+            "https://github.com/jsdyer/datasetexplorer/blob/63db89ba53885ab37046f3fd584452448fdb2e9d/web/portals/catalogues.mjs#L59"
+          ]
+        },
+        {
+          "name": "Brussels · Opendatasoft catalogue",
+          "host": "opendata.brussels.be",
+          "kind": "api",
+          "evidence": [
+            "https://github.com/jsdyer/datasetexplorer/blob/63db89ba53885ab37046f3fd584452448fdb2e9d/web/portals/catalogues.mjs#L24",
+            "https://github.com/jsdyer/datasetexplorer/blob/63db89ba53885ab37046f3fd584452448fdb2e9d/web/portals/catalogues.mjs#L56"
+          ]
+        },
+        {
+          "name": "Buenos Aires · CKAN catalogue",
+          "host": "data.buenosaires.gob.ar",
+          "kind": "api",
+          "evidence": [
+            "https://github.com/jsdyer/datasetexplorer/blob/63db89ba53885ab37046f3fd584452448fdb2e9d/web/portals/catalogues.mjs#L20",
+            "https://github.com/jsdyer/datasetexplorer/blob/63db89ba53885ab37046f3fd584452448fdb2e9d/web/portals/catalogues.mjs#L59"
+          ]
+        },
         {
           "name": "Data.gov catalog search",
           "host": "api.gsa.gov",
@@ -1540,11 +1607,156 @@
           ]
         },
         {
+          "name": "France · udata catalogue",
+          "host": "data.gouv.fr",
+          "kind": "api",
+          "evidence": [
+            "https://github.com/jsdyer/datasetexplorer/blob/63db89ba53885ab37046f3fd584452448fdb2e9d/web/portals/catalogues.mjs#L22",
+            "https://github.com/jsdyer/datasetexplorer/blob/63db89ba53885ab37046f3fd584452448fdb2e9d/web/portals/catalogues.mjs#L53"
+          ]
+        },
+        {
+          "name": "Germany · CKAN catalogue",
+          "host": "ckan.govdata.de",
+          "kind": "api",
+          "evidence": [
+            "https://github.com/jsdyer/datasetexplorer/blob/63db89ba53885ab37046f3fd584452448fdb2e9d/web/portals/catalogues.mjs#L26",
+            "https://github.com/jsdyer/datasetexplorer/blob/63db89ba53885ab37046f3fd584452448fdb2e9d/web/portals/catalogues.mjs#L59"
+          ]
+        },
+        {
+          "name": "Japan · G-Spatial · CKAN catalogue",
+          "host": "geospatial.jp",
+          "kind": "api",
+          "evidence": [
+            "https://github.com/jsdyer/datasetexplorer/blob/63db89ba53885ab37046f3fd584452448fdb2e9d/web/portals/catalogues.mjs#L29",
+            "https://github.com/jsdyer/datasetexplorer/blob/63db89ba53885ab37046f3fd584452448fdb2e9d/web/portals/catalogues.mjs#L59"
+          ]
+        },
+        {
+          "name": "Luxembourg · udata catalogue",
+          "host": "data.public.lu",
+          "kind": "api",
+          "evidence": [
+            "https://github.com/jsdyer/datasetexplorer/blob/63db89ba53885ab37046f3fd584452448fdb2e9d/web/portals/catalogues.mjs#L25",
+            "https://github.com/jsdyer/datasetexplorer/blob/63db89ba53885ab37046f3fd584452448fdb2e9d/web/portals/catalogues.mjs#L53"
+          ]
+        },
+        {
+          "name": "Ontario · CKAN catalogue",
+          "host": "data.ontario.ca",
+          "kind": "api",
+          "evidence": [
+            "https://github.com/jsdyer/datasetexplorer/blob/63db89ba53885ab37046f3fd584452448fdb2e9d/web/portals/catalogues.mjs#L10",
+            "https://github.com/jsdyer/datasetexplorer/blob/63db89ba53885ab37046f3fd584452448fdb2e9d/web/portals/catalogues.mjs#L59"
+          ]
+        },
+        {
           "name": "Open Government Canada CKAN",
           "host": "open.canada.ca",
           "kind": "api",
           "evidence": [
-            "https://github.com/jsdyer/datasetexplorer/blob/9d027b9d944ab8b8aa47a64446c16e339456cbf7/web/live.mjs#L31"
+            "https://github.com/jsdyer/datasetexplorer/blob/63db89ba53885ab37046f3fd584452448fdb2e9d/web/portals/catalogues.mjs#L8",
+            "https://github.com/jsdyer/datasetexplorer/blob/63db89ba53885ab37046f3fd584452448fdb2e9d/web/portals/catalogues.mjs#L59"
+          ]
+        },
+        {
+          "name": "Paris · Opendatasoft catalogue",
+          "host": "opendata.paris.fr",
+          "kind": "api",
+          "evidence": [
+            "https://github.com/jsdyer/datasetexplorer/blob/63db89ba53885ab37046f3fd584452448fdb2e9d/web/portals/catalogues.mjs#L23",
+            "https://github.com/jsdyer/datasetexplorer/blob/63db89ba53885ab37046f3fd584452448fdb2e9d/web/portals/catalogues.mjs#L56"
+          ]
+        },
+        {
+          "name": "Queensland · CKAN catalogue",
+          "host": "data.qld.gov.au",
+          "kind": "api",
+          "evidence": [
+            "https://github.com/jsdyer/datasetexplorer/blob/63db89ba53885ab37046f3fd584452448fdb2e9d/web/portals/catalogues.mjs#L30",
+            "https://github.com/jsdyer/datasetexplorer/blob/63db89ba53885ab37046f3fd584452448fdb2e9d/web/portals/catalogues.mjs#L59"
+          ]
+        },
+        {
+          "name": "Québec · CKAN catalogue",
+          "host": "donneesquebec.ca",
+          "kind": "api",
+          "evidence": [
+            "https://github.com/jsdyer/datasetexplorer/blob/63db89ba53885ab37046f3fd584452448fdb2e9d/web/portals/catalogues.mjs#L11",
+            "https://github.com/jsdyer/datasetexplorer/blob/63db89ba53885ab37046f3fd584452448fdb2e9d/web/portals/catalogues.mjs#L59"
+          ]
+        },
+        {
+          "name": "Slovenia · CKAN catalogue",
+          "host": "podatki.gov.si",
+          "kind": "api",
+          "evidence": [
+            "https://github.com/jsdyer/datasetexplorer/blob/63db89ba53885ab37046f3fd584452448fdb2e9d/web/portals/catalogues.mjs#L28",
+            "https://github.com/jsdyer/datasetexplorer/blob/63db89ba53885ab37046f3fd584452448fdb2e9d/web/portals/catalogues.mjs#L59"
+          ]
+        },
+        {
+          "name": "Socrata · catalogue discovery",
+          "host": "api.us.socrata.com",
+          "kind": "api",
+          "evidence": [
+            "https://github.com/jsdyer/datasetexplorer/blob/63db89ba53885ab37046f3fd584452448fdb2e9d/web/portals/catalogues.mjs#L12",
+            "https://github.com/jsdyer/datasetexplorer/blob/63db89ba53885ab37046f3fd584452448fdb2e9d/web/portals/catalogues.mjs#L50"
+          ]
+        },
+        {
+          "name": "South Australia · CKAN catalogue",
+          "host": "data.sa.gov.au",
+          "kind": "api",
+          "evidence": [
+            "https://github.com/jsdyer/datasetexplorer/blob/63db89ba53885ab37046f3fd584452448fdb2e9d/web/portals/catalogues.mjs#L31",
+            "https://github.com/jsdyer/datasetexplorer/blob/63db89ba53885ab37046f3fd584452448fdb2e9d/web/portals/catalogues.mjs#L59"
+          ]
+        },
+        {
+          "name": "Switzerland · CKAN catalogue",
+          "host": "opendata.swiss",
+          "kind": "api",
+          "evidence": [
+            "https://github.com/jsdyer/datasetexplorer/blob/63db89ba53885ab37046f3fd584452448fdb2e9d/web/portals/catalogues.mjs#L27",
+            "https://github.com/jsdyer/datasetexplorer/blob/63db89ba53885ab37046f3fd584452448fdb2e9d/web/portals/catalogues.mjs#L59"
+          ]
+        },
+        {
+          "name": "United Kingdom · CKAN catalogue",
+          "host": "ckan.publishing.service.gov.uk",
+          "kind": "api",
+          "evidence": [
+            "https://github.com/jsdyer/datasetexplorer/blob/63db89ba53885ab37046f3fd584452448fdb2e9d/web/portals/catalogues.mjs#L21",
+            "https://github.com/jsdyer/datasetexplorer/blob/63db89ba53885ab37046f3fd584452448fdb2e9d/web/portals/catalogues.mjs#L59"
+          ]
+        },
+        {
+          "name": "Vancouver · Opendatasoft catalogue",
+          "host": "opendata.vancouver.ca",
+          "kind": "api",
+          "evidence": [
+            "https://github.com/jsdyer/datasetexplorer/blob/63db89ba53885ab37046f3fd584452448fdb2e9d/web/portals/catalogues.mjs#L13",
+            "https://github.com/jsdyer/datasetexplorer/blob/63db89ba53885ab37046f3fd584452448fdb2e9d/web/portals/catalogues.mjs#L56"
+          ]
+        },
+        {
+          "name": "Western Australia · CKAN catalogue",
+          "host": "catalogue.data.wa.gov.au",
+          "kind": "api",
+          "evidence": [
+            "https://github.com/jsdyer/datasetexplorer/blob/63db89ba53885ab37046f3fd584452448fdb2e9d/web/portals/catalogues.mjs#L32",
+            "https://github.com/jsdyer/datasetexplorer/blob/63db89ba53885ab37046f3fd584452448fdb2e9d/web/portals/catalogues.mjs#L59"
+          ]
+        },
+        {
+          "name": "Worldwide · Humanitarian Data Exchange · CKAN catalogue",
+          "host": "data.humdata.org",
+          "kind": "api",
+          "evidence": [
+            "https://github.com/jsdyer/datasetexplorer/blob/63db89ba53885ab37046f3fd584452448fdb2e9d/web/portals/catalogues.mjs#L34",
+            "https://github.com/jsdyer/datasetexplorer/blob/63db89ba53885ab37046f3fd584452448fdb2e9d/web/portals/catalogues.mjs#L59"
           ]
         }
       ]
@@ -2605,7 +2817,7 @@
     "gridpulse": {
       "title": "Grid Pulse",
       "url": "/gridpulse/",
-      "revision": "1cf57f3412be2932c7b81fcc07d0301929c5d64e",
+      "revision": "68b3cc2470c78b8606752d17f579beb1a51a74ff",
       "services": [
         {
           "name": "Alberta Electric System Operator",
@@ -2661,6 +2873,14 @@
           "kind": "api",
           "evidence": [
             "https://github.com/jsdyer/gridpulse/blob/1cf57f3412be2932c7b81fcc07d0301929c5d64e/scripts/check_peaks.py#L6"
+          ]
+        },
+        {
+          "name": "NESO · Great Britain regional carbon intensity",
+          "host": "api.carbonintensity.org.uk",
+          "kind": "api",
+          "evidence": [
+            "https://github.com/jsdyer/gridpulse/blob/68b3cc2470c78b8606752d17f579beb1a51a74ff/web/carbon/model.mjs#L11"
           ]
         },
         {
@@ -2994,7 +3214,7 @@
     "holidayclock": {
       "title": "Holiday Clock",
       "url": "/holidayclock/",
-      "revision": "69bb26154c646b350a967e4b1c38f33e390b9169",
+      "revision": "11190ace123b92e05ba97e30dcd7c4e5379b346c",
       "services": [
         {
           "name": "Canada Holidays",
@@ -3010,6 +3230,14 @@
           "kind": "api",
           "evidence": [
             "https://github.com/jsdyer/holidayclock/blob/69bb26154c646b350a967e4b1c38f33e390b9169/scripts/refresh_uk.py#L10"
+          ]
+        },
+        {
+          "name": "OpenHolidays · school breaks",
+          "host": "openholidaysapi.org",
+          "kind": "api",
+          "evidence": [
+            "https://github.com/jsdyer/holidayclock/blob/11190ace123b92e05ba97e30dcd7c4e5379b346c/web/breaks.mjs#L2"
           ]
         }
       ]
@@ -3644,8 +3872,18 @@
     "maplegarage": {
       "title": "Maple Garage",
       "url": "/maplegarage/",
-      "revision": "61402044b26a18524086c94f22258cf269be38b3",
-      "services": []
+      "revision": "a3a0033e02126333009fed1d0282f39dd20b513a",
+      "services": [
+        {
+          "name": "NHTSA vPIC · model years",
+          "host": "vpic.nhtsa.dot.gov",
+          "kind": "api",
+          "evidence": [
+            "https://github.com/jsdyer/maplegarage/blob/a3a0033e02126333009fed1d0282f39dd20b513a/web/vpic.mjs#L4",
+            "https://github.com/jsdyer/maplegarage/blob/a3a0033e02126333009fed1d0282f39dd20b513a/web/vpic.mjs#L11"
+          ]
+        }
+      ]
     },
     "maplehosting": {
       "title": "Maple Hosting Index",
@@ -4300,8 +4538,17 @@
     "packagepulse": {
       "title": "Package Pulse",
       "url": "/packagepulse/",
-      "revision": "6d4116dc1b8526d15c03d78c00c26008a5893c8f",
+      "revision": "5521c76626f131da5296e81fc42a0f5be1dd7bf4",
       "services": [
+        {
+          "name": "Hex · package releases",
+          "host": "hex.pm",
+          "kind": "api",
+          "evidence": [
+            "https://github.com/jsdyer/packagepulse/blob/5521c76626f131da5296e81fc42a0f5be1dd7bf4/web/registries/model.mjs#L28",
+            "https://github.com/jsdyer/packagepulse/blob/5521c76626f131da5296e81fc42a0f5be1dd7bf4/web/registries/model.mjs#L39"
+          ]
+        },
         {
           "name": "jsDelivr package statistics",
           "host": "data.jsdelivr.com",
@@ -4316,6 +4563,24 @@
           "kind": "api",
           "evidence": [
             "https://github.com/jsdyer/packagepulse/blob/6d4116dc1b8526d15c03d78c00c26008a5893c8f/web/model.mjs#L8"
+          ]
+        },
+        {
+          "name": "NuGet · package releases",
+          "host": "api.nuget.org",
+          "kind": "api",
+          "evidence": [
+            "https://github.com/jsdyer/packagepulse/blob/5521c76626f131da5296e81fc42a0f5be1dd7bf4/web/registries/model.mjs#L23",
+            "https://github.com/jsdyer/packagepulse/blob/5521c76626f131da5296e81fc42a0f5be1dd7bf4/web/registries/model.mjs#L40"
+          ]
+        },
+        {
+          "name": "Packagist · package releases",
+          "host": "packagist.org",
+          "kind": "api",
+          "evidence": [
+            "https://github.com/jsdyer/packagepulse/blob/5521c76626f131da5296e81fc42a0f5be1dd7bf4/web/registries/model.mjs#L27",
+            "https://github.com/jsdyer/packagepulse/blob/5521c76626f131da5296e81fc42a0f5be1dd7bf4/web/registries/model.mjs#L38"
           ]
         }
       ]
@@ -5341,7 +5606,7 @@
     "researchledger": {
       "title": "Research Ledger",
       "url": "/researchledger/",
-      "revision": "9f004ae79e237724a49cc910629d00c1b258ff42",
+      "revision": "a19fd535105c91204644b503a854ccc2e6f1e217",
       "services": [
         {
           "name": "Crossref",
@@ -5357,6 +5622,15 @@
           "kind": "api",
           "evidence": [
             "https://github.com/jsdyer/researchledger/blob/9f004ae79e237724a49cc910629d00c1b258ff42/web/dataset-model.mjs#L25"
+          ]
+        },
+        {
+          "name": "Europe PMC · references and citing papers",
+          "host": "ebi.ac.uk",
+          "kind": "api",
+          "evidence": [
+            "https://github.com/jsdyer/researchledger/blob/a19fd535105c91204644b503a854ccc2e6f1e217/web/citation-model.mjs#L3",
+            "https://github.com/jsdyer/researchledger/blob/a19fd535105c91204644b503a854ccc2e6f1e217/web/citation-model.mjs#L26"
           ]
         },
         {
@@ -5939,6 +6213,14 @@
       "url": "/setlistatlas/",
       "services": [
         {
+          "name": "Apple iTunes · album tracks",
+          "host": "itunes.apple.com",
+          "kind": "api",
+          "evidence": [
+            "https://github.com/jsdyer/setlistatlas/blob/9bfa847fdf43df268a35dbbed0a3440afd1881fe/web/catalogue.mjs#L21"
+          ]
+        },
+        {
           "name": "Internet Archive · Live Music Archive",
           "host": "archive.org",
           "kind": "api",
@@ -5956,6 +6238,15 @@
           ]
         },
         {
+          "name": "Phish.in · concerts",
+          "host": "phish.in",
+          "kind": "api",
+          "evidence": [
+            "https://github.com/jsdyer/setlistatlas/blob/9bfa847fdf43df268a35dbbed0a3440afd1881fe/web/catalogue.mjs#L63",
+            "https://github.com/jsdyer/setlistatlas/blob/9bfa847fdf43df268a35dbbed0a3440afd1881fe/web/catalogue.mjs#L64"
+          ]
+        },
+        {
           "name": "setlist.fm · concert setlists",
           "host": "api.setlist.fm",
           "kind": "api",
@@ -5965,7 +6256,7 @@
           ]
         }
       ],
-      "revision": "51464cd526a5930bf8715e9d2cea70c861fced3e"
+      "revision": "9bfa847fdf43df268a35dbbed0a3440afd1881fe"
     },
     "shieldcheck": {
       "title": "Shield Check",
@@ -6351,8 +6642,16 @@
     "sunledger": {
       "title": "Sun Ledger",
       "url": "/sunledger/",
-      "revision": "584b5b53fec10a71f7ef6103fb817d925db11b29",
+      "revision": "a0d666c7a4bcf5397cfa40991966af0e7b1f7a53",
       "services": [
+        {
+          "name": "European Commission JRC · PVGIS solar production",
+          "host": "re.jrc.ec.europa.eu",
+          "kind": "api",
+          "evidence": [
+            "https://github.com/jsdyer/sunledger/blob/a0d666c7a4bcf5397cfa40991966af0e7b1f7a53/scripts/pvgis.py#L10"
+          ]
+        },
         {
           "name": "NASA POWER",
           "host": "power.larc.nasa.gov",
@@ -6541,7 +6840,7 @@
     "tidereceipt": {
       "title": "Tide Receipt",
       "url": "/tidereceipt/",
-      "revision": "1874474695d9b223d81ede04c2369c36d03ca17b",
+      "revision": "35b21301bc1c0f40deaf456d60bf3572a0d086bc",
       "services": [
         {
           "name": "Canadian Hydrographic Service water levels",
@@ -6549,6 +6848,22 @@
           "kind": "api",
           "evidence": [
             "https://github.com/jsdyer/tidereceipt/blob/1874474695d9b223d81ede04c2369c36d03ca17b/scripts/collect.py#L7"
+          ]
+        },
+        {
+          "name": "NOAA CO-OPS · station metadata",
+          "host": "api.tidesandcurrents.noaa.gov",
+          "kind": "api",
+          "evidence": [
+            "https://github.com/jsdyer/tidereceipt/blob/35b21301bc1c0f40deaf456d60bf3572a0d086bc/web/us/model.mjs#L5"
+          ]
+        },
+        {
+          "name": "NOAA CO-OPS · water levels and tide predictions",
+          "host": "api.tidesandcurrents.noaa.gov",
+          "kind": "api",
+          "evidence": [
+            "https://github.com/jsdyer/tidereceipt/blob/35b21301bc1c0f40deaf456d60bf3572a0d086bc/web/us/model.mjs#L21"
           ]
         }
       ]
@@ -7160,7 +7475,7 @@
     "weatherwindow": {
       "title": "Weather Window",
       "url": "/weatherwindow/",
-      "revision": "babed96a9896e39590455dfd938bd054fe00faf2",
+      "revision": "bf7a7af9d687ac5178ea07aa8875fa00a277bbb6",
       "services": [
         {
           "name": "Environment and Climate Change Canada GeoMet",
@@ -7168,6 +7483,22 @@
           "kind": "api",
           "evidence": [
             "https://github.com/jsdyer/weatherwindow/blob/babed96a9896e39590455dfd938bd054fe00faf2/web/app.mjs#L148"
+          ]
+        },
+        {
+          "name": "Open-Meteo · ensemble forecasts",
+          "host": "ensemble-api.open-meteo.com",
+          "kind": "api",
+          "evidence": [
+            "https://github.com/jsdyer/weatherwindow/blob/bf7a7af9d687ac5178ea07aa8875fa00a277bbb6/web/outlook/ensemble.mjs#L17"
+          ]
+        },
+        {
+          "name": "Open-Meteo · forecast place lookup",
+          "host": "geocoding-api.open-meteo.com",
+          "kind": "api",
+          "evidence": [
+            "https://github.com/jsdyer/weatherwindow/blob/bf7a7af9d687ac5178ea07aa8875fa00a277bbb6/web/outlook/ensemble.mjs#L21"
           ]
         },
         {

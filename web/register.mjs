@@ -18,7 +18,7 @@ function initCharts(reg, refs) {
     shared:{rows:refs.saved_series.map(r=>({...r,keywords:r.publisher})),title:'Charts using another tool’s saved data',meaning:'The source tool does the collecting. Data Drawer reads its saved results. Open the chart to explore them.'}
   };
 }
-function initTools(reg, notes, queue) {
+function initTools(reg, notes, queue, ideas) {
   const groups = {};
   for(const k of ['api','feed']){
     const n = reg.counts[k];
@@ -31,9 +31,18 @@ function initTools(reg, notes, queue) {
   notes=notes.map(r=>({...r,title:reg.tools[r.tool]?.title||r.tool,keywords:reg.tools[r.tool]?.title}));
   const publicNotes=notes.filter(r=>r.no_signup===true).reverse();
   groups.open={rows:publicNotes,title:'No registration needed',meaning:'Selected endpoints and public files that work without a provider account or key. Read the matching fields and source terms before reuse. Other features in the same tool may need a key.'};
+  const picks=publicNotes.filter(r=>r.batch==='public-apis-live');
+  // Offer one connection from each tool before listing additional catalogue domains.
+  const first=new Map(picks.map(r=>[r.tool,r]));
+  picks.sort((a,b)=>Number(first.get(b.tool)===b)-Number(first.get(a.tool)===a));
+  const tools=new Set(picks.map(r=>r.tool)).size;
+  groups.picks={rows:picks,title:'Public APIs Live · '+tools+' tools',meaning:'These searches, comparisons and public files work without registration. Filter by tool to see how it uses each source. The list includes direct publisher alternatives and related catalogues.'};
+  groups.ideas={rows:ideas.map(r=>({...r,keywords:r.proposal})),title:'Future tool ideas',meaning:'These are proposals. Their sources are excluded from the integration totals. Open the publisher’s documentation to check access.'};
   groups.notes={rows:notes, title:'Selected reuse notes',meaning:'Examples of schedules, fields and joins. These notes include files and optional lookups and have their own search.'};
   groups.planned={rows:queue.candidates,title:'Research queue',meaning:'These are possibilities to investigate. They are excluded from the integration totals.'};
-  groups.signup={rows:queue.candidates.filter(r=>r.review==='directories-2026-12'),title:'Optional registrations',meaning:'These sources could add a feature to an existing tool. Each entry describes what opening an account could unlock. They are excluded from active totals.'};
+  groups.signup={rows:queue.candidates.filter(r=>r.review==='directories-2026-12').map(r=>({...r,title:reg.tools[r.tool]?.title,keywords:reg.tools[r.tool]?.title})).sort((a,b)=>Number(!!b.batch)-Number(!!a.batch)),title:'Optional registrations',meaning:'These sources could add a feature to an existing tool. Each entry describes what opening an account could unlock. They are excluded from active totals.'};
+  const newChoices=groups.signup.rows.filter(r=>r.batch==='public-apis-live');
+  groups.access={rows:newChoices,title:'Public APIs Live · optional registrations',meaning:'These services could extend existing tools. None is needed to run the new comparisons. The link on each card opens the provider’s requirements.'};
   groups.recent={rows:notes.filter(r=>r.review==='directories-2026-12').reverse(),title:'New connections · December 2026',meaning:'Try the feature or expand the matching fields to reuse the connection. These notes also include public downloads.'};
   return groups;
 }
@@ -86,14 +95,42 @@ function otherCard(r,node){
       node.append(rowLink('View code · '+file,path));
     }
   } else {
+    if(r.proposal)node.append(el('code',r.proposal),rowLink('Publisher and access ↗',r.documentation));
     if(r.view)node.append(rowLink((r.documentation?'Current tool · ':'Open ')+(r.title||r.tool)+' →',r.view));
     if(r.review && r.documentation)node.append(rowLink('Registration and access ↗',r.documentation));
     node.append(el('p',[r.access,r.refresh].filter(Boolean).join(' · '),'category'),el('p',r.use));
     const more=el('details');more.append(el('summary','Source and matching fields'));
     if(r.join_fields) more.append(el('p',r.join_fields));
-    if(r.documentation)more.append(rowLink('Documentation',r.documentation));
+    if(r.documentation && !r.proposal && !r.review)more.append(rowLink('Documentation',r.documentation));
     for(const s of [r.endpoint||r.url,r.trip_updates].filter(s=>s && s!==r.documentation))more.append(el('p',s));
     node.append(more);
+  }
+}
+function shortcuts(){
+  const nav=$('tryTools');
+  if(!nav)return;
+  nav.hidden=scope.value!=='picks'||!!search.value.trim()||!!facet.value;
+  if(nav.hidden||nav.children.length)return;
+  const actions=[
+    ['datasetexplorer','Compare BC and UK water catalogues','portals/#a=BC&b=UK&q=water'],
+    ['weatherwindow','Check the forecast spread','outlook/'],
+    ['tidereceipt','Replay Hurricane Sandy','us/'],
+    ['holidayclock','Find a shared school break','school-breaks.html'],
+    ['sunledger','Compare solar panels','rooftop/'],
+    ['gridpulse','Shift a charging session','carbon/'],
+    ['maplegarage','Compare two Toyota lineups','#panel=models&make=448&first=2008&last=2025&type=0'],
+    ['carbench','Price a Corolla and a hybrid','us/#a=45931&b=46131'],
+    ['setlistatlas','Compare two Phish shows','#phish'],
+    ['bookgraveyard','Find E. Pauline Johnson','poetry/?books=Johnson+Pauline'],
+    ['researchledger','Trace a paper’s citations','?view=citations'],
+    ['packagepulse','Compare Laravel and Phoenix','registries/']
+  ];
+  const tools=new Map(groups.picks.rows.map(r=>[r.tool,r.title]));
+  for(const [tool,action,path] of actions){
+    if(!tools.has(tool))continue;
+    const a=link(action,'/'+tool+'/'+path);
+    a.prepend(el('span',tools.get(tool)));
+    nav.append(a);
   }
 }
 function append(){
@@ -132,7 +169,7 @@ function render(){
     }
   }
   related.hidden=!related.childElementCount;
-  list.replaceChildren();limit=0;append();
+  shortcuts();list.replaceChildren();limit=0;append();
 }
 function selectGroup(filter){
   const rows=groups[scope.value].rows;
@@ -144,7 +181,7 @@ function selectGroup(filter){
   render();
 }
 try {
-  const files=charts?['api-register','chart-references']:['tool-apis','companion-apis','planned-apis'];
+  const files=charts?['api-register','chart-references']:['tool-apis','companion-apis','planned-apis','tool-proposals'];
   groups=(charts?initCharts:initTools)(...await Promise.all(files.map(s=>get('../data/'+s+'.json'))));
   for (const control of [scope,search,facet])control.disabled=false;
   if(Object.hasOwn(groups,params.get('scope')))scope.value=params.get('scope');

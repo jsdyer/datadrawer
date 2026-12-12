@@ -144,7 +144,29 @@ with sync_playwright() as p:
         assert page.locator("#companionList li").count()==0
         page.fill("#apiFilter","")
         page.select_option("#scope","recent")
+        page.fill("#apiFilter","SunriseSunset.io")
         assert "SunriseSunset.io" in page.inner_text("#companionList")
+        page.fill("#apiFilter","")
+        page.select_option("#scope","picks")
+        assert page.locator("#tryTools a").count()>=10
+        assert page.locator("#tryTools a").first.get_attribute("href").endswith("portals/#a=BC&b=UK&q=water")
+        page.select_option("#facet","datasetexplorer")
+        assert page.locator("#tryTools").is_hidden()
+        assert page.locator("#companionList li").count()==20
+        page.fill("#apiFilter","Japan")
+        assert page.locator("#companionList li").count()==1
+        assert "G-Spatial" in page.inner_text("#companionList")
+        page.reload()
+        page.wait_for_selector("#apiFilter:enabled")
+        assert page.input_value("#facet")=="datasetexplorer"
+        page.click("#clearFilter")
+        page.select_option("#scope","access")
+        assert "Météo-France" in page.inner_text("#companionList")
+        assert "Prize Paths" not in page.inner_text("#companionList")
+        page.select_option("#scope","ideas")
+        assert "Prize Paths" in page.inner_text("#companionList")
+        assert page.locator("#facetLabel").is_hidden()
+        assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
         assert not errors, errors
         c.close()
     b.close()
