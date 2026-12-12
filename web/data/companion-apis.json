@@ -51,7 +51,7 @@
     "view": "https://coolcode.ca/govgrade/performance/",
     "access": "Key",
     "join_fields": "Origin, form factor, collection window and LCP p75",
-    "use": "Compare phone LCP at the 75th percentile across two sites using identical 28-day periods. Weekly refreshes merge up to 40 periods with older dates."
+    "use": "Compare phone LCP across the same 28-day periods. The directory keeps earlier weekly results. Visitor checks retrieve up to 40 periods on demand without changing the list."
   },
   {
     "tool": "govgrade",
@@ -111,10 +111,10 @@
     "tool": "headlinevault",
     "name": "Media Cloud Search API",
     "endpoint": "https://search.mediacloud.org/api/search/count-over-time",
-    "view": "https://coolcode.ca/headlinevault/coverage/",
+    "view": "https://coolcode.ca/headlinevault/coverage/?view=full",
     "access": "Token",
     "join_fields": "Search term, collection ID and date",
-    "use": "Compare aggregate topic shares across completed weeks within the same collection."
+    "use": "Look up a topic across 12 weeks of the U.S. national collection. Divide matches by indexed stories for the same week and collection. Keep weekly headline samples separate."
   },
   {
     "tool": "broadbandatlas",
@@ -250,5 +250,167 @@
     "access": "Public catalogue, Marine account for Toolbox",
     "join_fields": "Dataset cmems_obs-ins_glo_phy-temp-sal_nrt_oa_P1M, grid cell, month and depth in metres",
     "use": "Use the Marine Toolbox for optional archive refreshes of temperature and practical salinity. Product DOI 10.48670/moi-00037."
+  },
+  {
+    "tool": "radarscenes",
+    "name": "Open-Meteo place search · GeoNames",
+    "endpoint": "https://geocoding-api.open-meteo.com/v1/search",
+    "view": "https://coolcode.ca/radarscenes/?view=explore",
+    "access": "Public",
+    "join_fields": "Place, administrative area, country, latitude and longitude",
+    "use": "Choose between places with the same name before requesting nearby satellite scenes."
+  },
+  {
+    "tool": "radarscenes",
+    "name": "Microsoft Planetary Computer · Sentinel-1 RTC search",
+    "endpoint": "https://planetarycomputer.microsoft.com/api/stac/v1/search",
+    "view": "https://coolcode.ca/radarscenes/?view=explore",
+    "access": "Public STAC",
+    "join_fields": "WGS84 bounds, acquisition time, orbit and scene ID",
+    "use": "Find a radar pass over a flood or shoreline. Compare the same orbit and polarization when following changes."
+  },
+  {
+    "tool": "radarscenes",
+    "name": "Microsoft Planetary Computer · scene imagery",
+    "endpoint": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/",
+    "view": "https://coolcode.ca/radarscenes/?view=explore",
+    "access": "Public",
+    "join_fields": "Collection, STAC item ID, polarization and bounds",
+    "use": "Render a selected radar scene over the same extent as the comparison layer."
+  },
+  {
+    "tool": "radarscenes",
+    "name": "NASA GIBS daily imagery",
+    "endpoint": "https://gibs.earthdata.nasa.gov/wms/epsg4326/best/wms.cgi",
+    "view": "https://coolcode.ca/radarscenes/?view=explore",
+    "access": "Public WMS",
+    "join_fields": "Layer, UTC date and geographic bounds",
+    "use": "Check optical context for a radar pass. Clouds and different observation times affect the comparison."
+  },
+  {
+    "tool": "radarscenes",
+    "name": "Copernicus Data Space · Sentinel Hub Process API",
+    "endpoint": "https://sh.dataspace.copernicus.eu/api/v1/process",
+    "view": "https://coolcode.ca/radarscenes/?view=terrain",
+    "access": "OAuth 2.0",
+    "join_fields": "Sentinel-1 GRD, acquisition interval, polarization, grid and bounds",
+    "use": "Align radar backscatter with elevation for the saved Canadian study areas. Dark pixels alone do not establish a flood."
+  },
+  {
+    "tool": "radarscenes",
+    "name": "NASA Earthdata · Common Metadata Repository",
+    "endpoint": "https://cmr.earthdata.nasa.gov/search/granules.json",
+    "view": "https://coolcode.ca/radarscenes/?view=terrain",
+    "access": "Public",
+    "join_fields": "Collection, granule ID and geographic footprint",
+    "use": "Locate NASADEM tiles for the study grid before downloading elevations."
+  },
+  {
+    "tool": "radarscenes",
+    "name": "NASA Earthdata · LP DAAC NASADEM",
+    "endpoint": "https://data.lpdaac.earthdatacloud.nasa.gov/lp-prod-protected/",
+    "view": "https://coolcode.ca/radarscenes/?view=terrain",
+    "access": "Token",
+    "join_fields": "Granule ID, tile coordinates, elevation units and vertical datum",
+    "use": "Compare heights across the study grid. Check the height reference before combining with water levels."
+  },
+  {
+    "tool": "radarscenes",
+    "name": "OpenTopography · global elevation",
+    "endpoint": "https://portal.opentopography.org/API/globaldem",
+    "view": "https://coolcode.ca/radarscenes/?view=terrain",
+    "access": "Key",
+    "join_fields": "COP90, WGS84 bounds, grid spacing and vertical datum",
+    "use": "Check terrain around a scene against a second elevation model. Differences can reflect resolution or surface cover."
+  },
+  {
+    "tool": "recallradar",
+    "name": "CPSC consumer product recalls",
+    "endpoint": "https://www.cpsc.gov/s3fs-public/recall-data/recalls_recall_listing.csv",
+    "view": "https://coolcode.ca/recallradar/us/",
+    "access": "Public CSV",
+    "join_fields": "Recall number, date, brand and product",
+    "use": "Look for the same model in Canadian notices. Confirm the affected product and market on both official pages."
+  },
+  {
+    "tool": "recallradar",
+    "name": "CPSC product safety warnings",
+    "endpoint": "https://www.cpsc.gov/s3fs-public/recall-data/product_safety_warning_listing.csv",
+    "view": "https://coolcode.ca/recallradar/us/",
+    "access": "Public CSV",
+    "join_fields": "Notice number, date and product",
+    "use": "Keep safety warnings separate from formal recalls in comparisons."
+  },
+  {
+    "tool": "recallradar",
+    "name": "CPSC recent recall feed",
+    "endpoint": "https://www.cpsc.gov/Newsroom/CPSC-RSS-Feed/Recalls-RSS",
+    "view": "https://coolcode.ca/recallradar/us/",
+    "access": "Public RSS",
+    "join_fields": "Notice URL and publication date",
+    "use": "Check recent notices between bulk editions and merge a headline with its full notice when available."
+  },
+  {
+    "tool": "recallradar",
+    "name": "SaferProducts.gov · product categories",
+    "endpoint": "https://www.saferproducts.gov/WebApi/Cpsc.Cpsrms.Web.Api.svc/ProductCategories",
+    "view": "https://coolcode.ca/recallradar/us/",
+    "access": "Application key",
+    "join_fields": "ProductCategoryId and ProductCategoryPublicName",
+    "use": "Attach published category names to aggregate incident counts."
+  },
+  {
+    "tool": "recallradar",
+    "name": "SaferProducts.gov · incident reports",
+    "endpoint": "https://www.saferproducts.gov/WebApi/Cpsc.Cpsrms.Web.Api.svc/IncidentDetails",
+    "view": "https://coolcode.ca/recallradar/us/",
+    "access": "Application key",
+    "join_fields": "Report ID, publication month and ProductCategoryId",
+    "use": "Compare report volumes by category. Reports do not establish a defect, a recall or risk per product sold."
+  },
+  {
+    "tool": "recreationatlas",
+    "name": "Recreation.gov · RIDB public directory",
+    "endpoint": "https://ridb.recreation.gov/downloads/RIDBFullExport_V1_CSV.zip",
+    "view": "https://coolcode.ca/recreationatlas/?view=us",
+    "access": "Public ZIP",
+    "join_fields": "EntityType, EntityID, FacilityID, RecAreaID, state and coordinates",
+    "use": "Locate federal recreation facilities and areas. Use the entity type with its ID and check availability separately."
+  },
+  {
+    "tool": "recreationatlas",
+    "name": "Recreation.gov · RIDB activities",
+    "endpoint": "https://ridb.recreation.gov/api/v1/activities",
+    "view": "https://coolcode.ca/recreationatlas/?view=us",
+    "access": "Key",
+    "join_fields": "ActivityID, EntityType and EntityID",
+    "use": "Filter facilities by activity and compare recreation opportunities with park locations."
+  },
+  {
+    "tool": "recreationatlas",
+    "name": "Recreation.gov · RIDB organizations",
+    "endpoint": "https://ridb.recreation.gov/api/v1/organizations",
+    "view": "https://coolcode.ca/recreationatlas/?view=us",
+    "access": "Key",
+    "join_fields": "OrgID, EntityType and EntityID",
+    "use": "Identify each managing organization and group recreation areas without relying on name matches."
+  },
+  {
+    "tool": "researchgrants",
+    "name": "CORDIS · Horizon Europe projects and participants",
+    "endpoint": "https://cordis.europa.eu/data/cordis-HORIZONprojects-csv.zip",
+    "view": "https://coolcode.ca/researchgrants/?view=europe",
+    "access": "Public ZIP",
+    "join_fields": "Project ID, organisation ID, role, country and start year",
+    "use": "Find projects with Canadian partners. Keep whole-project EU funding in euros separate from amounts received by each participant."
+  },
+  {
+    "tool": "researchgrants",
+    "name": "CORDIS · Data Extraction Tool",
+    "endpoint": "https://cordis.europa.eu/api/dataextractions/listExtractions",
+    "view": "https://coolcode.ca/researchgrants/?view=europe",
+    "access": "Key",
+    "join_fields": "Query scope, extraction status and edition date",
+    "use": "Check an authenticated search for Canada-linked projects against a dated bulk release. Allow for different update times."
   }
 ]

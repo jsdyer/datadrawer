@@ -104,6 +104,9 @@ def check(p, w):
     assert "European Patent Office" in p.inner_text("#companionList")
     p.click("#companionList summary")
     assert "ops.epo.org" in p.inner_text("#companionList")
+    for term, page in [("RIDB", "recreationatlas"), ("SaferProducts", "recallradar"), ("NASADEM", "radarscenes"), ("CORDIS", "researchgrants")]:
+        p.fill("#apiFilter", term)
+        assert p.locator(f"#companionList a[href*='{page}']").count() >= 1
     p.fill("#apiFilter", "xyz-no-such-service-here")
     assert "No matching" in p.inner_text("#apiMatches")
     p.fill("#apiFilter", "")
