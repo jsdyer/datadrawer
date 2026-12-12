@@ -855,24 +855,6 @@
     }
   },
   {
-    "title": "NOAA Climate Data Online · GHCND",
-    "url": "https://www.ncei.noaa.gov/cdo-web/webservices/v2",
-    "kind": "API reference",
-    "use": "Weather Archive uses public station files. The optional CDO comparison for monthly summaries requires separate access.",
-    "collections": [
-      "ustemp"
-    ],
-    "integration": "Documented for future use",
-    "candidate_api": {
-      "access": "CDO token required",
-      "method": "GET",
-      "url": "https://www.ncei.noaa.gov/cdo-web/api/v2/data?datasetid=GHCND",
-      "tool": "weatherarchive",
-      "view": "https://coolcode.ca/weatherarchive/climate/",
-      "join_fields": "Station ID, observation date and data type"
-    }
-  },
-  {
     "title": "Copernicus Climate Data Store · ERA5 monthly means",
     "url": "https://cds.climate.copernicus.eu/datasets/reanalysis-era5-single-levels-monthly-means",
     "kind": "API reference",

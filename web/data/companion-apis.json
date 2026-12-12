@@ -751,6 +751,16 @@
   },
   {
     "tool": "weatherarchive",
+    "name": "NOAA Climate Data Online · GHCND",
+    "endpoint": "https://www.ncei.noaa.gov/cdo-web/api/v2/data?datasetid=GHCND",
+    "view": "https://coolcode.ca/weatherarchive/climate/",
+    "access": "Token in scheduled collection only",
+    "refresh": "Weekly check of the last complete month",
+    "join_fields": "Station ID, observation date and data type",
+    "use": "Compare daily high, low and precipitation at saved stations. Weather Archive labels the source for each station. NOAA public station files provide other months and a fallback."
+  },
+  {
+    "tool": "weatherarchive",
     "name": "Open-Meteo · historical ERA5",
     "endpoint": "https://archive-api.open-meteo.com/v1/archive?models=era5",
     "view": "https://coolcode.ca/weatherarchive/climate/",
