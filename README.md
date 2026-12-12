@@ -82,6 +82,8 @@ The [API register](https://coolcode.ca/datadrawer/data/api-register.json) record
 
 The [API register](https://coolcode.ca/datadrawer/data/api-register.json) gives example requests and access conditions. The [source directory](https://coolcode.ca/datadrawer/?view=archive#updates) also records file downloads, publication methods, source terms and proposed tool connections. NHTSA vPIC is listed for later make and vehicle-type lookups.
 
+The companion entries in the [API register](https://coolcode.ca/datadrawer/data/api-register.json) include the FCC residential availability summary, separate charity registers for Scotland and Northern Ireland, Media Cloud headline sampling and the OpenWeather forecast endpoint. The register describes connections. Check each tool for successful captures and dates before using its figures.
+
 **Expand or customize these collections.** Edit the collection’s `web/data/<id>/about.json`. For example, add a model to `usmodelrecalls.models` with its make and model, a display label and a corresponding chart in `web/stories.json`. Extend the model-year range after confirming complete API responses. The NASA exhibit reads each configured report set and verifies its entire numbered selection. For another TRI or NPRI substance, create a separate collection with its CAS number, unit and reporting definition. For a reviewed table, update the figures, fiscal or calendar labels, PDF page numbers and review date together. Run `python scripts/collect.py --only <id> --force`, check the recorded values and source links, then run the tests and offline build before publishing main. Older month-end holds and source revisions remain available in the archive.
 
 ### Federal agency coverage and public international sources

@@ -51,7 +51,7 @@
     "view": "https://coolcode.ca/govgrade/performance/",
     "access": "Key",
     "join_fields": "Origin, form factor, collection window and LCP p75",
-    "use": "Compare real phone visits across overlapping 28-day windows."
+    "use": "Compare phone loading time across Canadian public sites over overlapping 28-day windows. Each point is a site-wide 75th percentile."
   },
   {
     "tool": "govgrade",
@@ -78,7 +78,7 @@
     "view": "https://coolcode.ca/gridpulse/market-data/bc/",
     "access": "Key",
     "join_fields": "Province, local hour and reporting year",
-    "use": "Compare monthly demand peaks against grid history."
+    "use": "Compare the same month across completed B.C. years from 2018. Check each year for twelve months before plotting demand peaks."
   },
   {
     "tool": "gridpulse",
@@ -151,5 +151,50 @@
     "access": "Public derived JSON",
     "join_fields": "Alberta settlement date and UTC hour beginning",
     "use": "Data Drawer reuses validated Alberta daily mean, low and high prices and links to hourly detail."
+  },
+  {
+    "tool": "broadbandatlas",
+    "name": "FCC fixed broadband summary by geography",
+    "endpoint": "https://broadbandmap.fcc.gov/api/public/map/downloads/downloadFile/availability/",
+    "view": "https://coolcode.ca/broadbandatlas/us-editions/?mode=share&state=53&speed=100_20",
+    "access": "FCC username and token",
+    "join_fields": "Edition, file ID, state FIPS, residential units, area, technology and speed tier",
+    "use": "Join the fixed geography summary file ID from the FCC release manifest. Compare residential availability within rural, urban or statewide areas. Never divide filing counts by population."
+  },
+  {
+    "tool": "charityflows",
+    "name": "Office of the Scottish Charity Regulator",
+    "endpoint": "https://www.oscr.org.uk/download/charity-register",
+    "view": "https://coolcode.ca/charityflows/england-wales/?register=sc",
+    "access": "Public ZIP of register CSV",
+    "join_fields": "SC registration number and financial year end",
+    "use": "Compare Scottish income and expenditure with UK filings. Preserve leading zeros and check for cross-border registrations."
+  },
+  {
+    "tool": "charityflows",
+    "name": "Charity Commission for Northern Ireland",
+    "endpoint": "https://www.charitycommissionni.org.uk/api/charity-search/exportSearchResultsToCsv/?pageNumber=1",
+    "view": "https://coolcode.ca/charityflows/england-wales/?register=ni",
+    "access": "Public register CSV",
+    "join_fields": "NIC registration number and financial period end",
+    "use": "Compare filed income and expenditure. Remove deregistered entries and distinguish missing returns from reported zeros."
+  },
+  {
+    "tool": "headlinevault",
+    "name": "Media Cloud weekly headline sample",
+    "endpoint": "https://search.mediacloud.org/api/search/sample",
+    "view": "https://coolcode.ca/headlinevault/coverage/",
+    "access": "Token",
+    "join_fields": "Collection ID, week starting Monday and normalized search words",
+    "use": "Compare whole-word counts on sampled titles. Keep separate from full-collection story searches and avoid identifying stories or visitors."
+  },
+  {
+    "tool": "forecastreceipt",
+    "name": "OpenWeather 5 day / 3 hour forecast",
+    "endpoint": "https://api.openweathermap.org/data/2.5/forecast",
+    "view": "https://coolcode.ca/forecastreceipt/?station=halifax&provider=openweather",
+    "access": "Key",
+    "join_fields": "Coordinates, station, forecast capture UTC, valid UTC and provider",
+    "use": "Compare prospective forecast temperatures to unflagged airport readings. Only score a provider after its receipt is saved."
   }
 ]
