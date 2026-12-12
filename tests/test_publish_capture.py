@@ -7,7 +7,7 @@ script = Path(__file__).resolve().parents[1] / "scripts/publish-capture.sh"
 
 
 class ConcurrentPush(unittest.TestCase):
-    def race(self, conflict):
+    def race(self, conflict, concurrent=None):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
             env = dict(
@@ -43,7 +43,8 @@ class ConcurrentPush(unittest.TestCase):
             git(root, "clone", "--depth=1", remote.as_uri(), str(runner))
             (runner / "web/data/sample").write_text("observed")
             git(runner, "commit", "-am", "capture")
-            (author / ("web/data/sample" if conflict else "app")).write_text("new")
+            path = concurrent or ("web/data/sample" if conflict else "app")
+            (author / path).write_text("new")
             git(author, "add", ".")
             git(author, "commit", "-m", "concurrent")
             git(author, "push", "origin", "main")
@@ -63,10 +64,10 @@ class ConcurrentPush(unittest.TestCase):
             self.assertEqual(result.returncode != 0, conflict, result.stderr)
             self.assertEqual(
                 git(remote, "show", "main:web/data/sample"),
-                "new" if conflict else "observed",
+                (("new" if path == "web/data/sample" else "initial") if conflict else "observed"),
             )
             if not conflict:
-                self.assertEqual(git(remote, "show", "main:app"), "new")
+                self.assertEqual(git(remote, "show", "main:"+path), "new")
                 self.assertIn("tests/browser_smoke.py", (runner / "checks").read_text())
 
     def test_recheck_on_new_app(self):
@@ -74,3 +75,11 @@ class ConcurrentPush(unittest.TestCase):
 
     def test_stop_on_changed_data(self):
         self.race(True)
+
+    def test_recheck_on_directory_only_edits(self):
+        for file in ('source-guides.json', 'companion-apis.json', 'tool-proposals.json'):
+            with self.subTest(file=file):
+                self.race(False, 'web/data/'+file)
+
+    def test_unrelated_archived_observation_still_stops_retry(self):
+        self.race(True, 'web/data/observations.json')

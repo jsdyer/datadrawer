@@ -11,7 +11,16 @@ if [[ "$tip" == "$base" ]] || ! git merge-base --is-ancestor "$base" "$tip"; the
   echo 'Cannot verify a newer main branch. Keep the recovery artifact.' >&2
   exit 1
 fi
-if ! git diff --quiet "$base" "$tip" -- web/data; then
+# Hand-maintained API guides live beside the archive. They are never collection
+# outputs. Keep refusing to reapply if any other file here moved upstream.
+guides=(web/data/companion-apis.json web/data/source-guides.json web/data/tool-proposals.json)
+if ! git diff --quiet "$base" "$capture" -- "${guides[@]}"; then
+  echo 'Unexpected directory changes in a collection. Keep the recovery artifact.' >&2
+  exit 1
+fi
+archive=(web/data)
+for file in "${guides[@]}"; do archive+=(":(exclude,literal)$file"); done
+if ! git diff --quiet "$base" "$tip" -- "${archive[@]}"; then
   echo 'The archive also changed. Keep both editions for review.' >&2
   exit 1
 fi
