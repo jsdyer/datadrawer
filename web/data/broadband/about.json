@@ -17,5 +17,20 @@
   "adapter": "historical",
   "related": "",
   "indicator": "IT.NET.BBND.P2",
-  "minimum_periods": 20
+  "minimum_periods": 20,
+  "connections": [
+    {
+      "tool": "telecompulse",
+      "title": "Telecom Pulse",
+      "url": "https://coolcode.ca/telecompulse/",
+      "status": "In use",
+      "fields": [
+        "World Bank economy code",
+        "reference year",
+        "indicator"
+      ],
+      "use": "Compare internet use, fixed broadband and mobile subscriptions across countries.",
+      "limit": "Subscriptions per 100 people can exceed 100. A person can have multiple subscriptions."
+    }
+  ]
 }

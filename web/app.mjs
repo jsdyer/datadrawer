@@ -843,7 +843,7 @@ async function start() {
     const { e, r, other } = displayed[i];
     if (
       visitMeasures[k] ||
-      ["tapes", "radar", "mergers", "streets", "medtitles", "scititles", "routetables"].includes(k)
+      ["tapes", "radar", "mergers", "streets", "medtitles", "scititles", "routetables", "localmovements", "canolashare", "cordisstarts", "uslobbyreports"].includes(k)
     )
       deeper(e);
     $("guide").setAttribute("x1", xs[i]);

@@ -5,19 +5,15 @@ import unittest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 from archive import DATA, read
-from drawers.catalogue_decades import digitalnz, openlibrary
+from drawers.catalogue_decades import records, openlibrary
 
 
 class CatalogueDecades(unittest.TestCase):
-    def test_missing_ranked_facet_is_not_zero(self):
-        meta = read(DATA / "nzdecades/about.json")
-        meta.update(first_decade=1900, last_decade=1910)
-        page = {"search": {"result_count": 4, "results": [], "facets": {"decade": {"1900": 3, "1910": 0}}}}
-        fetch = lambda *args: json.dumps(page)
-        self.assertEqual([r["value"] for _, r in digitalnz(meta, fetch)], [3, 0, 3, 0])
-        del page["search"]["facets"]["decade"]["1910"]
-        with self.assertRaisesRegex(ValueError, "decade"):
-            list(digitalnz(meta, fetch))
+    def test_retired_catalogue_has_no_collector_or_public_copy(self):
+        self.assertFalse((DATA / "nzdecades").exists())
+        self.assertNotIn("nzdecades", read(DATA / "status.json")["drawers"])
+        with self.assertRaises(KeyError):
+            list(records({"id": "nzdecades"}, lambda *args: self.fail("Unexpected request")))
 
     def test_distinct_years_and_missing_work(self):
         meta = read(DATA / "anneeditions/about.json")

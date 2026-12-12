@@ -3750,8 +3750,17 @@
     "lobbytrail": {
       "title": "Lobby Trail",
       "url": "/lobbytrail/",
-      "revision": "6783b09d5b2929b33aac98211775816f1ee8f822",
-      "services": []
+      "revision": "7f8338cd799df932eb88dfa082ecff0554632ca8",
+      "services": [
+        {
+          "name": "U.S. Senate · Lobbying Disclosure Act filings",
+          "host": "lda.gov",
+          "kind": "api",
+          "evidence": [
+            "https://github.com/jsdyer/lobbytrail/blob/7f8338cd799df932eb88dfa082ecff0554632ca8/scripts/lda.py#L15"
+          ]
+        }
+      ]
     },
     "lockprofile": {
       "title": "Lock Profile",
@@ -3768,7 +3777,7 @@
     "lostcode": {
       "title": "Lost Code",
       "url": "/lostcode/",
-      "revision": "0c2eb542890949139ffdfb993a40035053618535",
+      "revision": "25c40860295ce4c755b33864e11402bae7093beb",
       "services": [
         {
           "name": "GitHub REST API",
@@ -3791,7 +3800,7 @@
           "host": "archive.softwareheritage.org",
           "kind": "api",
           "evidence": [
-            "https://github.com/jsdyer/lostcode/blob/0c2eb542890949139ffdfb993a40035053618535/web/model.mjs#L1"
+            "https://github.com/jsdyer/lostcode/blob/25c40860295ce4c755b33864e11402bae7093beb/scripts/heritage.py#L14"
           ]
         }
       ]
@@ -4009,11 +4018,12 @@
       "revision": "4c6891b2cef0ebf2754c966deb3299246421c7f8",
       "services": [
         {
-          "name": "Wolfram Alpha",
+          "name": "Wolfram Alpha · live answers only",
           "host": "api.wolframalpha.com",
           "kind": "api",
           "evidence": [
-            "https://github.com/jsdyer/jsdyer.github.io/blob/febe3e7c1ccef122a6dcd2a236ebafc5d54d690c/services/cloudflare-visitor/second-batch-gateway.js#L176"
+            "https://github.com/jsdyer/jsdyer.github.io/blob/7d1f0d8734d744ef6bf82feb119cc38d4898fa34/services/cloudflare-visitor/second-batch-gateway.js#L175",
+            "https://github.com/jsdyer/jsdyer.github.io/blob/7d1f0d8734d744ef6bf82feb119cc38d4898fa34/services/cloudflare-visitor/second-batch-gateway.js#L179"
           ]
         }
       ]
@@ -4862,6 +4872,14 @@
           "evidence": [
             "https://github.com/jsdyer/planehere/blob/3139186b5b82e6c75327a13aa35cf8287fe58c15/web/app.mjs#L88"
           ]
+        },
+        {
+          "name": "Statistics Canada · monthly aircraft movements",
+          "host": "www150.statcan.gc.ca",
+          "kind": "feed",
+          "evidence": [
+            "https://github.com/jsdyer/planehere/blob/102c77c5f4c60270d3c52833b8eb44dbaf1260f0/scripts/airport_traffic.py#L14"
+          ]
         }
       ]
     },
@@ -5601,7 +5619,24 @@
       "title": "Research Grants",
       "url": "/researchgrants/",
       "revision": "d4d24e71cd73615105cd4a43573c90f555f92817",
-      "services": []
+      "services": [
+        {
+          "name": "CORDIS · European research project and participant archives",
+          "host": "cordis.europa.eu",
+          "kind": "feed",
+          "evidence": [
+            "https://github.com/jsdyer/researchgrants/blob/d4d24e71cd73615105cd4a43573c90f555f92817/scripts/cordis.py#L130"
+          ]
+        },
+        {
+          "name": "CORDIS · Data Extraction Tool",
+          "host": "cordis.europa.eu",
+          "kind": "api",
+          "evidence": [
+            "https://github.com/jsdyer/researchgrants/blob/d4d24e71cd73615105cd4a43573c90f555f92817/scripts/cordis_api.py#L11"
+          ]
+        }
+      ]
     },
     "researchledger": {
       "title": "Research Ledger",
@@ -6315,14 +6350,6 @@
           "evidence": [
             "https://github.com/jsdyer/shieldcheck/blob/9466784ed2c26f59fe71ec87c3aaea27f71d5f67/web/config.json#L7",
             "https://github.com/jsdyer/jsdyer.github.io/blob/febe3e7c1ccef122a6dcd2a236ebafc5d54d690c/services/cloudflare-visitor/shieldcheck-gateway.js#L10"
-          ]
-        },
-        {
-          "name": "OpenPhish Community",
-          "host": "openphish.com",
-          "kind": "feed",
-          "evidence": [
-            "https://github.com/jsdyer/shieldcheck/blob/9466784ed2c26f59fe71ec87c3aaea27f71d5f67/web/config.json#L14"
           ]
         },
         {
@@ -7170,8 +7197,17 @@
     "trawldeck": {
       "title": "Trawl Deck",
       "url": "/trawldeck/",
-      "revision": "323a6218b4e7ddb72e903c842daf4a771aa5fb0e",
-      "services": []
+      "revision": "f70f1e50675073f97ef73137382c7b7693d83c5c",
+      "services": [
+        {
+          "name": "Global Fishing Watch · apparent fishing effort",
+          "host": "gateway.api.globalfishingwatch.org",
+          "kind": "api",
+          "evidence": [
+            "https://github.com/jsdyer/trawldeck/blob/f70f1e50675073f97ef73137382c7b7693d83c5c/scripts/import_effort.py#L15"
+          ]
+        }
+      ]
     },
     "tripbrief": {
       "title": "Trip Brief",

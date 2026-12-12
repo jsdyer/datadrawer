@@ -125,3 +125,50 @@ class CompanionRegister(unittest.TestCase):
         for entry in rows:
             if 'listExtractions' in entry['endpoint']:
                 self.assertNotIn('Monthly', entry['refresh'])
+
+
+class PartnerSeries(unittest.TestCase):
+    def test_missing_airport_counts_are_not_inferred(self):
+        doc = dict(months=["2020-01", "2020-02", "2020-03"], airports=[
+            dict(id="1", name="Airport", values=[[75, 25, 50], [7, 7, None], [0, 0, 0]])])
+        data = list(series("localmovements", doc, "file"))
+        self.assertEqual(data[0][2][0]["value"], 66.667)
+        self.assertEqual([x[2] for x in data[1:]], [[], []])
+        doc["airports"][0]["values"][1] = [7, 7, 3]
+        with self.assertRaisesRegex(ValueError, "disagree"):
+            list(series("localmovements", doc, "file"))
+
+    def test_crop_total_is_national_and_province_zero_is_real(self):
+        doc = {k: [[2020, n, 800, "", ""]] for k, n in
+               {"1": 100, "8": 80, "10": 45, "11": 0, "12": None}.items()}
+        year, _, rows = next(series("canolashare", doc, "file"))
+        self.assertEqual(year, "2020-01")
+        self.assertEqual({x["id"]: x["value"] for x in rows}, {"10": 45, "11": 0})
+
+    def test_cordis_counts_distinct_participants_and_only_finished_years(self):
+        projects = [[str(i), "", "", start, "", "", 0, [[j, 0] for j in ids]]
+                    for i, (start, ids) in enumerate([
+                        ("2024-01-01", [0, 0, 2]), ("2024-12-01", [0, 1]),
+                        ("2025-01-01", [0]), ("", [0])])]
+        doc = dict(checked="2025-12-01", canada=4, projects=projects,
+                   organizations=[[0, 0, 0, 0, code] for code in ["CA", "CA", "GB"]])
+        result, = series("cordisstarts", doc, "file")
+        self.assertEqual(result[0], "2024-01")
+        self.assertEqual([x["value"] for x in result[2]], [2, 1, 1])
+        projects[0][0] = projects[1][0]
+        with self.assertRaises(ValueError):
+            list(series("cordisstarts", doc, "file"))
+
+    def test_lda_groups_keep_the_senate_credit_and_access_date(self):
+        doc = dict(checked="2026-01-15T01:02:03Z", notice="Publisher notice.",
+                   source="https://lda.gov/api/v1/filings/", quarters=[
+                       dict(year=2020, quarter=q, reports=40, amendments=3, noActivity=5)
+                       for q in (1, 2)])
+        first, second = series("uslobbyreports", doc, "file")
+        self.assertEqual(second[0], "2020-04")
+        self.assertEqual([r["value"] for r in first[2]], [5, 40, 3])
+        for r in second[2]:
+            self.assertIn("2026-01-15. Publisher notice.", r["attribution"])
+        doc["quarters"].pop(0)
+        with self.assertRaises(ValueError):
+            list(series("uslobbyreports", doc, "file"))

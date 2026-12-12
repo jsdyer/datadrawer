@@ -1,0 +1,29 @@
+{
+  "id": "localmovements",
+  "adapter": "companions",
+  "complete_history": true,
+  "minimum_periods": 90,
+  "minutes": 10080,
+  "cadence": "Checked weekly",
+  "related": "",
+  "period": "month",
+  "region": "Canada",
+  "name": "Local flying at Canadian airports",
+  "question": "How much flying stays near the airport?",
+  "default": "5100",
+  "labels": {
+    "5100": "Langley",
+    "169": "Vancouver International",
+    "1": "Abbotsford"
+  },
+  "notes": "Local movements include training circuits and low approaches near the airport. The percentage divides local movements by all reported aircraft movements there that month. A large share can occur at a small airport. Open the records to check both counts. Missing counts and months with no movements leave gaps.",
+  "keywords": "Canada aircraft training flights runway pilot traffic YVR British Columbia Langley airport share Plane Here",
+  "publisher": "Statistics Canada · via Plane Here",
+  "url": "https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=2310029601",
+  "feed": "https://coolcode.ca/planehere/airport-traffic/data/traffic.json",
+  "interval_months": 1,
+  "stat_product": "table 23-10-0296-01, Aircraft movements",
+  "unit": "%",
+  "terms": "Statistics Canada Open Licence",
+  "licence": "https://www.statcan.gc.ca/en/terms-conditions/open-licence"
+}

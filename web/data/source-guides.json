@@ -1025,22 +1025,10 @@
     }
   },
   {
-    "title": "Last.fm · top tracks",
-    "url": "https://www.last.fm/api/show/artist.getTopTracks",
-    "kind": "API reference",
-    "use": "Which audience favourites did an artist leave out? Show Last.fm popularity beside a user-selected concert. Keep the current ranking distinct from popularity on the show date.",
-    "collections": [],
-    "integration": "Documented for future use",
-    "candidate_api": {
-      "access": "API account and key. Check display and attribution terms before publication.",
-      "url": "https://www.last.fm/api/show/artist.getTopTracks",
-      "tool": "setlistatlas",
-      "view": "https://coolcode.ca/setlistatlas/",
-      "join_fields": "Artist MBID, track MBID where available, and normalized title with manual confirmation for ambiguous versions.",
-      "review": "directories-2026-12",
-      "batch": "public-apis-live",
-      "directory_id": "lastfm"
-    }
+    "title": "Last.fm artist pages",
+    "url": "https://www.last.fm/music",
+    "kind": "External link",
+    "use": "Open the artist directory directly. CoolCode does not collect or display these rankings."
   },
   {
     "title": "Chicago CTA · Train Tracker",
@@ -1149,5 +1137,11 @@
       "batch": "public-apis-live",
       "directory_id": "m-t-o-france"
     }
+  },
+  {
+    "title": "DigitalNZ catalogue",
+    "url": "https://digitalnz.org/",
+    "kind": "External link",
+    "use": "Search New Zealand photographs and newspapers directly at DigitalNZ."
   }
 ]

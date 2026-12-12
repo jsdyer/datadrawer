@@ -1667,5 +1667,35 @@
     "review": "directories-2026-12",
     "batch": "public-apis-live",
     "no_signup": true
+  },
+  {
+    "tool": "lobbytrail",
+    "name": "U.S. Senate · Lobbying Disclosure Act filings",
+    "endpoint": "https://lda.gov/api/v1/filings/",
+    "view": "https://coolcode.ca/lobbytrail/us/",
+    "access": "Key for scheduled reads",
+    "join_fields": "Filing year, quarter and filing type",
+    "use": "Compare standard reports, no-activity reports and standard amendments. Keep amendments separate. Show the API retrieval date and the Senate notice with every chart.",
+    "refresh": "Daily check"
+  },
+  {
+    "tool": "lostcode",
+    "name": "Software Heritage Archive",
+    "endpoint": "https://archive.softwareheritage.org/api/1/origin/visit/latest/doc/",
+    "view": "https://coolcode.ca/lostcode/federal-repositories/",
+    "access": "Token for scheduled reads",
+    "join_fields": "Federal listing, origin URL, snapshot ID and department",
+    "use": "Count a listing once when the latest visit with a snapshot at a checked address was full. This measures coverage of the selected listings. A missing match does not establish that the code was lost.",
+    "refresh": "Weekly check"
+  },
+  {
+    "tool": "trawldeck",
+    "name": "Global Fishing Watch · apparent fishing effort",
+    "endpoint": "https://gateway.api.globalfishingwatch.org/v3/4wings/report",
+    "view": "https://coolcode.ca/trawldeck/?view=effort",
+    "access": "Token for scheduled reports",
+    "join_fields": "Study area bounds, month and gear category",
+    "use": "Explore AIS-based apparent fishing hours in six rectangles. Keep missing months blank and link the Global Fishing Watch credit and CC BY-NC 4.0 licence beside each visual.",
+    "refresh": "Quarterly check"
   }
 ]

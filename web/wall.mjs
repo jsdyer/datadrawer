@@ -365,6 +365,10 @@ function buildCard(host, c, d, options = {}) {
     " · ",
     g.url === g.licence ? g.terms : link(g.terms, g.licence),
   );
+  // These publishers require an explicit citation beside the chart.
+  if (["uslobbyreports", "routegrowth"].includes(c.k)) {
+    pub.append(el("br"), g.credit);
+  }
   const actions = el("div", null, "actions"),
     permalink = link("Chart link", target(c.slug)),
     msg = el("small");
@@ -474,6 +478,8 @@ function buildCard(host, c, d, options = {}) {
       fast.insertBefore(link("Guess", target(c.slug, true)), fast.lastChild);
     body.insertBefore(el("p", d.fact, "fact"), read);
     heading.append(creditLine);
+    if (["uslobbyreports", "routegrowth"].includes(c.k))
+      heading.append(el("small", g.credit));
     proof.panel.append(
       el(
         "small",

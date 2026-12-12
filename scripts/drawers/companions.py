@@ -7,8 +7,121 @@ from collections import Counter, defaultdict
 from zoneinfo import ZoneInfo
 
 
+
+# Individual provinces only. The national, East, West, Prairie and Maritime
+# totals overlap them, so do not add regional subtotals or infer missing rows.
+PROVINCES = {
+    "3": "Prince Edward Island", "4": "Nova Scotia", "5": "New Brunswick",
+    "6": "Quebec", "7": "Ontario", "9": "Manitoba", "10": "Saskatchewan",
+    "11": "Alberta", "12": "British Columbia", "13": "Newfoundland and Labrador",
+}
+
+
+def percent_share(part, total):
+    if any(type(n) is not int or n < 0 for n in (part, total)) or part > total:
+        raise ValueError("Invalid part or total")
+    if total:
+        return round(100 * part / total, 3)
+
+
+def local_shares(doc, url):
+    months, airports = doc["months"], doc["airports"]
+    if (len({a["id"] for a in airports}) != len(airports)
+            or any(len(a["values"]) != len(months) for a in airports)
+            or not months or sorted(set(months)) != months):
+        raise ValueError("Incomplete airport traffic series")
+    for i, month in enumerate(months):
+        rows = []
+        for a in airports:
+            total, other, local = a["values"][i]
+            if local is None or total is None:
+                continue
+            if other is not None and local + other != total:
+                raise ValueError("Aircraft movement totals disagree")
+            share = percent_share(local, total)
+            if share is not None:
+                rows.append(row(a["id"], a["name"], share,
+                                f"{local:,} local movements out of {total:,} total"))
+        yield month, url, rows
+
+
+def crop_shares(doc, url):
+    national = {year: (tonnes, flag) for year, tonnes, _, flag, _ in doc["1"]}
+    if len(national) != len(doc["1"]):
+        raise ValueError("Repeated national crop year")
+    series = defaultdict(list)
+    for key, label in PROVINCES.items():
+        for year, tonnes, _, flag, _ in doc.get(key, []):
+            if tonnes is None:
+                continue
+            total, total_flag = national[year]
+            if total is None:
+                continue
+            share = percent_share(tonnes, total)
+            if share is not None:
+                marks = [f"{place} {code}" for place, code in
+                         ((label, flag), ("Canada", total_flag)) if code]
+                detail = f"{tonnes:,} tonnes out of {total:,} in Canada"
+                if marks:
+                    detail += " · flags " + ", ".join(marks)
+                series[year].append(row(key, label, share, detail))
+    for year, values in sorted(series.items()):
+        yield f"{year}-01", url, values
+
+
+def eu_starts(doc, url):
+    cutoff = date.fromisoformat(doc["checked"]).year
+    projects = doc["projects"]
+    if len(projects) != doc["canada"] or len({p[0] for p in projects}) != len(projects):
+        raise ValueError("Incomplete or repeated CORDIS projects")
+    counts = defaultdict(Counter)
+    for p in projects:
+        if not p[3]:
+            continue
+        year = date.fromisoformat(p[3]).year
+        if year >= cutoff:
+            continue
+        participants = {i for i, _ in p[7] if doc["organizations"][i][4] == "CA"}
+        if not participants:
+            raise ValueError("Project with no Canadian participation")
+        counts[year]["all"] += 1
+        counts[year]["multiple" if len(participants) > 1 else "one"] += 1
+    labels = {"all": "All projects with Canadian participants",
+              "one": "One Canadian organisation", "multiple": "Two or more Canadian organisations"}
+    for year, series in sorted(counts.items()):
+        yield f"{year}-01", url, [row(key, label, series[key],
+                                     f"Of {series['all']:,} projects starting in {year}")
+                                 for key, label in labels.items()]
+
+
+def us_filings(doc, url):
+    if doc["source"] != "https://lda.gov/api/v1/filings/" or not doc["notice"].strip():
+        raise ValueError("Missing LDA credit")
+    access = date.fromisoformat(doc["checked"][:10]).isoformat()
+    credit = f"U.S. Senate Office of Public Records · LDA.gov accessed {access}. {doc['notice']}"
+    categories = {"noActivity": "No activity", "reports": "Standard reports",
+                  "amendments": "Amended reports"}
+    for i, q in enumerate(doc["quarters"]):
+        year, quarter = 2020 + i // 4, i % 4 + 1
+        if (q["year"], q["quarter"]) != (year, quarter) or any(
+                type(q[key]) is not int or q[key] < 0 for key in categories):
+            raise ValueError("Invalid LDA quarterly series")
+        yield f"{year}-{3*quarter - 2:02}", url, [
+            row(key, label, q[key], f"{year} Q{quarter} · {label}", attribution=credit)
+            for key, label in categories.items()
+        ]
+
+
 def series(k, doc, url):
-    if k in ("scititles", "medtitles"):
+    if k == "uslobbyreports":
+        yield from us_filings(doc, url)
+    elif k == "localmovements":
+        yield from local_shares(doc, url)
+    elif k == "canolashare":
+        yield from crop_shares(doc, url)
+    elif k == "cordisstarts":
+        yield from eu_starts(doc, url)
+    elif k in ("scititles", "medtitles"):
         library = "SciX" if k == "scititles" else "PubMed"
         years = doc["years"]
         topics = doc["series"][library]

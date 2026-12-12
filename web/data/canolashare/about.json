@@ -1,0 +1,28 @@
+{
+  "id": "canolashare",
+  "adapter": "companions",
+  "complete_history": true,
+  "minimum_periods": 80,
+  "minutes": 10080,
+  "cadence": "Checked weekly",
+  "related": "",
+  "period": "year",
+  "region": "Canada",
+  "name": "Provincial shares of the Canadian canola crop",
+  "question": "Where is Canada’s canola grown?",
+  "default": "10",
+  "labels": {
+    "10": "Saskatchewan",
+    "11": "Alberta",
+    "9": "Manitoba"
+  },
+  "notes": "Each line is a province’s share of Canadian canola production by weight that year. Compare shares as the national harvest rises and falls. Open the records for both tonnages. Unreported values leave gaps. The flag r means revised. The latest estimates may change.",
+  "keywords": "Canada agriculture farming rapeseed field crops grain Prairie harvest tonnes Harvest Compare",
+  "publisher": "Statistics Canada · via Harvest Compare",
+  "url": "https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=3210035901",
+  "feed": "https://coolcode.ca/harvestcompare/data/ca-16.json",
+  "stat_product": "table 32-10-0359-01, Principal field crops",
+  "unit": "%",
+  "terms": "Statistics Canada Open Licence",
+  "licence": "https://www.statcan.gc.ca/en/terms-conditions/open-licence"
+}

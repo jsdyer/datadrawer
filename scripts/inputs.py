@@ -87,7 +87,7 @@ PAGES = set("uswaterfreight asrsintake asrssamples checkpointtime eclipse usnote
 COPIES = set(
     (
         "webeditions webcookies webdomains ports radar mergers outages petitions streets glow scititles medtitles routetables "
-        "clocks christmassnow parkcounts petlicences fees grocer"
+        "clocks christmassnow parkcounts petlicences fees grocer localmovements canolashare cordisstarts uslobbyreports"
     ).split()
 )
 ALIASES = {

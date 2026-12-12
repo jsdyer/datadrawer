@@ -52,13 +52,13 @@
       "tool": "processinghistory",
       "title": "IRCC Processing Time History",
       "url": "https://coolcode.ca/processinghistory/",
-      "status": "Proposed use",
+      "status": "In use",
       "fields": [
-        "IRCC program: study permits",
+        "IRCC program · new study permits",
         "reporting month",
-        "estimate observation date"
+        "persons processed"
       ],
-      "use": "Put monthly processing volume beside dated Canadian study permit estimates.",
+      "use": "Compare monthly volumes with previous years in IRCC Processing Time History.",
       "limit": "The volume counts persons nationally. A country-specific wait estimate describes a different population and clock."
     }
   ]

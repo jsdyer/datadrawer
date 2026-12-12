@@ -70,7 +70,8 @@
       "ausmedicare",
       "englandae",
       "acsborder",
-      "residentialpower"
+      "residentialpower",
+      "canolashare"
     ],
     "Music & film": [
       "radio",
@@ -110,7 +111,8 @@
       "usmodelrecalls",
       "asrsintake",
       "asrssamples",
-      "uswaterfreight"
+      "uswaterfreight",
+      "localmovements"
     ],
     "People & places": [
       "bcmun",
@@ -156,7 +158,6 @@
       "studyenrol",
       "chinmuseums",
       "chinclasses",
-      "nzdecades",
       "anneeditions",
       "dcgrowth",
       "gazetteerplaces",
@@ -260,7 +261,8 @@
       "dolfields",
       "canexportshares",
       "usunemployment",
-      "industrialpower"
+      "industrialpower",
+      "uslobbyreports"
     ],
     "Science & research": [
       "perimeter",
@@ -274,7 +276,8 @@
       "encsource",
       "flunetcanada",
       "ostiwaves",
-      "crossrefjournals"
+      "crossrefjournals",
+      "cordisstarts"
     ]
   },
   "context": {
@@ -500,7 +503,6 @@
     "jmasakura": "Choose a station to compare springs since 1953. Each point subtracts the first flowering date from the full bloom date for the same station and year. Both observations must be present. The historical CSVs identify regular specimens with remarks 8 and 9. The latest historical tables supply newer paired dates.",
     "capedams": "The last dated row available in each month gives the percentage of gross capacity in storage. The six-dam total is the combined percentage published by the City. Blank fields indicate missing readings, and reservoirs can exceed nominal capacity. The selected point shows the exact date in the historical file. The City also publishes current weekly dam reports.",
     "brazilpix": "Banco Central do Brasil reports individuals and legal entities registered in the Pix identifier directory (DICT) on the last day of each month. Each total equals the two groups combined. A user can hold several Pix keys. Registration alone says nothing about payment volume or recent use.",
-    "nzdecades": "Each date marks a whole decade. DigitalNZ supplies counts for records tagged with that decade and category. A record can have multiple dates or categories. Digitisation and cataloguing affect what appears. The collection includes aggregate counts only.",
     "anneeditions": "A point counts distinct publication years listed for a selected work in a complete decade. Several editions in the same year count once. Years before first publication are excluded. Works split across catalogue records, undated editions and the current incomplete decade are outside this comparison.",
     "acsborder": "Each point represents five survey years ending in the year shown. Gross rent includes contract rent and applicable utility costs. Dollar amounts use the final survey year’s purchasing power. Overlapping five-year estimates share survey years. Each receipt includes the published 90% margin of error.",
     "dcgrowth": "At five-year intervals, CoolCode counts each distinct Data Commons source series (facet) that returns a dated national population estimate. A publisher can supply multiple series or methods. An unreturned country-year is left blank. The receipts identify the returned sources. The numbers describe catalogue coverage, not population size or growth.",
@@ -517,9 +519,81 @@
     "canexportshares": "For each year and partner, CoolCode divides the value of Canada’s merchandise exports to that partner by Canada’s reported world export total. The four destinations are a selection and their shares need not add to 100%. The selection excludes services. Receipts identify the source classification revision.",
     "landsatscenes": "Each count is a distinct USGS Landsat 8 Tier 1 Level-2 scene whose footprint intersects the airport point. Cloudy scenes count. The current UTC month is excluded and earlier months may be revised.",
     "usunemployment": "Monthly seasonally adjusted share of the U.S. civilian labour force aged 16 and over who were unemployed. The Current Population Survey series begins here in January 2000.",
-    "industrialpower": "Monthly industrial utility revenue divided by industrial sales. Statewide averages are in nominal U.S. cents per kWh and can differ from an individual customer’s tariff."
+    "industrialpower": "Monthly industrial utility revenue divided by industrial sales. Statewide averages are in nominal U.S. cents per kWh and can differ from an individual customer’s tariff.",
+    "localmovements": "Local movements include training circuits and low approaches near the airport. The percentage divides local movements by all reported aircraft movements there that month. A large share can occur at a small airport. Open the records to check both counts. Missing counts and months with no movements leave gaps.",
+    "canolashare": "Each line is a province’s share of Canadian canola production by weight that year. Compare shares as the national harvest rises and falls. Open the records for both tonnages. Unreported values leave gaps. The flag r means revised. The latest estimates may change.",
+    "cordisstarts": "A project counts once in its start year. The second series counts the subset with at least two distinct Canadian organisations listed. Only completed calendar years with dated starts appear. Early records are sparse and programme coverage has changed. No funding amounts are inferred.",
+    "uslobbyreports": "Each point counts filings for a reporting quarter past its filing deadline. Standard reports, no-activity reports and amendments are separate categories. Amendments can refer to earlier filings. Do not add them to estimate distinct clients or lobbyists. The archive uses the first month of each quarter."
   },
   "stories": [
+    {
+      "k": "localmovements",
+      "id": "5100",
+      "slug": "airport-local-flying",
+      "title": "How much flying stays near the airport?",
+      "label": "Local movements as a share of all aircraft movements each month",
+      "style": "line",
+      "palette": "lagoon",
+      "note": "Local movements include training circuits and low approaches near the airport. The percentage divides local movements by all reported aircraft movements there that month. A large share can occur at a small airport. Open the records to check both counts. Missing counts and months with no movements leave gaps.",
+      "next": "canola-by-province",
+      "new_chart": true,
+      "other": "169",
+      "names": [
+        "Langley",
+        "Vancouver International"
+      ]
+    },
+    {
+      "k": "canolashare",
+      "id": "10",
+      "slug": "canola-by-province",
+      "title": "Where is Canada’s canola grown?",
+      "label": "Share of Canada’s annual canola harvest by weight",
+      "style": "line",
+      "palette": "paper",
+      "note": "Each line is a province’s share of Canadian canola production by weight that year. Compare shares as the national harvest rises and falls. Open the records for both tonnages. Unreported values leave gaps. The flag r means revised. The latest estimates may change.",
+      "next": "canada-eu-projects",
+      "new_chart": true,
+      "other": "11",
+      "names": [
+        "Saskatchewan",
+        "Alberta"
+      ]
+    },
+    {
+      "k": "cordisstarts",
+      "id": "all",
+      "slug": "canada-eu-projects",
+      "title": "How often do Canadian organisations team up on EU research projects?",
+      "label": "EU projects starting each year with Canadian participation",
+      "style": "line",
+      "palette": "night",
+      "note": "A project counts once in its start year. The second series counts the subset with at least two distinct Canadian organisations listed. Only completed calendar years with dated starts appear. Early records are sparse and programme coverage has changed. No funding amounts are inferred.",
+      "next": "us-lobbying-disclosures",
+      "new_chart": true,
+      "other": "multiple",
+      "names": [
+        "All projects with Canadian participants",
+        "Two or more Canadian organisations"
+      ]
+    },
+    {
+      "k": "uslobbyreports",
+      "id": "noActivity",
+      "slug": "us-lobbying-disclosures",
+      "title": "How many U.S. lobbying reports declare no activity?",
+      "label": "U.S. federal lobbying filings by reporting quarter",
+      "style": "line",
+      "palette": "lagoon",
+      "note": "Each point counts filings for a reporting quarter past its filing deadline. Standard reports, no-activity reports and amendments are separate categories. Amendments can refer to earlier filings. Do not add them to estimate distinct clients or lobbyists. The archive uses the first month of each quarter.",
+      "next": "landsat-vancouver-halifax",
+      "new_chart": true,
+      "other": "amendments",
+      "names": [
+        "No activity",
+        "Amended reports"
+      ]
+    },
     {
       "k": "gdprevisions",
       "id": "first",
@@ -5347,17 +5421,6 @@
       "next": "brazil-pix-registered-users"
     },
     {
-      "k": "nzdecades",
-      "id": "images",
-      "slug": "new-zealand-catalogue-decades",
-      "title": "Which decades are most represented in DigitalNZ’s catalogue?",
-      "label": "DigitalNZ images · records per decade",
-      "note": "Each date marks a whole decade. DigitalNZ supplies counts for records tagged with that decade and category. A record can have multiple dates or categories. Digitisation and cataloguing affect what appears. The collection includes aggregate counts only.",
-      "style": "bars",
-      "palette": "lagoon",
-      "next": "anne-edition-years"
-    },
-    {
       "k": "anneeditions",
       "id": "OL77746W",
       "slug": "anne-edition-years",
@@ -5366,7 +5429,7 @@
       "note": "A point counts distinct publication years listed for a selected work in a complete decade. Several editions in the same year count once. Years before first publication are excluded. Works split across catalogue records, undated editions and the current incomplete decade are outside this comparison.",
       "style": "bars",
       "palette": "lagoon",
-      "next": "new-zealand-catalogue-decades"
+      "next": "canada-eu-projects"
     },
     {
       "k": "landsatscenes",
@@ -5629,7 +5692,6 @@
     "jmasakura": "https://www.data.jma.go.jp/sakura/data/index.html",
     "capedams": "https://odp-cctegis.opendata.arcgis.com/datasets/7a1dbdfa8d744c3691ce2539883bff05_13",
     "brazilpix": "https://dadosabertos.bcb.gov.br/dataset/pix",
-    "nzdecades": "https://digitalnz.org/",
     "acsborder": "https://data.census.gov/table/ACSDT5Y2024.B25064",
     "dcgrowth": "https://datacommons.org/browser/Count_Person",
     "clarkair": "https://explore.openaq.org/locations/2836782",
@@ -5645,7 +5707,11 @@
     "canexportshares": "https://comtradeplus.un.org/",
     "landsatscenes": "https://developers.google.com/earth-engine/datasets/catalog/LANDSAT_LC08_C02_T1_L2",
     "usunemployment": "https://data.bls.gov/timeseries/LNS14000000",
-    "industrialpower": "https://www.eia.gov/electricity/data/browser/"
+    "industrialpower": "https://www.eia.gov/electricity/data/browser/",
+    "localmovements": "https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=2310029601",
+    "canolashare": "https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=3210035901",
+    "cordisstarts": "https://cordis.europa.eu/projects/en",
+    "uslobbyreports": "https://lda.gov/api/v1/filings/"
   },
   "independentSources": {
     "papertitles": "https://openalex.org/",
@@ -5659,7 +5725,7 @@
     "orbitpace": "https://celestrak.org/satcat/launch-boxscore.php",
     "areacodes": "https://www.nanpa.com/reports/npa-reports",
     "netnumbers": "https://www.arin.net/reference/research/statistics/nro_stats/",
-    "routegrowth": "https://asrank.caida.org/doc",
+    "routegrowth": "https://catalog.caida.org/dataset/as_rank",
     "releasecalendar": "https://deps.dev/",
     "hotdays": "https://open-meteo.com/en/docs/historical-weather-api",
     "wdtkmilestones": "https://www.mysociety.org/category/whatdotheyknow/",
@@ -6065,6 +6131,26 @@
     },
     "industrialpower": {
       "default": "WA"
+    },
+    "localmovements": {
+      "default": "169",
+      "kind": "Airport",
+      "heading": "Compare airports in the same month"
+    },
+    "canolashare": {
+      "default": "11",
+      "kind": "Province",
+      "heading": "Compare provinces in the same harvest year"
+    },
+    "cordisstarts": {
+      "default": "multiple",
+      "kind": "Project group",
+      "heading": "Compare project groups in the same year"
+    },
+    "uslobbyreports": {
+      "default": "amendments",
+      "kind": "Filing type",
+      "heading": "Compare filing types in the same quarter"
     }
   }
 }

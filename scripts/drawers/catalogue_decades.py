@@ -5,22 +5,6 @@ from urllib.parse import urlencode
 from drawers.overseas import datapoint
 
 
-def digitalnz(meta, fetch):
-    for key, category in meta["categories"].items():
-        query = {"and[category]": category, "facets": "decade", "facets_per_page": 150, "per_page": 0}
-        url = meta["feed"] + "?" + urlencode(query)
-        result = json.loads(fetch("nz-decades-" + key, url))["search"]
-        counts = result["facets"]["decade"]
-        if result["result_count"] <= 0 or result["results"] or not counts:
-            raise ValueError("Invalid DigitalNZ facet response")
-        for year in range(meta["first_decade"], meta["last_decade"] + 1, 10):
-            count = counts.get(str(year))
-            # Missing from a ranked facet response does not establish a zero.
-            if type(count) is not int or not 0 <= count <= result["result_count"]:
-                raise ValueError("Missing or invalid DigitalNZ decade count")
-            yield str(year), datapoint(meta, key, count, f"DigitalNZ {category} category, {year}–{year+9}", url)
-
-
 def openlibrary(meta, fetch):
     works = meta["works"]
     url = meta["feed"] + "?" + urlencode({
@@ -45,5 +29,5 @@ def openlibrary(meta, fetch):
 
 
 def records(meta, fetch):
-    reader = {"nzdecades": digitalnz, "anneeditions": openlibrary}[meta["id"]]
+    reader = {"anneeditions": openlibrary}[meta["id"]]
     yield from reader(meta, fetch)

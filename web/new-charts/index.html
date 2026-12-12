@@ -1,15 +1,33 @@
 <!doctype html>
 <html lang="en-CA"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>New charts | Data Drawer · CoolCode</title><meta name="description" content="Explore Canadian Landsat coverage, U.S. unemployment and industrial electricity prices using the records behind each chart.">
+<title>New charts | Data Drawer · CoolCode</title><meta name="description" content="Compare local flying, canola production, Canadian participation in EU research and U.S. lobbying filings. Open each chart to explore the records.">
 <link rel="canonical" href="https://coolcode.ca/datadrawer/new-charts/"><link rel="icon" href="../mark.svg"><link rel="stylesheet" href="../style.css"><link rel="stylesheet" href="../wall.css">
 <script defer src="/assets/tool-layout.js" referrerpolicy="no-referrer"></script>
 </head><body><a class="skip" href="#main">Skip to the charts</a><header class="mast"><div class="wrap"><a href="/">CoolCode.ca</a> / <a href="../">Data Drawer</a><a class="right" href="https://github.com/jsdyer/datadrawer">Source code</a></div></header>
 <nav class="wrap drawer-views" aria-label="Data Drawer views"><a href="../">Chart wall</a><a href="./" aria-current="page">New charts</a><a href="../compare-places/">Compare places</a><a href="../international/">International sources</a><a href="../chart-apis/">Chart APIs</a></nav>
 <main class="wrap" id="main"><h1>New charts</h1>
-<nav class="chart-contents" aria-label="Choose a chart"><a href="#landsatscenes">Canadian satellite coverage</a><a href="#usunemployment">U.S. unemployment</a><a href="#alberta-market">Alberta wholesale prices</a><a href="#industrialpower">Industrial power prices</a></nav>
+<nav class="chart-contents" aria-label="Choose a chart"><a href="#localmovements">Local flying</a><a href="#canolashare">Canola harvest</a><a href="#cordisstarts">EU research</a><a href="#uslobbyreports">Lobbying reports</a><a href="#fishing">Fishing seasons</a><a href="#repository-coverage">Software archives</a><a href="#landsatscenes">Canadian satellite coverage</a><a href="#usunemployment">U.S. unemployment</a><a href="#alberta-market">Alberta wholesale prices</a><a href="#industrialpower">Industrial power prices</a></nav>
 <p><a href="../snapshots/">Compare snapshots</a> · Explore domain drops, place names, property counts and reporting fields.</p>
 <!-- source-chart-cards -->
+<section class="chart-entry" id="fishing">
+<h2>When is apparent fishing activity highest?</h2>
+<p>Pick a study area and select a month. Darker squares mean more hours of apparent fishing detected from vessel AIS signals. A dash marks a missing or unpublished month.</p>
+<label hidden>Study area <select></select></label>
+<div class="season" hidden></div>
+<p role="status">Opening the monthly estimates…</p>
+<p><a href="/trawldeck/?view=effort">Compare fishing methods and years in Trawl Deck</a></p>
+<small><a href="https://globalfishingwatch.org/">Powered by Global Fishing Watch.</a> · <a href="https://creativecommons.org/licenses/by-nc/4.0/">CC BY-NC 4.0</a>
+<br>CoolCode groups and rounds monthly estimates inside rectangular study areas. AIS coverage varies. Hours measure apparent effort, not how much fish was caught.</small>
+</section>
+<section class="chart-entry" id="repository-coverage">
+<h2>Which federal code listings have an archived copy?</h2>
+<p role="status">Checking the latest saved coverage…</p>
+<div class="coverage-bars"></div>
+<p>Each dot represents one public GitHub listing. A filled dot means Software Heritage reported a full visit among the latest snapshot results at a checked address. An empty dot means the check found no such match. A copy may exist elsewhere.</p>
+<p><a href="/lostcode/federal-repositories/">Inspect all the listings in Lost Code</a> · <a href="https://archive.softwareheritage.org/api/1/origin/visit/latest/doc/">Software Heritage visit metadata</a></p>
+</section>
+<script type="module" src="partners.mjs"></script>
 <section class="chart-entry" id="alberta-market"><h2>How far did Alberta’s electricity price swing each day?</h2><p>Vertical bars span the lowest and highest hourly wholesale prices. The dot marks the daily mean. All prices are Canadian dollars per megawatt-hour.</p>
 <svg hidden viewBox="0 0 430 184" role="img" aria-label="Seven days of Alberta pool prices" style="width:100%;max-width:43rem;height:auto"></svg>
 <p class="market-controls" hidden><label>Alberta settlement date <select></select></label></p><p><output aria-live="polite">Loading the latest complete seven-day price window…</output></p>

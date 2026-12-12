@@ -1,0 +1,28 @@
+{
+  "id": "uslobbyreports",
+  "adapter": "companions",
+  "complete_history": true,
+  "minimum_periods": 27,
+  "minutes": 10080,
+  "cadence": "Checked weekly",
+  "related": "",
+  "period": "quarter",
+  "region": "United States",
+  "name": "U.S. lobbying disclosures by quarter",
+  "question": "How many U.S. lobbying reports declare no activity?",
+  "default": "noActivity",
+  "labels": {
+    "noActivity": "No activity",
+    "reports": "Standard reports",
+    "amendments": "Amended reports"
+  },
+  "notes": "Each point counts filings for a reporting quarter past its filing deadline. Standard reports, no-activity reports and amendments are separate categories. Amendments can refer to earlier filings. Do not add them to estimate distinct clients or lobbyists. The archive uses the first month of each quarter.",
+  "keywords": "US United States Senate Lobby Trail filing Q1 amendments LDA no activity disclosure lobbying",
+  "publisher": "U.S. Senate Office of Public Records · via Lobby Trail",
+  "url": "https://lda.gov/api/v1/filings/",
+  "feed": "https://coolcode.ca/lobbytrail/us/quarterly.json",
+  "unit": "filings",
+  "interval_months": 3,
+  "licence": "https://lda.gov/api/tos/",
+  "terms": "LDA API terms"
+}

@@ -16,5 +16,20 @@
   "feed": "https://api.worldbank.org/v2/en/indicator/IT.CEL.SETS.P2?downloadformat=csv",
   "adapter": "historical",
   "related": "",
-  "indicator": "IT.CEL.SETS.P2"
+  "indicator": "IT.CEL.SETS.P2",
+  "connections": [
+    {
+      "tool": "telecompulse",
+      "title": "Telecom Pulse",
+      "url": "https://coolcode.ca/telecompulse/",
+      "status": "In use",
+      "fields": [
+        "World Bank economy code",
+        "reference year",
+        "indicator"
+      ],
+      "use": "Compare internet use, fixed broadband and mobile subscriptions across countries.",
+      "limit": "Subscriptions per 100 people can exceed 100. A person can have multiple subscriptions."
+    }
+  ]
 }

@@ -4,7 +4,7 @@ Shuffle illustrated histories by subject or place. Inspect a date, guess the end
 
 <!-- coolcode:guide -->
 Open Compare places to explore 19 World Bank indicators, compare changes in wheat yield, race two airports or compare home prices across the UK. Try the hidden result challenge. Chart APIs shows which sources feed a collection. Other tools have their own directory.
-Open **New charts** at the top to compare Landsat 8 images from two summers at Vancouver and Halifax airports, inspect a week of Alberta wholesale electricity prices, trace U.S. unemployment since 2000, or compare industrial electricity prices in Washington, Texas and California.
+Open **New charts** to compare the share of local flying at Langley and Vancouver International, then choose two other airports. Follow Canada’s canola harvest by province, Canadian partners in European research and U.S. lobbying disclosures by quarter. Compare fishing seasons or check which federal software listings have an archived copy.
 Data Drawer shows charts. Choose a subject above the first chart or leave All subjects selected for a surprise. The Feed is a separate page for tools, news, experiments and pictures.
 Play a day in Canada to compare sleep on weekdays and weekends. Follow one point on the Fraser Valley crop map through the years, or compare solar estimates for two towns. Choose All sources in the scroll for Google Books, HTTP Archive and OpenAlex.
 Try Ontario births in 2023. Switch to Per calendar day and watch September overtake October. On the Moon chart, compare two almost full Moons on the same scale or pick your birthday. On Seattle’s Fremont Bridge, compare a weekday with a weekend hour by hour. On US bills, switch between counting notes and counting dollars.
@@ -29,7 +29,22 @@ Search microplastics to compare yearly title counts in PubMed. Try IPv6 to compa
 
 [Browse the open API directory](https://coolcode.ca/datadrawer/?view=archive&inputs=open#updates) or [download the current source list](https://coolcode.ca/datadrawer/data/inputs.json). Both update on publication.
 
-The DigitalNZ collector reads category and decade counts directly from the public metadata API. The Open Library collector requests the distinct publication years for three work IDs in one monthly search. Its chart counts years with a dated edition, so five editions in one year contribute one. The archive retains query provenance and source-specific terms. Edit the categories or work IDs in the corresponding `web/data/<collection>/about.json` and run `python scripts/collect.py --only nzdecades --force` or `python scripts/collect.py --only anneeditions --force` to refresh a collection. Both work anonymously.
+DigitalNZ is a direct catalogue link only. The Open Library collector requests the distinct publication years for three work IDs in one monthly search. Its chart counts years with a dated edition, so five editions in one year contribute one. The archive retains query provenance and source-specific terms. Edit the work IDs in `web/data/anneeditions/about.json` and run `python scripts/collect.py --only anneeditions --force` to refresh the collection.
+
+### Charts built from other CoolCode tools
+
+[New charts](https://coolcode.ca/datadrawer/new-charts/) reads the same public files as the source tools. No additional provider keys are needed. The chart directory puts these under **Charts using another tool’s saved data**. The [other tools directory](https://coolcode.ca/datadrawer/tool-apis/) keeps provider calls separate and links the code that makes each request.
+
+* **Plane Here** supplies monthly aircraft movements. Compare local movements divided by all movements at the same airport. Only months with both counts and a positive total have a percentage.
+* **Harvest Compare** supplies provincial canola tonnes. Compare them with Canada’s total for the same year. An unreported amount leaves a gap and an explicit zero stays zero.
+* **Research Grants** supplies EU project dates and participating organisation identifiers from nine CORDIS programme archives. Count each project once by start year. Exclude undated starts and unfinished calendar years.
+* **Lobby Trail** supplies quarterly U.S. report counts. Keep the separate filing types, retrieval date and Senate notice together. The first month of each quarter identifies it in the archive.
+* **Trawl Deck** supplies monthly apparent fishing hours. Choose an area to see seasonal patterns. Missing estimates stay blank. [Powered by Global Fishing Watch.](https://globalfishingwatch.org/) [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/).
+* **Lost Code** supplies Software Heritage coverage by federal department. Count listings once and follow a department to its records. Each refresh replaces the current comparison. Snapshot visit dates cannot reconstruct historical archive coverage.
+
+The first four collections refresh weekly from the source tools through the existing Pages workflow. To test one, use `python scripts/collect.py --only localmovements --force` with `localmovements`, `canolashare`, `cordisstarts` or `uslobbyreports`. The adapters in `scripts/drawers/companions.py` validate complete updates before saving revisions. The seasonal and software charts in `web/new-charts/partners.mjs` read their project’s public file on opening the page. Data Drawer’s own World Bank series also feed [Telecom Pulse](https://coolcode.ca/telecompulse/#world). Its monthly IRCC study permit totals feed [Processing Time History](https://coolcode.ca/processinghistory/#permit-volume).
+
+OpenPhish, GreyNoise, Last.fm, FRED, AAVSO and DigitalNZ are outside the active API registers. Keep retired charts and collection tasks disabled pending permission. The economic history search uses directly sourced public data. The routing chart credits [The CAIDA UCSD AS Rank](https://catalog.caida.org/dataset/as_rank) with the years used on each refresh.
 
 ### Interactive sources without accounts
 
@@ -497,4 +512,4 @@ The Data Drawer workflow reads the following repository bindings only in the col
 | `UN_POPULATION_TOKEN` | World Population Prospects 2024 historical life expectancy, by country |
 | `DOL_DATA_API_KEY` | Dated field counts in two compensation-programme data dictionaries |
 
-Each new selection lives in `web/data/<collection>/about.json`. To add a compatible state or country, edit that manifest’s labels and selection, run `python scripts/collect.py --only COLLECTION --force` with the corresponding provider binding, then run the normal tests and build. Receipts retain dates, units and qualifiers needed by other CoolCode tools. DigitalNZ and Open Library use lightweight monthly anonymous searches. The Australian Health Workforce Data Tool and the ADMIRALTY subscription have separate entries in the source guide with their remaining product or reuse questions.
+Each new selection lives in `web/data/<collection>/about.json`. To add a compatible state or country, edit that manifest’s labels and selection, run `python scripts/collect.py --only COLLECTION --force` with the corresponding provider binding, then run the normal tests and build. Receipts retain dates, units and qualifiers needed by other CoolCode tools. Open Library uses a lightweight monthly anonymous search. The Australian Health Workforce Data Tool and the ADMIRALTY subscription have separate entries in the source guide with their remaining product or reuse questions.

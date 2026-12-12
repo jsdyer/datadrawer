@@ -1,0 +1,28 @@
+{
+  "id": "cordisstarts",
+  "adapter": "companions",
+  "complete_history": true,
+  "minimum_periods": 30,
+  "minutes": 10080,
+  "cadence": "Checked weekly",
+  "related": "",
+  "period": "year",
+  "region": "Cross-country / worldwide",
+  "name": "Canadian participation in EU research",
+  "question": "How often do Canadian organisations team up on EU research projects?",
+  "default": "all",
+  "labels": {
+    "all": "All Canadian participation",
+    "multiple": "Two or more Canadian organisations",
+    "one": "One Canadian organisation"
+  },
+  "notes": "A project counts once in its start year. The second series counts the subset with at least two distinct Canadian organisations listed. Only completed calendar years with dated starts appear. Early records are sparse and programme coverage has changed. No funding amounts are inferred.",
+  "keywords": "Canada EU grants universities Europe Horizon FP7 CORDIS science research collaboration Research Grants",
+  "publisher": "European Union · CORDIS · via Research Grants",
+  "url": "https://cordis.europa.eu/projects/en",
+  "feed": "https://coolcode.ca/researchgrants/cordis/canada.json",
+  "unit": "projects",
+  "licence": "https://cordis.europa.eu/about/legal/en",
+  "terms": "CORDIS reuse notice",
+  "attribution": "© European Union, CORDIS. CoolCode counted project starts with Canadian participation across FP1–FP7, Horizon 2020 and Horizon Europe."
+}

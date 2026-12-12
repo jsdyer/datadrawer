@@ -50,6 +50,8 @@ const titles = {
   fraudpulse: "FraudPulse Canada",
   inspectiontrail: "Inspection Trail",
   lobbytrail: "Lobby Trail",
+  planehere: "Plane Here",
+  harvestcompare: "Harvest Compare",
   waitatlas: "Wait Atlas",
   patentattic: "Patent Attic",
   petnamewaves: "Pet Name Waves",
@@ -152,6 +154,10 @@ const titles = {
 // Only identify a supplying tool when the collector actually reads its export.
 // Keep related suggestions independent of this register.
 const suppliers = {
+  localmovements: "planehere",
+  canolashare: "harvestcompare",
+  cordisstarts: "researchgrants",
+  uslobbyreports: "lobbytrail",
   medtitles: "researchledger",
   scititles: "researchledger",
   routetables: "routearchaeologist",
@@ -177,6 +183,10 @@ export function origin(k) {
   return typeof id === "string" ? { id, title: titles[id] } : null;
 }
 const guides = {
+  localmovements: {planehere: "Separate local flights from itinerant traffic and check monthly counts."},
+  canolashare: {harvestcompare: "Compare provincial harvests in tonnes, hectares and yield."},
+  cordisstarts: {researchgrants: "Find individual EU projects and see their Canadian partners."},
+  uslobbyreports: {lobbytrail: "Compare U.S. filing types and open the original lobbying reports."},
   medtitles: {researchledger: "Check your own topic in PubMed and follow references between papers."},
   scititles: {researchledger: "Compare the same title phrase in SciX and PubMed."},
   routetables: {routearchaeologist: "Replay snapshots and compare two collectors across IPv4 and IPv6."},
@@ -443,7 +453,7 @@ const guides = {
   cacsi: { dispatchledger: "See what changed most in Halifax police reports. Compare daily calls, traffic tickets and recorded offences by agency, or switch between patrol division counts and rates per 1,000 residents.", "census-lens": "Compare 2021 Census community profiles or see how the numbers of children and seniors changed across Canadian metropolitan areas." },
   cahealthspend: { waitatlas: "Look up published surgery waits, explore Québec waiting lists and browse historical Ontario queues. Nine provinces have records, with different dates and measures." },
   bclibvisits: { libraryworkbench: "Compare library 3D printing times and costs in Halifax, Oakville, Richmond and Toronto, or plan a tape transfer in Vancouver." },
-  castudypermits: { processinghistory: "Compare Canadian visa and permit estimates by country and date. See earlier highs and lows, learn how IRCC measures processing time and compare temporary hiring fees." },
+  castudypermits: { processinghistory: "Compare monthly volumes for new study permits with earlier years and inspect Canadian wait estimates." },
   chsareas: { shipwrecks: "Explore Canadian shipwreck records by vessel, place and year, with maps for Nova Scotia, Tobermory and Vancouver Island." },
   torontocsi: { dispatchledger: "See what changed most in Halifax police reports. Compare daily calls, traffic tickets and recorded offences by agency, or switch between patrol division counts and rates per 1,000 residents." },
   uksearches: { dispatchledger: "See what changed most in Halifax police reports. Compare daily calls, traffic tickets and recorded offences by agency, or switch between patrol division counts and rates per 1,000 residents." },
@@ -509,7 +519,6 @@ const guides = {
   beaconparticles: { "airpair": "Explore the Vancouver and Seattle air monitoring records." },
   dolfields: { "metroeconomy": "Track schema changes before reusing the tables in a labour statistics tool." },
   canexportshares: { "exportneighbours": "Compare Canada’s destination shares with the partner countries in Export Neighbours." },
-  nzdecades: { ephemeraatlas: "Explore the dates and holding institutions of individual catalogue items." },
   anneeditions: { bookgraveyard: "Read a Canadian classic and follow its dated edition record." },
   jmasakura: { weatherarchive: "Compare Canadian station weather, explore Christmas or a birthday across decades, and check the weather after Shubenacadie Sam’s predictions." },
   capedams: { riverpulse: "Follow Canadian river gauges, compare seasonal water levels and discharge, and retain dated source receipts." },
@@ -548,10 +557,12 @@ const guides = {
     "ccts-ledger": "Explore Canadian telephone service complaints.",
   },
   broadband: {
+    telecompulse: "Compare internet use, fixed broadband and mobile subscriptions across countries.",
     broadbandatlas: "Check local coverage in Canada.",
     internetbills: "Compare your bill with Canadian price studies.",
   },
   internet: {
+    telecompulse: "Compare internet use, fixed broadband and mobile subscriptions across countries.",
     slowweb: "Race the same file on dial-up, DSL and fibre.",
     broadbandatlas: "Zoom in on reported Canadian broadband coverage.",
     internetbills: "Compare your bill with Canadian price studies.",
@@ -636,7 +647,7 @@ const guides = {
   },
   mobile: {
     telecompulse:
-      "Compare mobile coverage and plan prices across Canadian regions.",
+      "Compare internet use, fixed broadband and mobile subscriptions across countries.",
     "ccts-ledger": "See what customers reported about wireless service.",
   },
   fertility: {
@@ -1153,6 +1164,28 @@ export function destinations(k, id, other = "", period = "") {
     }
     if (tool === "petitionpulse" && id)
       path += "#" + new URLSearchParams({ id });
+    if (tool === "processinghistory" && k === "castudypermits")
+      path += "#permit-volume";
+    if (tool === "telecompulse" && ["internet", "mobile", "broadband"].includes(k))
+      path += "#world";
+    if (tool === "researchgrants" && k === "cordisstarts")
+      path += "?view=europe&eu=canada";
+    if (tool === "lobbytrail" && k === "uslobbyreports")
+      path += "us/";
+    if (tool === "planehere" && k === "localmovements") {
+      const params = new URLSearchParams({ metric: "share" });
+      if (/^\d+$/.test(id)) params.set("a", id);
+      if (/^\d+$/.test(other)) params.set("b", other);
+      if (/^\d{4}-\d{2}$/.test(period)) params.set("month", period);
+      path += "airport-traffic/?" + params;
+    }
+    if (tool === "harvestcompare" && k === "canolashare") {
+      const params = new URLSearchParams({ source: "ca", crop: "16", metric: "production" });
+      if (/^\d+$/.test(id)) params.set("a", id);
+      if (/^\d+$/.test(other)) params.set("b", other);
+      if (/^\d{4}$/.test(year)) params.set("year", year);
+      path += "#" + params;
+    }
     if (tool === "researchledger" && ["medtitles", "scititles"].includes(k)) {
       const params = new URLSearchParams({ view: "trends" });
       if (/^[a-z0-9-]+$/.test(id)) {

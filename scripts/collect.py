@@ -25,7 +25,7 @@ def add(folder, index, period, source, rows, observed, revision="", *, meta=None
     if not source.startswith("https://"):
         raise ValueError("Missing source")
     bucket = period[:7] + ".json" if "T" in period else period[:4] + ".json"
-    if meta.get("adapter") in ("historical", "profiles", "experiments"):
+    if meta.get("adapter") in ("historical", "profiles", "experiments") or meta.get("complete_history"):
         bucket = (period[:7] if meta.get("period") == "day" else period[:3] + "0s") + ".json"
     rows.sort(key=lambda r: r["id"])
     h = sha(dump([rows, source]))
@@ -95,9 +95,12 @@ def collect(seed=None, only=None, force=False, initialize=False):
                 else module.collect(seed, index, errors)
             )
             # Check the entire historical download before writing any revisions.
-            if meta.get("adapter") in ("historical", "profiles", "experiments"):
+            if meta.get("adapter") in ("historical", "profiles", "experiments") or meta.get("complete_history"):
                 incoming = list(incoming)
                 periods = {a[0] for a in incoming}
+                if meta.get("complete_history") and (len(periods) != len(incoming)
+                        or len(periods) < meta["minimum_periods"]):
+                    raise ValueError("Incomplete or duplicate companion periods")
                 # Some annual feeds retire older years. Keep archived editions
                 # before the new window, but reject gaps and backward moves.
                 required = set(index["latest"])
@@ -127,6 +130,14 @@ def collect(seed=None, only=None, force=False, initialize=False):
                 years = sorted({t[:4] for t in index["latest"]})
                 span = years[0] if len(years) == 1 else f"{years[0]}–{years[-1]}"
                 index["attribution"] = meta["attribution"] = f"Contains British Geological Survey materials © UKRI {span}."
+            if k == "uslobbyreports":
+                index["attribution"] = meta["attribution"] = incoming[0][2][0]["attribution"]
+            if k == "routegrowth":
+                years = sorted(t[:4] for t in index["latest"])
+                index["attribution"] = meta["attribution"] = (
+                    f"The CAIDA UCSD AS Rank - January {years[0]} to January {years[-1]}, "
+                    "https://catalog.caida.org/dataset/as_rank"
+                )
             if k == "waterstress":
                 release = incoming[0][2][0]["release"]
                 index["attribution"] = meta["attribution"] = (
