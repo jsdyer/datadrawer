@@ -1,6 +1,6 @@
 {
   "reviewed": "2026-12-12",
-  "catalogue": "https://github.com/jsdyer/jsdyer.github.io/blob/3a2d9742e76699e737c89f3be45286d211fb2f1f/data/tools.json",
+  "catalogue": "https://github.com/jsdyer/jsdyer.github.io/blob/0ef40569cb421811b75dcef61b4d93f01d4ec7d3/data/tools.json",
   "tools": {
     "abuse-kit": {
       "title": "Abuse Kit",
@@ -290,17 +290,18 @@
     "atipmetrics": {
       "title": "ATIP Metrics",
       "url": "/atipmetrics/",
-      "revision": "e725bdde96eeb7635b4d989bc490ed19653bacb5",
+      "revision": "1df8d2917a7f33a537590fd2766c9b55dc865d9a",
       "services": [
         {
           "name": "Open Canada CKAN",
           "host": "open.canada.ca",
           "kind": "api",
           "evidence": [
-            "https://github.com/jsdyer/atipmetrics/blob/e725bdde96eeb7635b4d989bc490ed19653bacb5/scripts/build.py#L16"
+            "https://github.com/jsdyer/atipmetrics/blob/1df8d2917a7f33a537590fd2766c9b55dc865d9a/scripts/build.py#L16"
           ]
         }
-      ]
+      ],
+      "reviewed": "2026-12-13"
     },
     "atippopularity": {
       "title": "The ATIP Popularity Index",
@@ -421,8 +422,18 @@
     "bankfamily": {
       "title": "Bank Family",
       "url": "/bankfamily/",
-      "revision": "fbb872c37b781c1f14a5a3415a3dbc576b5e112f",
-      "services": []
+      "revision": "879ef43dafb2d768df92875ca89bf85c53201cbb",
+      "services": [
+        {
+          "name": "FDIC · historical bank failures",
+          "host": "api.fdic.gov",
+          "kind": "api",
+          "evidence": [
+            "https://github.com/jsdyer/bankfamily/blob/879ef43dafb2d768df92875ca89bf85c53201cbb/scripts/history.py#L7"
+          ]
+        }
+      ],
+      "reviewed": "2026-12-13"
     },
     "bankrates": {
       "title": "BankRate Lab",
@@ -516,14 +527,22 @@
     "bidwindow": {
       "title": "Bid Window",
       "url": "/bidwindow/",
-      "revision": "6731d430adf6ce7ee2e291a2f8ee47fffd3bc4f0",
+      "revision": "324c70d59d01be72ac74fc299a76fe76d3fea9d9",
       "services": [
         {
           "name": "CanadaBuys · all tender notices",
           "host": "canadabuys.canada.ca",
           "kind": "feed",
           "evidence": [
-            "https://github.com/jsdyer/bidwindow/blob/0fa78e87c819c11d2291a5157f056fc1b3747609/scripts/chile.py#L21"
+            "https://github.com/jsdyer/bidwindow/blob/324c70d59d01be72ac74fc299a76fe76d3fea9d9/scripts/chile.py#L22"
+          ]
+        },
+        {
+          "name": "Canadian International Trade Tribunal · procurement decisions",
+          "host": "decisions.citt-tcce.gc.ca",
+          "kind": "feed",
+          "evidence": [
+            "https://github.com/jsdyer/bidwindow/blob/324c70d59d01be72ac74fc299a76fe76d3fea9d9/scripts/challenges.py#L11"
           ]
         },
         {
@@ -531,7 +550,7 @@
           "host": "api.mercadopublico.cl",
           "kind": "api",
           "evidence": [
-            "https://github.com/jsdyer/bidwindow/blob/0fa78e87c819c11d2291a5157f056fc1b3747609/scripts/chile.py#L20"
+            "https://github.com/jsdyer/bidwindow/blob/324c70d59d01be72ac74fc299a76fe76d3fea9d9/scripts/chile.py#L21"
           ]
         },
         {
@@ -539,7 +558,7 @@
           "host": "data.open-contracting.org",
           "kind": "feed",
           "evidence": [
-            "https://github.com/jsdyer/bidwindow/blob/0fa78e87c819c11d2291a5157f056fc1b3747609/scripts/chile.py#L22"
+            "https://github.com/jsdyer/bidwindow/blob/324c70d59d01be72ac74fc299a76fe76d3fea9d9/scripts/chile.py#L23"
           ]
         },
         {
@@ -547,7 +566,7 @@
           "host": "data.open-contracting.org",
           "kind": "feed",
           "evidence": [
-            "https://github.com/jsdyer/bidwindow/blob/6731d430adf6ce7ee2e291a2f8ee47fffd3bc4f0/scripts/nigeria.py#L11"
+            "https://github.com/jsdyer/bidwindow/blob/324c70d59d01be72ac74fc299a76fe76d3fea9d9/scripts/nigeria.py#L11"
           ]
         },
         {
@@ -555,10 +574,11 @@
           "host": "api.sam.gov",
           "kind": "api",
           "evidence": [
-            "https://github.com/jsdyer/bidwindow/blob/4559f59381df5653badace6fca789754989fa172/scripts/sam_opportunities.py#L31"
+            "https://github.com/jsdyer/bidwindow/blob/324c70d59d01be72ac74fc299a76fe76d3fea9d9/scripts/sam_opportunities.py#L31"
           ]
         }
-      ]
+      ],
+      "reviewed": "2026-12-13"
     },
     "bikecounts": {
       "title": "Bike Counts",
@@ -909,8 +929,9 @@
     "canadaanalytics": {
       "title": "Canada.ca Pulse",
       "url": "/canadaanalytics/",
-      "revision": "4fd634b027c8d7dbe1630fff0c59a988becd1918",
-      "services": []
+      "revision": "1dd6a38aca4eb1c5def52c4528473a9614a4c48e",
+      "services": [],
+      "reviewed": "2026-12-13"
     },
     "canadaboard": {
       "title": "Canada Board",
@@ -1210,8 +1231,9 @@
     "ccts-ledger": {
       "title": "CCTS Ledger",
       "url": "/ccts-ledger/",
-      "revision": "8a8583ab9ea48f904d43bf4e287beb744e49f7bd",
-      "services": []
+      "revision": "068476a3166a42fc4edbdb315c181a54f1e5bf22",
+      "services": [],
+      "reviewed": "2026-12-13"
     },
     "census-lens": {
       "title": "Census Lens",
@@ -1554,14 +1576,22 @@
     "contractpatterns": {
       "title": "Contract Patterns",
       "url": "/contractpatterns/",
-      "revision": "d92cc42c984ee5beaea277bd3cb8ac5bc2374107",
+      "revision": "2d670aae0a6b147c34f6bba7028014e12b0b2932",
       "services": [
         {
           "name": "Open Government Canada CKAN DataStore",
           "host": "open.canada.ca",
           "kind": "api",
           "evidence": [
-            "https://github.com/jsdyer/contractpatterns/blob/106b48b7721230d9beb869dd2c4ee516fd923859/scripts/collect.py#L40"
+            "https://github.com/jsdyer/contractpatterns/blob/2d670aae0a6b147c34f6bba7028014e12b0b2932/scripts/collect.py#L40"
+          ]
+        },
+        {
+          "name": "USAspending · subcontracts to Canadian recipients",
+          "host": "api.usaspending.gov",
+          "kind": "api",
+          "evidence": [
+            "https://github.com/jsdyer/contractpatterns/blob/2d670aae0a6b147c34f6bba7028014e12b0b2932/scripts/recipients.py#L9"
           ]
         }
       ],
@@ -2236,8 +2266,18 @@
     "enforcementledger": {
       "title": "Enforcement Ledger",
       "url": "/enforcementledger/",
-      "revision": "57d301405e331685c322ce682c3f6af58df24b26",
-      "services": []
+      "revision": "01d9f1fc7f55b92f4cf53b534c4c8b3b16d4cd64",
+      "services": [
+        {
+          "name": "Ontario Data Catalogue · water and environmental compliance",
+          "host": "data.ontario.ca",
+          "kind": "api",
+          "evidence": [
+            "https://github.com/jsdyer/enforcementledger/blob/01d9f1fc7f55b92f4cf53b534c4c8b3b16d4cd64/scripts/facilities.py#L14"
+          ]
+        }
+      ],
+      "reviewed": "2026-12-13"
     },
     "ephemeraatlas": {
       "title": "Ephemera Atlas",
@@ -3442,14 +3482,14 @@
     "housing-pulse": {
       "title": "Housing Pulse",
       "url": "/housing-pulse/",
-      "revision": "4101ad859a748631fc32a6075441a69ea3f4001c",
+      "revision": "13b177bd4525de7bddff6365838e3ee220e11440",
       "services": [
         {
           "name": "BC Data Catalogue CKAN",
           "host": "catalogue.data.gov.bc.ca",
           "kind": "api",
           "evidence": [
-            "https://github.com/jsdyer/housing-pulse/blob/e9d0ed64b8779ea4898b61cb661e5aaff5a90031/scripts/transfers.py#L14"
+            "https://github.com/jsdyer/housing-pulse/blob/13b177bd4525de7bddff6365838e3ee220e11440/scripts/transfers.py#L14"
           ]
         },
         {
@@ -3457,7 +3497,15 @@
           "host": "use-land-property-data.service.gov.uk",
           "kind": "api",
           "evidence": [
-            "https://github.com/jsdyer/housing-pulse/blob/e9d0ed64b8779ea4898b61cb661e5aaff5a90031/scripts/uk_registry.py#L10"
+            "https://github.com/jsdyer/housing-pulse/blob/13b177bd4525de7bddff6365838e3ee220e11440/scripts/uk_registry.py#L10"
+          ]
+        },
+        {
+          "name": "HM Land Registry · Price Paid Data",
+          "host": "landregistry.data.gov.uk",
+          "kind": "api",
+          "evidence": [
+            "https://github.com/jsdyer/housing-pulse/blob/13b177bd4525de7bddff6365838e3ee220e11440/web/sales/model.mjs#L2"
           ]
         },
         {
@@ -3465,10 +3513,11 @@
           "host": "www150.statcan.gc.ca",
           "kind": "api",
           "evidence": [
-            "https://github.com/jsdyer/housing-pulse/blob/4101ad859a748631fc32a6075441a69ea3f4001c/scripts/new_homes.py#L13"
+            "https://github.com/jsdyer/housing-pulse/blob/13b177bd4525de7bddff6365838e3ee220e11440/scripts/new_homes.py#L13"
           ]
         }
-      ]
+      ],
+      "reviewed": "2026-12-13"
     },
     "iceweeks": {
       "title": "Ice Weeks",
@@ -3910,17 +3959,27 @@
     "lobbytrail": {
       "title": "Lobby Trail",
       "url": "/lobbytrail/",
-      "revision": "7f8338cd799df932eb88dfa082ecff0554632ca8",
+      "revision": "660566e38cc88ac8975d3284c2b8f74fed3a7543",
       "services": [
         {
           "name": "U.S. Senate · Lobbying Disclosure Act filings",
           "host": "lda.gov",
           "kind": "api",
           "evidence": [
-            "https://github.com/jsdyer/lobbytrail/blob/7f8338cd799df932eb88dfa082ecff0554632ca8/scripts/lda.py#L15"
+            "https://github.com/jsdyer/lobbytrail/blob/660566e38cc88ac8975d3284c2b8f74fed3a7543/scripts/lda.py#L15"
+          ]
+        },
+        {
+          "name": "US DOJ · FARA foreign principal registration records",
+          "host": "efile.fara.gov",
+          "kind": "feed",
+          "evidence": [
+            "https://github.com/jsdyer/lobbytrail/blob/660566e38cc88ac8975d3284c2b8f74fed3a7543/scripts/fara.py#L17",
+            "https://github.com/jsdyer/lobbytrail/blob/660566e38cc88ac8975d3284c2b8f74fed3a7543/scripts/fara.py#L18"
           ]
         }
-      ]
+      ],
+      "reviewed": "2026-12-13"
     },
     "lockprofile": {
       "title": "Lock Profile",
@@ -4507,8 +4566,9 @@
     "obsiledger": {
       "title": "OBSI Ledger",
       "url": "/obsiledger/",
-      "revision": "cf13804951751940ecd03613e2c0c8b586a82a6d",
-      "services": []
+      "revision": "42b87943fa4f42d9a6f872de3c1cfcd9791290ce",
+      "services": [],
+      "reviewed": "2026-12-13"
     },
     "occurrenceatlas": {
       "title": "Occurrence Atlas",
@@ -5727,14 +5787,14 @@
     "recallradar": {
       "title": "Recall Radar",
       "url": "/recallradar/",
-      "revision": "bd510f1ac64a01a82089fffb97c8f6efaadf41a0",
+      "revision": "e7f2e1552dcb6566b9b19e563186c63d51491e75",
       "services": [
         {
           "name": "CPSC recent recalls RSS",
           "host": "cpsc.gov",
           "kind": "feed",
           "evidence": [
-            "https://github.com/jsdyer/recallradar/blob/bd510f1ac64a01a82089fffb97c8f6efaadf41a0/scripts/us_products.py#L186"
+            "https://github.com/jsdyer/recallradar/blob/e7f2e1552dcb6566b9b19e563186c63d51491e75/scripts/us_products.py#L21"
           ]
         },
         {
@@ -5742,7 +5802,7 @@
           "host": "saferproducts.gov",
           "kind": "api",
           "evidence": [
-            "https://github.com/jsdyer/recallradar/blob/bd510f1ac64a01a82089fffb97c8f6efaadf41a0/scripts/us_products.py#L19"
+            "https://github.com/jsdyer/recallradar/blob/e7f2e1552dcb6566b9b19e563186c63d51491e75/scripts/us_products.py#L19"
           ]
         },
         {
@@ -5750,7 +5810,31 @@
           "host": "recalls-rappels.canada.ca",
           "kind": "feed",
           "evidence": [
-            "https://github.com/jsdyer/recallradar/blob/bd510f1ac64a01a82089fffb97c8f6efaadf41a0/scripts/build.py#L25"
+            "https://github.com/jsdyer/recallradar/blob/e7f2e1552dcb6566b9b19e563186c63d51491e75/scripts/build.py#L25"
+          ]
+        },
+        {
+          "name": "NHTSA vPIC · masked vehicle patterns",
+          "host": "vpic.nhtsa.dot.gov",
+          "kind": "api",
+          "evidence": [
+            "https://github.com/jsdyer/recallradar/blob/e7f2e1552dcb6566b9b19e563186c63d51491e75/web/vehicle-history/vin.mjs#L28"
+          ]
+        },
+        {
+          "name": "NHTSA · vehicle complaints",
+          "host": "static.nhtsa.gov",
+          "kind": "feed",
+          "evidence": [
+            "https://github.com/jsdyer/recallradar/blob/e7f2e1552dcb6566b9b19e563186c63d51491e75/scripts/vehicle_complaints.py#L17"
+          ]
+        },
+        {
+          "name": "NHTSA · vehicle recall campaigns",
+          "host": "static.nhtsa.gov",
+          "kind": "feed",
+          "evidence": [
+            "https://github.com/jsdyer/recallradar/blob/e7f2e1552dcb6566b9b19e563186c63d51491e75/scripts/vehicle_complaints.py#L18"
           ]
         },
         {
@@ -5758,10 +5842,11 @@
           "host": "opendatatc.tc.canada.ca",
           "kind": "feed",
           "evidence": [
-            "https://github.com/jsdyer/recallradar/blob/bd510f1ac64a01a82089fffb97c8f6efaadf41a0/scripts/build.py#L26"
+            "https://github.com/jsdyer/recallradar/blob/e7f2e1552dcb6566b9b19e563186c63d51491e75/scripts/build.py#L26"
           ]
         }
-      ]
+      ],
+      "reviewed": "2026-12-13"
     },
     "recipemath": {
       "title": "RecipeMath",
