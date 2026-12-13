@@ -5353,7 +5353,7 @@
     "radarscenes": {
       "title": "Radar Scenes",
       "url": "/radarscenes/",
-      "revision": "0b519fa0d308f88dffe0098eddc9b70e6e19f45b",
+      "revision": "6274233182a02c65e50c5ac9b5d1fe05cd75c386",
       "services": [
         {
           "name": "Copernicus Data Space Sentinel Hub Process",
@@ -5368,7 +5368,7 @@
           "host": "api.digitalearth.africa",
           "kind": "api",
           "evidence": [
-            "https://github.com/jsdyer/radarscenes/blob/0b519fa0d308f88dffe0098eddc9b70e6e19f45b/web/africa/water.mjs#L33"
+            "https://github.com/jsdyer/radarscenes/blob/6274233182a02c65e50c5ac9b5d1fe05cd75c386/web/africa/water.mjs#L33"
           ]
         },
         {
@@ -5376,7 +5376,7 @@
           "host": "geoserver.digitalearth.africa",
           "kind": "api",
           "evidence": [
-            "https://github.com/jsdyer/radarscenes/blob/0b519fa0d308f88dffe0098eddc9b70e6e19f45b/web/africa/water.mjs#L14"
+            "https://github.com/jsdyer/radarscenes/blob/6274233182a02c65e50c5ac9b5d1fe05cd75c386/web/africa/water.mjs#L14"
           ]
         },
         {
@@ -5424,8 +5424,8 @@
           "host": "geocoding-api.open-meteo.com",
           "kind": "api",
           "evidence": [
-            "https://github.com/jsdyer/radarscenes/blob/0b519fa0d308f88dffe0098eddc9b70e6e19f45b/web/views.mjs#L160",
-            "https://github.com/jsdyer/radarscenes/blob/0b519fa0d308f88dffe0098eddc9b70e6e19f45b/web/africa/explorer.mjs#L217"
+            "https://github.com/jsdyer/radarscenes/blob/6274233182a02c65e50c5ac9b5d1fe05cd75c386/web/views.mjs#L160",
+            "https://github.com/jsdyer/radarscenes/blob/6274233182a02c65e50c5ac9b5d1fe05cd75c386/web/africa/explorer.mjs#L235"
           ]
         },
         {

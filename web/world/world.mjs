@@ -268,6 +268,10 @@ function start(data) {
         text += " Sweden applies a small privacy adjustment.";
     }
     el("explain").textContent = text;
+    if (topic === "cape" && nz.includes("theewaterskloof"))
+      el("explain").append(
+        " The satellite view measures wet area. The readings there may fall on other dates in the month.",
+      );
     if (data.reference) {
       const link = node(
         "a",
@@ -365,6 +369,18 @@ function start(data) {
       month: m,
     });
     el("share").href = "?" + q;
+    if (topic === "cape") {
+      const link = el("surface");
+      link.hidden = ![a, b].includes("theewaterskloof");
+      link.href =
+        "/radarscenes/africa/?month=" +
+        Number(m.slice(5)) +
+        "&year=" +
+        m.slice(0, 4) +
+        "#history";
+      link.textContent =
+        "Check Theewaterskloof’s satellite water coverage in " + date + " ↗";
+    }
     move(idx);
   }
   function redraw() {

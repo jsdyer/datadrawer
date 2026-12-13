@@ -1840,7 +1840,7 @@
     "access": "Public WFS 2.0",
     "join_fields": "WGS84 bounds, uid, wb_id and area_m2",
     "use": "Find lakes and reservoirs by area. Use uid for the mapped outline and wb_id for satellite observations. The example shows Theewaterskloof.",
-    "refresh": "Saved examples and live lookups",
+    "refresh": "Saved examples and live lookups through CoolCode’s /api/radarscenes/nearby and /outline routes",
     "no_signup": true
   },
   {
@@ -1851,7 +1851,7 @@
     "access": "Public API · CSV",
     "join_fields": "wb_id, date, percent_wet, percent_observed and percent_invalid",
     "use": "Compare median water coverage in the same calendar month across years. Each percentage describes the mapped area and cannot tell you how full a reservoir is.",
-    "refresh": "Saved examples and on-demand refresh",
+    "refresh": "Saved examples and on-demand refresh through CoolCode’s /api/radarscenes/observations route",
     "no_signup": true
   }
 ]

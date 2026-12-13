@@ -554,7 +554,7 @@ const guides = {
   canexportshares: { "exportneighbours": "Compare Canada’s destination shares with the partner countries in Export Neighbours." },
   anneeditions: { bookgraveyard: "Read a Canadian classic and follow its dated edition record." },
   jmasakura: { weatherarchive: "Compare Canadian station weather, explore Christmas or a birthday across decades, and check the weather after Shubenacadie Sam’s predictions." },
-  capedams: { riverpulse: "Follow Canadian river gauges, compare seasonal water levels and discharge, and retain dated source receipts." },
+  capedams: { radarscenes: "See how much of Theewaterskloof’s mapped footprint was water in this month.", riverpulse: "Follow Canadian river gauges, compare seasonal water levels and discharge, and retain dated source receipts." },
   brazilpix: { paperchequetrail: "Rank Canadian federal programs by monthly cheque count, value or share and compare two payment histories." },
   medicare: { doctorcompass: "Find the official route to primary care in a Canadian province or territory." },
   nhsrtt: { waitatlas: "Explore published Canadian surgery waits and the coverage of each provincial series." },
@@ -1235,6 +1235,11 @@ export function destinations(k, id, other = "", period = "") {
       if (/^[a-z0-9._-]+$/i.test(other)) params.set("b", other);
       if (/^\d{4}-\d{2}-\d{2}$/.test(period)) params.set("date", period);
       path += "?" + params;
+    }
+    if (tool === "radarscenes" && k === "capedams") {
+      path += "africa/";
+      if (/^\d{4}-\d{2}$/.test(period))
+        path += "?month=" + Number(period.slice(5)) + "&year=" + period.slice(0, 4) + "#history";
     }
     if (tool === "radarscenes" && k === "radar" && period)
       path +=

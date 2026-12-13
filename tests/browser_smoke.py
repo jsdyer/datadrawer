@@ -155,6 +155,9 @@ with sync_playwright() as p:
         page.click("#cape")
         page.wait_for_selector("#plot svg")
         assert page.locator("#a option").count() >= 7
+        assert "radarscenes/africa/?month=" in page.get_attribute("#surface", "href")
+        page.select_option("#b", "bergriver")
+        assert page.locator("#surface").is_hidden()
         page.click("#policy")
         page.wait_for_selector("#plot svg")
         page.select_option("#b","ARG")
