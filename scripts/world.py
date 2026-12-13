@@ -3,7 +3,7 @@ from archive import read, save
 import math
 import re
 
-TOPICS = {"prices": "pricepace", "rates": "andesrates", "births": "nordicbirths",
+TOPICS = {"banknotes": "banknotes", "municipal": "municipalshare", "prices": "pricepace", "rates": "andesrates", "births": "nordicbirths",
           "cars": "mycars", "mines": "drcmines", "policy": "sarbrates", "morocco": "morocco", "cape": "capedams"}
 
 
@@ -28,6 +28,16 @@ def series(base, topic):
                 if month in values or not math.isfinite(value):
                     raise ValueError(f"Invalid {code} in {month}")
                 point = [value]
+                if topic == "banknotes":
+                    point.extend([r["amount"], r["total"], r["currency"], r["series"]])
+                if topic == "municipal":
+                    groups[code] = r["scope"]
+                    point.extend([r["numerator"], r["denominator"], r["currency"], r["fiscal_end"],
+                                  r["provisional"], r["basis"], r["published"]])
+                if topic == "prices" and "vector" in r:
+                    groups[code] = ("Canada · categories" if meta["vectors"][r["vector"]]["product"] != "All-items"
+                                    else "Canada · provinces" if len(code) == 5 else "Canada · urban areas")
+                    point.extend([r["prior"], r["current"], r["vector"]])
                 if topic == "cars":
                     point.extend([r["count"], r["total"]])
                 if topic == "mines":
@@ -46,12 +56,19 @@ def series(base, topic):
     sources = meta.get("sources") or [dict(service=meta["publisher"], source=meta["url"],
                                           terms=meta["terms"], licence=meta["licence"])]
     return dict(reference=meta.get("reference"), places=places, checked=index["checked"], labels=meta["labels"], groups=groups,
-                notes=meta["notes"], sources=sources, id=meta["id"], credit=meta["attribution"])
+                notes=meta["notes"], sources=sources, id=meta["id"], credit=index.get("attribution") or meta["attribution"])
 
 
 def assemble(data, topic):
     doc = series(data / TOPICS[topic], topic)
-    extras = [series(data / k, topic) for k in ("brazilprices", "argprices", "asiaprices")] if topic == "prices" else []
+    extras = [series(data / k, topic) for k in ("localcpi", "brazilprices", "argprices", "asiaprices")] if topic == "prices" else []
+    if topic == "prices":
+        # Keep the legacy Canada/Germany chart intact. The larger table carries the
+        # same Canadian series with three decades of earlier monthly observations.
+        if "CAN" not in extras[0]["labels"]:
+            raise ValueError("Missing Canadian CPI anchor")
+        del doc["labels"]["CAN"], doc["places"]["CAN"]
+        doc["sources"] = [s for s in doc["sources"] if s["service"].startswith("Destatis")]
     doc["origins"], doc["drawerFor"] = {}, {}
     for part in [doc, *extras]:
         key = part["id"]
@@ -63,6 +80,7 @@ def assemble(data, topic):
         if part is not doc:
             doc["labels"].update(part["labels"])
             doc["places"].update(part["places"])
+            doc["groups"].update(part["groups"])
     return doc
 
 

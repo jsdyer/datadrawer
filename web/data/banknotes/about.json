@@ -1,0 +1,70 @@
+{
+  "id": "banknotes",
+  "adapter": "bojcompare",
+  "name": "Banknotes in Canada and Japan",
+  "question": "How much of Canada’s banknote value is in $100 bills?",
+  "publisher": "Bank of Canada and Bank of Japan",
+  "region": "Canada and Japan",
+  "period": "year",
+  "minutes": 43200,
+  "cadence": "Checked every 30 days for new years and revisions",
+  "complete_history": true,
+  "minimum_periods": 48,
+  "unit": "%",
+  "default": "CA-100",
+  "labels": {
+    "CA-100": "Canada · $100",
+    "CA-50": "Canada · $50",
+    "CA-20": "Canada · $20",
+    "CA-10": "Canada · $10",
+    "CA-5": "Canada · $5",
+    "CA-1000": "Canada · $1,000",
+    "CA-2": "Canada · $2",
+    "CA-1": "Canada · $1",
+    "CA-25": "Canada · $25",
+    "CA-500": "Canada · $500",
+    "JP-10000": "Japan · ¥10,000",
+    "JP-5000": "Japan · ¥5,000",
+    "JP-2000": "Japan · ¥2,000",
+    "JP-1000": "Japan · ¥1,000",
+    "JP-500": "Japan · ¥500"
+  },
+  "keywords": "banknotes bills cash currency money denomination paper polymer dollars yen Japan Canada Bank of Canada Bank of Japan BoC BOJ K1 MD05",
+  "related": "",
+  "notes": "Each line shows one denomination’s share of the total face value of central bank notes outstanding on December 31. A single $100 bill carries as much value as five $20 bills. These shares cannot tell us how many notes people carry or how often they pay with cash. Coins are excluded. Canada’s K1K total includes retired Bank of Canada denominations still outstanding and excludes other issuers. Japan’s MACCV2 total includes older notes beyond the denominations listed. Japan’s breakdown starts in 1982 and its ¥2,000 series in 2000. Amounts are in local currency, rounded at source to thousands of Canadian dollars or hundreds of millions of yen.",
+  "url": "https://www.bankofcanada.ca/rates/banking-and-financial-statistics/bank-of-canada-note-liabilities-formerly-k1/",
+  "terms": "Bank of Canada terms and Bank of Japan non-commercial use with credit",
+  "licence": "https://www.bankofcanada.ca/terms/",
+  "attribution": "CoolCode calculated shares using Bank of Canada K1 and Bank of Japan MD05 figures, converting each source unit to dollars or yen. This service uses the API provided by the “Bank of Japan Time-Series Data Search.” The Bank of Japan does not guarantee the content of the service.",
+  "sources": [
+    {
+      "key": "CA",
+      "service": "Bank of Canada Valet",
+      "url": "https://www.bankofcanada.ca/valet/observations/K1A,K1B,K1C,K1D,K1E,K1F,K1G,K1H,K1I,K1J,K1K/json",
+      "source": "https://www.bankofcanada.ca/rates/banking-and-financial-statistics/bank-of-canada-note-liabilities-formerly-k1/",
+      "licence": "https://www.bankofcanada.ca/terms/",
+      "terms": "Bank of Canada terms · credit the Bank and identify changes",
+      "minimum_years": 48
+    },
+    {
+      "key": "JP",
+      "service": "Bank of Japan Time-Series Data Search",
+      "url": "https://www.stat-search.boj.or.jp/api/v1/getDataCode?format=json&lang=en&db=MD05&startDate=198212&code=MACCV2,MACCV2%4001,MACCV2%4002,MACCV201D5,MACCV2%4003,MACCV2%4005",
+      "source": "https://www.stat-search.boj.or.jp/ssi/cgi-bin/famecgi2?cgi=$nme_a000_en&lstSelection=MD05",
+      "licence": "https://www.stat-search.boj.or.jp/ssi/docs/info/notice_en.html",
+      "terms": "Bank of Japan · attributed non-commercial statistics. API credit and release notice requested.",
+      "minimum_years": 44
+    }
+  ],
+  "federal_agencies": [
+    "Bank of Canada"
+  ],
+  "request": {
+    "service": "Bank of Japan Time-Series Data Search",
+    "access": "No key",
+    "method": "GET",
+    "url": "https://www.stat-search.boj.or.jp/api/v1/getDataCode?format=json&lang=en&db=MD05&startDate=198212&code=MACCV2,MACCV2%4001,MACCV2%4002,MACCV201D5,MACCV2%4003,MACCV2%4005",
+    "documentation": "https://www.stat-search.boj.or.jp/info/api_manual_en.pdf",
+    "selection": "Use December values from MD05 for MACCV2 and the five published banknote denominations. Canadian K1A to K1J values use K1K as their denominator."
+  }
+}

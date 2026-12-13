@@ -180,6 +180,12 @@ def observations(source, seed):
             yield int(t[:4]), births, "Ontario registrations. Recent figures are preliminary."
     elif key in {"dk", "nl"}:
         yield from calendar_years(source, fetch(key, source["url"]))
+    elif key == "hk":
+        from drawers import hkstats
+        yield from hkstats.births(fetch(key, source["url"]))
+    elif key == "kr":
+        from drawers.koreabulk import years
+        yield from years(source, seed)
     elif key == "can":
         yield from canada(fetch(key, source["url"]))
     else:

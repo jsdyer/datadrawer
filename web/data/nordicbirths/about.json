@@ -1,18 +1,18 @@
 {
   "id": "nordicbirths",
   "adapter": "nordic",
-  "name": "Birth seasons in Canada and Europe",
+  "name": "Birth seasons in Canada, Europe and East Asia",
   "question": "Which months see more births per day than the yearly average?",
   "period": "month",
   "unit": "index · yearly daily average = 100",
   "default": "CAN",
-  "publisher": "CoolCode calculations from UN data, Ontario and seven European statistical offices",
+  "publisher": "CoolCode calculations from UN data, Ontario and seven European statistical offices and the Hong Kong Census and Statistics Department and South Korea’s Ministry of the Interior and Safety",
   "url": "https://data.un.org/legacy/Data.aspx?d=POP&f=tableCode%3A55%3BcountryCode%3A124",
-  "terms": "CC BY 4.0 for Iceland, Norway, Finland and the Netherlands · CC BY-SA 4.0 for Estonia · CC0 for Sweden · separate Statistics Denmark, UN data and Ontario terms",
+  "terms": "CC BY 4.0 for Iceland, Norway, Finland and the Netherlands · CC BY-SA 4.0 for Estonia · CC0 for Sweden · separate Statistics Denmark, UN data and Ontario terms · DATA.GOV.HK attribution · DATA.GO.KR file 3033249",
   "licence": "https://creativecommons.org/licenses/by/4.0/",
-  "attribution": "CoolCode calculated daily averages and indices from UN data (Demographic Statistics, table 55), Statistics Iceland (MAN05302), Statistics Finland (12dl), Statistics Norway (05531), and Swedish tables TAB4392 and TAB6654. Contains information licensed under the Open Government Licence – Ontario from the Office of the Registrar General. CoolCode calculated daily averages and indices from Statistics Denmark (BEV3A), Statistics Netherlands (CBS, 83474ENG) and Statistics Estonia (RV10). Estonian counts and their adaptations are shared under CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/).",
-  "notes": "An index of 110 means 10% more births per day than that place’s average for the year. CoolCode divides each month’s count by its calendar days and compares it with the sum of all 12 months divided by 365 or 366. Unknown months are excluded. Monthly sums can differ from published annual totals. This shows seasonality, not fertility rates or exact birthdays. Canada has gaps and excludes Yukon in 2017–2022. Ontario reports registrations and can revise recent counts. Iceland starts in 1878 because earlier counts include late fetal deaths. Sweden combines both sexes through 2024 and adds a small privacy adjustment from 2025. Smaller populations can show larger swings. Denmark starts in 1901 and the Netherlands in 1995. Both show only complete years and may revise recent counts. Estonia begins in 1927 and has no monthly figures for 1941 or 1943–1946.",
-  "keywords": "births seasonality birthdays leap day February summer Canada Ontario Sweden Norway Finland Iceland Scandinavia Nordic Europe PxWeb UNdata Denmark StatBank Estonia Netherlands Dutch CBS StatLine",
+  "attribution": "CoolCode calculated daily averages and indices from UN data (Demographic Statistics, table 55), Statistics Iceland (MAN05302), Statistics Finland (12dl), Statistics Norway (05531), and Swedish tables TAB4392 and TAB6654. Contains information licensed under the Open Government Licence – Ontario from the Office of the Registrar General. CoolCode calculated daily averages and indices from Statistics Denmark (BEV3A), Statistics Netherlands (CBS, 83474ENG) and Statistics Estonia (RV10). Estonian counts and their adaptations are shared under CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/). Hong Kong data © Government of the Hong Kong Special Administrative Region, Census and Statistics Department, via DATA.GOV.HK. South Korean registration data from the Ministry of the Interior and Safety (MOIS), via DATA.GO.KR file 3033249.",
+  "notes": "An index of 110 means 10% more births per day than that place’s average for the year. CoolCode divides each month’s count by its calendar days and compares it with the sum of all 12 months divided by 365 or 366. Unknown months are excluded. Monthly sums can differ from published annual totals. This shows seasonality, not fertility rates or exact birthdays. Canada has gaps and excludes Yukon in 2017–2022. Ontario reports registrations and can revise recent counts. Iceland starts in 1878 because earlier counts include late fetal deaths. Sweden combines both sexes through 2024 and adds a small privacy adjustment from 2025. Smaller populations can show larger swings. Denmark starts in 1901 and the Netherlands in 1995. Both show only complete years and may revise recent counts. Estonia begins in 1927 and has no monthly figures for 1941 or 1943–1946. Hong Kong counts births by month of occurrence from 1976. South Korea counts registrations by filing month from 2008. A birth can be registered later. Compare administrative timing separately from the month in which babies were born.",
+  "keywords": "births seasonality birthdays leap day February summer Canada Ontario Sweden Norway Finland Iceland Scandinavia Nordic Europe PxWeb UNdata Denmark StatBank Estonia Netherlands Dutch CBS StatLine Hong Kong DATA.GOV.HK South Korea MOIS registrations DATA.GO.KR",
   "minutes": 43200,
   "cadence": "Checked every 30 days",
   "minimum_periods": 2100,
@@ -134,9 +134,37 @@
       "licence": "https://www.cbs.nl/en-gb/about-us/website/copyright",
       "minimum_years": 31,
       "first_year": 1995
+    },
+    {
+      "key": "hk",
+      "service": "Hong Kong Census and Statistics Department · DATA.GOV.HK",
+      "terms": "DATA.GOV.HK · reuse with attribution and acknowledgement of ownership",
+      "licence": "https://data.gov.hk/en/terms-and-conditions",
+      "url": "https://www.censtatd.gov.hk/api/get.php?id=115-01012A&lang=en&full_series=1",
+      "source": "https://data.gov.hk/en-data/dataset/hk-censtatd-tablechart-115-01012a",
+      "name": "Hong Kong",
+      "first_year": 1976,
+      "minimum_years": 50,
+      "selection": "115-01012A · Live births by month of occurrence, both sexes combined. Full calendar years only.",
+      "id": "HKG"
+    },
+    {
+      "key": "kr",
+      "id": "KOR",
+      "name": "South Korea · registrations",
+      "service": "South Korea · Ministry of the Interior and Safety (MOIS) via DATA.GO.KR",
+      "url": "https://jumin.mois.go.kr/downloadCsvEtc.do?searchYearMonth=month&xlsStats=1",
+      "method": "POST",
+      "source": "https://jumin.mois.go.kr/etcStatBirth.do",
+      "terms": "DATA.GO.KR file 3033249 · unrestricted public data",
+      "licence": "https://www.data.go.kr/data/3033249/fileData.do",
+      "minimum_years": 18,
+      "first_year": 2008,
+      "kind": "file",
+      "selection": "National resident register. CSV files in blocks of up to five complete years. Counts by month of birth registration, which can differ from month of birth."
     }
   ],
-  "region": "Canada and Europe",
+  "region": "Canada, Europe and East Asia",
   "labels": {
     "CAN": "Canada",
     "CA-ON": "Ontario, Canada",
@@ -146,6 +174,8 @@
     "SWE": "Sweden",
     "DNK": "Denmark",
     "EST": "Estonia",
-    "NLD": "Netherlands"
+    "NLD": "Netherlands",
+    "HKG": "Hong Kong",
+    "KOR": "South Korea · registrations"
   }
 }

@@ -4,6 +4,7 @@ import {
   compare,
   amount,
   dated,
+  yearly,
   displayTime,
   ordinal,
   value,
@@ -42,9 +43,24 @@ const birth = topic === "births",
   cars = topic === "cars",
   mines = topic === "mines",
   stays = topic === "morocco",
-  annual = stays || mines;
+  municipal = topic === "municipal",
+  cash = topic === "banknotes",
+  prices = topic === "prices",
+  annual = yearly(topic);
 const monthLabel = (m) => displayTime(m, topic);
 const examples = {
+  banknotes: [
+    ["$100 & ¥10,000", "CA-100", "JP-10000"],
+    ["$100 & $20", "CA-100", "CA-20"],
+    ["$50 & ¥5,000", "CA-50", "JP-5000"],
+    ["$5 & $10", "CA-5", "CA-10"],
+  ],
+  municipal: [
+    ["Vancouver & Cape Town", "CA-5915022", "ZA-CPT"],
+    ["Toronto & Johannesburg", "CA-3520005", "ZA-JHB"],
+    ["Halifax & Vancouver", "CA-1209034", "CA-5915022"],
+    ["Local governments in BC & Ontario", "CA-BC", "CA-ON"],
+  ],
   mines: [
     ["Copper", "CA-CU", "CD-CU"], ["Cobalt", "CA-CO", "CD-CO"],
     ["Gold", "CA-AU", "CD-AU"], ["Canadian copper & gold", "CA-CU", "CA-AU"],
@@ -55,14 +71,21 @@ const examples = {
     ["Diesel & hybrid", "diesel", "hybrid", "120"],
   ],
   births: [
+    ["Canada & Hong Kong", "CAN", "HKG"],
+    ["Ontario & South Korea", "CA-ON", "KOR"],
     ["Canada & Denmark", "CAN", "DNK"], ["Estonia & Netherlands", "EST", "NLD"],
     ["Iceland & Denmark", "ISL", "DNK"],
   ],
   prices: [
+    ["Vancouver & Hong Kong", "CA-VAN", "HK", "60"],
+    ["Halifax & Vancouver", "CA-HFX", "CA-VAN", "60"],
+    ["Canada & Hong Kong", "CAN", "HK", "60"],
+    ["Canadian groceries & rent", "CA-STORES", "CA-RENT", "60"],
+    ["Clothing in Canada & Hong Kong", "CA-CLOTHES", "HK-03", "60"],
     ["Canada & Japan", "CAN", "JP", "60"],
     ["Philippines by income", "PH", "PH-LOW", "60"],
     ["Rice by income", "PH-RICE", "PH-LOW-RICE", "36"],
-    ["Malaysia & Canada", "MY", "CAN", "60"],
+    ["Canada & Malaysia", "CAN", "MY", "60"],
     ["Canada & Brazil", "CAN", "BR", "60"],
     ["Canada & Argentina", "CAN", "ARG"],
     ["São Paulo & Rio", "BR-3501", "BR-3301"],
@@ -111,13 +134,18 @@ function start(data) {
     ARG: "Argentina",
     CAN: "Canada",
   };
-  const label = (id) => short[id] || data.labels[id];
+  const label = (id) => short[id] || (prices ? data.labels[id].replace(/ · all items$/, "") : data.labels[id]);
   const choices = Object.keys(data.labels)
     .filter((k) => data.places[k])
     .map((k) => [
       k,
-      k === "DEFOOD" ? "Germany · food & non-alcoholic drinks" : data.labels[k],
+      k === "DEFOOD" ? "Germany · food & non-alcoholic drinks"
+        : prices && k.startsWith("CA-") ? label(k) : data.labels[k],
     ]);
+  if (prices || birth) choices.sort((x,y) => {
+    const order = (k) => k === "CAN" ? 0 : k.startsWith("CA-") ? 1 : 2;
+    return order(x[0]) - order(y[0]) || x[1].localeCompare(y[1],"en-CA");
+  });
   const presets = el("presets");
   for (const [label, left, right, span] of examples[topic] || []) {
     const btn = node("button", label);
@@ -143,19 +171,26 @@ function start(data) {
   }
   if (annual) el("slider").setAttribute("aria-label", "Inspect year");
   function setOptions(select, selected, restrict = false) {
-    if (!stays && topic !== "prices")
+    if (!stays && !prices && !cash && !municipal)
       return options(select, choices, selected);
     const groups = new Map();
     for (const [code, text] of choices) {
-      if (restrict && annual && data.groups[code] !== data.groups[a]) continue;
-      const group = annual
+      if (restrict && stays && data.groups[code] !== data.groups[a]) continue;
+      const group = municipal
+        ? {municipality:"Canadian municipalities", metro:"South African metros",
+           "local sector":"Canadian local governments by province or territory"}[data.groups[code]]
+        : cash ? (code.startsWith("CA-") ? "Canadian dollars" : "Japanese yen")
+        : stays
         ? {
             market: "Guest origins",
             destination: "Destinations",
             total: "National totals",
           }[data.groups[code]]
-        : ["CAN", "ARG", "BR", "DEU","JP","MY","PH"].includes(code)
-          ? "National · all items"
+        : code === "CAN" ? "Canada"
+        : code.startsWith("CA-") ? data.groups[code]
+        : ["ARG", "BR", "DEU","JP","MY","PH","HK"].includes(code)
+          ? "Elsewhere · all items"
+          : code.startsWith("HK-") ? "Hong Kong · categories or spending groups"
           : code.startsWith("JP-") ? "Japan · exclusions"
           : code.startsWith("MY-") ? "Malaysia · categories"
           : code.startsWith("PH-") ? "Philippines · category or income group"
@@ -192,6 +227,15 @@ function start(data) {
     for (const doc of docs) {
       const terms = new Set();
       for (const src of doc.sources) {
+        const chosen = [a,b];
+        if (prices && doc === data.origins.asiaprices &&
+            !chosen.some(k => k.split("-")[0].toLowerCase() === src.key ||
+                (src.key === "phlow" && k.startsWith("PH-LOW")))) continue;
+        if (birth && !chosen.includes(src.id)) continue;
+        if (cash && !chosen.some(k => k.startsWith(src.key + "-"))) continue;
+        if (municipal && !chosen.some(k => ({
+            municipality:"CA", "local sector":"PT", metro:"ZA"
+          })[data.groups[k]] === src.key)) continue;
         if (links.has(src.source)) continue;
         links.add(src.source);
         const li = node("li", ""),
@@ -229,13 +273,18 @@ function start(data) {
   el("card").href = "../?stream=1&card=" + rules.slug;
   const pointUnit = birth || mines
     ? "index points"
-    : annual
+    : stays
       ? "guest nights"
       : "percentage points";
-  const detail = p => mines
+  const money = p => p[3] + " " + p[1].toLocaleString("en-CA") + " of " + p[2].toLocaleString("en-CA");
+  const detail = (p, code) => cash ? money(p) + " · " + p[4]
+      : municipal ? money(p) + " · year ending " + p[4] +
+        (p[5] ? " · preliminary" : "") + (p[6] === "reported" ? "" : " · sum of expense lines")
+      : prices && p[3] ? p[3] + " · index " + p[1] + " to " + p[2]
+      : mines
       ? p[1].toLocaleString("en-CA") + " " + p[2] + (p[3] ? " (provisional)" : "")
       : cars ? p[1].toLocaleString("en-CA") + " of " + p[2].toLocaleString("en-CA") + " cars"
-      : birth ? p[1].toLocaleString("en-CA") + " births" : "";
+      : birth ? p[1].toLocaleString("en-CA") + (["KOR","CA-ON"].includes(code) ? " registrations" : " births") : "";
   function update(wanted, time) {
     [a, b] = pairFor(data, topic, a, b);
     const { credits, checked } = provenance();
@@ -258,6 +307,17 @@ function start(data) {
         total: "Who accounted for more guest nights?",
         destination: rules.title,
       }[data.groups[a]];
+    if (municipal) {
+      const ends = [rows[0], rows.at(-1)].map(row => monthLabel(row.m));
+      el("question").textContent = "What share went to employees in " +
+        (ends[0] === ends[1] ? ends[0] : ends.join("–")) + "?";
+    }
+    if (cash) el("question").textContent = "What share of banknote value did each bill represent?";
+    if (birth && [a,b].some(k => k === "KOR" || k === "CA-ON")) {
+      el("question").textContent = "When did daily counts peak in " + range + "?";
+      el("measure").textContent = "Daily counts by reported month · each annual daily average = 100";
+    } else el("measure").textContent = rules.unit;
+    el("canada").hidden = !(prices || birth || rates) || a === "CAN";
     el("finding").textContent = finding(series, topic, names);
     el("slider").max = rows.length - 1;
     for (const [id, code] of [
@@ -268,8 +328,9 @@ function start(data) {
         "../?drawer=" + data.drawerFor[code] + "&id=" + code + "#explore";
       el(id).textContent = "Records · " + label(code);
     }
-    const slug =
-      {
+    const slug = prices && [a,b].some(k => k.startsWith("CA-") || k.startsWith("HK"))
+      ? "halifax-vancouver-inflation"
+      : {
         asiaprices: "philippines-rice-prices",
         argprices: "argentina-food-prices",
         brazilprices: "brazil-city-prices",
@@ -297,6 +358,21 @@ function start(data) {
       : rates
         ? "These are central bank targets. The rates households pay on mortgages or earn on deposits can be different."
         : "Each rate measures how fast prices changed in that country’s own basket. A lower rate can still mean rising prices. This chart cannot tell you where it costs less to live.";
+    if (cash)
+      text = "The banks report the value of bills outstanding at year-end. One $100 bill counts as much as five $20 bills. The totals include older notes. These percentages measure face value, so they cannot tell us how many bills people carry or how often they pay with cash.";
+    if (municipal) {
+      const scopes = nz.map(k => data.groups[k]);
+      text = "For each $100 of expenses, a 35% share means $35 went to employee costs. Services, utilities and outsourcing vary. This is not an efficiency rating.";
+      if (scopes.includes("municipality")) text += " Statistics Canada’s individual city accounts cover 2018–2020.";
+      if (scopes.includes("local sector")) text += " A local sector combines all municipalities and other local public administrations in the province or territory.";
+      if (scopes.includes("metro")) text += " South African metros report to June 30 and exclude councillor pay. Before 2023 the total comes from the expense lines.";
+      if (scopes.some(x => x !== "metro")) text += " Canada uses the fiscal year ending nearest December 31.";
+    }
+    if (prices && nz.some(k => k.startsWith("HK"))) {
+      text += " Hong Kong’s Composite CPI covers the combined population. Groups A, B and C refer to lower, middle and higher spending. Spending and income groups can differ.";
+    }
+    if (prices && nz.some(k => k === "CAN" || k.startsWith("CA-")))
+      text += " Canadian index values use 2002 = 100. The table shows last year’s index and this year’s index for each month.";
     if (stays)
       text =
         "One guest staying three nights counts as three guest nights. Choose a destination, origin market or national total first. The second list shows the same type. These historical tables end in 2020.";
@@ -333,10 +409,27 @@ function start(data) {
         text += " Canada excludes Yukon for this year.";
       if (nz.includes("CA-ON"))
         text += " Ontario reports registrations and may revise counts.";
+      if (nz.includes("KOR"))
+        text += " South Korea counts registrations in the filing month. Delays can shift a count into another month, including January.";
+      if (nz.includes("HKG"))
+        text += " Hong Kong counts births in the month they occurred.";
       if (nz.includes("SWE") && +range >= 2025)
         text += " Sweden applies a small privacy adjustment.";
     }
     el("explain").textContent = text;
+    const notice = el("source-note");
+    notice.hidden = true;
+    if (cash && nz.some(k => k.startsWith("JP-"))) {
+      notice.textContent = data.credit;
+      notice.hidden = false;
+    } else if (municipal && nz.some(k => k.startsWith("ZA-"))) {
+      const published = [...new Set(rows.flatMap(r => [r.x[7],r.y[7]]).filter(Boolean))];
+      notice.textContent = "Source · National Treasury of South Africa, Municipal Money. Published " + published.join(", ") + ".";
+      notice.hidden = false;
+    } else if (nz.some(k => k.startsWith("HK"))) {
+      notice.textContent = "Hong Kong data © Government of the Hong Kong Special Administrative Region, Census and Statistics Department, via DATA.GOV.HK.";
+      notice.hidden = false;
+    }
     if (topic === "cape" && nz.includes("theewaterskloof"))
       el("explain").append(
         " The satellite view measures wet area. The readings there may fall on other dates in the month.",
@@ -346,7 +439,7 @@ function start(data) {
       link.href = "https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=2010002501";
       el("explain").append(" ", link);
     }
-    if (data.reference && (topic !== "policy" || nz.includes("ZAF"))) {
+    if (!cash && !municipal && data.reference && (topic !== "policy" || nz.includes("ZAF"))) {
       const link = node(
         "a",
         topic === "cape"
@@ -371,12 +464,12 @@ function start(data) {
         .map(({ m, x, y, delta }) => {
           const tr = node("tr", "");
           tr.append(node("th", dated(topic) ? x[1] : monthLabel(m)));
-          for (const p of [x, y])
+          for (const [j,p] of [x,y].entries())
             tr.append(
               node(
                 "td",
                 num(p[0]) +
-                  (detail(p) ? " · " + detail(p) : ""),
+                  (detail(p,nz[j]) ? " · " + detail(p,nz[j]) : ""),
               ),
             );
           tr.append(node("td", amount(delta, topic) + " " + pointUnit));
@@ -393,7 +486,7 @@ function start(data) {
     idx =
       i >= 0
         ? i
-        : annual || cars || topic === "policy"
+        : annual || cars || prices || topic === "policy"
           ? rows.length - 1
           : topic === "cape"
             ? series.lows[0]
@@ -414,13 +507,13 @@ function start(data) {
         const row = node("div", ""),
           key = node("span", names[j]);
         key.className = j ? "second" : "first";
-        if (mines || cars) key.append(node("small", detail(p)));
+        if (mines || cars || cash || municipal) key.append(node("small", detail(p)));
         if (birth)
           key.append(
             node(
               "small",
               p[1].toLocaleString("en-CA") +
-                " births · " +
+                ([a,b][j] === "KOR" || [a,b][j] === "CA-ON" ? " registrations · " : " births · ") +
                 (p[1] / p[2]).toFixed(1) +
                 "/day",
             ),
@@ -470,6 +563,11 @@ function start(data) {
     b = el("b").value;
     update(series.range);
   };
+  el("canada").onclick = () => {
+    if (b === "CAN") b = a;
+    a = "CAN";
+    update(series.range, series.rows[idx].m);
+  };
   el("swap").onclick = () => {
     [a, b] = [b, a];
     update(series.range, series.rows[idx].m);
@@ -479,7 +577,7 @@ function start(data) {
   for (const key of ["wide", "near", "latest"])
     el(key).onclick = () =>
       inspect(key === "latest" ? series.rows.length - 1 : series[key]);
-  update(params.get("range") || (cars ? "60" : "all"), params.get("month"));
+  update(params.get("range") || (cars || prices ? "60" : "all"), params.get("month"));
   new ResizeObserver(redraw).observe(el("plot"));
 }
 function plot(rows, inspect) {
@@ -542,7 +640,7 @@ function plot(rows, inspect) {
       "text",
       { x: left - 6, y: y(j) + 4, "text-anchor": "end" },
       s,
-      annual
+      cash && j !== 0 && Math.abs(j) < 0.01 ? (+j.toPrecision(2)).toExponential() : annual
         ? Intl.NumberFormat("en-CA", { notation: "compact" }).format(j)
         : String(+j.toFixed(2)),
     );
@@ -551,7 +649,7 @@ function plot(rows, inspect) {
     2,
     Math.min(rows.length, Math.floor((right - left) / (birth ? 39 : 85))),
   );
-  for (let j = 0; j < ticks; j++) {
+  for (let j = 0; j < (rows.length === 1 ? 1 : ticks); j++) {
     const i = Math.round((j * (rows.length - 1)) / (ticks - 1));
     svg(
       "text",

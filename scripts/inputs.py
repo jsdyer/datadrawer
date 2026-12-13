@@ -77,7 +77,7 @@ SERVICES = {
 }
 FILES = set(
     (
-        "jmasakura usrecallcamp asicshorts npideactivations pop bcmun tpl loans cards temp co2 sun ustemp usrain move cal cstation eia gb gblocal "
+        "localcpi jmasakura usrecallcamp asicshorts npideactivations pop bcmun tpl loans cards temp co2 sun ustemp usrain move cal cstation eia gb gblocal "
         "honey maple ns nsbirth drivein movies music radio sam tapes tv particles lakeice pantry "
         "hadcet islands ozone sown moonlight fremont dayclock gdprevisions solarplaces solarradio phmsaincidents atlanticseasons ipedsheadcounts "
         "webweight usfood mapanchors websize webprotocol webfetch weblanguages areacodes netnumbers gbroaddeaths gbvehicles ukgamingduty eeaindustry eucncodes imlsvisits"

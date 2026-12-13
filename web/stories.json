@@ -281,7 +281,10 @@
       "rubles",
       "manufacturing",
       "remittances",
-      "annualcpi"
+      "annualcpi",
+      "localcpi",
+      "banknotes",
+      "municipalshare"
     ],
     "Science & research": [
       "perimeter",
@@ -546,7 +549,7 @@
     "uslobbyreports": "Each point counts filings for a reporting quarter past its filing deadline. Standard reports, no-activity reports and amendments are separate categories. Amendments can refer to earlier filings. Do not add them to estimate distinct clients or lobbyists. The archive uses the first month of each quarter.",
     "pricepace": "Each rate shows the change in a consumer price index since the same month a year earlier. Compare the two all-items rates in percentage points. The countries use different baskets and weights, so these rates cannot tell you where groceries cost more. Germany’s food and non-alcoholic beverages series shows how one part of its basket compares with overall inflation. Only months published by both countries appear.",
     "andesrates": "Compare Canada’s target for the overnight rate with Peru’s monetary policy reference rate. Each month uses the last day with readings from both banks. The exact date appears in the record. The comparison excludes the current month. Rate gaps are in percentage points. These policy rates differ from the interest a bank charges its customers.",
-    "nordicbirths": "An index of 110 means 10% more births per day than that place’s average for the year. CoolCode divides each month’s count by its calendar days and compares it with the sum of all 12 months divided by 365 or 366. Unknown months are excluded. Monthly sums can differ from published annual totals. This shows seasonality, not fertility rates or exact birthdays. Canada has gaps and excludes Yukon in 2017–2022. Ontario reports registrations and can revise recent counts. Iceland starts in 1878 because earlier counts include late fetal deaths. Sweden combines both sexes through 2024 and adds a small privacy adjustment from 2025. Smaller populations can show larger swings. Denmark starts in 1901 and the Netherlands in 1995. Both show only complete years and may revise recent counts. Estonia begins in 1927 and has no monthly figures for 1941 or 1943–1946.",
+    "nordicbirths": "An index of 110 means 10% more births per day than that place’s average for the year. CoolCode divides each month’s count by its calendar days and compares it with the sum of all 12 months divided by 365 or 366. Unknown months are excluded. Monthly sums can differ from published annual totals. This shows seasonality, not fertility rates or exact birthdays. Canada has gaps and excludes Yukon in 2017–2022. Ontario reports registrations and can revise recent counts. Iceland starts in 1878 because earlier counts include late fetal deaths. Sweden combines both sexes through 2024 and adds a small privacy adjustment from 2025. Smaller populations can show larger swings. Denmark starts in 1901 and the Netherlands in 1995. Both show only complete years and may revise recent counts. Estonia begins in 1927 and has no monthly figures for 1941 or 1943–1946. Hong Kong counts births by month of occurrence from 1976. South Korea counts registrations by filing month from 2008. A birth can be registered later. Compare administrative timing separately from the month in which babies were born.",
     "brazilprices": "Each figure is the percentage change in Brazil’s broad consumer price index (IPCA) from the same month one year earlier. National history starts in December 1980. Inflation above 6,800% in 1990 can make later changes hard to see. Zoom in on recent years for smaller differences. From December 2020, compare 16 reporting areas or nine national spending groups. Areas marked metro include surrounding municipalities. The food group includes meals away from home. Each area or group has its own basket. The rates show changes over time and cannot tell you which city is cheaper.",
     "argprices": "Each point is the percentage change in Argentina’s consumer price index since the same month one year earlier. Compare all items across six statistical regions, or pick one of 12 national spending categories. Greater Buenos Aires includes the city and nearby districts. A fall from 200% to 100% means prices are still twice as high as a year earlier. Differences in rates do not show which place is more expensive.",
     "sarbrates": "Each point is the policy rate at the end of a completed month, expressed as a percentage per year. The date identifies the month-end, which can fall on a weekend. Compare differences in percentage points. Instruments vary by country and over time. South Africa uses the repo rate, Canada the overnight target and Brazil the Selic target. Morocco and Peru start later and releases can lag. Argentina combines several instruments. Its unusually high November 2001 reading precedes a missing December. The BIS series ends in June 2025 because Argentina stopped using a policy rate in July 2025. Gaps are left blank. Japan has no observations from April 2001 to February 2006 or May 2013 to August 2016. Euro area refers to the ECB series. It is shared monetary policy, even when member countries have different inflation rates.",
@@ -554,7 +557,7 @@
     "dhshomes": "Each point is the percentage of households reporting electricity or possession of an item in a DHS survey. The year is the survey identifier year. See the fieldwork label for multi-year rounds. Urban and rural results are separate estimates and do not average to the national figure. Survey definitions and coverage can change. Gaps mean no comparable observation is shown.",
     "drcmines": "Each line starts at 100 in 2019. An index of 150 means production was 50% above that series’ own 2019 level. Statistics Canada counts recoverable metal. ITIE-RDC reports production by mineral without specifying the same recovery basis. Compare trends within each series. The lines do not rank tonnage or measure reserves, exports or prices. Copper and cobalt are measured in tonnes and gold in kilograms. The two sources publish on different schedules. A missing year means no observation is available.",
     "mycars": "Each line shows the percentage of cars registered in Malaysia that month in one fuel category. Compare electric cars with hybrids to see how their shares change. The figures count registrations. Sales and the total fleet on the road can look different. The source lists green diesel separately and combines hybrids. A category absent from the monthly breakdown counts as zero only when the other categories add up to the published total. Small totals can magnify swings in the shares.",
-    "asiaprices": "Each rate compares consumer prices with the same month a year earlier. Compare Philippine inflation for all households with the basket for the lowest 30% by income, or isolate rice within each. The baskets reflect different spending patterns. Japan also publishes measures excluding fresh food and excluding both fresh food and energy. Malaysia reports 13 spending groups. Series begin at different dates and each publisher releases on its own schedule. Missing months stay blank. These rates tell you how fast prices changed, not which country is cheaper.",
+    "asiaprices": "Each rate compares consumer prices with the same month a year earlier. Compare Philippine inflation for all households with the basket for the lowest 30% by income, or isolate rice within each. The baskets reflect different spending patterns. Japan also publishes measures excluding fresh food and excluding both fresh food and energy. Malaysia reports 13 spending groups. Series begin at different dates and each publisher releases on its own schedule. Missing months stay blank. These rates tell you how fast prices changed, not which country is cheaper. Hong Kong reports the Composite CPI and 13 spending groups. CPI(A), (B) and (C) use baskets for households with lower, middle and higher spending respectively. Spending groups differ from income groups. Zero can include changes below 0.05% in magnitude.",
     "jplaws": "Each entry in Japan’s e-Gov catalogue counts once, in its original year of promulgation. An old entry can have many later amendments. A zero means the catalogue at check time had no matching entries. Past records can leave the catalogue, so the chart cannot measure how many laws were enacted each year or tell you which are in force. The newest year may be incomplete. Entries with several types count once under mixed types. Follow a year’s source link for the Japanese catalogue records in JSON.",
     "eurocad": "Each number is the Canadian dollars quoted for one euro. A higher value means a euro cost more Canadian dollars. Compare the published month-end quote (A01) with the average (A02). Reference rates exclude retail fees.",
     "rubles": "Each number is the published ruble value of one Canadian dollar. Higher means more rubles per Canadian dollar. The dates are effective dates. For ties the first date is shown. These are official rates. Actual transactions can differ.",
@@ -563,9 +566,66 @@
     "density": "Midyear population divided by land area, excluding inland water. National averages can mask dense cities and large sparsely populated regions. Boundaries and estimates can change. Country and regional totals can overlap. Earlier estimates may change.",
     "manufacturing": "National accounts measure what manufacturing adds after subtracting intermediate inputs. The share can change with prices and growth in other industries. It does not count jobs or exports. Country and regional totals can overlap. Earlier estimates may change.",
     "remittances": "Personal transfers and compensation of employees received from abroad, divided by GDP. These figures include flows from all origins. They cannot show how much came from Canada. Coverage of informal transfers varies. Country and regional totals can overlap. Earlier estimates may change.",
-    "annualcpi": "World Bank series from IMF International Financial Statistics. Each economy has its own basket. These annual changes differ from the monthly year-over-year readings in Canada & the world. A falling positive rate still means rising prices. Country and regional totals can overlap. Earlier estimates may change."
+    "annualcpi": "World Bank series from IMF International Financial Statistics. Each economy has its own basket. These annual changes differ from the monthly year-over-year readings in Canada & the world. A falling positive rate still means rising prices. Country and regional totals can overlap. Earlier estimates may change.",
+    "localcpi": "Each rate compares the monthly consumer price index with its level 12 months earlier. Rates start in January 1995, or December 2003 for Iqaluit. The all-items series cover Canada, provinces and selected urban areas. The spending categories cover Canada as a whole. Different baskets and weights mean these changes cannot tell you where living costs are higher.",
+    "banknotes": "Each line shows one denomination’s share of the total face value of central bank notes outstanding on December 31. A single $100 bill carries as much value as five $20 bills. These shares cannot tell us how many notes people carry or how often they pay with cash. Coins are excluded. Canada’s K1K total includes retired Bank of Canada denominations still outstanding and excludes other issuers. Japan’s MACCV2 total includes older notes beyond the denominations listed. Japan’s breakdown starts in 1982 and its ¥2,000 series in 2000. Amounts are in local currency, rounded at source to thousands of Canadian dollars or hundreds of millions of yen.",
+    "municipalshare": "Canadian municipalities use their own accounts, excluding separately listed enterprises. A local sector covers all municipalities and other local public administrations in that province or territory. Canadian years refer to the fiscal year ending nearest December 31. CoolCode divides employee compensation by total expenses. South African metros use audited costs for the year to June 30. Employee costs exclude councillor pay. For years before 2023 the denominator sums reported expense lines. Different service responsibilities, utilities, outsourcing and accounting rules affect these shares. A higher share does not measure efficiency or pay per employee."
   },
   "stories": [
+    {
+      "k": "localcpi",
+      "id": "CA-HFX",
+      "other": "CA-VAN",
+      "names": [
+        "Halifax",
+        "Vancouver"
+      ],
+      "slug": "halifax-vancouver-inflation",
+      "title": "When did prices rise faster in Halifax than in Vancouver?",
+      "label": "Consumer prices · change from the same month a year ago (%)",
+      "style": "line",
+      "palette": "lagoon",
+      "new_chart": true,
+      "world": "prices",
+      "next": "canada-japan-banknotes",
+      "note": "Each rate compares the monthly consumer price index with its level 12 months earlier. Rates start in January 1995, or December 2003 for Iqaluit. The all-items series cover Canada, provinces and selected urban areas. The spending categories cover Canada as a whole. Different baskets and weights mean these changes cannot tell you where living costs are higher."
+    },
+    {
+      "k": "banknotes",
+      "id": "CA-100",
+      "other": "JP-10000",
+      "names": [
+        "Canada · $100",
+        "Japan · ¥10,000"
+      ],
+      "slug": "canada-japan-banknotes",
+      "title": "How much of Canada’s banknote value is in $100 bills?",
+      "label": "Share of banknote value at year-end (%)",
+      "style": "line",
+      "palette": "lagoon",
+      "new_chart": true,
+      "world": "banknotes",
+      "next": "vancouver-cape-town-expenses",
+      "note": "Each line shows one denomination’s share of the total face value of central bank notes outstanding on December 31. A single $100 bill carries as much value as five $20 bills. These shares cannot tell us how many notes people carry or how often they pay with cash. Coins are excluded. Canada’s K1K total includes retired Bank of Canada denominations still outstanding and excludes other issuers. Japan’s MACCV2 total includes older notes beyond the denominations listed. Japan’s breakdown starts in 1982 and its ¥2,000 series in 2000. Amounts are in local currency, rounded at source to thousands of Canadian dollars or hundreds of millions of yen."
+    },
+    {
+      "k": "municipalshare",
+      "id": "CA-5915022",
+      "other": "ZA-CPT",
+      "names": [
+        "Vancouver",
+        "Cape Town"
+      ],
+      "slug": "vancouver-cape-town-expenses",
+      "title": "What share of city expenses went to employees in Vancouver and Cape Town?",
+      "label": "Employee costs as a share of expenses (%)",
+      "style": "line",
+      "palette": "lagoon",
+      "new_chart": true,
+      "world": "municipal",
+      "next": "copper-canada-congo",
+      "note": "Canadian municipalities use their own accounts, excluding separately listed enterprises. A local sector covers all municipalities and other local public administrations in that province or territory. Canadian years refer to the fiscal year ending nearest December 31. CoolCode divides employee compensation by total expenses. South African metros use audited costs for the year to June 30. Employee costs exclude councillor pay. For years before 2023 the denominator sums reported expense lines. Different service responsibilities, utilities, outsourcing and accounting rules affect these shares. A higher share does not measure efficiency or pay per employee."
+    },
     {
       "k": "drcmines",
       "id": "CA-CU",
@@ -610,7 +670,7 @@
       "label": "Rice prices · change from a year earlier (%)",
       "style": "line",
       "palette": "lagoon",
-      "note": "Each rate compares consumer prices with the same month a year earlier. Compare Philippine inflation for all households with the basket for the lowest 30% by income, or isolate rice within each. The baskets reflect different spending patterns. Japan also publishes measures excluding fresh food and excluding both fresh food and energy. Malaysia reports 13 spending groups. Series begin at different dates and each publisher releases on its own schedule. Missing months stay blank. These rates tell you how fast prices changed, not which country is cheaper.",
+      "note": "Each rate compares consumer prices with the same month a year earlier. Compare Philippine inflation for all households with the basket for the lowest 30% by income, or isolate rice within each. The baskets reflect different spending patterns. Japan also publishes measures excluding fresh food and excluding both fresh food and energy. Malaysia reports 13 spending groups. Series begin at different dates and each publisher releases on its own schedule. Missing months stay blank. These rates tell you how fast prices changed, not which country is cheaper. Hong Kong reports the Composite CPI and 13 spending groups. CPI(A), (B) and (C) use baskets for households with lower, middle and higher spending respectively. Spending groups differ from income groups. Zero can include changes below 0.05% in magnitude.",
       "new_chart": true,
       "world": "prices",
       "names": [
@@ -906,7 +966,7 @@
       "label": "Births per day · each year’s daily average = 100",
       "style": "line",
       "palette": "lagoon",
-      "note": "An index of 110 means 10% more births per day than that place’s average for the year. CoolCode divides each month’s count by its calendar days and compares it with the sum of all 12 months divided by 365 or 366. Unknown months are excluded. Monthly sums can differ from published annual totals. This shows seasonality, not fertility rates or exact birthdays. Canada has gaps and excludes Yukon in 2017–2022. Ontario reports registrations and can revise recent counts. Iceland starts in 1878 because earlier counts include late fetal deaths. Sweden combines both sexes through 2024 and adds a small privacy adjustment from 2025. Smaller populations can show larger swings. Denmark starts in 1901 and the Netherlands in 1995. Both show only complete years and may revise recent counts. Estonia begins in 1927 and has no monthly figures for 1941 or 1943–1946.",
+      "note": "An index of 110 means 10% more births per day than that place’s average for the year. CoolCode divides each month’s count by its calendar days and compares it with the sum of all 12 months divided by 365 or 366. Unknown months are excluded. Monthly sums can differ from published annual totals. This shows seasonality, not fertility rates or exact birthdays. Canada has gaps and excludes Yukon in 2017–2022. Ontario reports registrations and can revise recent counts. Iceland starts in 1878 because earlier counts include late fetal deaths. Sweden combines both sexes through 2024 and adds a small privacy adjustment from 2025. Smaller populations can show larger swings. Denmark starts in 1901 and the Netherlands in 1995. Both show only complete years and may revise recent counts. Estonia begins in 1927 and has no monthly figures for 1941 or 1943–1946. Hong Kong counts births by month of occurrence from 1976. South Korea counts registrations by filing month from 2008. A birth can be registered later. Compare administrative timing separately from the month in which babies were born.",
       "next": "inflation-canada-germany",
       "new_chart": true,
       "world": "births"
@@ -6118,7 +6178,10 @@
     "density": "https://data.worldbank.org/indicator/EN.POP.DNST",
     "manufacturing": "https://data.worldbank.org/indicator/NV.IND.MANF.ZS",
     "remittances": "https://data.worldbank.org/indicator/BX.TRF.PWKR.DT.GD.ZS",
-    "annualcpi": "https://data.worldbank.org/indicator/FP.CPI.TOTL.ZG"
+    "annualcpi": "https://data.worldbank.org/indicator/FP.CPI.TOTL.ZG",
+    "localcpi": "https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=1810000401",
+    "banknotes": "https://www.bankofcanada.ca/rates/banking-and-financial-statistics/bank-of-canada-note-liabilities-formerly-k1/",
+    "municipalshare": "https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=1010016901"
   },
   "independentSources": {
     "papertitles": "https://openalex.org/",
@@ -6636,6 +6699,21 @@
     },
     "annualcpi": {
       "default": "TUR"
+    },
+    "localcpi": {
+      "default": "CA-VAN",
+      "kind": "Series",
+      "heading": "Compare two series for the same month"
+    },
+    "banknotes": {
+      "default": "JP-10000",
+      "kind": "Series",
+      "heading": "Compare two series for the same year"
+    },
+    "municipalshare": {
+      "default": "ZA-CPT",
+      "kind": "Series",
+      "heading": "Compare two series for the same year"
     }
   }
 }

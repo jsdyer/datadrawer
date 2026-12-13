@@ -135,6 +135,9 @@ def collect_source(meta, seed, index, errors):
         data = (seed / (key + (".csv" if key == "my" else ".json"))).read_bytes() if seed else get(url)
         if key == "jp":
             part = japan(json.loads(data))
+        elif key == "hk":
+            from drawers import hkstats
+            part = hkstats.prices(data)
         elif key == "my":
             part = malaysia(data)
         else:

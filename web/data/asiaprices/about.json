@@ -1,9 +1,9 @@
 {
   "id": "asiaprices",
   "adapter": "asiaprices",
-  "name": "Inflation in Japan, Malaysia and the Philippines",
+  "name": "Inflation in Hong Kong, Japan, Malaysia and the Philippines",
   "question": "How much more did rice prices rise for lower-income households in the Philippines?",
-  "publisher": "Statistics Bureau of Japan, Department of Statistics Malaysia and Philippine Statistics Authority",
+  "publisher": "Statistics Bureau of Japan, Department of Statistics Malaysia and Philippine Statistics Authority and the Hong Kong Census and Statistics Department",
   "region": "Asia",
   "period": "month",
   "minutes": 10080,
@@ -36,16 +36,33 @@
     "PH-RICE": "Philippines · rice",
     "PH-LOW": "Philippines · lowest 30% by income · all items",
     "PH-LOW-FOOD": "Philippines · lowest 30% by income · food and non-alcoholic drinks",
-    "PH-LOW-RICE": "Philippines · lowest 30% by income · rice"
+    "PH-LOW-RICE": "Philippines · lowest 30% by income · rice",
+    "HK": "Hong Kong · all items",
+    "HK-01": "Hong Kong · food and non-alcoholic beverages",
+    "HK-02": "Hong Kong · alcoholic beverages and tobacco",
+    "HK-03": "Hong Kong · clothing and footwear",
+    "HK-04": "Hong Kong · housing, water, electricity, gas and other fuels",
+    "HK-05": "Hong Kong · furnishings, household equipment and routine household maintenance",
+    "HK-06": "Hong Kong · health",
+    "HK-07": "Hong Kong · transport",
+    "HK-08": "Hong Kong · information and communication",
+    "HK-09": "Hong Kong · recreation, sport and culture",
+    "HK-10": "Hong Kong · education services",
+    "HK-11": "Hong Kong · restaurants and accommodation services",
+    "HK-12": "Hong Kong · insurance and financial services",
+    "HK-13": "Hong Kong · personal care, social protection and miscellaneous goods and services",
+    "HK-A": "Hong Kong · lower spending · all items",
+    "HK-B": "Hong Kong · middle spending · all items",
+    "HK-C": "Hong Kong · higher spending · all items"
   },
-  "keywords": "Japan Tokyo Malaysia Philippines Manila rice inflation food consumer prices CPI year over year DOSM PSA OpenSTAT Statistics Dashboard income energy Asia East Southeast",
+  "keywords": "Japan Tokyo Malaysia Philippines Manila rice inflation food consumer prices CPI year over year DOSM PSA OpenSTAT Statistics Dashboard income energy Asia East Southeast Hong Kong DATA.GOV.HK",
   "related": "",
-  "notes": "Each rate compares consumer prices with the same month a year earlier. Compare Philippine inflation for all households with the basket for the lowest 30% by income, or isolate rice within each. The baskets reflect different spending patterns. Japan also publishes measures excluding fresh food and excluding both fresh food and energy. Malaysia reports 13 spending groups. Series begin at different dates and each publisher releases on its own schedule. Missing months stay blank. These rates tell you how fast prices changed, not which country is cheaper.",
+  "notes": "Each rate compares consumer prices with the same month a year earlier. Compare Philippine inflation for all households with the basket for the lowest 30% by income, or isolate rice within each. The baskets reflect different spending patterns. Japan also publishes measures excluding fresh food and excluding both fresh food and energy. Malaysia reports 13 spending groups. Series begin at different dates and each publisher releases on its own schedule. Missing months stay blank. These rates tell you how fast prices changed, not which country is cheaper. Hong Kong reports the Composite CPI and 13 spending groups. CPI(A), (B) and (C) use baskets for households with lower, middle and higher spending respectively. Spending groups differ from income groups. Zero can include changes below 0.05% in magnitude.",
   "url": "https://openstat.psa.gov.ph/PXWeb/api/v1/en/DB/2M/PI/CPI/2018NEW/0012M4ACP23.px",
   "feed": "https://dashboard.e-stat.go.jp/api/1.0/Json/getData?Lang=EN&IndicatorCode=0703010601010030000,0703010601010030010,0703010601010030040&RegionCode=00000&Cycle=1",
-  "terms": "Japan PDL 1.0, Malaysia CC BY 4.0 and Philippine OpenSTAT attribution",
+  "terms": "Japan PDL 1.0, Malaysia CC BY 4.0 and Philippine OpenSTAT attribution · DATA.GOV.HK attribution",
   "licence": "https://dashboard.e-stat.go.jp/en/static/terms",
-  "attribution": "CoolCode shortened labels and aligned published monthly data from the Statistics Dashboard (https://dashboard.e-stat.go.jp/en/), Department of Statistics Malaysia (CC BY 4.0) and Philippine Statistics Authority OpenSTAT. This service uses the API feature of Statistics Dashboard, but the contents of this service are not guaranteed by the Statistics Bureau of Japan.",
+  "attribution": "CoolCode shortened labels and aligned published monthly data from the Statistics Dashboard (https://dashboard.e-stat.go.jp/en/), Department of Statistics Malaysia (CC BY 4.0) and Philippine Statistics Authority OpenSTAT. This service uses the API feature of Statistics Dashboard, but the contents of this service are not guaranteed by the Statistics Bureau of Japan. Hong Kong data © Government of the Hong Kong Special Administrative Region, Census and Statistics Department, via DATA.GOV.HK.",
   "sources": [
     {
       "key": "jp",
@@ -89,6 +106,16 @@
       "terms": "OpenSTAT · credit the Philippine Statistics Authority",
       "method": "POST",
       "selection": "GET metadata then POST PXWeb JSON for the Philippines, the lowest 30% by income. Choose all items, food and non-alcoholic beverages and rice for every month, excluding annual averages."
+    },
+    {
+      "key": "hk",
+      "service": "Hong Kong Census and Statistics Department · DATA.GOV.HK",
+      "terms": "DATA.GOV.HK · reuse with attribution and acknowledgement of ownership",
+      "licence": "https://data.gov.hk/en/terms-and-conditions",
+      "url": "https://www.censtatd.gov.hk/api/get.php?id=510-60003&lang=en&full_series=1",
+      "source": "https://data.gov.hk/en-data/dataset/hk-censtatd-tablechart-510-60003",
+      "office": "Hong Kong Census and Statistics Department",
+      "selection": "510-60003 · Reported monthly year-on-year changes in Composite CPI by COICOP division plus all-items CPI(A), CPI(B) and CPI(C) by household spending range."
     }
   ]
 }

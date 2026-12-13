@@ -15,7 +15,8 @@ class Comparisons(TestCase):
         drawers = {}
         for topic, key in TOPICS.items():
             base = root / "web" / "data" / key
-            drawers[key] = read(base / "about.json")
+            dates = read(base / "index.json")["latest"]
+            drawers[key] = dict(read(base / "about.json"), first=min(dates), last=max(dates))
             result = series(base, topic)
             if topic == "cars":
                 share, count, total = result["places"]["electric"]["2025-05"]
@@ -25,13 +26,27 @@ class Comparisons(TestCase):
                 self.assertEqual(result["places"]["CA-CU"]["2019-01"][0], 100)
                 self.assertEqual(result["places"]["CD-CU"]["2023-01"][:3], [200.09, 2842022, "tonnes"])
                 self.assertEqual(result["places"]["CA-CO"]["2023-01"][2], "tonnes")
+            elif topic == "banknotes":
+                percent, amount, total, currency, code = result["places"]["CA-100"]["2025-01"]
+                self.assertAlmostEqual(percent, 100 * amount/total, places=7)
+                self.assertEqual((currency, code), ("CAD", "K1H"))
+                self.assertEqual(result["places"]["JP-10000"]["2025-01"][3], "JPY")
+            elif topic == "municipal":
+                v = result["places"]["CA-5915022"]["2020-01"]
+                self.assertAlmostEqual(v[0], 100 * v[1]/v[2], delta=0.005)
+                self.assertEqual(v[3], "CAD")
+                self.assertEqual(result["places"]["ZA-CPT"]["2020-01"][4], "30 Jun 2020")
+                self.assertEqual(result["groups"]["CA-BC"], "local sector")
             elif topic not in {"morocco", "cape"}:
                 self.assertIn("CAN", result["places"])
             self.assertEqual(set(result["labels"]), set(result["places"]))
         directory = inventory(drawers, [])
         charts, refs, _ = split_charts(directory, api_register(directory, []))
         providers = {row["name"]: row["collections"] for row in charts["active"]}
-        self.assertEqual(len(providers["Bank of Canada Valet"]), 2)
+        self.assertEqual({c["id"] for c in providers["Bank of Canada Valet"]},
+                         {"banknotes", "pricepace", "andesrates"})
+        self.assertFalse(any("DATA.GO.KR" in k for k in providers))
+        self.assertTrue(any("DATA.GO.KR" in s["name"] for s in refs["other_inputs"]))
         self.assertEqual(len(providers["Statistics Sweden PxWeb"]), 1)
         self.assertIn("TAB6654", providers["Statistics Sweden PxWeb"][0]["additional_requests"][0]["url"])
         self.assertEqual({r["kind"] for r in refs["other_inputs"]}, {"Published file", "Published table"})
@@ -41,7 +56,13 @@ class Comparisons(TestCase):
         base = root / "web/data"
         prices = assemble(base, "prices")
         self.assertGreaterEqual(len(prices["places"]), 71)
-        for code in ("PH", "MY", "JP", "PH-LOW-RICE"):
+        self.assertEqual(prices["places"]["CA-VAN"]["2026-10"], [2.5,162.3,166.4,"v41692930"])
+        self.assertEqual(prices["places"]["HK"]["2026-10"], [2.2])
+        self.assertEqual(prices["drawerFor"]["CAN"], "localcpi")
+        self.assertEqual(prices["groups"]["CA-HFX"], "Canada · urban areas")
+        self.assertEqual(prices["groups"]["CA-BC"], "Canada · provinces")
+        self.assertEqual(prices["groups"]["CA-RENT"], "Canada · categories")
+        for code in ("PH", "MY", "JP", "PH-LOW-RICE","HK","HK-A"):
             self.assertEqual(prices["drawerFor"][code], "asiaprices")
         self.assertEqual(prices["places"]["PH"]["2026-11"], [7.4])
         self.assertEqual(prices["places"]["PH-LOW"]["2026-11"], [9.1])

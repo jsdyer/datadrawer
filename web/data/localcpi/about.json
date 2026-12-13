@@ -1,0 +1,329 @@
+{
+  "id": "localcpi",
+  "adapter": "localcpi",
+  "name": "Inflation across Canada",
+  "question": "When did prices rise faster in Halifax than in Vancouver?",
+  "publisher": "Statistics Canada",
+  "region": "Canada",
+  "period": "month",
+  "minutes": 10080,
+  "cadence": "Checked weekly",
+  "complete_history": true,
+  "minimum_periods": 380,
+  "signed": true,
+  "unit": "%",
+  "default": "CAN",
+  "labels": {
+    "CAN": "Canada · all items",
+    "CA-FOOD": "Canada · food",
+    "CA-STORES": "Canada · food purchased from stores",
+    "CA-OUT": "Canada · food purchased from restaurants",
+    "CA-SHELTER": "Canada · shelter",
+    "CA-RENT": "Canada · rent",
+    "CA-POWER": "Canada · electricity",
+    "CA-HOME": "Canada · household operations, furnishings and equipment",
+    "CA-CLOTHES": "Canada · clothing and footwear",
+    "CA-TRANSPORT": "Canada · transportation",
+    "CA-GAS": "Canada · gasoline",
+    "CA-HEALTH": "Canada · health and personal care",
+    "CA-RECREATION": "Canada · recreation, education and reading",
+    "CA-ALCOHOL": "Canada · alcoholic beverages, tobacco products and recreational cannabis",
+    "CA-NL": "Newfoundland and Labrador · all items",
+    "CA-STJ": "St. John's, Newfoundland and Labrador · all items",
+    "CA-PE": "Prince Edward Island · all items",
+    "CA-CHS": "Charlottetown and Summerside, Prince Edward Island · all items",
+    "CA-NS": "Nova Scotia · all items",
+    "CA-HFX": "Halifax, Nova Scotia · all items",
+    "CA-NB": "New Brunswick · all items",
+    "CA-SJN": "Saint John, New Brunswick · all items",
+    "CA-QC": "Quebec · all items",
+    "CA-QUE": "Québec, Quebec · all items",
+    "CA-MTL": "Montréal, Quebec · all items",
+    "CA-ON": "Ontario · all items",
+    "CA-OTT": "Ottawa-Gatineau, Ontario part, Ontario/Quebec · all items",
+    "CA-TOR": "Toronto, Ontario · all items",
+    "CA-TBY": "Thunder Bay, Ontario · all items",
+    "CA-MB": "Manitoba · all items",
+    "CA-WPG": "Winnipeg, Manitoba · all items",
+    "CA-SK": "Saskatchewan · all items",
+    "CA-REG": "Regina, Saskatchewan · all items",
+    "CA-SAS": "Saskatoon, Saskatchewan · all items",
+    "CA-AB": "Alberta · all items",
+    "CA-EDM": "Edmonton, Alberta · all items",
+    "CA-YYC": "Calgary, Alberta · all items",
+    "CA-BC": "British Columbia · all items",
+    "CA-VAN": "Vancouver, British Columbia · all items",
+    "CA-VIC": "Victoria, British Columbia · all items",
+    "CA-YXY": "Whitehorse, Yukon · all items",
+    "CA-YZF": "Yellowknife, Northwest Territories · all items",
+    "CA-YFB": "Iqaluit, Nunavut · all items"
+  },
+  "keywords": "Canadian CPI cost of living price change inflation food groceries restaurants electricity rent shelter gasoline provinces cities Halifax Vancouver Whitehorse Iqaluit",
+  "related": "",
+  "notes": "Each rate compares the monthly consumer price index with its level 12 months earlier. Rates start in January 1995, or December 2003 for Iqaluit. The all-items series cover Canada, provinces and selected urban areas. The spending categories cover Canada as a whole. Different baskets and weights mean these changes cannot tell you where living costs are higher.",
+  "url": "https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=1810000401",
+  "feed": "https://www150.statcan.gc.ca/n1/tbl/csv/18100004-eng.zip",
+  "terms": "Statistics Canada Open Licence",
+  "licence": "https://www.statcan.gc.ca/en/terms-conditions/open-licence",
+  "attribution": "Adapted from Statistics Canada, Table 18-10-0004-01, Consumer Price Index, monthly, not seasonally adjusted, for the reference months shown. This does not constitute an endorsement by Statistics Canada of this product. CoolCode calculated 100 × (index ÷ index 12 months earlier − 1), rounded to one decimal place.",
+  "vectors": {
+    "v41690973": {
+      "id": "CAN",
+      "geo": "Canada",
+      "product": "All-items",
+      "first": "1994-01"
+    },
+    "v41690974": {
+      "id": "CA-FOOD",
+      "geo": "Canada",
+      "product": "Food",
+      "first": "1994-01"
+    },
+    "v41690975": {
+      "id": "CA-STORES",
+      "geo": "Canada",
+      "product": "Food purchased from stores",
+      "first": "1994-01"
+    },
+    "v41691046": {
+      "id": "CA-OUT",
+      "geo": "Canada",
+      "product": "Food purchased from restaurants",
+      "first": "1994-01"
+    },
+    "v41691050": {
+      "id": "CA-SHELTER",
+      "geo": "Canada",
+      "product": "Shelter",
+      "first": "1994-01"
+    },
+    "v41691052": {
+      "id": "CA-RENT",
+      "geo": "Canada",
+      "product": "Rent",
+      "first": "1994-01"
+    },
+    "v41691063": {
+      "id": "CA-POWER",
+      "geo": "Canada",
+      "product": "Electricity",
+      "first": "1994-01"
+    },
+    "v41691067": {
+      "id": "CA-HOME",
+      "geo": "Canada",
+      "product": "Household operations, furnishings and equipment",
+      "first": "1994-01"
+    },
+    "v41691108": {
+      "id": "CA-CLOTHES",
+      "geo": "Canada",
+      "product": "Clothing and footwear",
+      "first": "1994-01"
+    },
+    "v41691128": {
+      "id": "CA-TRANSPORT",
+      "geo": "Canada",
+      "product": "Transportation",
+      "first": "1994-01"
+    },
+    "v41691136": {
+      "id": "CA-GAS",
+      "geo": "Canada",
+      "product": "Gasoline",
+      "first": "1994-01"
+    },
+    "v41691153": {
+      "id": "CA-HEALTH",
+      "geo": "Canada",
+      "product": "Health and personal care",
+      "first": "1994-01"
+    },
+    "v41691170": {
+      "id": "CA-RECREATION",
+      "geo": "Canada",
+      "product": "Recreation, education and reading",
+      "first": "1994-01"
+    },
+    "v41691206": {
+      "id": "CA-ALCOHOL",
+      "geo": "Canada",
+      "product": "Alcoholic beverages, tobacco products and recreational cannabis",
+      "first": "1994-01"
+    },
+    "v41691244": {
+      "id": "CA-NL",
+      "geo": "Newfoundland and Labrador",
+      "product": "All-items",
+      "first": "1994-01"
+    },
+    "v41692846": {
+      "id": "CA-STJ",
+      "geo": "St. John's, Newfoundland and Labrador",
+      "product": "All-items",
+      "first": "1994-01"
+    },
+    "v41691379": {
+      "id": "CA-PE",
+      "geo": "Prince Edward Island",
+      "product": "All-items",
+      "first": "1994-01"
+    },
+    "v41692852": {
+      "id": "CA-CHS",
+      "geo": "Charlottetown and Summerside, Prince Edward Island",
+      "product": "All-items",
+      "first": "1994-01"
+    },
+    "v41691513": {
+      "id": "CA-NS",
+      "geo": "Nova Scotia",
+      "product": "All-items",
+      "first": "1994-01"
+    },
+    "v41692858": {
+      "id": "CA-HFX",
+      "geo": "Halifax, Nova Scotia",
+      "product": "All-items",
+      "first": "1994-01"
+    },
+    "v41691648": {
+      "id": "CA-NB",
+      "geo": "New Brunswick",
+      "product": "All-items",
+      "first": "1994-01"
+    },
+    "v41692864": {
+      "id": "CA-SJN",
+      "geo": "Saint John, New Brunswick",
+      "product": "All-items",
+      "first": "1994-01"
+    },
+    "v41691783": {
+      "id": "CA-QC",
+      "geo": "Quebec",
+      "product": "All-items",
+      "first": "1994-01"
+    },
+    "v41692870": {
+      "id": "CA-QUE",
+      "geo": "Québec, Quebec",
+      "product": "All-items",
+      "first": "1994-01"
+    },
+    "v41692876": {
+      "id": "CA-MTL",
+      "geo": "Montréal, Quebec",
+      "product": "All-items",
+      "first": "1994-01"
+    },
+    "v41691919": {
+      "id": "CA-ON",
+      "geo": "Ontario",
+      "product": "All-items",
+      "first": "1994-01"
+    },
+    "v41692882": {
+      "id": "CA-OTT",
+      "geo": "Ottawa-Gatineau, Ontario part, Ontario/Quebec",
+      "product": "All-items",
+      "first": "1994-01"
+    },
+    "v41692888": {
+      "id": "CA-TOR",
+      "geo": "Toronto, Ontario",
+      "product": "All-items",
+      "first": "1994-01"
+    },
+    "v41692894": {
+      "id": "CA-TBY",
+      "geo": "Thunder Bay, Ontario",
+      "product": "All-items",
+      "first": "1994-01"
+    },
+    "v41692055": {
+      "id": "CA-MB",
+      "geo": "Manitoba",
+      "product": "All-items",
+      "first": "1994-01"
+    },
+    "v41692900": {
+      "id": "CA-WPG",
+      "geo": "Winnipeg, Manitoba",
+      "product": "All-items",
+      "first": "1994-01"
+    },
+    "v41692191": {
+      "id": "CA-SK",
+      "geo": "Saskatchewan",
+      "product": "All-items",
+      "first": "1994-01"
+    },
+    "v41692906": {
+      "id": "CA-REG",
+      "geo": "Regina, Saskatchewan",
+      "product": "All-items",
+      "first": "1994-01"
+    },
+    "v41692912": {
+      "id": "CA-SAS",
+      "geo": "Saskatoon, Saskatchewan",
+      "product": "All-items",
+      "first": "1994-01"
+    },
+    "v41692327": {
+      "id": "CA-AB",
+      "geo": "Alberta",
+      "product": "All-items",
+      "first": "1994-01"
+    },
+    "v41692918": {
+      "id": "CA-EDM",
+      "geo": "Edmonton, Alberta",
+      "product": "All-items",
+      "first": "1994-01"
+    },
+    "v41692924": {
+      "id": "CA-YYC",
+      "geo": "Calgary, Alberta",
+      "product": "All-items",
+      "first": "1994-01"
+    },
+    "v41692462": {
+      "id": "CA-BC",
+      "geo": "British Columbia",
+      "product": "All-items",
+      "first": "1994-01"
+    },
+    "v41692930": {
+      "id": "CA-VAN",
+      "geo": "Vancouver, British Columbia",
+      "product": "All-items",
+      "first": "1994-01"
+    },
+    "v41692936": {
+      "id": "CA-VIC",
+      "geo": "Victoria, British Columbia",
+      "product": "All-items",
+      "first": "1994-01"
+    },
+    "v41692598": {
+      "id": "CA-YXY",
+      "geo": "Whitehorse, Yukon",
+      "product": "All-items",
+      "first": "1994-01"
+    },
+    "v41692722": {
+      "id": "CA-YZF",
+      "geo": "Yellowknife, Northwest Territories",
+      "product": "All-items",
+      "first": "1994-01"
+    },
+    "v41713432": {
+      "id": "CA-YFB",
+      "geo": "Iqaluit, Nunavut",
+      "product": "All-items",
+      "first": "2002-12"
+    }
+  }
+}

@@ -1,4 +1,16 @@
 export const topics = {
+  banknotes: {
+    pair: ["CA-100", "JP-10000"],
+    title: "How much of the money in circulation is in large bills?",
+    unit: "Share of banknote value outstanding on December 31 (%) · coins excluded",
+    slug: "canada-japan-banknotes",
+  },
+  municipal: {
+    pair: ["CA-5915022", "ZA-CPT"],
+    title: "How much of municipal spending goes to employees?",
+    unit: "Employee costs as a share of expenses (%) · fiscal years",
+    slug: "vancouver-cape-town-expenses",
+  },
   mines: {
     pair: ["CA-CU", "CD-CU"],
     title: "How has mine production changed since 2019?",
@@ -67,7 +79,7 @@ export function pairFor(data, topic, a, b) {
 }
 export const ordinal = (m) => Number(m.slice(0, 4)) * 12 + Number(m.slice(5));
 export const dated = (topic) => ["rates", "policy", "cape"].includes(topic);
-const yearly = (topic) => ["morocco", "mines"].includes(topic);
+export const yearly = (topic) => ["morocco", "mines", "municipal", "banknotes"].includes(topic);
 export const displayTime = (time, topic) =>
   yearly(topic) ? time.slice(0, 4) : monthLabel(time);
 
@@ -111,7 +123,7 @@ export function compare(data, topic, a, b, period) {
     m,
     x: left[m],
     y: right[m],
-    delta: +(left[m][0] - right[m][0]).toFixed(6),
+    delta: +(left[m][0] - right[m][0]).toFixed(topic === "banknotes" ? 9 : 6),
   }));
   if (!rows.length) throw new Error("No observations in common");
   const best = (project) =>
@@ -127,13 +139,37 @@ export function compare(data, topic, a, b, period) {
   };
 }
 export const amount = (v, topic) =>
-  topic === "morocco"
+  topic === "banknotes" && v !== 0 && Math.abs(v) < 0.01
+    ? String(+v.toPrecision(3))
+    : topic === "morocco"
     ? v.toLocaleString("en-CA")
     : v.toFixed(topic === "births" ? 1 : 2);
 export const value = (v, topic) =>
   amount(v, topic) + (["births", "morocco", "mines"].includes(topic) ? "" : "%");
 export function finding(series, topic, names) {
   const { rows, peaks } = series;
+  if (topic === "banknotes" || topic === "municipal") {
+    const start = rows[0], end = rows.at(-1);
+    if (rows.length === 1) return "Only " + displayTime(end.m,topic) + " appears in both series.";
+    if (topic === "banknotes") {
+      const canadian = names.findIndex(name => name === "Canada · $100");
+      if (canadian !== -1) {
+        const key = canadian ? "y" : "x";
+        const crossed = rows.findIndex(r => r[key][0] > 50);
+        if (crossed > 0)
+          return "In " + displayTime(rows[crossed].m,topic) +
+            ", $100 bills passed half of Canadian banknote value. By " +
+            displayTime(end.m,topic) + " their share was " + value(end[key][0],topic) + ".";
+      }
+    }
+    const from = displayTime(start.m,topic), to = displayTime(end.m,topic);
+    return "From " + from + " to " + to + ", " +
+      ["x","y"].map((key,i) => {
+        const diff = +(end[key][0] - start[key][0]).toFixed(9);
+        return names[i] + (diff ? (diff > 0 ? " rose " : " fell ") +
+          amount(Math.abs(diff), topic) + " percentage points" : " was unchanged");
+      }).join(" and ") + ".";
+  }
   if (topic === "mines") {
     const r = rows.at(-1);
     return "From 2019 to " + r.m.slice(0, 4) + ", " + [r.x, r.y].map(([index], i) =>
@@ -214,7 +250,7 @@ export function finding(series, topic, names) {
       if (topic === "births")
         return (
           names[i] +
-          " had its busiest month in " +
+          " peaked in " +
           date +
           ", " +
           (peak - 100).toFixed(1) +
@@ -238,18 +274,26 @@ export function toCSV(rows, topic, a, b, sources = []) {
     a,
     b,
     "first_minus_second_" +
-      (topic === "mines" ? "index_points" : annual
+      (topic === "mines" ? "index_points" : topic === "morocco"
         ? "guest_nights"
         : topic === "births"
           ? "index_points"
           : "percentage_points"),
   ];
+  const fields = {
+    municipal: ["employee_costs","expenses","currency","fiscal_end","provisional","expense_basis","treasury_publication"],
+    banknotes: ["denomination_value","total_notes_value","currency","source_code"],
+    prices: ["index_year_ago","index_now","statcan_vector"],
+  }[topic];
+  const detail = [a,b].map((code,i) => fields && rows[0]?.[i ? "y" : "x"].length > 1);
+  for (const [i,code] of [a,b].entries())
+    if (detail[i]) cols.push(...fields.map(k => code + "_" + k));
   if (topic === "cars") cols.push(a+"_count", b+"_count", "total_cars");
   if (topic === "mines")
     for (const code of [a,b]) cols.push(code+"_quantity", code+"_unit", code+"_provisional");
   if (dated(topic)) cols.push("as_of");
   if (topic === "births")
-    cols.push(a + "_births", b + "_births", "calendar_days");
+    cols.push(...[a,b].map(k => k + (["CA-ON","KOR"].includes(k) ? "_registrations" : "_births")), "calendar_days");
   if (sources.length) cols.push("credits_and_licences");
   const escape = (s) =>
     /[",\r\n]/.test(s)
@@ -263,6 +307,8 @@ export function toCSV(rows, topic, a, b, sources = []) {
         x[0],
         y[0],
         delta,
+        ...(detail[0] ? x.slice(1) : []),
+        ...(detail[1] ? y.slice(1) : []),
         ...(topic === "cars" ? [x[1],y[1],x[2]] : []),
         ...(topic === "mines" ? [...x.slice(1), ...y.slice(1)] : []),
         ...(dated(topic)
