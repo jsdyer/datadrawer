@@ -86,7 +86,7 @@
     "airpair": {
       "title": "Air Pair",
       "url": "/airpair/",
-      "revision": "d4e141ad7e655a90d07b82e26d28e592cd89e4d8",
+      "revision": "327ebd3bbb8f2e0120560b5a87b659b3ebd6e8be",
       "services": [
         {
           "name": "BC hourly air quality",
@@ -119,8 +119,18 @@
           "evidence": [
             "https://github.com/jsdyer/airpair/blob/d4e141ad7e655a90d07b82e26d28e592cd89e4d8/scripts/refresh.py#L23"
           ]
+        },
+        {
+          "name": "Open-Meteo historical wind · ERA5",
+          "host": "archive-api.open-meteo.com",
+          "kind": "api",
+          "evidence": [
+            "https://github.com/jsdyer/airpair/blob/327ebd3bbb8f2e0120560b5a87b659b3ebd6e8be/web/calendar.mjs#L31",
+            "https://github.com/jsdyer/airpair/blob/327ebd3bbb8f2e0120560b5a87b659b3ebd6e8be/scripts/refresh_calendar.py#L43"
+          ]
         }
-      ]
+      ],
+      "reviewed": "2026-12-13"
     },
     "algorithmwatch": {
       "title": "Algorithm Watch",
@@ -1303,7 +1313,7 @@
     "chirproom": {
       "title": "Chirp Room",
       "url": "/chirproom/",
-      "revision": "c45fee1cf01e0742203e2fbfae68f394088c779e",
+      "revision": "4f261c7df17b1cc26f53322be3c1513a07bc1ecd",
       "services": [
         {
           "name": "Gravitational Wave Open Science Center",
@@ -1313,7 +1323,8 @@
             "https://github.com/jsdyer/chirproom/blob/c45fee1cf01e0742203e2fbfae68f394088c779e/scripts/three_sites.py#L9"
           ]
         }
-      ]
+      ],
+      "reviewed": "2026-12-13"
     },
     "chordsteps": {
       "title": "Chord Steps",
@@ -1543,7 +1554,7 @@
     "contractpatterns": {
       "title": "Contract Patterns",
       "url": "/contractpatterns/",
-      "revision": "106b48b7721230d9beb869dd2c4ee516fd923859",
+      "revision": "d92cc42c984ee5beaea277bd3cb8ac5bc2374107",
       "services": [
         {
           "name": "Open Government Canada CKAN DataStore",
@@ -1553,7 +1564,8 @@
             "https://github.com/jsdyer/contractpatterns/blob/106b48b7721230d9beb869dd2c4ee516fd923859/scripts/collect.py#L40"
           ]
         }
-      ]
+      ],
+      "reviewed": "2026-12-13"
     },
     "corporateghosts": {
       "title": "Corporate Ghosts",
@@ -2852,8 +2864,9 @@
     "govtrackercensus": {
       "title": "Gov Tracker Census",
       "url": "/govtrackercensus/",
-      "revision": "ba2b4515728f0e9c4118354656fd7cb09b30bd5f",
-      "services": []
+      "revision": "a29eae570ccb702c6949011b0b319d5584de02a2",
+      "services": [],
+      "reviewed": "2026-12-13"
     },
     "granttrail": {
       "title": "Grant Trail",
@@ -3696,7 +3709,7 @@
     "lastmilepercentile": {
       "title": "Canadian Internet Speed Test & ISP Comparison",
       "url": "/lastmilepercentile/",
-      "revision": "fe9f30bd89cebc725aa729423e2420987a337a22",
+      "revision": "a5c9e7a09bc98c0c87f813fc3169dac8108f8dd9",
       "services": [
         {
           "name": "Measurement Lab cache manifest",
@@ -3722,7 +3735,8 @@
             "https://github.com/jsdyer/lastmilepercentile/blob/fe9f30bd89cebc725aa729423e2420987a337a22/scripts/nightly.py#L7"
           ]
         }
-      ]
+      ],
+      "reviewed": "2026-12-13"
     },
     "lastrefill": {
       "title": "Last Refill",
@@ -4137,7 +4151,7 @@
     "measurebench": {
       "title": "Measure Bench",
       "url": "/measurebench/",
-      "revision": "4c6891b2cef0ebf2754c966deb3299246421c7f8",
+      "revision": "0ddc1e5448f6f3eb821f807268b18abdf2134f25",
       "services": [
         {
           "name": "Wolfram Alpha · live answers only",
@@ -4148,7 +4162,8 @@
             "https://github.com/jsdyer/jsdyer.github.io/blob/7d1f0d8734d744ef6bf82feb119cc38d4898fa34/services/cloudflare-visitor/second-batch-gateway.js#L179"
           ]
         }
-      ]
+      ],
+      "reviewed": "2026-12-13"
     },
     "measuredhere": {
       "title": "Measured Here",
@@ -5193,7 +5208,7 @@
     "priceatlas": {
       "title": "Canadian Grocery Price Comparison",
       "url": "/priceatlas/",
-      "revision": "b6ce50f26d80a4194071c83b0c7856b8c2e92456",
+      "revision": "f0f218b20b9630705707eca47c695d22020b748f",
       "services": [
         {
           "name": "Nutrition North Canada community eligibility",
@@ -5202,8 +5217,18 @@
           "evidence": [
             "https://github.com/jsdyer/priceatlas/blob/b6ce50f26d80a4194071c83b0c7856b8c2e92456/scripts/north.py#L38"
           ]
+        },
+        {
+          "name": "Statistics Canada Web Data Service · hourly wages",
+          "host": "www150.statcan.gc.ca",
+          "kind": "api",
+          "evidence": [
+            "https://github.com/jsdyer/priceatlas/blob/f0f218b20b9630705707eca47c695d22020b748f/scripts/wages.py#L18",
+            "https://github.com/jsdyer/priceatlas/blob/f0f218b20b9630705707eca47c695d22020b748f/scripts/wages.py#L53"
+          ]
         }
-      ]
+      ],
+      "reviewed": "2026-12-13"
     },
     "prizepaths": {
       "title": "Prize Paths",
@@ -5773,17 +5798,20 @@
     "releasereceipt": {
       "title": "Release Receipt",
       "url": "/releasereceipt/",
-      "revision": "092068ea41a8438f05f8b0292839366edb98bc53",
+      "revision": "4bc468a75da4062189ae7079beeec05627342b58",
       "services": [
         {
           "name": "Statistics Canada Web Data Service",
           "host": "www150.statcan.gc.ca",
           "kind": "api",
           "evidence": [
-            "https://github.com/jsdyer/releasereceipt/blob/092068ea41a8438f05f8b0292839366edb98bc53/web/watch-model.mjs#L1"
+            "https://github.com/jsdyer/releasereceipt/blob/092068ea41a8438f05f8b0292839366edb98bc53/web/watch-model.mjs#L1",
+            "https://github.com/jsdyer/releasereceipt/blob/4bc468a75da4062189ae7079beeec05627342b58/scripts/vintages.py#L14",
+            "https://github.com/jsdyer/releasereceipt/blob/4bc468a75da4062189ae7079beeec05627342b58/scripts/vintages.py#L93"
           ]
         }
-      ]
+      ],
+      "reviewed": "2026-12-13"
     },
     "renewalbench": {
       "title": "Renewal Bench",
@@ -6328,8 +6356,9 @@
     "sciencearcade": {
       "title": "Science Arcade",
       "url": "/sciencearcade/",
-      "revision": "f1f9375e7ca0120c4e959b40f7fb722f652c7b45",
-      "services": []
+      "revision": "2c77b49a1a3543047d567d169f3b090ccb7b7978",
+      "services": [],
+      "reviewed": "2026-12-13"
     },
     "scorecard": {
       "title": "Policy Rate Scorecard",
@@ -6619,8 +6648,9 @@
     "shopfrontdiary": {
       "title": "Shopfront Diary",
       "url": "/shopfrontdiary/",
-      "revision": "706e9bbd2b56a63bf02d6462b496913b6616edf8",
-      "services": []
+      "revision": "d351b4da53085bef4c5342a4fa9456b04ba13a4c",
+      "services": [],
+      "reviewed": "2026-12-13"
     },
     "shortagediary": {
       "title": "Shortage Diary",
@@ -6720,8 +6750,9 @@
     "slowweb": {
       "title": "Slow Web",
       "url": "/slowweb/",
-      "revision": "bb8df0e681bad35c04b78660159745f7cbef9190",
-      "services": []
+      "revision": "75ac1aafc7a51ae11c4eb784b708ee76a7ab12d1",
+      "services": [],
+      "reviewed": "2026-12-13"
     },
     "snowcourses": {
       "title": "Snow Courses",
@@ -6874,14 +6905,16 @@
     "sunledger": {
       "title": "Sun Ledger",
       "url": "/sunledger/",
-      "revision": "a0d666c7a4bcf5397cfa40991966af0e7b1f7a53",
+      "revision": "9e7b61153de1d8e40fb50df64cb9665eb5cb172b",
       "services": [
         {
           "name": "European Commission JRC · PVGIS solar production",
           "host": "re.jrc.ec.europa.eu",
           "kind": "api",
           "evidence": [
-            "https://github.com/jsdyer/sunledger/blob/a0d666c7a4bcf5397cfa40991966af0e7b1f7a53/scripts/pvgis.py#L10"
+            "https://github.com/jsdyer/sunledger/blob/a0d666c7a4bcf5397cfa40991966af0e7b1f7a53/scripts/pvgis.py#L10",
+            "https://github.com/jsdyer/sunledger/blob/9e7b61153de1d8e40fb50df64cb9665eb5cb172b/scripts/pvgis.py#L16",
+            "https://github.com/jsdyer/sunledger/blob/9e7b61153de1d8e40fb50df64cb9665eb5cb172b/scripts/pvgis.py#L50"
           ]
         },
         {
@@ -6900,7 +6933,8 @@
             "https://github.com/jsdyer/sunledger/blob/584b5b53fec10a71f7ef6103fb817d925db11b29/web/daylight/model.mjs#L9"
           ]
         }
-      ]
+      ],
+      "reviewed": "2026-12-13"
     },
     "sunshineledger": {
       "title": "Sunshine Ledger",
@@ -7311,7 +7345,7 @@
     "transitreceipt": {
       "title": "Transit Receipt",
       "url": "/transitreceipt/",
-      "revision": "2abd14145bca9bcf090f3268e641ff8ca1f9a9a6",
+      "revision": "eb373aa3b3f4338d78901f1257f97ba08c194240",
       "services": [
         {
           "name": "Fintraffic · Digitraffic passenger rail",
@@ -7393,7 +7427,8 @@
             "https://github.com/jsdyer/transitreceipt/blob/4a8f83c63a30251a9e7ab62ec357eae2192c7448/scripts/world.py#L135"
           ]
         }
-      ]
+      ],
+      "reviewed": "2026-12-13"
     },
     "translationdesk": {
       "title": "Translation Desk",
@@ -7651,7 +7686,7 @@
     "weatherarchive": {
       "title": "Weather Archive",
       "url": "/weatherarchive/",
-      "revision": "0e0f175b85bbe9e894bfe05130e33630c542a3cd",
+      "revision": "298512efb7c86997bd8ab0a686e5f6c431e7f4be",
       "services": [
         {
           "name": "Copernicus Climate Data Store ERA5",
@@ -7736,7 +7771,8 @@
             "https://github.com/jsdyer/weatherarchive/blob/fcfee56c41d39e0aaa7609bb85947226ae90777f/climate/climate.mjs#L191"
           ]
         }
-      ]
+      ],
+      "reviewed": "2026-12-13"
     },
     "weatherwindow": {
       "title": "Weather Window",

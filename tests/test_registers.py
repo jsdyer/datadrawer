@@ -19,6 +19,22 @@ class DirectoryTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             tool_register({'tools':{'datadrawer':{}}})
 
+    def test_reused_files_and_additional_queries_do_not_inflate_api_counts(self):
+        from urllib.parse import urlsplit
+        tools=tool_register(json.loads((HERE/'tool-sources.json').read_text()))['tools']
+        notes=json.loads((HERE.parent/'web/data/companion-apis.json').read_text())
+        files={(s['tool'],urlsplit(s['endpoint']).hostname) for s in notes}
+        for tool,host in [('airpair','archive-api.open-meteo.com'),('priceatlas','www150.statcan.gc.ca'),
+                          ('releasereceipt','www150.statcan.gc.ca'),('sunledger','re.jrc.ec.europa.eu')]:
+            matches=[s for s in tools[tool]['services'] if s['kind']=='api' and s['host']==host]
+            self.assertEqual(len(matches),1)
+            self.assertIn((tool,host),files)
+        for tool,host in [('sciencearcade','archive.stsci.edu'),('weatherarchive','climate.weather.gc.ca'),
+                          ('airpair','cwfis.cfs.nrcan.gc.ca'),('airpair','data-donnees.az.ec.gc.ca'),
+                          ('govtrackercensus','coolcode.ca'),('shopfrontdiary','coolcode.ca')]:
+            self.assertIn((tool,host),files)
+            self.assertFalse(any(s['host']==host for s in tools[tool]['services']))
+
     def test_sky_wheel_has_no_target_catalogue(self):
         register=tool_register(json.loads((HERE/'tool-sources.json').read_text()))
         sky=register['tools']['skygeometry']
