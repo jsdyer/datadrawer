@@ -506,7 +506,7 @@
     "bidwindow": {
       "title": "Bid Window",
       "url": "/bidwindow/",
-      "revision": "0fa78e87c819c11d2291a5157f056fc1b3747609",
+      "revision": "6731d430adf6ce7ee2e291a2f8ee47fffd3bc4f0",
       "services": [
         {
           "name": "CanadaBuys · all tender notices",
@@ -530,6 +530,14 @@
           "kind": "feed",
           "evidence": [
             "https://github.com/jsdyer/bidwindow/blob/0fa78e87c819c11d2291a5157f056fc1b3747609/scripts/chile.py#L22"
+          ]
+        },
+        {
+          "name": "Nigeria · NOCOPO via Open Contracting Partnership",
+          "host": "data.open-contracting.org",
+          "kind": "feed",
+          "evidence": [
+            "https://github.com/jsdyer/bidwindow/blob/6731d430adf6ce7ee2e291a2f8ee47fffd3bc4f0/scripts/nigeria.py#L11"
           ]
         },
         {
@@ -2873,7 +2881,7 @@
     "gridpulse": {
       "title": "Grid Pulse",
       "url": "/gridpulse/",
-      "revision": "fa419067a805c26fcae004aab8209f515879a13a",
+      "revision": "d0e2526b5b279f110048af427dd7fcdf4cef6067",
       "services": [
         {
           "name": "Alberta Electric System Operator",
@@ -2884,11 +2892,27 @@
           ]
         },
         {
+          "name": "Bundesnetzagentur · SMARD Germany",
+          "host": "www.smard.de",
+          "kind": "api",
+          "evidence": [
+            "https://github.com/jsdyer/gridpulse/blob/d0e2526b5b279f110048af427dd7fcdf4cef6067/scripts/generation_mix.py#L38"
+          ]
+        },
+        {
           "name": "CODERS provincial demand",
           "host": "api.sesit.ca",
           "kind": "api",
           "evidence": [
             "https://github.com/jsdyer/gridpulse/blob/1cf57f3412be2932c7b81fcc07d0301929c5d64e/scripts/source_views.py#L95"
+          ]
+        },
+        {
+          "name": "Energinet · generation in Denmark",
+          "host": "api.energidataservice.dk",
+          "kind": "api",
+          "evidence": [
+            "https://github.com/jsdyer/gridpulse/blob/d0e2526b5b279f110048af427dd7fcdf4cef6067/scripts/generation_mix.py#L30"
           ]
         },
         {
@@ -7195,8 +7219,16 @@
     "transitreceipt": {
       "title": "Transit Receipt",
       "url": "/transitreceipt/",
-      "revision": "4a8f83c63a30251a9e7ab62ec357eae2192c7448",
+      "revision": "2abd14145bca9bcf090f3268e641ff8ca1f9a9a6",
       "services": [
+        {
+          "name": "Fintraffic · Digitraffic passenger rail",
+          "host": "rata.digitraffic.fi",
+          "kind": "api",
+          "evidence": [
+            "https://github.com/jsdyer/transitreceipt/blob/2abd14145bca9bcf090f3268e641ff8ca1f9a9a6/web/finland.mjs#L3"
+          ]
+        },
         {
           "name": "Halifax Transit GTFS Realtime",
           "host": "gtfs.halifax.ca",

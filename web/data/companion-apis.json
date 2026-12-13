@@ -1853,5 +1853,45 @@
     "use": "Compare median water coverage in the same calendar month across years. Each percentage describes the mapped area and cannot tell you how full a reservoir is.",
     "refresh": "Saved examples and on-demand refresh through CoolCode’s /api/radarscenes/observations route",
     "no_signup": true
+  },
+  {
+    "tool": "transitreceipt",
+    "name": "Fintraffic · Digitraffic passenger rail",
+    "endpoint": "https://rata.digitraffic.fi/api/v1/metadata/stations",
+    "view": "https://coolcode.ca/transitreceipt/?view=finland&station=TPE",
+    "access": "Public API",
+    "join_fields": "Station short code, train number, departure date, scheduled time",
+    "use": "Resolve a passenger station, then query live-trains/station/{code} and separate actual times from estimates.",
+    "refresh": "Visitor request"
+  },
+  {
+    "tool": "gridpulse",
+    "name": "Energinet · generation in Denmark",
+    "endpoint": "https://api.energidataservice.dk/dataset/ProductionConsumptionSettlement",
+    "view": "https://coolcode.ca/gridpulse/generation-mix/",
+    "access": "Public API",
+    "join_fields": "Month and generation technology",
+    "use": "Compare Denmark and Canada by wind share or total production.",
+    "refresh": "Monthly"
+  },
+  {
+    "tool": "gridpulse",
+    "name": "Bundesnetzagentur · SMARD Germany",
+    "endpoint": "https://www.smard.de/app/chart_data/4067/DE/4067_DE_month_1735686000000.json",
+    "view": "https://coolcode.ca/gridpulse/generation-mix/",
+    "access": "Public API",
+    "join_fields": "Month and generation technology",
+    "use": "Compare public grid generation by source in Germany. This example returns a year of monthly data for one series.",
+    "refresh": "Monthly"
+  },
+  {
+    "tool": "bidwindow",
+    "name": "Nigeria · NOCOPO via Open Contracting Partnership",
+    "endpoint": "https://data.open-contracting.org/en/publication/64/download?name=full.jsonl.gz",
+    "view": "https://coolcode.ca/bidwindow/nigeria/",
+    "access": "Public bulk download",
+    "join_fields": "Opening year, tender period, procedure",
+    "use": "Compare shares by bidding window with CanadaBuys. Missing or invalid periods are excluded and counted separately.",
+    "refresh": "Weekly check"
   }
 ]

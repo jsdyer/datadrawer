@@ -75,6 +75,16 @@ def credit(d):
 def world_fact(k, name, points, labels):
     """Use the same observations as the selected chart, including revised months."""
     last = points[-1][1]
+    if k == "drcmines" and len(points[-1]) == 3:
+        t, left, right = next(p for p in reversed(points) if None not in p)
+        return (f"By {t[:4]}, Canadian recoverable copper output had changed by {left-100:+.1f}% "
+                f"and DR Congo’s copper output by {right-100:+.1f}% from 2019.")
+    if k == "mycars" and len(points[-1]) == 3:
+        return (f"In {labels[-1]}, electric cars made up {last:.2f}% of registrations "
+                f"and hybrids {points[-1][2]:.2f}%.")
+    if k == "jplaws" and name == "All catalogue entries":
+        i = max(range(len(points)), key=lambda j: points[j][1])
+        return f"The catalogue has {points[i][1]:,.0f} entries first issued in {labels[i][:4]}, the most for any one year."
     if k == "onlinesales":
         i = max(range(len(points)), key=lambda j: points[j][1])
         peak = datetime.strptime(labels[i], "%Y-%m").strftime("%B %Y")
@@ -632,14 +642,21 @@ class Pictures:
                 if slug in self.front:
                     card = static_card(self.front[slug], "../")
                     links = [f'<a href="../?drawer={key}&amp;id={code}#explore">{escape(name)}</a>'
-                             for code, name in meta["labels"].items()]
-                    card += '<p>Explore individual records · ' + " · ".join(links) + '</p>'
+                             for code, name in meta.get("labels", {}).items()]
+                    if not links:
+                        links = [f'<a href="../?drawer={key}&amp;id={code}#explore">{escape(name)}</a>'
+                                 for code,name in zip([story["id"],story["other"]],story["names"])]
+                    body = " · ".join(links)
+                    card += (f"<details><summary>Explore all {len(links)} series</summary><p>{body}</p></details>"
+                             if len(links) > 9 else '<p>Explore individual records · ' + body + '</p>')
                 else:
                     card = (f'<h2>{escape(story["title"])}</h2><p>Awaiting a verified chart series. '
                             f'<a href="{escape(meta["url"])}">{escape(meta["publisher"])}</a></p>')
                 if key == "dhshomes":
                     card += '<p><a href="../households/">Compare household possessions and electricity by survey →</a></p>'
-                elif story.get("world") in ("rates", "prices", "births", "morocco", "policy", "cape"):
+                elif story.get("world") == "countries":
+                    card += f'<p><a href="../compare-places/?topic=world&amp;metric={key}&amp;a={story["id"]}&amp;b={story["other"]}&amp;view=amount">Choose your own countries →</a></p>'
+                elif story.get("world") in ("mines", "cars", "rates", "prices", "births", "morocco", "policy", "cape"):
                     topic = story["world"]
                     ids = f'&amp;a={story["id"]}&amp;b={story["other"]}' if story.get("other") else ""
                     card += f'<p><a href="../world/?topic={topic}{ids}">Explore this comparison →</a></p>'

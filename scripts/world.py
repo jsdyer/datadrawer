@@ -4,7 +4,7 @@ import math
 import re
 
 TOPICS = {"prices": "pricepace", "rates": "andesrates", "births": "nordicbirths",
-          "policy": "sarbrates", "morocco": "morocco", "cape": "capedams"}
+          "cars": "mycars", "mines": "drcmines", "policy": "sarbrates", "morocco": "morocco", "cape": "capedams"}
 
 
 def series(base, topic):
@@ -28,6 +28,10 @@ def series(base, topic):
                 if month in values or not math.isfinite(value):
                     raise ValueError(f"Invalid {code} in {month}")
                 point = [value]
+                if topic == "cars":
+                    point.extend([r["count"], r["total"]])
+                if topic == "mines":
+                    point.extend([r["quantity"], r["quantity_unit"], r.get("provisional", False)])
                 if topic == "births":
                     point.extend([r["births"], r["days"]])
                 if topic in ("rates", "policy"):
@@ -47,7 +51,7 @@ def series(base, topic):
 
 def assemble(data, topic):
     doc = series(data / TOPICS[topic], topic)
-    extras = [series(data / k, topic) for k in ("brazilprices", "argprices")] if topic == "prices" else []
+    extras = [series(data / k, topic) for k in ("brazilprices", "argprices", "asiaprices")] if topic == "prices" else []
     doc["origins"], doc["drawerFor"] = {}, {}
     for part in [doc, *extras]:
         key = part["id"]

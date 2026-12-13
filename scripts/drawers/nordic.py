@@ -4,6 +4,7 @@ import calendar
 import csv
 import io
 import json
+import re
 import zipfile
 from collections import defaultdict
 from itertools import product
@@ -21,6 +22,8 @@ TABLES = {
     "is": ("Ár", "Mánuður", [str(m) for m in MONTHS], {}),
     "fi": ("timeperiod_y", "kuukausi_1_20060101", ["M" + m for m in PADDED],
            {"contentscode": ["synt-vm01"]}),
+    # Estonia's code 1 is the annual total, 2...13 are January...December.
+    "ee": ("Aasta", "Sünnikuu", [str(m + 1) for m in MONTHS], {}),
     "no": ("Tid", "Maaned", PADDED, {"ContentsCode": ["Fodte"]}),
     "se1": ("Tid", "Manad", PADDED, {"Kon": ["1", "2"], "ContentsCode": ["000000NG"]}),
     "se2": ("Tid", "Manad", PADDED, {"Kon": ["TotSa"], "ContentsCode": ["00000878"]}),
@@ -29,7 +32,7 @@ TABLES = {
 
 def query(key):
     """The v2 services accept GET. PxWeb v1 expects a JSON POST."""
-    if key not in ("is", "fi"):
+    if key not in ("is", "fi", "ee"):
         return None
     year, month, codes, fixed = TABLES[key]
     variables = {year: [], month: codes, **fixed}
@@ -62,14 +65,20 @@ def px_years(source, data):
         y = natural(cell[year])
         if y < source.get("first_year", 0):
             continue  # Iceland's table includes late fetal deaths before 1878.
+        if key == "ee" and count is None and y in {1941, 1943, 1944, 1945, 1946}:
+            # Five years have no monthly figures. Reject a partial year below.
+            continue
         if type(count) is not int or count < 0:
             raise ValueError(f"Missing or invalid count in {y}")
         counts[y][codes.index(cell[month])] += count
     note = {
+        "ee": "CoolCode calculations from Statistics Estonia RV10 · CC BY-SA 4.0.",
         "se1": "Monthly count combines both sexes.",
         "se2": "Published counts include small privacy adjustments.",
     }.get(key, "")
     for y, values in sorted(counts.items()):
+        if key == "ee" and min(values) <= 0:
+            raise ValueError(f"Incomplete Estonian year {y}")
         yield y, values, note
 
 
@@ -116,6 +125,48 @@ def canada(data):
         yield y, [months[m] for m in MONTHS], note
 
 
+def calendar_years(source, data):
+    """Read time series with one record per month and ignore annual totals."""
+    years = defaultdict(dict)
+    if source["key"] == "dk":
+        rows = csv.DictReader(io.StringIO(data.decode("utf-8-sig")), delimiter=";")
+        for record in rows:
+            if record["BEVÆGELSEV"] != "Livebirths":
+                raise ValueError("Check StatBank movement")
+            match = re.fullmatch(r"(\d{4})M(\d{2})", record["TID"])
+            if not match:
+                raise ValueError("Invalid StatBank period")
+            year, month = map(int, match.groups())
+            unique(years[year], month, natural(record["INDHOLD"]))
+        note = "CoolCode calculations from Statistics Denmark BEV3A."
+    else:
+        doc = json.loads(data)
+        if any(k.endswith("nextLink") for k in doc):
+            raise ValueError("Incomplete StatLine response")
+        for record in doc["value"]:
+            code = record["Periods"]
+            if re.fullmatch(r"\d{4}JJ00", code):
+                continue  # Annual total
+            match = re.fullmatch(r"(\d{4})MM(\d{2})", code)
+            count = record["LiveBirths_2"]
+            if not match or type(count) is not int or count < 1:
+                raise ValueError("Invalid CBS month or count")
+            year, month = map(int, match.groups())
+            unique(years[year], month, count)
+        note = "CoolCode calculations from Statistics Netherlands (CBS) 83474ENG."
+
+    if not years:
+        raise ValueError("No birth records")
+    last = max(years)
+    for year in range(source["first_year"], last + 1):
+        months = years[year]
+        if year == last and len(months) < 12 and sorted(months) == list(range(1, len(months) + 1)):
+            continue  # Wait for December before calculating a daily average.
+        if sorted(months) != list(MONTHS):
+            raise ValueError(f"Incomplete calendar year {year}")
+        yield year, [months[m] for m in MONTHS], note
+
+
 def observations(source, seed):
     def fetch(label, url, body=None):
         if seed:
@@ -127,6 +178,8 @@ def observations(source, seed):
         for t, _, rows in ontario(dict(source, feed=source["url"]), fetch):
             (births,) = [r["profile"] for r in rows if r["id"] == "births"]
             yield int(t[:4]), births, "Ontario registrations. Recent figures are preliminary."
+    elif key in {"dk", "nl"}:
+        yield from calendar_years(source, fetch(key, source["url"]))
     elif key == "can":
         yield from canada(fetch(key, source["url"]))
     else:

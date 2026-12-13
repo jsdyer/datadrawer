@@ -1,4 +1,4 @@
-"""Offline checks for the six central banks in the month-end comparison."""
+"""Offline checks for the central banks in the month-end comparison."""
 
 import csv
 from datetime import date
@@ -68,11 +68,15 @@ class MonthEndTest(unittest.TestCase):
 
     def test_history_integrity_and_rolling_latest(self):
         # A missing country can be invisible in the total number of periods.
+        next_month = {'JP': '2000-08', 'ID': '2005-07', 'TR': '2002-02', 'TH': '2000-05'}
         records = []
         for year in range(2000, 2027):
             for number in range(1, 13):
                 month = f"{year}-{number:02d}"
                 for area in rates.AREAS:
+                    if (month < next_month.get(area, "2000-01") or
+                        (area == "JP" and ("2001-03" < month < "2006-03" or "2013-04" < month < "2016-09"))):
+                        continue
                     if ((area == "AR" and (month == "2001-12" or month > "2025-06"))
                             or (area == "MA" and month < "2001-01")
                             or (area == "PE" and month < "2003-09")):
@@ -84,8 +88,11 @@ class MonthEndTest(unittest.TestCase):
         get.assert_called_once_with(META["feed"], accept="application/vnd.sdmx.data+csv;version=1.0.0")
         history = {month: {row["id"]: row for row in rows} for month, _, rows, _ in result}
         self.assertEqual(max(history), "2026-02")
-        self.assertEqual(len(history["2026-02"]), 5)
+        self.assertEqual(len(history["2026-02"]), len(rates.AREAS) - 1)
         self.assertNotIn("ARG", history["2001-12"])
+        self.assertNotIn("JPN", history["2016-08"])
+        self.assertIn("JPN", history["2016-09"])
+        self.assertIn("EUR", history["2000-01"])
         del history["2026-02"]["MAR"]
         with tempfile.TemporaryDirectory() as tmp:
             base = Path(tmp)

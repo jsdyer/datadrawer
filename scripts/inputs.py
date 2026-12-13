@@ -257,7 +257,10 @@ def inventory(drawers, cards):
                 provider = providers.setdefault(s["service"], dict(
                     source=safe(s["source"]), terms=s["terms"],
                     licence=safe(s["licence"]), kind=s.get("kind", "api")))
-                if s.get("key") in {"is", "fi"} and k == "nordicbirths":
+                if k == "asiaprices" and s["key"] == "ph":
+                    provider["request"] = dict(service=s["service"], method="POST", url=safe(s["url"]),
+                                               documentation=safe(s["source"]), access="No key", selection=s["selection"])
+                if s.get("key") in {"is", "fi", "ee"} and k == "nordicbirths":
                     from drawers.nordic import query
                     provider["request"] = dict(service=s["service"], method="POST", url=safe(s["url"]),
                                                documentation=safe(s["source"]), body=query(s["key"]),

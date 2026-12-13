@@ -1,0 +1,42 @@
+{
+  "id": "jplaws",
+  "adapter": "jplaws",
+  "name": "How old is Japan’s law catalogue?",
+  "question": "Which years account for the most entries in Japan’s current law catalogue?",
+  "publisher": "Digital Agency of Japan · e-Gov Law Search",
+  "region": "Asia",
+  "period": "year",
+  "minutes": 43200,
+  "cadence": "Checked every 30 days",
+  "complete_history": true,
+  "minimum_periods": 155,
+  "unit": "catalogue entries",
+  "default": "total",
+  "labels": {
+    "total": "All catalogue entries",
+    "Act": "Acts",
+    "CabinetOrder": "Cabinet orders",
+    "MinisterialOrdinance": "Ministerial ordinances",
+    "Rule": "Rules",
+    "ImperialOrder": "Imperial orders",
+    "other": "Constitution and mixed types"
+  },
+  "keywords": "Japan Japanese law e-Gov laws legislation history records enactment promulgation dates regulation cabinet ministerial orders acts Digital Agency",
+  "related": "",
+  "notes": "Each entry in Japan’s e-Gov catalogue counts once, in its original year of promulgation. An old entry can have many later amendments. A zero means the catalogue at check time had no matching entries. Past records can leave the catalogue, so the chart cannot measure how many laws were enacted each year or tell you which are in force. The newest year may be incomplete. Entries with several types count once under mixed types. Follow a year’s source link for the Japanese catalogue records in JSON.",
+  "url": "https://laws.e-gov.go.jp/",
+  "feed": "https://laws.e-gov.go.jp/api/2/laws?limit=1000&offset=0",
+  "terms": "Public Data License 1.0 · cite e-Gov Law Search and identify edits",
+  "licence": "https://laws.e-gov.go.jp/terms",
+  "attribution": "CoolCode counted records by original promulgation year and translated type labels using e-Gov Law Search (https://laws.e-gov.go.jp/), Digital Agency of Japan, under the Public Data License 1.0.",
+  "api_access": "open",
+  "request": {
+    "service": "Japan · e-Gov Law API",
+    "method": "GET",
+    "url": "https://laws.e-gov.go.jp/api/2/laws?limit=1000&offset=0",
+    "documentation": "https://laws.e-gov.go.jp/api/2/swagger-ui/",
+    "format": "JSON",
+    "access": "No key",
+    "selection": "Follow next_offset through the full catalogue. Count unique law IDs by original promulgation date and type."
+  }
+}

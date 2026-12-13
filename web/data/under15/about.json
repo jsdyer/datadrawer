@@ -1,0 +1,23 @@
+{
+  "id": "under15",
+  "name": "Population under 15",
+  "question": "How young is Tanzania compared with Canada?",
+  "publisher": "World Bank · World Development Indicators",
+  "url": "https://data.worldbank.org/indicator/SP.POP.0014.TO.ZS",
+  "terms": "CC BY 4.0 · charted by CoolCode",
+  "licence": "https://creativecommons.org/licenses/by/4.0/",
+  "feed": "https://api.worldbank.org/v2/en/indicator/SP.POP.0014.TO.ZS?downloadformat=csv",
+  "unit": "% of population",
+  "default": "TZA",
+  "notes": "UN population estimates for ages 0–14 as a share of everyone in the country. Changes reflect migration, survival and births. This share can fall even as the number of children grows. Country and regional totals can overlap. Earlier estimates may change.",
+  "keywords": "World countries Canada children youth aging population demographics Tanzania Ethiopia DRC Philippines",
+  "period": "year",
+  "minutes": 10080,
+  "cadence": "Checked weekly",
+  "adapter": "historical",
+  "minimum_periods": 40,
+  "related": "",
+  "indicator": "SP.POP.0014.TO.ZS",
+  "retain_coverage": true,
+  "region": "Worldwide"
+}

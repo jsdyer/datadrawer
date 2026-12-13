@@ -1,0 +1,40 @@
+{
+  "id": "mycars",
+  "adapter": "mycars",
+  "name": "Malaysia’s car registrations by fuel",
+  "question": "When did electric cars first account for one in twenty registrations in Malaysia?",
+  "publisher": "Road Transport Department (JPJ), Ministry of Transport Malaysia",
+  "region": "Malaysia",
+  "period": "month",
+  "minutes": 10080,
+  "cadence": "Monthly data checked weekly",
+  "complete_history": true,
+  "minimum_periods": 323,
+  "unit": "%",
+  "default": "electric",
+  "labels": {
+    "electric": "Electric",
+    "hybrid": "Hybrid",
+    "petrol": "Petrol",
+    "diesel": "Diesel",
+    "greendiesel": "Green diesel",
+    "other": "Other"
+  },
+  "keywords": "Malaysia Asia car registrations electric vehicle EV petrol gasoline diesel hybrid fuel mix JPJ transport data.gov.my",
+  "related": "",
+  "notes": "Each line shows the percentage of cars registered in Malaysia that month in one fuel category. Compare electric cars with hybrids to see how their shares change. The figures count registrations. Sales and the total fleet on the road can look different. The source lists green diesel separately and combines hybrids. A category absent from the monthly breakdown counts as zero only when the other categories add up to the published total. Small totals can magnify swings in the shares.",
+  "url": "https://data.gov.my/data-catalogue/registrations_type_fuel",
+  "feed": "https://api.data.gov.my/data-catalogue?id=registrations_type_fuel&filter=car@type&limit=5000",
+  "terms": "CC BY 4.0 · credit the source and describe changes",
+  "licence": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "Road Transport Department (JPJ), Ministry of Transport Malaysia, Monthly Vehicle Registrations by Vehicle and Fuel Type via data.gov.my, CC BY 4.0. CoolCode selected cars and calculated each fuel’s share of monthly registrations.",
+  "api_access": "open",
+  "request": {
+    "service": "Malaysia Open API · Data Catalogue",
+    "url": "https://api.data.gov.my/data-catalogue?id=registrations_type_fuel&filter=car@type&limit=5000",
+    "method": "GET",
+    "documentation": "https://developer.data.gov.my/static-api/data-catalogue",
+    "access": "No key",
+    "selection": "Monthly JPJ registrations for cars only, by fuel and all fuels, since January 2000."
+  }
+}

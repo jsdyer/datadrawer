@@ -31,11 +31,11 @@ export function places(data, homes, world=false) {
   return list.sort((a,b) => a.name.localeCompare(b.name, 'en'));
 }
 
-export function overlap(pair) {
+export function overlap(pair, points=false) {
   const months = range(Math.max(...pair.map(a => a.start)),
     Math.min(...pair.map(a => a.start + a.values.length - 1)));
   const reported = months.filter(m => pair.every(a => Number.isFinite(value(a,m))));
-  const starts = reported.slice(0,-1).filter(m => pair.every(a => value(a,m) > 0));
+  const starts = reported.slice(0,-1).filter(m => points || pair.every(a => value(a,m) > 0));
   return {starts, ends:reported.filter(m => m > starts[0])};
 }
 export function windowFor({starts, ends}, requestedStart, requestedEnd, step=12) {
@@ -47,18 +47,20 @@ export function windowFor({starts, ends}, requestedStart, requestedEnd, step=12)
     valid.find(m => m >= end - step*5) ?? valid.at(-1);
   return [start,end];
 }
-export function rows(pair, from, to) {
+export function rows(pair, from, to, points=false) {
   return range(from, to).map(n => {
     const amounts = pair.map(p => value(p, n));
-    const changes = amounts.map((amount, i) => change(amount, value(pair[i],from)));
+    const changes = amounts.map((amount, i) => points ?
+      (amount === null ? null : amount - value(pair[i],from)) : change(amount, value(pair[i],from)));
     return {n, amounts, changes};
   });
 }
-export function csv(series, pair, homes, annualUnit='') {
+export function csv(series, pair, homes, annualUnit='', points=false, source='') {
   const stamp = annualUnit ? String : key;
   const unit = annualUnit || (homes ? 'average price GBP' : 'total movements');
   const header = [annualUnit?'Year':'Month', ...pair.map(p => p.name + ' ' + unit + ' (' + (p.vector || p.id) + ')'),
-    ...pair.map(p => p.name + ' change from ' + stamp(series[0].n) + ' (%)')];
-  return [header, ...series.map(row => [stamp(row.n), ...row.amounts, ...row.changes.map(x => x?.toFixed(4))])]
+    ...pair.map(p => p.name + ' change from ' + stamp(series[0].n) + (points?' (percentage points)':' (%)'))];
+  if(source)header.push('Source and licence');
+  return [header, ...series.map(row => [stamp(row.n), ...row.amounts, ...row.changes.map(x => x?.toFixed(4)), ...(source?[source]:[])])]
     .map(line => line.map(x => '"' + String(x ?? '').replaceAll('"','""') + '"').join(',')).join('\r\n');
 }

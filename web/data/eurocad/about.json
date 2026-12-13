@@ -1,0 +1,36 @@
+{
+  "id": "eurocad",
+  "name": "The Canadian dollar cost of one euro",
+  "question": "How different was the last euro quote from the monthly average?",
+  "publisher": "Deutsche Bundesbank and European Central Bank",
+  "region": "Canada and Europe",
+  "period": "month",
+  "minutes": 10080,
+  "cadence": "Checked weekly",
+  "adapter": "cadquotes",
+  "complete_history": true,
+  "minimum_periods": 300,
+  "unit": "CAD per EUR",
+  "default": "end",
+  "labels": {
+    "end": "Month-end",
+    "average": "Monthly average"
+  },
+  "keywords": "currency foreign exchange interest travel money Canada CAD FX Deutsche Bundesbank and European Central Bank",
+  "related": "",
+  "notes": "Each number is the Canadian dollars quoted for one euro. A higher value means a euro cost more Canadian dollars. Compare the published month-end quote (A01) with the average (A02). Reference rates exclude retail fees.",
+  "url": "https://www.bundesbank.de/en/statistics/exchange-rates",
+  "feed": "https://api.statistiken.bundesbank.de/rest/data/BBEX3/M.CAD.EUR.BB.AC.A01+A02?format=csv",
+  "terms": "ESCB reuse terms · credit the source and retain original figures",
+  "licence": "https://www.bundesbank.de/en/homepage/user-information/terms-of-use-regarding-the-reuse-of-escb-statistics-621188",
+  "attribution": "Source: ECB statistics and Deutsche Bundesbank, BBEX3. The Bundesbank calculates the monthly averages from daily ECB euro reference rates.",
+  "api_access": "open",
+  "request": {
+    "service": "Bundesbank SDMX · euro reference rates",
+    "url": "https://api.statistiken.bundesbank.de/rest/data/BBEX3/M.CAD.EUR.BB.AC.A01+A02?format=csv",
+    "documentation": "https://api.statistiken.bundesbank.de/",
+    "method": "GET",
+    "access": "No key",
+    "selection": "Each number is the Canadian dollars quoted for one euro. A higher value means a euro cost more Canadian dollars. Compare the published month-end quote (A01) with the average (A02). Reference rates exclude retail fees."
+  }
+}

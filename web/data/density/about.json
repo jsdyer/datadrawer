@@ -1,0 +1,23 @@
+{
+  "id": "density",
+  "name": "Population density",
+  "question": "How many people live on a square kilometre of land on average?",
+  "publisher": "World Bank · World Development Indicators",
+  "url": "https://data.worldbank.org/indicator/EN.POP.DNST",
+  "terms": "CC BY 4.0 · charted by CoolCode",
+  "licence": "https://creativecommons.org/licenses/by/4.0/",
+  "feed": "https://api.worldbank.org/v2/en/indicator/EN.POP.DNST?downloadformat=csv",
+  "unit": "people per km² of land",
+  "default": "BGD",
+  "notes": "Midyear population divided by land area, excluding inland water. National averages can mask dense cities and large sparsely populated regions. Boundaries and estimates can change. Country and regional totals can overlap. Earlier estimates may change.",
+  "keywords": "World countries Canada people land Bangladesh Pakistan Indonesia population density",
+  "period": "year",
+  "minutes": 10080,
+  "cadence": "Checked weekly",
+  "adapter": "historical",
+  "minimum_periods": 40,
+  "related": "",
+  "indicator": "EN.POP.DNST",
+  "retain_coverage": true,
+  "region": "Worldwide"
+}

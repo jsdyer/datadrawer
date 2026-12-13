@@ -22,12 +22,47 @@ const topic = Object.hasOwn(topics, params.get("topic"))
   : "prices";
 const rules = topics[topic];
 el(topic).setAttribute("aria-current", "page");
+// The links remain available without script. On phones show the same destinations in a picker.
+for (const [selector, id, title] of [
+  [".drawer-views", "page-picker", "Data Drawer view"],
+  [".topics", "topic-picker", "Chart topic"],
+]) {
+  const nav = document.querySelector(selector);
+  const picker = node("select", "");
+  picker.id = id;
+  picker.setAttribute("aria-label",title);
+  for (const link of nav.querySelectorAll("a"))
+    picker.add(new Option(link.textContent, link.getAttribute("href"), false, link.hasAttribute("aria-current")));
+  picker.onchange = () => { location.href = picker.value; };
+  nav.append(picker);
+  nav.classList.add("compact");
+}
 const birth = topic === "births",
   rates = topic === "rates" || topic === "policy",
-  annual = topic === "morocco";
+  cars = topic === "cars",
+  mines = topic === "mines",
+  stays = topic === "morocco",
+  annual = stays || mines;
 const monthLabel = (m) => displayTime(m, topic);
 const examples = {
+  mines: [
+    ["Copper", "CA-CU", "CD-CU"], ["Cobalt", "CA-CO", "CD-CO"],
+    ["Gold", "CA-AU", "CD-AU"], ["Canadian copper & gold", "CA-CU", "CA-AU"],
+  ],
+  cars: [
+    ["Electric & hybrid", "electric", "hybrid", "60"],
+    ["Petrol & electric", "petrol", "electric"],
+    ["Diesel & hybrid", "diesel", "hybrid", "120"],
+  ],
+  births: [
+    ["Canada & Denmark", "CAN", "DNK"], ["Estonia & Netherlands", "EST", "NLD"],
+    ["Iceland & Denmark", "ISL", "DNK"],
+  ],
   prices: [
+    ["Canada & Japan", "CAN", "JP", "60"],
+    ["Philippines by income", "PH", "PH-LOW", "60"],
+    ["Rice by income", "PH-RICE", "PH-LOW-RICE", "36"],
+    ["Malaysia & Canada", "MY", "CAN", "60"],
     ["Canada & Brazil", "CAN", "BR", "60"],
     ["Canada & Argentina", "CAN", "ARG"],
     ["São Paulo & Rio", "BR-3501", "BR-3301"],
@@ -36,6 +71,10 @@ const examples = {
   ],
   policy: [
     ["Canada & South Africa", "CAN", "ZAF"],
+    ["Canada & Japan", "CAN", "JPN"],
+    ["Canada & Türkiye", "CAN", "TUR", "120"],
+    ["China & euro area", "CHN", "EUR"],
+    ["Indonesia & Thailand", "IDN", "THA"],
     ["Brazil & Peru", "BRA", "PER"],
     ["Morocco & Canada", "MAR", "CAN"],
   ],
@@ -89,9 +128,22 @@ function start(data) {
     };
     presets.append(btn);
   }
+  if (presets.children.length) {
+    const choices = node("select", "");
+    choices.setAttribute("aria-label", "Example comparisons");
+    choices.id = "example-picker";
+    const buttons = [...presets.children];
+    choices.add(new Option("Try another comparison…",""));
+    buttons.forEach((btn,i) => choices.add(new Option(btn.textContent, String(i))));
+    choices.onchange = () => {
+      if (choices.value) buttons[Number(choices.value)].click();
+      choices.value = "";
+    };
+    presets.append(choices);
+  }
   if (annual) el("slider").setAttribute("aria-label", "Inspect year");
   function setOptions(select, selected, restrict = false) {
-    if (!annual && topic !== "prices")
+    if (!stays && topic !== "prices")
       return options(select, choices, selected);
     const groups = new Map();
     for (const [code, text] of choices) {
@@ -102,8 +154,11 @@ function start(data) {
             destination: "Destinations",
             total: "National totals",
           }[data.groups[code]]
-        : ["CAN", "ARG", "BR", "DEU"].includes(code)
+        : ["CAN", "ARG", "BR", "DEU","JP","MY","PH"].includes(code)
           ? "National · all items"
+          : code.startsWith("JP-") ? "Japan · exclusions"
+          : code.startsWith("MY-") ? "Malaysia · categories"
+          : code.startsWith("PH-") ? "Philippines · category or income group"
           : code === "DEFOOD"
             ? "Germany · category"
             : code.startsWith("BR")
@@ -156,7 +211,7 @@ function start(data) {
     }
     el("credit").textContent = docs.map((d) => d.credit).join(" ");
     el("method").textContent = docs.map((d) => d.notes).join(" ");
-    if (annual) {
+    if (stays) {
       const licence = node(
         "a",
         "Moroccan source credits and database under ODbL 1.0",
@@ -172,11 +227,15 @@ function start(data) {
   el("period").firstChild.textContent = birth ? "Shared year" : "Period";
   el("measure").textContent = rules.unit;
   el("card").href = "../?stream=1&card=" + rules.slug;
-  const pointUnit = birth
+  const pointUnit = birth || mines
     ? "index points"
     : annual
       ? "guest nights"
       : "percentage points";
+  const detail = p => mines
+      ? p[1].toLocaleString("en-CA") + " " + p[2] + (p[3] ? " (provisional)" : "")
+      : cars ? p[1].toLocaleString("en-CA") + " of " + p[2].toLocaleString("en-CA") + " cars"
+      : birth ? p[1].toLocaleString("en-CA") + " births" : "";
   function update(wanted, time) {
     [a, b] = pairFor(data, topic, a, b);
     const { credits, checked } = provenance();
@@ -193,7 +252,7 @@ function start(data) {
       : [a, b].includes("DEFOOD")
         ? "How did German food prices compare?"
         : rules.title;
-    if (annual)
+    if (stays)
       el("question").textContent = {
         market: "Which origin accounted for more guest nights?",
         total: "Who accounted for more guest nights?",
@@ -211,10 +270,12 @@ function start(data) {
     }
     const slug =
       {
+        asiaprices: "philippines-rice-prices",
         argprices: "argentina-food-prices",
         brazilprices: "brazil-city-prices",
       }[data.drawerFor[a]] ||
       {
+        asiaprices: "philippines-rice-prices",
         argprices: "argentina-food-prices",
         brazilprices: "brazil-city-prices",
       }[data.drawerFor[b]] ||
@@ -236,9 +297,15 @@ function start(data) {
       : rates
         ? "These are central bank targets. The rates households pay on mortgages or earn on deposits can be different."
         : "Each rate measures how fast prices changed in that country’s own basket. A lower rate can still mean rising prices. This chart cannot tell you where it costs less to live.";
-    if (annual)
+    if (stays)
       text =
         "One guest staying three nights counts as three guest nights. Choose a destination, origin market or national total first. The second list shows the same type. These historical tables end in 2020.";
+    if (mines)
+      text = "100 is each series’ own production in 2019. Canada reports recoverable metal. DR Congo reports production on a different basis. Compare growth, and check the original quantities below.";
+    if (cars)
+      text = "Each percentage uses all car registrations in Malaysia that month. The counts below are registrations by fuel. Sales and the fleet already on the road can differ.";
+    if (topic === "prices" && nz.some(k => k.startsWith("PH")))
+      text += " In the Philippines, the lowest 30% are households ranked by income. They also count in the all-households measure. The rice series covers rice alone.";
     if (topic === "cape")
       text =
         "The last shared reading here is " +
@@ -247,6 +314,8 @@ function start(data) {
     if (topic === "policy") {
       text =
         "The BIS records the policy rate at each month-end. Countries use different instruments. These are central bank rates, distinct from consumer borrowing costs.";
+      if (nz.includes("JPN"))
+        text += " Breaks in Japan’s series are left blank, including 2001–06 and 2013–16.";
       if (nz.includes("ARG"))
         text +=
           " Argentina changed instruments. December 2001 is missing and the series stops in June 2025.";
@@ -272,7 +341,12 @@ function start(data) {
       el("explain").append(
         " The satellite view measures wet area. The readings there may fall on other dates in the month.",
       );
-    if (data.reference) {
+    if (cars) {
+      const link = node("a", "Canada’s separate quarterly new vehicle table ↗");
+      link.href = "https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=2010002501";
+      el("explain").append(" ", link);
+    }
+    if (data.reference && (topic !== "policy" || nz.includes("ZAF"))) {
       const link = node(
         "a",
         topic === "cape"
@@ -302,9 +376,7 @@ function start(data) {
               node(
                 "td",
                 num(p[0]) +
-                  (birth
-                    ? " · " + p[1].toLocaleString("en-CA") + " births"
-                    : ""),
+                  (detail(p) ? " · " + detail(p) : ""),
               ),
             );
           tr.append(node("td", amount(delta, topic) + " " + pointUnit));
@@ -321,7 +393,7 @@ function start(data) {
     idx =
       i >= 0
         ? i
-        : annual || topic === "policy"
+        : annual || cars || topic === "policy"
           ? rows.length - 1
           : topic === "cape"
             ? series.lows[0]
@@ -342,6 +414,7 @@ function start(data) {
         const row = node("div", ""),
           key = node("span", names[j]);
         key.className = j ? "second" : "first";
+        if (mines || cars) key.append(node("small", detail(p)));
         if (birth)
           key.append(
             node(
@@ -406,7 +479,7 @@ function start(data) {
   for (const key of ["wide", "near", "latest"])
     el(key).onclick = () =>
       inspect(key === "latest" ? series.rows.length - 1 : series[key]);
-  update(params.get("range"), params.get("month"));
+  update(params.get("range") || (cars ? "60" : "all"), params.get("month"));
   new ResizeObserver(redraw).observe(el("plot"));
 }
 function plot(rows, inspect) {
@@ -439,7 +512,7 @@ function plot(rows, inspect) {
     box,
   );
   const nums = rows.flatMap((r) => [r.x[0], r.y[0]]);
-  const baseline = birth ? 100 : 0;
+  const baseline = birth || mines ? 100 : 0;
   const lo = Math.min(baseline, ...nums),
     hi = Math.max(baseline, ...nums);
   const rough = (hi - lo || 1) / 5,

@@ -19,6 +19,17 @@ AREAS = {
     "PE": ("PER", "Central Reserve Bank of Peru", "Monetary policy rate"),
     "MA": ("MAR", "Bank Al-Maghrib", "Seven-day advance rate"),
     "AR": ("ARG", "Central Bank of Argentina", "Policy rate series with changes of instrument"),
+    "CN": ("CHN", "People's Bank of China", "Policy rate"),
+    "JP": ("JPN", "Bank of Japan", "Policy rate"),
+    "RU": ("RUS", "Bank of Russia", "Policy rate"),
+    "TR": ("TUR", "Central Bank of the Republic of Turkey", "Policy rate"),
+    "TH": ("THA", "Bank of Thailand", "Policy rate"),
+    "PH": ("PHL", "Bangko Sentral ng Pilipinas", "Policy rate"),
+    "ID": ("IDN", "Bank Indonesia", "Policy rate"),
+    "DK": ("DNK", "Danmarks Nationalbank", "Policy rate"),
+    "MY": ("MYS", "Bank Negara Malaysia", "Policy rate"),
+    "XM": ("EUR", "European Central Bank", "Policy rate"),
+    "PL": ("POL", "National Bank of Poland", "Policy rate"),
 }
 
 
@@ -66,14 +77,29 @@ def check_coverage(observations, base, latest):
     bounds = {"ZAF": ("2000-01", "2025-12"), "CAN": ("2000-01", "2025-12"),
               "BRA": ("2000-01", "2025-12"), "MAR": ("2001-01", "2025-12"),
               "PER": ("2003-09", "2025-12"), "ARG": ("2000-01", "2025-06")}
+    bounds.update({
+              "CHN": ("2000-01", "2025-12"),
+              "JPN": ("2000-08", "2025-12"),
+              "RUS": ("2000-01", "2025-12"),
+              "TUR": ("2002-02", "2025-12"),
+              "THA": ("2000-05", "2025-12"),
+              "PHL": ("2000-01", "2025-12"),
+              "IDN": ("2005-07", "2025-12"),
+              "DNK": ("2000-01", "2025-12"),
+              "MYS": ("2000-01", "2025-12"),
+              "EUR": ("2000-01", "2025-12"),
+              "POL": ("2000-01", "2025-12"),
+    })
+    # The monthly series has two breaks for Japan. Never interpret these as zero.
+    gaps = {("ARG", "2001-11", "2002-01"), ("JPN", "2001-03", "2006-03"),
+            ("JPN", "2013-04", "2016-09")}
     for code, (start, minimum_end) in bounds.items():
         months = sorted(m for m, place in observations.items() if code in place)
         if not months or months[0] != start or months[-1] < minimum_end:
             raise ValueError(f"Short BIS history for {code}")
         numbers = [12 * int(m[:4]) + int(m[5:]) for m in months]
         for i in range(1, len(numbers)):
-            if numbers[i] - numbers[i-1] != 1 and not (
-                    code == "ARG" and months[i-1:i+1] == ["2001-11", "2002-01"]):
+            if numbers[i] - numbers[i-1] != 1 and (code, months[i-1], months[i]) not in gaps:
                 raise ValueError(f"Unexpected gap for {code} before {months[i]}")
     files = {}
     for month, ref in latest.items():

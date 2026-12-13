@@ -17,7 +17,15 @@ class Comparisons(TestCase):
             base = root / "web" / "data" / key
             drawers[key] = read(base / "about.json")
             result = series(base, topic)
-            if topic not in {"morocco", "cape"}:
+            if topic == "cars":
+                share, count, total = result["places"]["electric"]["2025-05"]
+                self.assertAlmostEqual(share, 100*count/total, places=5)
+                self.assertGreaterEqual(share, 5)
+            elif topic == "mines":
+                self.assertEqual(result["places"]["CA-CU"]["2019-01"][0], 100)
+                self.assertEqual(result["places"]["CD-CU"]["2023-01"][:3], [200.09, 2842022, "tonnes"])
+                self.assertEqual(result["places"]["CA-CO"]["2023-01"][2], "tonnes")
+            elif topic not in {"morocco", "cape"}:
                 self.assertIn("CAN", result["places"])
             self.assertEqual(set(result["labels"]), set(result["places"]))
         directory = inventory(drawers, [])
@@ -32,10 +40,14 @@ class Comparisons(TestCase):
     def test_merged_prices_and_separate_measures(self):
         base = root / "web/data"
         prices = assemble(base, "prices")
-        self.assertEqual(len(prices["places"]), 48)
+        self.assertGreaterEqual(len(prices["places"]), 71)
+        for code in ("PH", "MY", "JP", "PH-LOW-RICE"):
+            self.assertEqual(prices["drawerFor"][code], "asiaprices")
+        self.assertEqual(prices["places"]["PH"]["2026-11"], [7.4])
+        self.assertEqual(prices["places"]["PH-LOW"]["2026-11"], [9.1])
         self.assertEqual(prices["drawerFor"]["BR-FOOD"], "brazilprices")
         self.assertEqual(prices["drawerFor"]["ARFOOD"], "argprices")
         self.assertEqual(prices["places"]["ARG"]["2024-04"], [289.4])
         self.assertEqual(assemble(base, "morocco")["groups"]["RAK"], "destination")
         self.assertEqual(assemble(base, "cape")["places"]["system"]["2026-04"][1][:7], "2026-04")
-        self.assertEqual(len(assemble(base, "policy")["places"]), 6)
+        self.assertEqual(len(assemble(base, "policy")["places"]), 17)

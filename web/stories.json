@@ -113,7 +113,8 @@
       "asrssamples",
       "uswaterfreight",
       "localmovements",
-      "morocco"
+      "morocco",
+      "mycars"
     ],
     "People & places": [
       "bcmun",
@@ -164,7 +165,10 @@
       "gazetteerplaces",
       "wpplifespan",
       "nordicbirths",
-      "dhshomes"
+      "dhshomes",
+      "under15",
+      "older65",
+      "density"
     ],
     "Technology": [
       "internet",
@@ -270,7 +274,14 @@
       "andesrates",
       "brazilprices",
       "argprices",
-      "sarbrates"
+      "sarbrates",
+      "asiaprices",
+      "jplaws",
+      "eurocad",
+      "rubles",
+      "manufacturing",
+      "remittances",
+      "annualcpi"
     ],
     "Science & research": [
       "perimeter",
@@ -285,7 +296,8 @@
       "flunetcanada",
       "ostiwaves",
       "crossrefjournals",
-      "cordisstarts"
+      "cordisstarts",
+      "drcmines"
     ]
   },
   "context": {
@@ -534,14 +546,237 @@
     "uslobbyreports": "Each point counts filings for a reporting quarter past its filing deadline. Standard reports, no-activity reports and amendments are separate categories. Amendments can refer to earlier filings. Do not add them to estimate distinct clients or lobbyists. The archive uses the first month of each quarter.",
     "pricepace": "Each rate shows the change in a consumer price index since the same month a year earlier. Compare the two all-items rates in percentage points. The countries use different baskets and weights, so these rates cannot tell you where groceries cost more. Germany’s food and non-alcoholic beverages series shows how one part of its basket compares with overall inflation. Only months published by both countries appear.",
     "andesrates": "Compare Canada’s target for the overnight rate with Peru’s monetary policy reference rate. Each month uses the last day with readings from both banks. The exact date appears in the record. The comparison excludes the current month. Rate gaps are in percentage points. These policy rates differ from the interest a bank charges its customers.",
-    "nordicbirths": "100 is the average number of births per day for that year. Canada’s 2024 figures are provisional. The 2017–2022 figures exclude Yukon. Choose a Nordic country to compare birth seasons.",
+    "nordicbirths": "An index of 110 means 10% more births per day than that place’s average for the year. CoolCode divides each month’s count by its calendar days and compares it with the sum of all 12 months divided by 365 or 366. Unknown months are excluded. Monthly sums can differ from published annual totals. This shows seasonality, not fertility rates or exact birthdays. Canada has gaps and excludes Yukon in 2017–2022. Ontario reports registrations and can revise recent counts. Iceland starts in 1878 because earlier counts include late fetal deaths. Sweden combines both sexes through 2024 and adds a small privacy adjustment from 2025. Smaller populations can show larger swings. Denmark starts in 1901 and the Netherlands in 1995. Both show only complete years and may revise recent counts. Estonia begins in 1927 and has no monthly figures for 1941 or 1943–1946.",
     "brazilprices": "Each figure is the percentage change in Brazil’s broad consumer price index (IPCA) from the same month one year earlier. National history starts in December 1980. Inflation above 6,800% in 1990 can make later changes hard to see. Zoom in on recent years for smaller differences. From December 2020, compare 16 reporting areas or nine national spending groups. Areas marked metro include surrounding municipalities. The food group includes meals away from home. Each area or group has its own basket. The rates show changes over time and cannot tell you which city is cheaper.",
     "argprices": "Each point is the percentage change in Argentina’s consumer price index since the same month one year earlier. Compare all items across six statistical regions, or pick one of 12 national spending categories. Greater Buenos Aires includes the city and nearby districts. A fall from 200% to 100% means prices are still twice as high as a year earlier. Differences in rates do not show which place is more expensive.",
-    "sarbrates": "Each point is the policy rate at the end of a completed month, expressed as a percentage per year. The date identifies the month-end, which can fall on a weekend. Compare differences in percentage points. Instruments vary by country and over time. South Africa uses the repo rate, Canada the overnight target and Brazil the Selic target. Morocco and Peru start later and releases can lag. Argentina combines several instruments. Its unusually high November 2001 reading precedes a missing December. The BIS series ends in June 2025 because Argentina stopped using a policy rate in July 2025. Gaps are left blank.",
+    "sarbrates": "Each point is the policy rate at the end of a completed month, expressed as a percentage per year. The date identifies the month-end, which can fall on a weekend. Compare differences in percentage points. Instruments vary by country and over time. South Africa uses the repo rate, Canada the overnight target and Brazil the Selic target. Morocco and Peru start later and releases can lag. Argentina combines several instruments. Its unusually high November 2001 reading precedes a missing December. The BIS series ends in June 2025 because Argentina stopped using a policy rate in July 2025. Gaps are left blank. Japan has no observations from April 2001 to February 2006 or May 2013 to August 2016. Euro area refers to the ECB series. It is shared monetary policy, even when member countries have different inflation rates.",
     "morocco": "One guest staying three nights counts as three guest nights. These historical tables cover tourist accommodation in 2012–2020. Destinations show where guests stayed. Origin markets describe guests across Morocco. The same night can appear in both tables. Each national total adds resident and non-resident nights. Shares use that total. Ranks cover only the 12 destinations listed. Compare 2019 with 2020 to see how the mix changed as travel fell. The tables end in 2020 and cannot show the recovery.",
-    "dhshomes": "Each point is the percentage of households reporting electricity or possession of an item in a DHS survey. The year is the survey identifier year. See the fieldwork label for multi-year rounds. Urban and rural results are separate estimates and do not average to the national figure. Survey definitions and coverage can change. Gaps mean no comparable observation is shown."
+    "dhshomes": "Each point is the percentage of households reporting electricity or possession of an item in a DHS survey. The year is the survey identifier year. See the fieldwork label for multi-year rounds. Urban and rural results are separate estimates and do not average to the national figure. Survey definitions and coverage can change. Gaps mean no comparable observation is shown.",
+    "drcmines": "Each line starts at 100 in 2019. An index of 150 means production was 50% above that series’ own 2019 level. Statistics Canada counts recoverable metal. ITIE-RDC reports production by mineral without specifying the same recovery basis. Compare trends within each series. The lines do not rank tonnage or measure reserves, exports or prices. Copper and cobalt are measured in tonnes and gold in kilograms. The two sources publish on different schedules. A missing year means no observation is available.",
+    "mycars": "Each line shows the percentage of cars registered in Malaysia that month in one fuel category. Compare electric cars with hybrids to see how their shares change. The figures count registrations. Sales and the total fleet on the road can look different. The source lists green diesel separately and combines hybrids. A category absent from the monthly breakdown counts as zero only when the other categories add up to the published total. Small totals can magnify swings in the shares.",
+    "asiaprices": "Each rate compares consumer prices with the same month a year earlier. Compare Philippine inflation for all households with the basket for the lowest 30% by income, or isolate rice within each. The baskets reflect different spending patterns. Japan also publishes measures excluding fresh food and excluding both fresh food and energy. Malaysia reports 13 spending groups. Series begin at different dates and each publisher releases on its own schedule. Missing months stay blank. These rates tell you how fast prices changed, not which country is cheaper.",
+    "jplaws": "Each entry in Japan’s e-Gov catalogue counts once, in its original year of promulgation. An old entry can have many later amendments. A zero means the catalogue at check time had no matching entries. Past records can leave the catalogue, so the chart cannot measure how many laws were enacted each year or tell you which are in force. The newest year may be incomplete. Entries with several types count once under mixed types. Follow a year’s source link for the Japanese catalogue records in JSON.",
+    "eurocad": "Each number is the Canadian dollars quoted for one euro. A higher value means a euro cost more Canadian dollars. Compare the published month-end quote (A01) with the average (A02). Reference rates exclude retail fees.",
+    "rubles": "Each number is the published ruble value of one Canadian dollar. Higher means more rubles per Canadian dollar. The dates are effective dates. For ties the first date is shown. These are official rates. Actual transactions can differ.",
+    "under15": "UN population estimates for ages 0–14 as a share of everyone in the country. Changes reflect migration, survival and births. This share can fall even as the number of children grows. Country and regional totals can overlap. Earlier estimates may change.",
+    "older65": "UN population estimates for people aged 65 or older as a share of everyone in the country. This age threshold says nothing about retirement or employment. Country and regional totals can overlap. Earlier estimates may change.",
+    "density": "Midyear population divided by land area, excluding inland water. National averages can mask dense cities and large sparsely populated regions. Boundaries and estimates can change. Country and regional totals can overlap. Earlier estimates may change.",
+    "manufacturing": "National accounts measure what manufacturing adds after subtracting intermediate inputs. The share can change with prices and growth in other industries. It does not count jobs or exports. Country and regional totals can overlap. Earlier estimates may change.",
+    "remittances": "Personal transfers and compensation of employees received from abroad, divided by GDP. These figures include flows from all origins. They cannot show how much came from Canada. Coverage of informal transfers varies. Country and regional totals can overlap. Earlier estimates may change.",
+    "annualcpi": "World Bank series from IMF International Financial Statistics. Each economy has its own basket. These annual changes differ from the monthly year-over-year readings in Canada & the world. A falling positive rate still means rising prices. Country and regional totals can overlap. Earlier estimates may change."
   },
   "stories": [
+    {
+      "k": "drcmines",
+      "id": "CA-CU",
+      "slug": "copper-canada-congo",
+      "title": "How did copper production change in Canada and DR Congo?",
+      "label": "Mine production · each country’s 2019 level = 100",
+      "style": "line",
+      "palette": "lagoon",
+      "note": "Each line starts at 100 in 2019. An index of 150 means production was 50% above that series’ own 2019 level. Statistics Canada counts recoverable metal. ITIE-RDC reports production by mineral without specifying the same recovery basis. Compare trends within each series. The lines do not rank tonnage or measure reserves, exports or prices. Copper and cobalt are measured in tonnes and gold in kilograms. The two sources publish on different schedules. A missing year means no observation is available.",
+      "new_chart": true,
+      "world": "mines",
+      "names": [
+        "Canada · recoverable",
+        "DR Congo"
+      ],
+      "other": "CD-CU",
+      "next": "malaysia-cars-by-fuel"
+    },
+    {
+      "k": "mycars",
+      "id": "electric",
+      "slug": "malaysia-cars-by-fuel",
+      "title": "Are electric cars catching up with hybrids in Malaysia?",
+      "label": "Share of monthly car registrations (%)",
+      "style": "line",
+      "palette": "lagoon",
+      "note": "Each line shows the percentage of cars registered in Malaysia that month in one fuel category. Compare electric cars with hybrids to see how their shares change. The figures count registrations. Sales and the total fleet on the road can look different. The source lists green diesel separately and combines hybrids. A category absent from the monthly breakdown counts as zero only when the other categories add up to the published total. Small totals can magnify swings in the shares.",
+      "new_chart": true,
+      "world": "cars",
+      "names": [
+        "Electric",
+        "Hybrid"
+      ],
+      "other": "hybrid",
+      "next": "philippines-rice-prices"
+    },
+    {
+      "k": "asiaprices",
+      "id": "PH-RICE",
+      "slug": "philippines-rice-prices",
+      "title": "Did rice prices change at the same rate across Filipino households?",
+      "label": "Rice prices · change from a year earlier (%)",
+      "style": "line",
+      "palette": "lagoon",
+      "note": "Each rate compares consumer prices with the same month a year earlier. Compare Philippine inflation for all households with the basket for the lowest 30% by income, or isolate rice within each. The baskets reflect different spending patterns. Japan also publishes measures excluding fresh food and excluding both fresh food and energy. Malaysia reports 13 spending groups. Series begin at different dates and each publisher releases on its own schedule. Missing months stay blank. These rates tell you how fast prices changed, not which country is cheaper.",
+      "new_chart": true,
+      "world": "prices",
+      "names": [
+        "All households",
+        "Lowest 30% by income"
+      ],
+      "other": "PH-LOW-RICE",
+      "next": "japan-law-catalogue"
+    },
+    {
+      "k": "jplaws",
+      "id": "total",
+      "slug": "japan-law-catalogue",
+      "title": "When were the laws in Japan’s current catalogue first issued?",
+      "label": "Catalogue entries by original year of promulgation",
+      "style": "line",
+      "palette": "lagoon",
+      "note": "Each entry in Japan’s e-Gov catalogue counts once, in its original year of promulgation. An old entry can have many later amendments. A zero means the catalogue at check time had no matching entries. Past records can leave the catalogue, so the chart cannot measure how many laws were enacted each year or tell you which are in force. The newest year may be incomplete. Entries with several types count once under mixed types. Follow a year’s source link for the Japanese catalogue records in JSON.",
+      "new_chart": true,
+      "world": true,
+      "next": "cad-euro-month"
+    },
+    {
+      "k": "eurocad",
+      "id": "end",
+      "slug": "cad-euro-month",
+      "title": "How much did a euro cost in Canadian dollars?",
+      "label": "Canadian dollars per euro",
+      "style": "line",
+      "palette": "lagoon",
+      "note": "Each number is the Canadian dollars quoted for one euro. A higher value means a euro cost more Canadian dollars. Compare the published month-end quote (A01) with the average (A02). Reference rates exclude retail fees.",
+      "new_chart": true,
+      "world": true,
+      "names": [
+        "Month-end",
+        "Monthly average"
+      ],
+      "other": "average",
+      "next": "cad-ruble-range"
+    },
+    {
+      "k": "rubles",
+      "id": "low",
+      "slug": "cad-ruble-range",
+      "title": "How widely did the ruble quote for one Canadian dollar move?",
+      "label": "Russian rubles per Canadian dollar",
+      "style": "line",
+      "palette": "lagoon",
+      "note": "Each number is the published ruble value of one Canadian dollar. Higher means more rubles per Canadian dollar. The dates are effective dates. For ties the first date is shown. These are official rates. Actual transactions can differ.",
+      "new_chart": true,
+      "world": true,
+      "names": [
+        "Low",
+        "High"
+      ],
+      "other": "high",
+      "next": "tanzania-children"
+    },
+    {
+      "k": "under15",
+      "id": "CAN",
+      "slug": "tanzania-children",
+      "title": "What share of people in Tanzania and Canada are under 15?",
+      "label": "Share of population aged 0–14 (%)",
+      "style": "line",
+      "palette": "lagoon",
+      "note": "UN population estimates for ages 0–14 as a share of everyone in the country. Changes reflect migration, survival and births. This share can fall even as the number of children grows. Country and regional totals can overlap. Earlier estimates may change.",
+      "new_chart": true,
+      "world": "countries",
+      "names": [
+        "Canada",
+        "Tanzania"
+      ],
+      "other": "TZA",
+      "next": "japan-over-65"
+    },
+    {
+      "k": "older65",
+      "id": "CAN",
+      "slug": "japan-over-65",
+      "title": "How quickly has the share of older people grown?",
+      "label": "Share of population aged 65 and over (%)",
+      "style": "line",
+      "palette": "lagoon",
+      "note": "UN population estimates for people aged 65 or older as a share of everyone in the country. This age threshold says nothing about retirement or employment. Country and regional totals can overlap. Earlier estimates may change.",
+      "new_chart": true,
+      "world": "countries",
+      "names": [
+        "Canada",
+        "Japan"
+      ],
+      "other": "JPN",
+      "next": "bangladesh-density"
+    },
+    {
+      "k": "density",
+      "id": "BGD",
+      "slug": "bangladesh-density",
+      "title": "How densely populated are Bangladesh and Pakistan?",
+      "label": "People per square kilometre of land",
+      "style": "line",
+      "palette": "lagoon",
+      "note": "Midyear population divided by land area, excluding inland water. National averages can mask dense cities and large sparsely populated regions. Boundaries and estimates can change. Country and regional totals can overlap. Earlier estimates may change.",
+      "new_chart": true,
+      "world": "countries",
+      "names": [
+        "Bangladesh",
+        "Pakistan"
+      ],
+      "other": "PAK",
+      "next": "vietnam-manufacturing"
+    },
+    {
+      "k": "manufacturing",
+      "id": "CAN",
+      "slug": "vietnam-manufacturing",
+      "title": "When did manufacturing take a larger share of GDP in Vietnam?",
+      "label": "Manufacturing value added as a share of GDP (%)",
+      "style": "line",
+      "palette": "lagoon",
+      "note": "National accounts measure what manufacturing adds after subtracting intermediate inputs. The share can change with prices and growth in other industries. It does not count jobs or exports. Country and regional totals can overlap. Earlier estimates may change.",
+      "new_chart": true,
+      "world": "countries",
+      "names": [
+        "Canada",
+        "Vietnam"
+      ],
+      "other": "VNM",
+      "next": "philippines-remittances"
+    },
+    {
+      "k": "remittances",
+      "id": "PHL",
+      "slug": "philippines-remittances",
+      "title": "How large are remittances to the Philippines relative to GDP?",
+      "label": "Personal remittances received from all countries (% of GDP)",
+      "style": "line",
+      "palette": "lagoon",
+      "note": "Personal transfers and compensation of employees received from abroad, divided by GDP. These figures include flows from all origins. They cannot show how much came from Canada. Coverage of informal transfers varies. Country and regional totals can overlap. Earlier estimates may change.",
+      "new_chart": true,
+      "world": "countries",
+      "names": [
+        "Philippines",
+        "Bangladesh"
+      ],
+      "other": "BGD",
+      "next": "turkiye-annual-prices"
+    },
+    {
+      "k": "annualcpi",
+      "id": "CAN",
+      "slug": "turkiye-annual-prices",
+      "title": "How did annual inflation differ in Türkiye and Canada?",
+      "label": "Annual change in consumer prices (%)",
+      "style": "line",
+      "palette": "lagoon",
+      "note": "World Bank series from IMF International Financial Statistics. Each economy has its own basket. These annual changes differ from the monthly year-over-year readings in Canada & the world. A falling positive rate still means rising prices. Country and regional totals can overlap. Earlier estimates may change.",
+      "new_chart": true,
+      "world": "countries",
+      "names": [
+        "Canada",
+        "Türkiye"
+      ],
+      "other": "TUR",
+      "next": "south-africa-canada-policy"
+    },
     {
       "k": "brazilprices",
       "id": "BR-4101",
@@ -586,7 +821,7 @@
       "label": "Month-end annual policy rate (%)",
       "style": "line",
       "palette": "lagoon",
-      "note": "Each point is the policy rate at the end of a completed month, expressed as a percentage per year. The date identifies the month-end, which can fall on a weekend. Compare differences in percentage points. Instruments vary by country and over time. South Africa uses the repo rate, Canada the overnight target and Brazil the Selic target. Morocco and Peru start later and releases can lag. Argentina combines several instruments. Its unusually high November 2001 reading precedes a missing December. The BIS series ends in June 2025 because Argentina stopped using a policy rate in July 2025. Gaps are left blank.",
+      "note": "Each point is the policy rate at the end of a completed month, expressed as a percentage per year. The date identifies the month-end, which can fall on a weekend. Compare differences in percentage points. Instruments vary by country and over time. South Africa uses the repo rate, Canada the overnight target and Brazil the Selic target. Morocco and Peru start later and releases can lag. Argentina combines several instruments. Its unusually high November 2001 reading precedes a missing December. The BIS series ends in June 2025 because Argentina stopped using a policy rate in July 2025. Gaps are left blank. Japan has no observations from April 2001 to February 2006 or May 2013 to August 2016. Euro area refers to the ECB series. It is shared monetary policy, even when member countries have different inflation rates.",
       "next": "canada-peru-rates",
       "new_chart": true,
       "world": "policy",
@@ -671,7 +906,7 @@
       "label": "Births per day · each year’s daily average = 100",
       "style": "line",
       "palette": "lagoon",
-      "note": "100 is the average number of births per day for that year. Canada’s 2024 figures are provisional. The 2017–2022 figures exclude Yukon. Choose a Nordic country to compare birth seasons.",
+      "note": "An index of 110 means 10% more births per day than that place’s average for the year. CoolCode divides each month’s count by its calendar days and compares it with the sum of all 12 months divided by 365 or 366. Unknown months are excluded. Monthly sums can differ from published annual totals. This shows seasonality, not fertility rates or exact birthdays. Canada has gaps and excludes Yukon in 2017–2022. Ontario reports registrations and can revise recent counts. Iceland starts in 1878 because earlier counts include late fetal deaths. Sweden combines both sexes through 2024 and adds a small privacy adjustment from 2025. Smaller populations can show larger swings. Denmark starts in 1901 and the Netherlands in 1995. Both show only complete years and may revise recent counts. Estonia begins in 1927 and has no monthly figures for 1941 or 1943–1946.",
       "next": "inflation-canada-germany",
       "new_chart": true,
       "world": "births"
@@ -5871,7 +6106,19 @@
     "argprices": "https://www.indec.gob.ar/indec/web/Nivel4-Tema-3-5-31",
     "sarbrates": "https://data.bis.org/topics/CBPOL",
     "morocco": "https://data.gov.ma/data/fr/dataset/evolution-nuitees-realisees-etablissements-d-hebergement-touristique-par-destination-2012-2020",
-    "dhshomes": "https://api.dhsprogram.com/"
+    "dhshomes": "https://api.dhsprogram.com/",
+    "drcmines": "https://www.itierdc.net/open-data/",
+    "mycars": "https://data.gov.my/data-catalogue/registrations_type_fuel",
+    "asiaprices": "https://openstat.psa.gov.ph/PXWeb/api/v1/en/DB/2M/PI/CPI/2018NEW/0012M4ACP23.px",
+    "jplaws": "https://laws.e-gov.go.jp/",
+    "eurocad": "https://www.bundesbank.de/en/statistics/exchange-rates",
+    "rubles": "https://www.cbr.ru/eng/currency_base/dynamics/",
+    "under15": "https://data.worldbank.org/indicator/SP.POP.0014.TO.ZS",
+    "older65": "https://data.worldbank.org/indicator/SP.POP.65UP.TO.ZS",
+    "density": "https://data.worldbank.org/indicator/EN.POP.DNST",
+    "manufacturing": "https://data.worldbank.org/indicator/NV.IND.MANF.ZS",
+    "remittances": "https://data.worldbank.org/indicator/BX.TRF.PWKR.DT.GD.ZS",
+    "annualcpi": "https://data.worldbank.org/indicator/FP.CPI.TOTL.ZG"
   },
   "independentSources": {
     "papertitles": "https://openalex.org/",
@@ -6341,6 +6588,54 @@
       "default": "ZAF",
       "kind": "Series",
       "heading": "Compare two series for the same month"
+    },
+    "drcmines": {
+      "default": "CD-CU",
+      "kind": "Series",
+      "heading": "Compare two series for the same year"
+    },
+    "mycars": {
+      "default": "hybrid",
+      "kind": "Series",
+      "heading": "Compare two series for the same month"
+    },
+    "asiaprices": {
+      "default": "PH-LOW-RICE",
+      "kind": "Series",
+      "heading": "Compare two series for the same month"
+    },
+    "jplaws": {
+      "default": "Act",
+      "kind": "Series",
+      "heading": "Compare two series for the same year"
+    },
+    "eurocad": {
+      "default": "average",
+      "kind": "Series",
+      "heading": "Compare two series for the same month"
+    },
+    "rubles": {
+      "default": "high",
+      "kind": "Series",
+      "heading": "Compare two series for the same month"
+    },
+    "under15": {
+      "default": "TZA"
+    },
+    "older65": {
+      "default": "JPN"
+    },
+    "density": {
+      "default": "PAK"
+    },
+    "manufacturing": {
+      "default": "VNM"
+    },
+    "remittances": {
+      "default": "BGD"
+    },
+    "annualcpi": {
+      "default": "TUR"
     }
   }
 }

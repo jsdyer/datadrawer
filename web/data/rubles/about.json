@@ -1,0 +1,37 @@
+{
+  "id": "rubles",
+  "name": "Russian rubles per Canadian dollar",
+  "question": "How far apart were the highest and lowest quotes in a month?",
+  "publisher": "Bank of Russia",
+  "region": "Canada and Russia",
+  "period": "month",
+  "minutes": 10080,
+  "cadence": "Checked weekly",
+  "adapter": "cadquotes",
+  "complete_history": true,
+  "minimum_periods": 300,
+  "unit": "RUB per CAD",
+  "default": "high",
+  "labels": {
+    "high": "Monthly high",
+    "low": "Monthly low",
+    "last": "Last published rate"
+  },
+  "keywords": "currency foreign exchange interest travel money Canada CAD FX Bank of Russia",
+  "related": "",
+  "notes": "Each number is the published ruble value of one Canadian dollar. Higher means more rubles per Canadian dollar. The dates are effective dates. For ties the first date is shown. These are official rates. Actual transactions can differ.",
+  "url": "https://www.cbr.ru/eng/currency_base/dynamics/",
+  "feed": "https://www.cbr.ru/scripts/XML_dynamic.asp?date_req1=01/01/2000&date_req2=01/12/2026&VAL_NM_RQ=R01350",
+  "terms": "Bank of Russia · link to the source page",
+  "licence": "https://cbr.ru/eng/about/",
+  "attribution": "Source: Bank of Russia, official Canadian dollar series R01350. CoolCode selected monthly extremes and the last published rate in each month.",
+  "api_access": "open",
+  "request": {
+    "service": "Bank of Russia · XML currency history",
+    "url": "https://www.cbr.ru/scripts/XML_dynamic.asp?date_req1=01/01/2000&date_req2=01/12/2026&VAL_NM_RQ=R01350",
+    "documentation": "https://www.cbr.ru/development/SXML",
+    "method": "GET",
+    "access": "No key",
+    "selection": "Each number is the published ruble value of one Canadian dollar. Higher means more rubles per Canadian dollar. The dates are effective dates. For ties the first date is shown. These are official rates. Actual transactions can differ. Advance date_req2 to the first day of the current month."
+  }
+}

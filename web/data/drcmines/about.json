@@ -1,0 +1,62 @@
+{
+  "id": "drcmines",
+  "adapter": "drcmines",
+  "name": "Mining in Canada and DR Congo",
+  "question": "Where did copper production grow fastest after 2019?",
+  "publisher": "ITIE-RDC and Statistics Canada",
+  "region": "Canada and Central Africa",
+  "period": "year",
+  "minutes": 43200,
+  "cadence": "Checked every 30 days for new years and revisions",
+  "complete_history": true,
+  "minimum_periods": 7,
+  "unit": "production index · 2019 = 100",
+  "default": "CD-CU",
+  "labels": {
+    "CD-CU": "DR Congo · copper",
+    "CA-CU": "Canada · recoverable copper",
+    "CD-CO": "DR Congo · cobalt",
+    "CA-CO": "Canada · recoverable cobalt",
+    "CD-AU": "DR Congo · gold",
+    "CA-AU": "Canada · recoverable gold"
+  },
+  "keywords": "mining minerals critical metals Africa Congo Kinshasa Democratic Republic of the Congo DRC ITIE-RDC EITI copper cobalt gold recoverable Canada production index",
+  "related": "",
+  "notes": "Each line starts at 100 in 2019. An index of 150 means production was 50% above that series’ own 2019 level. Statistics Canada counts recoverable metal. ITIE-RDC reports production by mineral without specifying the same recovery basis. Compare trends within each series. The lines do not rank tonnage or measure reserves, exports or prices. Copper and cobalt are measured in tonnes and gold in kilograms. The two sources publish on different schedules. A missing year means no observation is available.",
+  "url": "https://www.itierdc.net/open-data/",
+  "terms": "ITIE-RDC public data for reuse · Statistics Canada Open Licence",
+  "licence": "https://www.itierdc.net/open-data/",
+  "attribution": "CoolCode calculated production indices from ITIE-RDC mining production by mineral and Statistics Canada. Adapted from Statistics Canada, Annual Mineral Production Survey, table 16-10-0022-01, reference years shown (2019 onward). This does not constitute an endorsement by Statistics Canada of this product.",
+  "sources": [
+    {
+      "key": "CD",
+      "service": "ITIE-RDC mining production",
+      "url": "https://www.itierdc.net/api/v1/mines/production?annee=2019",
+      "source": "https://www.itierdc.net/api/v1/docs/",
+      "terms": "ITIE-RDC public data for reuse",
+      "licence": "https://www.itierdc.net/open-data/",
+      "minimum_years": 5
+    },
+    {
+      "key": "CA",
+      "service": "Statistics Canada annual mineral production (table 16-10-0022-01)",
+      "url": "https://www150.statcan.gc.ca/n1/tbl/csv/16100022-eng.zip",
+      "source": "https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=1610002201",
+      "terms": "Statistics Canada Open Licence",
+      "licence": "https://www.statcan.gc.ca/en/terms-conditions/open-licence",
+      "kind": "file",
+      "minimum_years": 7
+    }
+  ],
+  "federal_agencies": [
+    "Statistics Canada"
+  ],
+  "request": {
+    "service": "ITIE-RDC mining production",
+    "access": "No key",
+    "method": "GET",
+    "url": "https://www.itierdc.net/api/v1/mines/production?annee=2019",
+    "documentation": "https://www.itierdc.net/api/v1/docs/",
+    "selection": "Replace annee with each completed calendar year from 2019. Production quantity for Cu, Co and Or."
+  }
+}

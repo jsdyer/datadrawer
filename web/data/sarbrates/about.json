@@ -1,10 +1,10 @@
 {
   "id": "sarbrates",
   "adapter": "sarbrates",
-  "name": "Month-end policy rates in South Africa and five other countries",
+  "name": "Central bank policy rates at month-end",
   "question": "How far apart were the South African repo rate and Canada’s overnight target?",
   "publisher": "Bank for International Settlements (BIS)",
-  "region": "Africa and the Americas",
+  "region": "Africa, Americas, Asia and Europe",
   "period": "month",
   "minutes": 10080,
   "cadence": "Checked weekly",
@@ -19,20 +19,31 @@
     "BRA": "Brazil",
     "PER": "Peru",
     "MAR": "Morocco",
-    "ARG": "Argentina"
+    "ARG": "Argentina",
+    "CHN": "China",
+    "JPN": "Japan",
+    "RUS": "Russia",
+    "TUR": "Türkiye",
+    "THA": "Thailand",
+    "PHL": "Philippines",
+    "IDN": "Indonesia",
+    "DNK": "Denmark",
+    "MYS": "Malaysia",
+    "EUR": "Euro area",
+    "POL": "Poland"
   },
-  "keywords": "central bank interest rates SARB South African Reserve Bank repo rate Pretoria Canada overnight target Brazil Selic Morocco Bank Al-Maghrib Peru BCRP Argentina BIS monetary policy WS_CBPOL",
+  "keywords": "central bank interest rates SARB South African Reserve Bank repo rate Pretoria Canada overnight target Brazil Selic Morocco Bank Al-Maghrib Peru BCRP Argentina BIS monetary policy WS_CBPOL China Japan Russia Türkiye Thailand Philippines Indonesia Denmark Malaysia Euro area Poland Turkey eurozone ECB Bank of Japan rates",
   "related": "",
-  "notes": "Each point is the policy rate at the end of a completed month, expressed as a percentage per year. The date identifies the month-end, which can fall on a weekend. Compare differences in percentage points. Instruments vary by country and over time. South Africa uses the repo rate, Canada the overnight target and Brazil the Selic target. Morocco and Peru start later and releases can lag. Argentina combines several instruments. Its unusually high November 2001 reading precedes a missing December. The BIS series ends in June 2025 because Argentina stopped using a policy rate in July 2025. Gaps are left blank.",
+  "notes": "Each point is the policy rate at the end of a completed month, expressed as a percentage per year. The date identifies the month-end, which can fall on a weekend. Compare differences in percentage points. Instruments vary by country and over time. South Africa uses the repo rate, Canada the overnight target and Brazil the Selic target. Morocco and Peru start later and releases can lag. Argentina combines several instruments. Its unusually high November 2001 reading precedes a missing December. The BIS series ends in June 2025 because Argentina stopped using a policy rate in July 2025. Gaps are left blank. Japan has no observations from April 2001 to February 2006 or May 2013 to August 2016. Euro area refers to the ECB series. It is shared monetary policy, even when member countries have different inflation rates.",
   "url": "https://data.bis.org/topics/CBPOL",
-  "feed": "https://stats.bis.org/api/v2/data/dataflow/BIS/WS_CBPOL/1.0/M.CA+PE+ZA+BR+MA+AR?c%5BTIME_PERIOD%5D=ge:2000-01",
+  "feed": "https://stats.bis.org/api/v2/data/dataflow/BIS/WS_CBPOL/1.0/M.CA+PE+ZA+BR+MA+AR+CN+JP+RU+TR+TH+PH+ID+DK+MY+XM+PL?c%5BTIME_PERIOD%5D=ge:2000-01",
   "terms": "BIS terms of permitted use · cite the BIS and avoid implying endorsement",
   "licence": "https://data.bis.org/help/legal",
-  "attribution": "Source: Bank for International Settlements (BIS), Central bank policy rates (WS_CBPOL). CoolCode selected six monthly series from January 2000, kept the published rates and assigned each observation its calendar month-end. Comparisons are CoolCode’s own.",
+  "attribution": "Source: Bank for International Settlements (BIS), Central bank policy rates (WS_CBPOL). CoolCode selected monthly series from January 2000, kept the published rates and assigned each observation its calendar month-end. Comparisons are CoolCode’s own.",
   "sources": [
     {
       "service": "BIS SDMX · central bank policy rates",
-      "url": "https://stats.bis.org/api/v2/data/dataflow/BIS/WS_CBPOL/1.0/M.CA+PE+ZA+BR+MA+AR?c%5BTIME_PERIOD%5D=ge:2000-01",
+      "url": "https://stats.bis.org/api/v2/data/dataflow/BIS/WS_CBPOL/1.0/M.CA+PE+ZA+BR+MA+AR+CN+JP+RU+TR+TH+PH+ID+DK+MY+XM+PL?c%5BTIME_PERIOD%5D=ge:2000-01",
       "source": "https://data.bis.org/topics/CBPOL",
       "licence": "https://data.bis.org/help/legal",
       "terms": "BIS terms of permitted use · cite the BIS and avoid implying endorsement"
@@ -40,12 +51,14 @@
   ],
   "request": {
     "service": "BIS SDMX · central bank policy rates",
-    "url": "https://stats.bis.org/api/v2/data/dataflow/BIS/WS_CBPOL/1.0/M.CA+PE+ZA+BR+MA+AR?c%5BTIME_PERIOD%5D=ge:2000-01",
+    "url": "https://stats.bis.org/api/v2/data/dataflow/BIS/WS_CBPOL/1.0/M.CA+PE+ZA+BR+MA+AR+CN+JP+RU+TR+TH+PH+ID+DK+MY+XM+PL?c%5BTIME_PERIOD%5D=ge:2000-01",
     "documentation": "https://stats.bis.org/api-doc/v2/",
     "method": "GET",
-    "headers": {"Accept": "application/vnd.sdmx.data+csv;version=1.0.0"},
+    "headers": {
+      "Accept": "application/vnd.sdmx.data+csv;version=1.0.0"
+    },
     "access": "No key",
-    "selection": "Monthly end-of-period central bank policy rates for Canada, Peru, South Africa, Brazil, Morocco and Argentina since January 2000."
+    "selection": "Monthly end-of-period policy rates since 2000 for South Africa, Canada, Brazil, Peru, Morocco, Argentina, China, Japan, Russia, Türkiye, Thailand, Philippines, Indonesia, Denmark, Malaysia, Euro area, Poland."
   },
   "reference": "https://www.resbank.co.za/en/home/what-we-do/statistics/key-statistics/current-market-rates"
 }

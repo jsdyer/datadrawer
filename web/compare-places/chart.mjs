@@ -9,7 +9,7 @@ const svg = (tag, attrs, text='') => {
 };
 
 // Render one path per place, restarting after each gap. Use the same scale for both.
-export function plot(el, series, index, percent, homes, tick=label) {
+export function plot(el, series, index, percent, homes, tick=label, points=false) {
   const w = el.clientWidth, h = el.clientHeight;
   if (!w || !series.length) return;
   const rows = series.map(row => percent ? row.changes : row.amounts);
@@ -22,7 +22,7 @@ export function plot(el, series, index, percent, homes, tick=label) {
   const top = Math.max(bottom + 1, Math.ceil(max / step));
   const marks = Array.from({length: top-bottom+1}, (_,i) => {
     const v = compact.format((i+bottom)*step);
-    return percent ? v+'%' : (homes ? '£' : '') + v;
+    return percent ? v+(points?' pp':'%') : (homes ? '£' : '') + v;
   });
   const left = Math.max(...marks.map(s => s.length))*7+12, right = w - 10;
   const x = i => left + (right-left)*i/(series.length-1);

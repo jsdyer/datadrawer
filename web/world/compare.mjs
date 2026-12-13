@@ -1,4 +1,16 @@
 export const topics = {
+  mines: {
+    pair: ["CA-CU", "CD-CU"],
+    title: "How has mine production changed since 2019?",
+    unit: "Production index · each series starts at 100 in 2019",
+    slug: "copper-canada-congo",
+  },
+  cars: {
+    pair: ["electric", "hybrid"],
+    title: "What fuels Malaysia’s newly registered cars?",
+    unit: "Share of car registrations in Malaysia (%)",
+    slug: "malaysia-cars-by-fuel",
+  },
   prices: {
     pair: ["CAN", "DEU"],
     title: "Where did inflation peak first?",
@@ -55,8 +67,9 @@ export function pairFor(data, topic, a, b) {
 }
 export const ordinal = (m) => Number(m.slice(0, 4)) * 12 + Number(m.slice(5));
 export const dated = (topic) => ["rates", "policy", "cape"].includes(topic);
+const yearly = (topic) => ["morocco", "mines"].includes(topic);
 export const displayTime = (time, topic) =>
-  topic === "morocco" ? time.slice(0, 4) : monthLabel(time);
+  yearly(topic) ? time.slice(0, 4) : monthLabel(time);
 
 export function compare(data, topic, a, b, period) {
   const left = data.places[a],
@@ -80,7 +93,7 @@ export function compare(data, topic, a, b, period) {
   } else {
     const since = (n) => ordinal(months.at(-1)) - n;
     ranges =
-      topic === "morocco"
+      yearly(topic)
         ? [["all", "All shared years"]]
         : [
             ["all", "All shared months"],
@@ -118,9 +131,21 @@ export const amount = (v, topic) =>
     ? v.toLocaleString("en-CA")
     : v.toFixed(topic === "births" ? 1 : 2);
 export const value = (v, topic) =>
-  amount(v, topic) + (["births", "morocco"].includes(topic) ? "" : "%");
+  amount(v, topic) + (["births", "morocco", "mines"].includes(topic) ? "" : "%");
 export function finding(series, topic, names) {
   const { rows, peaks } = series;
+  if (topic === "mines") {
+    const r = rows.at(-1);
+    return "From 2019 to " + r.m.slice(0, 4) + ", " + [r.x, r.y].map(([index], i) =>
+      names[i] + (index === 100 ? " was unchanged" : (index > 100 ? " rose " : " fell ") +
+        Math.abs(index - 100).toFixed(1) + "%")).join(" and ") + ".";
+  }
+  if (topic === "cars") {
+    const r = rows.at(-1);
+    return "In " + monthLabel(r.m) + ", " + r.x[2].toLocaleString("en-CA") +
+      " cars were registered. " + [r.x, r.y].map((p,i) =>
+        names[i] + " accounted for " + value(p[0],topic)).join(" and ") + ".";
+  }
   if (topic === "morocco") {
     const flips = rows.filter((r, i) => i && r.delta * rows[i - 1].delta < 0);
     const r = flips.at(-1) || rows.at(-1);
@@ -207,18 +232,21 @@ export function finding(series, topic, names) {
     .join(" ");
 }
 export function toCSV(rows, topic, a, b, sources = []) {
-  const annual = topic === "morocco";
+  const annual = yearly(topic);
   const cols = [
     annual ? "year" : "month",
     a,
     b,
     "first_minus_second_" +
-      (annual
+      (topic === "mines" ? "index_points" : annual
         ? "guest_nights"
         : topic === "births"
           ? "index_points"
           : "percentage_points"),
   ];
+  if (topic === "cars") cols.push(a+"_count", b+"_count", "total_cars");
+  if (topic === "mines")
+    for (const code of [a,b]) cols.push(code+"_quantity", code+"_unit", code+"_provisional");
   if (dated(topic)) cols.push("as_of");
   if (topic === "births")
     cols.push(a + "_births", b + "_births", "calendar_days");
@@ -235,6 +263,8 @@ export function toCSV(rows, topic, a, b, sources = []) {
         x[0],
         y[0],
         delta,
+        ...(topic === "cars" ? [x[1],y[1],x[2]] : []),
+        ...(topic === "mines" ? [...x.slice(1), ...y.slice(1)] : []),
         ...(dated(topic)
           ? [x[1]]
           : topic === "births"

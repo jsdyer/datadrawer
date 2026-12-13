@@ -131,7 +131,13 @@ with sync_playwright() as p:
         assert page.locator("#values tr").count() == 13
         page.click("#swap")
         assert "a=DEFOOD" in page.get_attribute("#share", "href")
-        page.click("#births")
+        def pick_topic(key):
+            if page.locator("#topic-picker").is_visible():
+                page.select_option("#topic-picker", "?topic="+key)
+                page.wait_for_url("**/world/?topic="+key)
+            else:
+                page.click("#"+key)
+        pick_topic("births")
         page.wait_for_selector("#plot svg")
         page.select_option("#b", "NOR")
         page.select_option("#range", "2024")
@@ -139,7 +145,7 @@ with sync_playwright() as p:
         assert "2024" in page.inner_text("#date")
         assert "births" in page.inner_text("#readings")
         assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
-        page.click("#rates")
+        pick_topic("rates")
         page.wait_for_selector("#plot svg")
         page.click("#near")
         assert "Equal" in page.inner_text("#gap")
@@ -147,18 +153,33 @@ with sync_playwright() as p:
         page.wait_for_selector("#plot svg")
         assert page.locator("#a option").count() >= 48
         assert "brazilprices" in page.get_attribute("#second-record","href")
-        page.click("#morocco")
+        page.select_option("#a","PH-RICE")
+        page.select_option("#b","PH-LOW-RICE")
+        assert "lowest 30%" in page.inner_text("#explain")
+        pick_topic("cars")
+        page.wait_for_selector("#plot svg")
+        assert "cars" in page.inner_text("#readings") and " of " in page.inner_text("#readings")
+        pick_topic("mines")
+        page.wait_for_selector("#plot svg")
+        assert "tonnes" in page.inner_text("#readings")
+        if page.locator("#example-picker").is_visible():
+            page.select_option("#example-picker", label="Gold")
+        else:
+            page.click("button:text-is('Gold')")
+        assert "kg" in page.inner_text("#readings")
+        assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+        pick_topic("morocco")
         page.wait_for_selector("#plot svg")
         page.select_option("#a", "FRA")
         assert page.locator("#b option[value=AGA]").count() == 0
         assert "guest nights" in page.inner_text("#finding")
-        page.click("#cape")
+        pick_topic("cape")
         page.wait_for_selector("#plot svg")
         assert page.locator("#a option").count() >= 7
         assert "radarscenes/africa/?month=" in page.get_attribute("#surface", "href")
         page.select_option("#b", "bergriver")
         assert page.locator("#surface").is_hidden()
-        page.click("#policy")
+        pick_topic("policy")
         page.wait_for_selector("#plot svg")
         page.select_option("#b","ARG")
         assert page.locator("#plot polyline").count() > 2
@@ -166,6 +187,12 @@ with sync_playwright() as p:
         page.wait_for_function("document.body.innerText.includes('93.5')")
         assert page.locator("#country option").count() >= 77
         assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+        page.goto(url+"compare-places/?topic=world&metric=annualcpi&a=CAN&b=TUR")
+        page.wait_for_selector("#lines path")
+        assert " pp" in page.inner_text("#headline")
+        assert page.locator("#amount").get_attribute("aria-pressed") == "true"
+        page.click("#percent")
+        assert "pp" in page.inner_text("#cards")
         page.goto(url+"compare-places/?topic=world&metric=internet&a=KEN&b=IND&challenge=1")
         page.locator("#answers button").first.wait_for()
         assert "higher percentage change" in page.inner_text("#question")

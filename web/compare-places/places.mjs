@@ -14,6 +14,16 @@ let harvest;
 const key=annual?String:monthKey, label=annual?String:monthLabel, month=annual?(v=>/^\d{4}$/.test(v)?Number(v):NaN):parseMonth;
 const step=annual?1:12;
 let metric='lifecsv';
+let points=false;
+const comparisons = [
+  ['under15','TZA','Children · Tanzania'], ['older65','JPN','Age 65+ · Japan'],
+  ['manufacturing','VNM','Manufacturing · Vietnam'], ['annualcpi','TUR','Inflation · Türkiye'],
+  ['remittances','PHL','Remittances · Philippines'], ['density','BGD','Density · Bangladesh'],
+  ['poweraccess','ETH','Electricity · Ethiopia'], ['urban','OMN','Urban share · Oman'],
+  ['annualcpi','IRN','Inflation · Iran'], ['manufacturing','THA','Manufacturing · Thailand'],
+  ['density','PAK','Density · Pakistan'], ['under15','NGA','Children · Nigeria'],
+  ['manufacturing','CHN','Manufacturing · China'], ['remittances','IDN','Remittances · Indonesia']
+];
 const topic = crops?'crops':world?'world':homes ? 'homes' : 'airports';
 let defaults = world?['CAN','GBR']:homes ? ['E12000007','E08000003'] : ['5100','169'];
 const root = crops?'/harvestcompare/':world?'../international/':homes ? '/housing-pulse/uk/' : '/planehere/airport-traffic/';
@@ -23,7 +33,7 @@ let unit = homes ? 'average price' : 'movements';
 const format = new Intl.NumberFormat('en-GB');
 const pctFormat = new Intl.NumberFormat('en-GB',{maximumFractionDigits:1,signDisplay:'exceptZero'});
 const amount = v => v===null ? 'No figure' : (homes?'£':'') + format.format(v);
-const pct = v => v===null ? 'No figure' : pctFormat.format(v)+'%';
+const pct = v => v===null ? 'No figure' : pctFormat.format(v)+(points?' pp':'%');
 const short = p => homes || annual ? p.name : p.name.split(',')[0];
 let topicName = homes ? 'UK home prices' : 'Canadian airports';
 const badge = i => node('b',i?'B':'A',{className:i?'cp-b':'cp-a'});
@@ -75,16 +85,27 @@ function explain(data) {
   if(world){
     unit=data.unit;
     topicName=data.name;
+    if(points) {
+      put('percent','Change (pp)');
+      document.querySelector('#game p').textContent='Choose the larger increase in percentage points. If both fell, choose the smaller drop.';
+    }
     put('coverage', all.length+' economies and regional groups · '+unit+'. Choose two with dates in common.');
     put('amount','Values');
     $('cursor').setAttribute('aria-label','Inspect a year');
     put('more','Indicator details ↗');
     put('meaning',data.notes);
-    put('dates','Source checked '+data.checked.slice(0,10)+'. Relative change divides the difference by the starting value. For example, a rise from 50% to 60% is a 20% increase, or 10 percentage points. Both starting values must be positive.');
+    put('dates','Source checked '+data.checked.slice(0,10)+(points?'. A rise from 50% to 60% is 10 percentage points (pp). Select Values to see the original percentages.':'. Relative change divides the difference by the starting value. For example, a rise from 50% to 60% is a 20% increase, or 10 percentage points. Both starting values must be positive.'));
     put('credit','World Bank · '+data.indicator+' · '+data.terms);
     $('sources').append(link(data.url,'Indicator and definitions'),link('../?view=archive&drawer='+metric,'Open the archive'),link('../chart-apis/?apiQuery=World%20Bank','See the API'));
     $('more').href=data.url;
-    $('shortcuts').append(link('?topic=world&metric=internet&a=KEN&b=IND','Kenya and India · internet use'));
+    const picker=node('select','',{id:'idea'});
+    picker.add(new Option('Choose a Canadian comparison…',''));
+    for(const [id,code,text] of comparisons)
+      picker.add(new Option(text,'?topic=world&metric='+id+'&a=CAN&b='+code+'&view=amount'));
+    picker.onchange=()=>{if(picker.value)location.search=picker.value;};
+    const heading=node('label','Try a question');
+    heading.append(picker);
+    $('shortcuts').append(heading,link('?topic=world&metric=internet&a=KEN&b=IND','Kenya and India · internet use'));
     return;
   }
   if(homes){
@@ -114,7 +135,7 @@ function address(quiz) {
   if (annual) q.set('metric',metric);
   if (crops) { q.set('source',harvest.source); q.set('crop',harvest.crop.id); }
   if (quiz) q.set('challenge','1');
-  if (!percent) q.set('view','amount');
+  if (!percent || points) q.set('view',percent?'change':'amount');
   if (!quiz && series[index].n!==to) q.set('at',key(series[index].n));
   return '?'+q;
 }
@@ -133,14 +154,14 @@ function links() {
 }
 
 function draw() {
-  if (!challenge && series) plot($('lines'),series,index,percent,homes,label);
+  if (!challenge && series) plot($('lines'),series,index,percent,homes,label,points);
 }
 function inspect() {
   const {n,amounts,changes} = series[index];
   put('cursor-date',label(n));
   const cards = pair.map((p,i)=>{
     const card = node('article','');
-    card.append(node('b',(i?'B · ':'A · ')+short(p)),node('strong',percent?pct(changes[i]):amount(amounts[i])+(crops&&amounts[i]!==null?' '+({yield:'t/ha',production:'t',area:'ha'})[metric]:'')),
+    card.append(node('b',(i?'B · ':'A · ')+short(p)),node('strong',percent?pct(changes[i]):amount(amounts[i])+(points&&amounts[i]!==null?'%':'')+(crops&&amounts[i]!==null?' '+({yield:'t/ha',production:'t',area:'ha'})[metric]:'')),
       node('small',(i?'Dashed':'Solid')+' · '+amount(series[0].amounts[i])+' → '+amount(amounts[i])+
         (percent || changes[i]===null?'':' ('+pct(changes[i])+')')));
     if(crops && p.notes[n-p.start]) card.append(node('small',p.notes[n-p.start]));
@@ -165,7 +186,7 @@ function render(guess=null) {
   put('range',topicName+(annual?' · '+unit:'')+' · '+label(from)+' – '+label(to));
   const quantity=crops?({yield:'yield',production:'production',area:'harvested area'})[metric]:
     homes?'home prices':world?'':'aircraft movements';
-  put('question','Which place had the higher percentage change'+(quantity?' in '+quantity:'')+'?');
+  put('question',points?'Which place had the larger change in percentage points?':'Which place had the higher percentage change'+(quantity?' in '+quantity:'')+'?');
   if (challenge) {
     $('cards').replaceChildren();
     $('lines').replaceChildren();
@@ -182,11 +203,16 @@ function render(guess=null) {
   const [a,b] = series.at(-1).changes;
   const tie = Math.abs(a-b)<1e-9;
   const winner = a>b ? 0:1;
-  const showPct = n => !tie && pct(a)===pct(b) ? n.toFixed(3)+'%' : pct(n);
+  const showPct = n => !tie && pct(a)===pct(b) ? n.toFixed(3)+(points?' pp':'%') : pct(n);
   put('headline', tie ? 'Both changed by '+pct(a)+'.' :
     short(pair[winner])+(Math.max(a,b)<0?' had the smaller percentage drop':' had the higher percentage change')+' over this period. '+
     short(pair[0])+' '+showPct(a)+' vs '+short(pair[1])+' '+showPct(b)+'.');
-  put('verdict',guess===null?'':tie?'It’s a tie. Both choices count.':guess===winner?'You got it!':'The other place had the higher percentage change.');
+  if(points) {
+    const change = n => pctFormat.format(n)+' pp';
+    put('headline',pair.map((p,i)=>short(p)+' '+change(i?b:a)).join(' · ')+
+      (tie?' · Same change.':' · '+short(pair[winner])+(Math.max(a,b)<0?' fell less.':Math.max(a,b)===0?' held steady.':' rose more.')));
+  }
+  put('verdict',guess===null?'':tie?'It’s a tie. Both choices count.':guess===winner?'You got it!':points?'The other place had the larger change in points.':'The other place had the higher percentage change.');
   inspect();
 }
 
@@ -203,14 +229,14 @@ function setDates(start,end,at) {
   available('to',dates.ends.filter(n=>n>from),to);
   $('one').disabled = !dates.starts.includes(to-step);
   $('five').disabled = !dates.starts.includes(to-step*5);
-  series = rows(pair,from,to);
+  series = rows(pair,from,to,points);
   index = at>=from && at<=to ? at-from : to-from;
   $('cursor').max = String(to-from);
   $('cursor').value = String(index);
   render();
 }
 function select(next, start, end, at) {
-  const shared = overlap(next);
+  const shared = overlap(next,points);
   const window = windowFor(shared,start,end,step);
   if (!window) return false;
   pair=next; dates=shared;
@@ -253,7 +279,7 @@ function find() {
   $('matches').replaceChildren(...(results.length ? results : [node('p','No matches. Try a shorter name.')]));
 }
 function download() {
-  const text = csv(series,pair,homes,crops?topicName+' ('+unit+')':world?unit:'');
+  const text = csv(series,pair,homes,crops?topicName+' ('+unit+')':world?unit:'',points,world?$('credit').textContent+' '+$('more').href:'');
   const output = crops ? text.split('\r\n').map((line,i)=>{
     const quote=v=>'"'+v.replaceAll('"','""')+'"';
     const fields=i?[...pair.map(p=>p.notes[series[i-1].n-p.start]),$('credit').textContent+' '+$('sources').querySelector('a').href]:['A source notes','B source notes','Source'];
@@ -281,7 +307,7 @@ function bind() {
   };
   $('shuffle').onclick=()=>{
     const a=all[Math.floor(Math.random()*all.length)];
-    const pool=all.filter(p=>a!==p && overlap([a,p]).starts.length);
+    const pool=all.filter(p=>a!==p && overlap([a,p],points).starts.length);
     if (pool.length) select([a,pool[Math.floor(Math.random()*pool.length)]]);
     else feedback('No matching pair. Try another draw.');
   };
@@ -300,6 +326,8 @@ async function init() {
   if(world){
     const menu=await (await fetch('../data/pairs/index.json')).json();
     if(Object.hasOwn(menu,params.get('metric')))metric=params.get('metric');
+    points=['annualcpi','under15','older65','manufacturing','remittances'].includes(metric);
+    if (points && !params.has('view')) percent=false;
     source='../data/pairs/'+encodeURIComponent(metric)+'.json';
     $('measureLabel').hidden=false;
     for(const [id,name] of Object.entries(menu).sort((a,b)=>a[1].localeCompare(b[1]))){
@@ -339,7 +367,7 @@ async function init() {
   if(world){
     const byCode=id=>all.find(p=>p.id===id);
     const a=byCode('CAN')||all[0];
-    const b=byCode('GBR')||all.find(p=>p!==a&&overlap([a,p]).starts.length);
+    const b=byCode(comparisons.find(c=>c[0]===metric)?.[1])||byCode('GBR')||all.find(p=>p!==a&&overlap([a,p],points).starts.length);
     defaults=[a.id,b.id];
   }
   if(!crops) explain(data);

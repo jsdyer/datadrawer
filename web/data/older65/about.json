@@ -1,0 +1,23 @@
+{
+  "id": "older65",
+  "name": "Population aged 65 and over",
+  "question": "When did Japan reach the share of older people Canada has today?",
+  "publisher": "World Bank · World Development Indicators",
+  "url": "https://data.worldbank.org/indicator/SP.POP.65UP.TO.ZS",
+  "terms": "CC BY 4.0 · charted by CoolCode",
+  "licence": "https://creativecommons.org/licenses/by/4.0/",
+  "feed": "https://api.worldbank.org/v2/en/indicator/SP.POP.65UP.TO.ZS?downloadformat=csv",
+  "unit": "% of population",
+  "default": "JPN",
+  "notes": "UN population estimates for people aged 65 or older as a share of everyone in the country. This age threshold says nothing about retirement or employment. Country and regional totals can overlap. Earlier estimates may change.",
+  "keywords": "World countries Canada ageing aging retirement seniors Japan Europe Germany Poland",
+  "period": "year",
+  "minutes": 10080,
+  "cadence": "Checked weekly",
+  "adapter": "historical",
+  "minimum_periods": 40,
+  "related": "",
+  "indicator": "SP.POP.65UP.TO.ZS",
+  "retain_coverage": true,
+  "region": "Worldwide"
+}
