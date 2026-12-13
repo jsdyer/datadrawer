@@ -1,5 +1,5 @@
 {
-  "reviewed": "2026-12-13",
+  "reviewed": "2026-12-12",
   "catalogue": "https://github.com/jsdyer/jsdyer.github.io/blob/3a2d9742e76699e737c89f3be45286d211fb2f1f/data/tools.json",
   "tools": {
     "abuse-kit": {
@@ -6944,7 +6944,7 @@
       "revision": "50a1600359fcbe5bc1e82b25e698a84c33f31174",
       "services": [
         {
-          "name": "European Commission JRC · PVGIS solar production and horizons",
+          "name": "European Commission JRC · PVGIS solar production",
           "host": "re.jrc.ec.europa.eu",
           "kind": "api",
           "evidence": [
@@ -6956,7 +6956,7 @@
         {
           "name": "Mapzen Terrain Tiles on AWS",
           "host": "s3.amazonaws.com",
-          "kind": "api",
+          "kind": "feed",
           "evidence": [
             "https://github.com/jsdyer/sunledger/blob/50a1600359fcbe5bc1e82b25e698a84c33f31174/web/horizon/terrain.mjs#L18"
           ]

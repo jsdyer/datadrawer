@@ -2141,7 +2141,7 @@
   },
   {
     "tool": "harvestcompare",
-    "name": "Open Government Canada CKAN",
+    "name": "Open Government Canada CKAN · Harvest Compare",
     "view": "https://coolcode.ca/harvestcompare/#view=fields",
     "endpoint": "https://open.canada.ca/data/api/3/action/package_show?id=ba2645d5-4458-414d-b196-6303ac06c1c9",
     "access": "Public catalogue metadata",
