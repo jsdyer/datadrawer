@@ -321,3 +321,58 @@ aside p {
     font-size: 0.8rem;
   }
 }
+#presets:not(:empty) {
+  display: flex;
+  gap: 0.4rem 0.6rem;
+  flex-wrap: wrap;
+  margin: 0 0 1rem;
+}
+#presets button {
+  font: inherit;
+  font-size: 0.9rem;
+  font-weight: 650;
+  padding: 0.38rem 0.7rem;
+  border: 1px solid #c1deda;
+  border-radius: 0.6rem;
+  background: #edf7f4;
+  color: #155955;
+}
+#presets button:hover,
+#presets button:focus-visible {
+  background: #cce7df;
+}
+#attribution,
+.actions a,
+#readings span {
+  overflow-wrap: anywhere;
+}
+#readings strong {
+  white-space: nowrap;
+}
+#attribution {
+  margin: 1rem 0;
+}
+@media (max-width: 640px) {
+  .topics a {
+    padding: 0.4rem 0.54rem;
+  }
+  .topics {
+    gap: 0.4rem;
+  }
+  #presets:not(:empty) {
+    gap: 0.4rem;
+  }
+  #presets button {
+    font-size: 0.81rem;
+    padding: 0.38rem 0.46rem;
+  }
+  .head h1 {
+    font-size: 1.72rem;
+  }
+  .head p {
+    font-size: 0.94rem;
+  }
+  .head {
+    margin-top: 0.56rem;
+  }
+}

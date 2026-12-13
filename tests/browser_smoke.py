@@ -143,6 +143,26 @@ with sync_playwright() as p:
         page.wait_for_selector("#plot svg")
         page.click("#near")
         assert "Equal" in page.inner_text("#gap")
+        page.goto(url+"world/?topic=prices&a=CAN&b=BR&range=60")
+        page.wait_for_selector("#plot svg")
+        assert page.locator("#a option").count() >= 48
+        assert "brazilprices" in page.get_attribute("#second-record","href")
+        page.click("#morocco")
+        page.wait_for_selector("#plot svg")
+        page.select_option("#a", "FRA")
+        assert page.locator("#b option[value=AGA]").count() == 0
+        assert "guest nights" in page.inner_text("#finding")
+        page.click("#cape")
+        page.wait_for_selector("#plot svg")
+        assert page.locator("#a option").count() >= 7
+        page.click("#policy")
+        page.wait_for_selector("#plot svg")
+        page.select_option("#b","ARG")
+        assert page.locator("#plot polyline").count() > 2
+        page.goto(url+"households/?country=KE&survey=KE2022DHS&item=mobile")
+        page.wait_for_function("document.body.innerText.includes('93.5')")
+        assert page.locator("#country option").count() >= 77
+        assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
         page.goto(url+"compare-places/?topic=world&metric=internet&a=KEN&b=IND&challenge=1")
         page.locator("#answers button").first.wait_for()
         assert "higher percentage change" in page.inner_text("#question")

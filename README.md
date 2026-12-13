@@ -3,7 +3,8 @@
 Shuffle illustrated histories by subject or place. Inspect a date, guess the ending or open the full record to compare dates and download the source data.
 
 <!-- coolcode:guide -->
-Open Canada & the world to compare inflation in Germany and Canada, spot months when Peru and Canada set the same policy rate, or look for a birth season in four Nordic countries, Canada and Ontario. Choose the year or date range, inspect a month and share your selection.
+Try Canada & the world to compare inflation in Canada, Brazil, Argentina and Germany. Switch to month-end policy rates, Morocco’s guest nights or Cape Town’s reservoirs. Open Household surveys to compare electricity and mobile phone access within one survey, then split the results by urban and rural households.
+You can also spot months when Peru and Canada set the same policy rate, or look for a birth season in four Nordic countries, Canada and Ontario. Choose the year or date range, inspect a month and share your selection.
 Open Compare places to explore 19 World Bank indicators, compare changes in wheat yield, race two airports or compare home prices across the UK. Try the hidden result challenge. Chart APIs shows which sources feed a collection. Other tools have their own directory.
 Open **New charts** to compare the share of local flying at Langley and Vancouver International, then choose two other airports. Follow Canada’s canola harvest by province, Canadian partners in European research and U.S. lobbying disclosures by quarter. Compare fishing seasons or check which federal software listings have an archived copy.
 Data Drawer shows charts. Choose a subject above the first chart or leave All subjects selected for a surprise. The Feed is a separate page for tools, news, experiments and pictures.
@@ -60,6 +61,14 @@ For a new location, crop window, telescope week or search term, extend the match
 By Jeffrey Dyer. Free access without an account. The public interface reads saved files. Searches stay in the browser. Shared URLs can contain the selection.
 
 ## Expand or customize
+
+### International comparisons
+
+* [Inflation](https://coolcode.ca/datadrawer/world/?topic=prices&a=CAN&b=BR&range=60) uses the original national CPI series, IBGE IPCA tables 1737 and 7060 (`brazilprices`) and INDEC’s national, regional and division CSV (`argprices`). All are 12-month percentage changes. IBGE includes meals out in its food group. The INDEC file and translated Argentine labels retain [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
+* [Month-end rates](https://coolcode.ca/datadrawer/world/?topic=policy) uses the BIS WS_CBPOL monthly SDMX series (`sarbrates`), with a link to the South African Reserve Bank. The existing two-bank daily match remains separate. The three new economics collections check weekly.
+* [Guest nights](https://coolcode.ca/datadrawer/world/?topic=morocco) checks both data.gov.ma catalogue entries for MTAESS revisions every 30 days. The two historical tables overlap. Compare destinations, origins or residence within a group. See [ODbL credits and adapted database](web/data/morocco/LICENCE.txt).
+* [Reservoirs](https://coolcode.ca/datadrawer/world/?topic=cape) uses Cape Town’s combined storage and all six individual gross percentages. `capedams` checks the historical ArcGIS export every 30 days. The [Africa explorer](https://coolcode.ca/radarscenes/africa/) instead shows the extent of surface water.
+* [Household surveys](https://coolcode.ca/datadrawer/households/) checks the DHS aggregate API every 30 days (`dhshomes`). Results reflect survey rounds. No microdata are requested. To add a household item, add its household indicator code to `feed`, `indicators` and `indicator_labels` in `web/data/dhshomes/about.json`. Check the denominator and the three residence codes against the API metadata. Run `python scripts/collect.py --only dhshomes --force`, review coverage and run the tests and build below. Push the approved adapter, configuration and saved data to main for the normal Pages release. Future refreshes use the same collector.
 
 ### Victoria parking
 

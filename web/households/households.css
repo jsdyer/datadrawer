@@ -1,0 +1,217 @@
+h1 {
+  font-size: clamp(2rem, 4.5vw, 3.2rem);
+}
+.intro {
+  padding-top: 1rem;
+}
+.controls {
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr) minmax(
+      0,
+      1.2fr
+    ) auto auto;
+  align-items: end;
+  gap: 0.85rem;
+  margin: 0.45rem 0 1.2rem;
+}
+.controls label {
+  min-width: 0;
+}
+.controls a {
+  padding-block: 0.6rem;
+}
+.controls button {
+  background: var(--ink);
+  color: white;
+  padding-block: 0.56rem;
+}
+.controls button:hover {
+  background: #005e62;
+}
+#note {
+  background: #fff2c2;
+  padding: 0.5rem 0.85rem;
+  border-radius: 6px;
+}
+.charts {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+  gap: 1rem;
+}
+.panel {
+  border-color: #b9d2cf;
+  border-radius: 16px;
+  box-shadow: 0 4px 12px #123e4a0a;
+}
+.panel h2 {
+  margin: 0.15rem 0 0.35rem;
+}
+.panel p {
+  margin: 0.4rem 0 1rem;
+}
+.panel p:last-child {
+  margin: 1rem 0 0;
+}
+#ranked,
+#areas {
+  display: grid;
+  gap: 0.25rem;
+}
+.measure {
+  display: grid;
+  grid-template-columns: minmax(0, 7.4rem) minmax(2rem, 1fr) 4.4rem;
+  gap: 0.45rem;
+  align-items: center;
+  border: 1px solid transparent;
+  min-height: 44px;
+  padding: 0.45rem 0.65rem;
+  font-size: 0.95rem;
+  color: var(--ink);
+  text-align: left;
+}
+.measure b,
+table {
+  font-variant-numeric: tabular-nums;
+}
+.measure b {
+  text-align: right;
+}
+.track {
+  display: block;
+  height: 0.9rem;
+  border-radius: 4px;
+  background: #e1ebeb;
+}
+.track span {
+  display: block;
+  height: 100%;
+  background: #18736a;
+  border-radius: inherit;
+}
+.electricity .track span {
+  background: #b45309;
+}
+.measure[aria-pressed="true"] {
+  background: #e6f6f3;
+  border-color: #18736a;
+}
+.measure[aria-pressed="true"] .track {
+  background: white;
+}
+#areas .measure {
+  grid-template-columns: 4.65rem 1fr 4.4rem;
+  padding-inline: 0;
+}
+#areas .measure:first-child .track span {
+  background: var(--ink);
+}
+#areas .measure:first-child {
+  border-bottom-color: #c5dad8;
+  font-weight: 650;
+}
+#finding,
+#difference {
+  font-weight: 550;
+  color: var(--ink);
+  line-height: 1.55;
+}
+table {
+  table-layout: fixed;
+}
+table caption {
+  caption-side: bottom;
+  text-align: left;
+  font-size: 0.9rem;
+  padding-top: 0.6rem;
+}
+td .track {
+  margin-top: 0.35rem;
+  height: 0.45rem;
+}
+td:first-of-type .track span {
+  background: var(--ink);
+}
+.current {
+  background: #e6f6f3;
+  font-weight: 650;
+}
+.current th {
+  box-shadow: inset 4px 0 #18736a;
+}
+footer {
+  padding-top: 1rem;
+}
+footer .row {
+  column-gap: 1.5rem;
+}
+@media (max-width: 58rem) {
+  .controls {
+    grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr) minmax(0, 1.25fr);
+  }
+  .controls button {
+    justify-self: start;
+  }
+  .controls a {
+    grid-column: span 2;
+  }
+  .charts {
+    grid-template-columns: 1fr;
+  }
+}
+@media (max-width: 38rem) {
+  .controls {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr);
+    gap: 0.6rem;
+  }
+  .controls label:first-child {
+    grid-column: span 2;
+  }
+  .controls a {
+    grid-column: auto;
+  }
+  .measure {
+    grid-template-columns: 6.7rem 1fr 3.65rem;
+    gap: 0.35rem;
+    font-size: 0.87rem;
+    padding: 0.4rem;
+  }
+  #areas .measure {
+    grid-template-columns: 4.4rem 1fr 3.65rem;
+  }
+  th,
+  td {
+    padding: 0.5rem 0.28rem;
+    font-size: 0.84rem;
+  }
+  th:first-child {
+    width: 26%;
+  }
+  .current th {
+    padding-left: 0.5rem;
+  }
+}
+@media (max-width: 23rem) {
+  .controls label {
+    grid-column: span 2;
+  }
+  .controls {
+    grid-template-columns: 1fr 1fr;
+  }
+  th,
+  td {
+    font-size: 0.76rem;
+    padding-inline: 0.08rem;
+  }
+  .current th {
+    padding-left: 0.28rem;
+  }
+}
+@media print {
+  .controls,
+  .drawer-views {
+    display: none;
+  }
+  #ranked button.measure {
+    display: grid;
+  }
+}

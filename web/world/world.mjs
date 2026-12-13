@@ -2,7 +2,10 @@ import {
   topics,
   pairFor,
   compare,
-  monthLabel,
+  amount,
+  dated,
+  displayTime,
+  ordinal,
   value,
   finding,
   toCSV,
@@ -20,7 +23,33 @@ const topic = Object.hasOwn(topics, params.get("topic"))
 const rules = topics[topic];
 el(topic).setAttribute("aria-current", "page");
 const birth = topic === "births",
-  rates = topic === "rates";
+  rates = topic === "rates" || topic === "policy",
+  annual = topic === "morocco";
+const monthLabel = (m) => displayTime(m, topic);
+const examples = {
+  prices: [
+    ["Canada & Brazil", "CAN", "BR", "60"],
+    ["Canada & Argentina", "CAN", "ARG"],
+    ["São Paulo & Rio", "BR-3501", "BR-3301"],
+    ["Food in Argentina", "ARG", "ARFOOD"],
+    ["Canada & Germany", "CAN", "DEU"],
+  ],
+  policy: [
+    ["Canada & South Africa", "CAN", "ZAF"],
+    ["Brazil & Peru", "BRA", "PER"],
+    ["Morocco & Canada", "MAR", "CAN"],
+  ],
+  cape: [
+    ["System & Theewaterskloof", "system", "theewaterskloof"],
+    ["Upper & Lower Steenbras", "steenbrasupper", "steenbraslower"],
+    ["Berg River & Voëlvlei", "bergriver", "voelvlei"],
+  ],
+  morocco: [
+    ["Marrakech & Agadir", "RAK", "AGA"],
+    ["Residents & non-residents", "RES", "NON"],
+    ["France & UK", "FRA", "GBR"],
+  ],
+};
 const num = (v) => value(v, topic);
 function options(select, choices, key) {
   select.replaceChildren(
@@ -39,6 +68,8 @@ function start(data) {
   const short = {
     DEFOOD: "German food & non-alcoholic drinks",
     DEU: "Germany",
+    BR: "Brazil",
+    ARG: "Argentina",
     CAN: "Canada",
   };
   const label = (id) => short[id] || data.labels[id];
@@ -48,57 +79,156 @@ function start(data) {
       k,
       k === "DEFOOD" ? "Germany · food & non-alcoholic drinks" : data.labels[k],
     ]);
-  const links = new Set();
-  for (const s of data.sources) {
-    if (links.has(s.source)) continue;
-    links.add(s.source);
-    const li = node("li", ""),
-      a = node("a", s.service),
-      licence = node("a", s.terms);
-    a.href = s.source;
-    licence.href = s.licence;
-    li.append(a, " · ", licence);
-    el("sources").append(li);
+  const presets = el("presets");
+  for (const [label, left, right, span] of examples[topic] || []) {
+    const btn = node("button", label);
+    btn.onclick = () => {
+      a = left;
+      b = right;
+      update(span || "all");
+    };
+    presets.append(btn);
   }
-  el("credit").textContent = data.credit;
-  if (birth) {
-    const cc = node("a", "Iceland, Finland and Norway · CC BY 4.0");
-    cc.href = "https://creativecommons.org/licenses/by/4.0/";
-    el("credit").append(" ", cc);
+  if (annual) el("slider").setAttribute("aria-label", "Inspect year");
+  function setOptions(select, selected, restrict = false) {
+    if (!annual && topic !== "prices")
+      return options(select, choices, selected);
+    const groups = new Map();
+    for (const [code, text] of choices) {
+      if (restrict && annual && data.groups[code] !== data.groups[a]) continue;
+      const group = annual
+        ? {
+            market: "Guest origins",
+            destination: "Destinations",
+            total: "National totals",
+          }[data.groups[code]]
+        : ["CAN", "ARG", "BR", "DEU"].includes(code)
+          ? "National · all items"
+          : code === "DEFOOD"
+            ? "Germany · category"
+            : code.startsWith("BR")
+              ? /^BR-\d/.test(code)
+                ? "Brazil · areas"
+                : "Brazil · categories"
+              : /^AR(GBA|PAM|NEA|NOA|CUY|PAT)$/.test(code)
+                ? "Argentina · regions"
+                : "Argentina · categories";
+      if (!groups.has(group)) {
+        const g = node("optgroup", "");
+        g.label = group;
+        groups.set(group, g);
+      }
+      groups
+        .get(group)
+        .append(new Option(text, code, false, selected === code));
+    }
+    select.replaceChildren(...groups.values());
+    select.value = selected;
   }
-  el("method").textContent = data.notes;
+  function provenance() {
+    const docs = [...new Set([a, b].map((k) => data.drawerFor[k]))].map(
+      (k) => data.origins[k],
+    );
+    const links = new Set();
+    el("sources").replaceChildren();
+    const credits = [];
+    const attr = el("attribution");
+    attr.replaceChildren("Sources · ");
+    for (const doc of docs) {
+      const terms = new Set();
+      for (const src of doc.sources) {
+        if (links.has(src.source)) continue;
+        links.add(src.source);
+        const li = node("li", ""),
+          service = node("a", src.service),
+          licence = node("a", src.terms);
+        service.href = src.source;
+        licence.href = src.licence;
+        li.append(service, " · ", licence);
+        el("sources").append(li);
+        if (attr.children.length) attr.append(" · ");
+        attr.append(service.cloneNode(true));
+        terms.add(src.licence);
+        if (annual || src.service.startsWith("INDEC"))
+          attr.append(" (", licence.cloneNode(true), ")");
+      }
+      credits.push(doc.credit + " " + [...terms].join(" "));
+    }
+    el("credit").textContent = docs.map((d) => d.credit).join(" ");
+    el("method").textContent = docs.map((d) => d.notes).join(" ");
+    if (annual) {
+      const licence = node(
+        "a",
+        "Moroccan source credits and database under ODbL 1.0",
+      );
+      licence.href = "../data/morocco/LICENCE.txt";
+      el("method").append(" ", licence);
+    }
+    return { credits, checked: docs.map((d) => d.checked).sort()[0] };
+  }
   el("status").hidden = true;
   el("sheet").hidden = false;
   el("range").setAttribute("aria-label", birth ? "Shared year" : "Time range");
   el("period").firstChild.textContent = birth ? "Shared year" : "Period";
   el("measure").textContent = rules.unit;
   el("card").href = "../?stream=1&card=" + rules.slug;
-  const pointUnit = birth ? "index points" : "percentage points";
+  const pointUnit = birth
+    ? "index points"
+    : annual
+      ? "guest nights"
+      : "percentage points";
   function update(wanted, time) {
+    [a, b] = pairFor(data, topic, a, b);
+    const { credits, checked } = provenance();
     series = compare(data, topic, a, b, wanted);
     const { rows, ranges, range, wide } = series;
     names = [a, b].map((k) =>
       [a, b].includes("DEFOOD") && k !== "DEFOOD" ? data.labels[k] : label(k),
     );
-    options(el("a"), choices, a);
-    options(el("b"), choices, b);
+    setOptions(el("a"), a);
+    setOptions(el("b"), b, true);
     options(el("range"), ranges, range);
     el("question").textContent = birth
       ? "When were the most babies born per day in " + range + "?"
       : [a, b].includes("DEFOOD")
         ? "How did German food prices compare?"
         : rules.title;
+    if (annual)
+      el("question").textContent = {
+        market: "Which origin accounted for more guest nights?",
+        total: "Who accounted for more guest nights?",
+        destination: rules.title,
+      }[data.groups[a]];
     el("finding").textContent = finding(series, topic, names);
     el("slider").max = rows.length - 1;
-    el("records").href = "../?drawer=" + data.id + "&id=" + a + "#explore";
+    for (const [id, code] of [
+      ["records", a],
+      ["second-record", b],
+    ]) {
+      el(id).href =
+        "../?drawer=" + data.drawerFor[code] + "&id=" + code + "#explore";
+      el(id).textContent = "Records · " + label(code);
+    }
+    const slug =
+      {
+        argprices: "argentina-food-prices",
+        brazilprices: "brazil-city-prices",
+      }[data.drawerFor[a]] ||
+      {
+        argprices: "argentina-food-prices",
+        brazilprices: "brazil-city-prices",
+      }[data.drawerFor[b]] ||
+      rules.slug;
+    el("card").href = "../?stream=1&card=" + slug;
+    el("card").textContent = "Related chart on the wall";
     el("checked").textContent =
       rows.length +
-      " shared months · " +
+      (annual ? " shared years · " : " shared months · ") +
       monthLabel(rows[0].m) +
       " – " +
       monthLabel(rows.at(-1).m) +
       " · Sources checked " +
-      data.checked.slice(0, 10) +
+      checked.slice(0, 10) +
       " UTC";
     const nz = [a, b];
     let text = birth
@@ -106,6 +236,24 @@ function start(data) {
       : rates
         ? "These are central bank targets. The rates households pay on mortgages or earn on deposits can be different."
         : "Each rate measures how fast prices changed in that country’s own basket. A lower rate can still mean rising prices. This chart cannot tell you where it costs less to live.";
+    if (annual)
+      text =
+        "One guest staying three nights counts as three guest nights. Choose a destination, origin market or national total first. The second list shows the same type. These historical tables end in 2020.";
+    if (topic === "cape")
+      text =
+        "The last shared reading here is " +
+        rows.at(-1).x[1] +
+        ". The combined figure weights dams by capacity. Levels can exceed 100% of nominal capacity. Gaps mark missing readings.";
+    if (topic === "policy") {
+      text =
+        "The BIS records the policy rate at each month-end. Countries use different instruments. These are central bank rates, distinct from consumer borrowing costs.";
+      if (nz.includes("ARG"))
+        text +=
+          " Argentina changed instruments. December 2001 is missing and the series stops in June 2025.";
+    }
+    if (topic === "prices" && nz.some((k) => k.startsWith("BR-")))
+      text +=
+        " Brazil’s metro areas include surrounding towns. Its food group includes meals away from home.";
     if (nz.includes("DEFOOD"))
       text +=
         " The German food series includes non-alcoholic beverages and is a subset of Germany’s all-items basket.";
@@ -120,9 +268,19 @@ function start(data) {
         text += " Sweden applies a small privacy adjustment.";
     }
     el("explain").textContent = text;
+    if (data.reference) {
+      const link = node(
+        "a",
+        topic === "cape"
+          ? "City’s weekly dam report"
+          : "South African Reserve Bank rates",
+      );
+      link.href = data.reference;
+      el("explain").append(" ", link);
+    }
     const head = node("tr", "");
     for (const heading of [
-      rates ? "Common date" : "Month",
+      dated(topic) ? "Common date" : annual ? "Year" : "Month",
       ...names,
       "Gap (first − second)",
     ])
@@ -134,7 +292,7 @@ function start(data) {
         .reverse()
         .map(({ m, x, y, delta }) => {
           const tr = node("tr", "");
-          tr.append(node("th", rates ? x[1] : monthLabel(m)));
+          tr.append(node("th", dated(topic) ? x[1] : monthLabel(m)));
           for (const p of [x, y])
             tr.append(
               node(
@@ -145,18 +303,25 @@ function start(data) {
                     : ""),
               ),
             );
-          tr.append(node("td", delta.toFixed(rates ? 2 : 1) + " " + pointUnit));
+          tr.append(node("td", amount(delta, topic) + " " + pointUnit));
           return tr;
         }),
     );
     if (blob) URL.revokeObjectURL(blob);
     blob = URL.createObjectURL(
-      new Blob([toCSV(rows, topic, a, b)], { type: "text/csv" }),
+      new Blob([toCSV(rows, topic, a, b, credits)], { type: "text/csv" }),
     );
     el("csv").href = blob;
     el("csv").download = [topic, a, b, range].join("-") + ".csv";
     const i = rows.findIndex((r) => r.m === time);
-    idx = i >= 0 ? i : wide;
+    idx =
+      i >= 0
+        ? i
+        : annual || topic === "policy"
+          ? rows.length - 1
+          : topic === "cape"
+            ? series.lows[0]
+            : wide;
     redraw();
     inspect(idx);
   }
@@ -167,7 +332,7 @@ function start(data) {
     el("slider").value = i;
     el("slider").setAttribute("aria-valuetext", date);
     el("month").textContent = date;
-    el("date").textContent = rates ? "As of " + x[1] : date;
+    el("date").textContent = dated(topic) ? "As of " + x[1] : date;
     el("readings").replaceChildren(
       ...[x, y].map((p, j) => {
         const row = node("div", ""),
@@ -190,10 +355,8 @@ function start(data) {
     el("gap").textContent =
       (delta === 0
         ? "Equal readings"
-        : "Gap of " +
-          Math.abs(delta).toFixed(rates ? 2 : 1) +
-          " " +
-          pointUnit) + (i === series.wide ? " · widest shown" : "");
+        : "Gap of " + amount(Math.abs(delta), topic) + " " + pointUnit) +
+      (i === series.wide ? " · widest shown" : "");
     const q = new URLSearchParams({
       topic,
       a,
@@ -255,7 +418,7 @@ function plot(rows, inspect) {
         el("question").textContent +
         " " +
         rules.unit +
-        ". Use the slider or view the table for each month.",
+        ". Use the slider or view the table for individual readings.",
     },
     box,
   );
@@ -268,7 +431,11 @@ function plot(rows, inspect) {
   const step = scale * [1, 2, 2.5, 5, 10].find((n) => n * scale >= rough);
   const min = Math.floor(lo / step) * step,
     max = Math.ceil(hi / step) * step || step;
-  const x = (i) => left + ((right - left) * i) / Math.max(1, rows.length - 1),
+  const stamps = rows.map((r) => ordinal(r.m));
+  const x = (i) =>
+      left +
+      ((right - left) * (stamps[i] - stamps[0])) /
+        Math.max(1, stamps.at(-1) - stamps[0]),
     y = (v) => bottom - ((bottom - top) * (v - min)) / (max - min || 1);
   for (let j = min; j <= max + step / 10; j += step) {
     svg(
@@ -286,7 +453,9 @@ function plot(rows, inspect) {
       "text",
       { x: left - 6, y: y(j) + 4, "text-anchor": "end" },
       s,
-      String(+j.toFixed(2)),
+      annual
+        ? Intl.NumberFormat("en-CA", { notation: "compact" }).format(j)
+        : String(+j.toFixed(2)),
     );
   }
   const ticks = Math.max(
@@ -313,18 +482,33 @@ function plot(rows, inspect) {
   );
   const dots = ["x", "y"].map((key, j) => {
     const colour = j ? "#ac4b17" : "#08638c";
-    svg(
-      "polyline",
-      {
-        points: rows.map((r, i) => [x(i), y(r[key][0])].join(",")).join(" "),
-        fill: "none",
-        stroke: colour,
-        "stroke-width": 2.7,
-        "stroke-linejoin": "round",
-        "stroke-dasharray": j ? "7 4" : "none",
-      },
-      s,
-    );
+    const segments = [];
+    rows.forEach((row, i) => {
+      if (i === 0 || stamps[i] - stamps[i - 1] !== (annual ? 12 : 1))
+        segments.push([]);
+      segments.at(-1).push([x(i), y(row[key][0])]);
+    });
+    for (const segment of segments) {
+      if (segment.length === 1)
+        svg(
+          "circle",
+          { cx: segment[0][0], cy: segment[0][1], r: 2.5, fill: colour },
+          s,
+        );
+      else
+        svg(
+          "polyline",
+          {
+            points: segment.map((p) => p.join(",")).join(" "),
+            fill: "none",
+            stroke: colour,
+            "stroke-width": 2.7,
+            "stroke-linejoin": "round",
+            "stroke-dasharray": j ? "7 4" : "none",
+          },
+          s,
+        );
+    }
     return svg(
       "circle",
       { r: j ? 4 : 6, fill: colour, stroke: "white", "stroke-width": 1.3 },
@@ -334,7 +518,14 @@ function plot(rows, inspect) {
   const pick = (e) => {
     const pos =
       (e.clientX - s.getBoundingClientRect().left - left) / (right - left);
-    inspect(Math.round(Math.max(0, Math.min(1, pos)) * (rows.length - 1)));
+    const target = stamps[0] + pos * (stamps.at(-1) - stamps[0]);
+    inspect(
+      stamps.reduce(
+        (i, v, j) =>
+          Math.abs(v - target) < Math.abs(stamps[i] - target) ? j : i,
+        0,
+      ),
+    );
   };
   s.onpointerdown = pick;
   s.onpointermove = (e) => {

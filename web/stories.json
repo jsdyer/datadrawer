@@ -112,7 +112,8 @@
       "asrsintake",
       "asrssamples",
       "uswaterfreight",
-      "localmovements"
+      "localmovements",
+      "morocco"
     ],
     "People & places": [
       "bcmun",
@@ -162,7 +163,8 @@
       "dcgrowth",
       "gazetteerplaces",
       "wpplifespan",
-      "nordicbirths"
+      "nordicbirths",
+      "dhshomes"
     ],
     "Technology": [
       "internet",
@@ -265,7 +267,10 @@
       "industrialpower",
       "uslobbyreports",
       "pricepace",
-      "andesrates"
+      "andesrates",
+      "brazilprices",
+      "argprices",
+      "sarbrates"
     ],
     "Science & research": [
       "perimeter",
@@ -529,9 +534,99 @@
     "uslobbyreports": "Each point counts filings for a reporting quarter past its filing deadline. Standard reports, no-activity reports and amendments are separate categories. Amendments can refer to earlier filings. Do not add them to estimate distinct clients or lobbyists. The archive uses the first month of each quarter.",
     "pricepace": "Each rate shows the change in a consumer price index since the same month a year earlier. Compare the two all-items rates in percentage points. The countries use different baskets and weights, so these rates cannot tell you where groceries cost more. Germany’s food and non-alcoholic beverages series shows how one part of its basket compares with overall inflation. Only months published by both countries appear.",
     "andesrates": "Compare Canada’s target for the overnight rate with Peru’s monetary policy reference rate. Each month uses the last day with readings from both banks. The exact date appears in the record. The comparison excludes the current month. Rate gaps are in percentage points. These policy rates differ from the interest a bank charges its customers.",
-    "nordicbirths": "100 is the average number of births per day for that year. Canada’s 2024 figures are provisional. The 2017–2022 figures exclude Yukon. Choose a Nordic country to compare birth seasons."
+    "nordicbirths": "100 is the average number of births per day for that year. Canada’s 2024 figures are provisional. The 2017–2022 figures exclude Yukon. Choose a Nordic country to compare birth seasons.",
+    "brazilprices": "Each figure is the percentage change in Brazil’s broad consumer price index (IPCA) from the same month one year earlier. National history starts in December 1980. Inflation above 6,800% in 1990 can make later changes hard to see. Zoom in on recent years for smaller differences. From December 2020, compare 16 reporting areas or nine national spending groups. Areas marked metro include surrounding municipalities. The food group includes meals away from home. Each area or group has its own basket. The rates show changes over time and cannot tell you which city is cheaper.",
+    "argprices": "Each point is the percentage change in Argentina’s consumer price index since the same month one year earlier. Compare all items across six statistical regions, or pick one of 12 national spending categories. Greater Buenos Aires includes the city and nearby districts. A fall from 200% to 100% means prices are still twice as high as a year earlier. Differences in rates do not show which place is more expensive.",
+    "sarbrates": "Each point is the policy rate at the end of a completed month, expressed as a percentage per year. The date identifies the month-end, which can fall on a weekend. Compare differences in percentage points. Instruments vary by country and over time. South Africa uses the repo rate, Canada the overnight target and Brazil the Selic target. Morocco and Peru start later and releases can lag. Argentina combines several instruments. Its unusually high November 2001 reading precedes a missing December. The BIS series ends in June 2025 because Argentina stopped using a policy rate in July 2025. Gaps are left blank.",
+    "morocco": "One guest staying three nights counts as three guest nights. These historical tables cover tourist accommodation in 2012–2020. Destinations show where guests stayed. Origin markets describe guests across Morocco. The same night can appear in both tables. Each national total adds resident and non-resident nights. Shares use that total. Ranks cover only the 12 destinations listed. Compare 2019 with 2020 to see how the mix changed as travel fell. The tables end in 2020 and cannot show the recovery.",
+    "dhshomes": "Each point is the percentage of households reporting electricity or possession of an item in a DHS survey. The year is the survey identifier year. See the fieldwork label for multi-year rounds. Urban and rural results are separate estimates and do not average to the national figure. Survey definitions and coverage can change. Gaps mean no comparable observation is shown."
   },
   "stories": [
+    {
+      "k": "brazilprices",
+      "id": "BR-4101",
+      "slug": "brazil-city-prices",
+      "title": "How far apart did inflation get in two Brazilian cities?",
+      "label": "All-items IPCA · change from a year earlier (%)",
+      "style": "line",
+      "palette": "lagoon",
+      "note": "Each figure is the percentage change in Brazil’s broad consumer price index (IPCA) from the same month one year earlier. National history starts in December 1980. Inflation above 6,800% in 1990 can make later changes hard to see. Zoom in on recent years for smaller differences. From December 2020, compare 16 reporting areas or nine national spending groups. Areas marked metro include surrounding municipalities. The food group includes meals away from home. Each area or group has its own basket. The rates show changes over time and cannot tell you which city is cheaper.",
+      "next": "argentina-food-prices",
+      "new_chart": true,
+      "world": "prices",
+      "names": [
+        "Curitiba metro",
+        "São Luís"
+      ],
+      "other": "BR-2111300"
+    },
+    {
+      "k": "argprices",
+      "id": "ARG",
+      "slug": "argentina-food-prices",
+      "title": "Did food prices in Argentina peak before overall inflation?",
+      "label": "CPI · change from a year earlier (%)",
+      "style": "line",
+      "palette": "lagoon",
+      "note": "Each point is the percentage change in Argentina’s consumer price index since the same month one year earlier. Compare all items across six statistical regions, or pick one of 12 national spending categories. Greater Buenos Aires includes the city and nearby districts. A fall from 200% to 100% means prices are still twice as high as a year earlier. Differences in rates do not show which place is more expensive.",
+      "next": "inflation-canada-germany",
+      "new_chart": true,
+      "world": "prices",
+      "names": [
+        "All items",
+        "Food and non-alcoholic drinks"
+      ],
+      "other": "ARFOOD"
+    },
+    {
+      "k": "sarbrates",
+      "id": "CAN",
+      "slug": "south-africa-canada-policy",
+      "title": "How different were the policy rates in Canada and South Africa?",
+      "label": "Month-end annual policy rate (%)",
+      "style": "line",
+      "palette": "lagoon",
+      "note": "Each point is the policy rate at the end of a completed month, expressed as a percentage per year. The date identifies the month-end, which can fall on a weekend. Compare differences in percentage points. Instruments vary by country and over time. South Africa uses the repo rate, Canada the overnight target and Brazil the Selic target. Morocco and Peru start later and releases can lag. Argentina combines several instruments. Its unusually high November 2001 reading precedes a missing December. The BIS series ends in June 2025 because Argentina stopped using a policy rate in July 2025. Gaps are left blank.",
+      "next": "canada-peru-rates",
+      "new_chart": true,
+      "world": "policy",
+      "names": [
+        "Canada",
+        "South Africa"
+      ],
+      "other": "ZAF"
+    },
+    {
+      "k": "morocco",
+      "id": "RAK",
+      "slug": "morocco-guest-nights",
+      "title": "When did Agadir–Taghazout overtake Marrakech?",
+      "label": "Guest nights in tourist accommodation",
+      "style": "line",
+      "palette": "lagoon",
+      "note": "One guest staying three nights counts as three guest nights. These historical tables cover tourist accommodation in 2012–2020. Destinations show where guests stayed. Origin markets describe guests across Morocco. The same night can appear in both tables. Each national total adds resident and non-resident nights. Shares use that total. Ranks cover only the 12 destinations listed. Compare 2019 with 2020 to see how the mix changed as travel fell. The tables end in 2020 and cannot show the recovery.",
+      "next": "cape-town-reservoir-storage",
+      "new_chart": true,
+      "world": "morocco",
+      "names": [
+        "Marrakech",
+        "Agadir–Taghazout"
+      ],
+      "other": "AGA"
+    },
+    {
+      "k": "dhshomes",
+      "id": "KE-electricity",
+      "slug": "kenya-survey-electricity",
+      "title": "How many Kenyan households reported electricity?",
+      "label": "Households with electricity · % surveyed",
+      "style": "dots",
+      "palette": "lagoon",
+      "note": "Each point is the percentage of households reporting electricity or possession of an item in a DHS survey. The year is the survey identifier year. See the fieldwork label for multi-year rounds. Urban and rural results are separate estimates and do not average to the national figure. Survey definitions and coverage can change. Gaps mean no comparable observation is shown.",
+      "next": "morocco-guest-nights",
+      "new_chart": true,
+      "world": "households"
+    },
     {
       "k": "pricepace",
       "id": "CAN",
@@ -5407,7 +5502,9 @@
       "note": "The last dated row available in each month gives the percentage of gross capacity in storage. The six-dam total is the combined percentage published by the City. Blank fields indicate missing readings, and reservoirs can exceed nominal capacity. The selected point shows the exact date in the historical file. The City also publishes current weekly dam reports.",
       "style": "line",
       "palette": "lagoon",
-      "next": "theewaterskloof-storage"
+      "next": "theewaterskloof-storage",
+      "new_chart": true,
+      "world": "cape"
     },
     {
       "k": "capedams",
@@ -5769,7 +5866,12 @@
     "uslobbyreports": "https://lda.gov/api/v1/filings/",
     "pricepace": "https://www.destatis.de/EN/Themes/Economy/Prices/Consumer-Price-Index/Tables/Consumer-prices-12-divisions.html",
     "andesrates": "https://estadisticas.bcrp.gob.pe/estadisticas/series/diarias/resultados/PD12301MD/html",
-    "nordicbirths": "https://data.un.org/legacy/Data.aspx?d=POP&f=tableCode%3A55%3BcountryCode%3A124"
+    "nordicbirths": "https://data.un.org/legacy/Data.aspx?d=POP&f=tableCode%3A55%3BcountryCode%3A124",
+    "brazilprices": "https://sidra.ibge.gov.br/tabela/1737",
+    "argprices": "https://www.indec.gob.ar/indec/web/Nivel4-Tema-3-5-31",
+    "sarbrates": "https://data.bis.org/topics/CBPOL",
+    "morocco": "https://data.gov.ma/data/fr/dataset/evolution-nuitees-realisees-etablissements-d-hebergement-touristique-par-destination-2012-2020",
+    "dhshomes": "https://api.dhsprogram.com/"
   },
   "independentSources": {
     "papertitles": "https://openalex.org/",
@@ -6223,6 +6325,21 @@
     "nordicbirths": {
       "default": "ISL",
       "kind": "Place",
+      "heading": "Compare two series for the same month"
+    },
+    "brazilprices": {
+      "default": "BR-2111300",
+      "kind": "Series",
+      "heading": "Compare two series for the same month"
+    },
+    "argprices": {
+      "default": "ARFOOD",
+      "kind": "Series",
+      "heading": "Compare two series for the same month"
+    },
+    "sarbrates": {
+      "default": "ZAF",
+      "kind": "Series",
       "heading": "Compare two series for the same month"
     }
   }

@@ -102,7 +102,22 @@ def world_fact(k, name, points, labels):
 def insight(points, labels, unit, slug, legend, breaks=(), variant=0):
     # Specific comparisons are recomputed from the selected edition.
     first, last = points[0][1], points[-1][1]
-    if slug == "inflation-canada-germany":
+    if slug in {"brazil-city-prices", "south-africa-canada-policy"}:
+        i = max((j for j, (_, a, b) in enumerate(points) if a is not None and b is not None),
+                key=lambda j: abs(points[j][1]-points[j][2]))
+        _, a, b = points[i]
+        return (f"The widest gap was {abs(a-b):.2f} percentage points in {labels[i]}. "
+                f"{legend[0]} was at {a:.2f}% and {legend[1]} at {b:.2f}%.")
+    if slug == "morocco-guest-nights":
+        for j in range(1, len(points)):
+            _, a, b = points[j]
+            if b > a and points[j-1][1] > points[j-1][2]:
+                return (f"{legend[0]} led by {points[j-1][1]-points[j-1][2]:,} nights in {labels[j-1]}. "
+                        f"One year later, {legend[1]} led by {b-a:,}.")
+    if slug == "kenya-survey-electricity":
+        return (f"Electricity rose from {first:g}% of households in the {labels[0]} survey "
+                f"to {last:g}% in {labels[-1]}. The dots mark separate surveys.")
+    if slug in {"inflation-canada-germany", "argentina-food-prices"}:
         peaks = [max(range(len(points)), key=lambda i: points[i][j]) for j in (1, 2)]
         return " ".join(f"{legend[j-1]} reached {points[i][j]:.1f}% in {labels[i]}."
                         for j, i in enumerate(peaks, 1))
@@ -622,9 +637,12 @@ class Pictures:
                 else:
                     card = (f'<h2>{escape(story["title"])}</h2><p>Awaiting a verified chart series. '
                             f'<a href="{escape(meta["url"])}">{escape(meta["publisher"])}</a></p>')
-                if key in {"andesrates", "nordicbirths", "pricepace"}:
+                if key == "dhshomes":
+                    card += '<p><a href="../households/">Compare household possessions and electricity by survey →</a></p>'
+                elif story.get("world") in ("rates", "prices", "births", "morocco", "policy", "cape"):
                     topic = story["world"]
-                    card += f'<p><a href="../world/?topic={topic}">Explore the comparison by month →</a></p>'
+                    ids = f'&amp;a={story["id"]}&amp;b={story["other"]}' if story.get("other") else ""
+                    card += f'<p><a href="../world/?topic={topic}{ids}">Explore this comparison →</a></p>'
                 if key == 'landsatscenes':
                     from earth_pictures import gallery
                     card += gallery(self.stage, meta['labels'])

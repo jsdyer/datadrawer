@@ -9,11 +9,14 @@
     "system": "Six major reservoirs combined",
     "theewaterskloof": "Theewaterskloof",
     "wemmershoek": "Wemmershoek",
-    "voelvlei": "Voëlvlei"
+    "voelvlei": "Voëlvlei",
+    "bergriver": "Berg River",
+    "steenbraslower": "Steenbras Lower",
+    "steenbrasupper": "Steenbras Upper"
   },
   "default": "system",
-  "notes": "The last dated row available in each month gives the percentage of gross capacity in storage. The six-dam total is the combined percentage published by the City. Blank fields indicate missing readings, and reservoirs can exceed nominal capacity. The selected point shows the exact date in the historical file. The City also publishes current weekly dam reports.",
-  "keywords": "Cape Town reservoir storage, South Africa City of Cape Town · Open Data Portal Africa",
+  "notes": "Choose any of the six dams or the whole system. The City divides the total water stored across all six dams by their combined capacity, so larger dams have more influence. A reservoir can exceed 100% of its nominal capacity. Each month uses the last dated row in the City’s historical export. Select a point to see the exact date. Gaps mean the City left that reading blank. The City publishes current levels separately.",
+  "keywords": "Cape Town reservoirs dam levels Western Cape water storage drought South Africa City of Cape Town Open Data Portal Theewaterskloof Wemmershoek Voëlvlei Voelvlei Berg River Steenbras Upper Steenbras Lower",
   "related": "",
   "terms": "City of Cape Town Open Data terms of use",
   "licence": "https://www.capetown.gov.za/general/city-of-cape-town-open-data-terms-of-use/",
@@ -40,6 +43,7 @@
     }
   ],
   "url": "https://odp-cctegis.opendata.arcgis.com/datasets/7a1dbdfa8d744c3691ce2539883bff05_13",
+  "reference": "https://www.capetown.gov.za/family-and-home/residential-utility-services/residential-water-and-sanitation-services/this-weeks-dam-levels/",
   "feed": "https://www.arcgis.com/sharing/rest/content/items/7a1dbdfa8d744c3691ce2539883bff05?f=pjson",
   "period": "month",
   "minimum_periods": 165,
@@ -50,7 +54,10 @@
     "system": "major_grossperc",
     "theewaterskloof": "theewaterskloof_grossperc",
     "wemmershoek": "wemmershoek_grossperc",
-    "voelvlei": "voelvlei_grossperc"
+    "voelvlei": "voelvlei_grossperc",
+    "bergriver": "bergriver_grossperc",
+    "steenbraslower": "steenbras_lower_grossperc",
+    "steenbrasupper": "steenbras_upper_grossperc"
   },
   "request": {
     "service": "City of Cape Town Open Data catalogue (ArcGIS)",
@@ -69,7 +76,7 @@
       "documentation": "https://odp-cctegis.opendata.arcgis.com/datasets/7a1dbdfa8d744c3691ce2539883bff05_13",
       "format": "CSV",
       "access": "No key",
-      "selection": "Read day, major_grossperc and each configured reservoir grossperc field. Select the final available reporting date of each month."
+      "selection": "Read day, major_grossperc and all six major reservoir grossperc fields. Select the final available reporting date of each month and keep unreported fields blank."
     }
   ]
 }

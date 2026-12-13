@@ -6,7 +6,7 @@
     <title>Canada &amp; the world | Data Drawer · CoolCode</title>
     <meta
       name="description"
-      content="Compare inflation in Canada and Germany, policy rates in Canada and Peru, and seasonal birth patterns across Canada and the Nordic countries."
+      content="Compare inflation and policy rates across countries. Explore Morocco’s guest nights, Cape Town’s reservoirs, household surveys and seasonal birth patterns."
     />
     <link rel="canonical" href="https://coolcode.ca/datadrawer/world/" />
     <link rel="icon" href="../mark.svg" />
@@ -42,13 +42,17 @@
         <div>
           <h1>Canada &amp; the world</h1>
           <p>
-            Choose a comparison. Explore a month, then see where the two lines
-            diverged most.
+            Pick two series and move through time. Jump to the biggest gap or
+            see when the lines came closest.
           </p>
         </div>
         <nav class="topics" aria-label="Compare by topic">
           <a href="?topic=prices" id="prices">Inflation</a>
-          <a href="?topic=rates" id="rates">Policy rates</a>
+          <a href="?topic=policy" id="policy">Month-end rates</a>
+          <a href="?topic=rates" id="rates">Canada &amp; Peru</a>
+          <a href="?topic=cape" id="cape">Cape Town dams</a>
+          <a href="?topic=morocco" id="morocco">Morocco stays</a>
+          <a href="../households/">Household surveys</a>
           <a href="?topic=births" id="births">Birth seasons</a>
         </nav>
       </div>
@@ -58,6 +62,7 @@
       </p>
       <p id="status" role="status">Opening the latest collection…</p>
       <section class="sheet" id="sheet" hidden>
+        <div id="presets" aria-label="Example comparisons"></div>
         <div class="options">
           <label
             ><span class="first">First series</span
@@ -102,7 +107,7 @@
         </div>
         <p id="explain"></p>
         <div class="actions">
-          <a id="records">Check the records</a
+          <a id="records">First record</a><a id="second-record">Second record</a
           ><a id="csv" download>Download comparison CSV</a
           ><a id="card">Open on the chart wall</a>
         </div>
@@ -110,6 +115,7 @@
           <summary>View the numbers</summary>
           <div class="scroll"><table id="values"></table></div>
         </details>
+        <p class="fine" id="attribution"></p>
         <details>
           <summary>Sources and method</summary>
           <p id="method"></p>
@@ -120,6 +126,14 @@
       </section>
       <section class="more">
         <h2>More comparisons across CoolCode</h2>
+        <a href="/bikecounts/bike-share/"
+          ><b>Bike sharing</b>Compare summer rides in Buenos Aires and Toronto
+          ↗</a
+        >
+        <a href="/radarscenes/africa/"
+          ><b>Satellite views</b>How much of a reservoir’s footprint was water?
+          ↗</a
+        >
         <a href="/gridpulse/generation-mix/"
           ><b>Power</b>Wind, solar and hydro in Canadian provinces, Spain and
           Brazil ↗</a

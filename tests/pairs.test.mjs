@@ -36,3 +36,44 @@ test("different months, a tie, and a negative rate use point gaps", () => {
   assert.equal(r.rows[1].delta, -1);
   assert.match(finding(r, "rates"), /matched in 1 of 2/);
 });
+test("guest nights stay within their table and export whole years with credit", () => {
+  const places = {
+    RAK: { "2019-01": [182], "2020-01": [53] },
+    AGA: { "2019-01": [125], "2020-01": [60] },
+    FRA: {},
+    GBR: {},
+  };
+  const d = {
+    places,
+    groups: { RAK: "place", AGA: "place", FRA: "origin", GBR: "origin" },
+  };
+  assert.deepEqual(pairFor(d, "morocco", "FRA", "RAK"), ["FRA", "GBR"]);
+  const link = compare(d, "morocco", "RAK", "AGA", "12");
+  assert.match(
+    finding(link, "morocco", ["A", "B"]),
+    /B took the lead in 2020 by 7 guest nights/,
+  );
+  assert.match(
+    toCSV(link.rows, "morocco", "RAK", "AGA", ["MTAESS, ODbL"]),
+    /2020,53,60,-7,"MTAESS, ODbL"/,
+  );
+});
+test("last 12 months exclude out-of-window readings despite a gap", () => {
+  const months = Object.fromEntries(
+    Array.from({ length: 14 }, (_, i) => [
+      i < 12 ? "2023-" + String(i + 1).padStart(2, "0") : "2024-0" + (i - 11),
+      [i],
+    ]),
+  );
+  const second = { ...months };
+  delete second["2023-12"];
+  const result = compare(
+    { places: { one: months, two: second } },
+    "policy",
+    "one",
+    "two",
+    "12",
+  );
+  assert.equal(result.rows.length, 11);
+  assert.equal(result.rows[0].m, "2023-03");
+});

@@ -135,6 +135,8 @@ def build(root=ROOT):
             publish_inputs(stage)
             from world import generate as publish_world
             publish_world(stage)
+            from drawers.dhshomes import publish as publish_homes
+            publish_homes(stage)
             from digest import generate as publish_digest
             publish_digest(stage)
             finish_navigation(stage)

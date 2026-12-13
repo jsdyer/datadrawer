@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en-CA">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Household surveys | Data Drawer · CoolCode</title>
+    <meta
+      name="description"
+      content="Which household items are more common than electricity? Compare national, urban and rural percentages across rounds of the Demographic and Health Surveys."
+    />
+    <link rel="canonical" href="https://coolcode.ca/datadrawer/households/" />
+    <link rel="icon" href="../mark.svg" />
+    <link rel="stylesheet" href="../style.css" />
+    <link rel="stylesheet" href="../wall.css" />
+    <link rel="stylesheet" href="households.css" />
+    <script
+      defer
+      src="/assets/tool-layout.js"
+      referrerpolicy="no-referrer"
+    ></script>
+    <script type="module" src="households.mjs"></script>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to household surveys</a>
+    <header class="mast">
+      <div class="wrap">
+        <a href="/">CoolCode.ca</a> / <a href="../">Data Drawer</a
+        ><a class="right" href="https://github.com/jsdyer/datadrawer"
+          >Source code</a
+        >
+      </div>
+    </header>
+    <nav class="wrap drawer-views" aria-label="Data Drawer views">
+      <a href="../">Chart wall</a><a href="../new-charts/">New charts</a>
+      <a href="../compare-places/">Compare places</a>
+      <a href="../world/">Canada &amp; the world</a>
+      <a href="./" aria-current="page">Household surveys</a>
+      <a href="../international/">International sources</a>
+      <a href="../chart-apis/">Chart APIs</a>
+    </nav>
+    <main class="wrap" id="main">
+      <div class="intro">
+        <h1>What’s more common than electricity?</h1>
+        <p class="lead">
+          See what households have at home, compare urban and rural areas and
+          follow the changes from one survey to the next.
+        </p>
+        <p data-coolcode-commitments class="fine">
+          No CoolCode account · No ads ·
+          <a href="/about/#our-commitments">How CoolCode works</a>
+        </p>
+      </div>
+      <p id="status" role="status">Opening the household surveys…</p>
+      <noscript>Turn on JavaScript to explore the surveys.</noscript>
+      <div id="explorer" hidden>
+        <div class="controls">
+          <label>Country<select id="country"></select></label>
+          <label>Survey round<select id="survey"></select></label>
+          <label>Household item<select id="item"></select></label>
+          <button id="surprise" type="button">Surprise me</button>
+          <a id="share" href="./">Link to this view</a>
+        </div>
+        <p id="note" role="status" hidden></p>
+        <div class="charts">
+          <section class="panel">
+            <h2 id="round"></h2>
+            <p class="muted">
+              Share of households nationwide. Choose a bar to explore that item.
+            </p>
+            <div id="ranked"></div>
+            <p id="finding" aria-live="polite" aria-atomic="true"></p>
+          </section>
+          <section class="panel">
+            <h2 id="areaTitle"></h2>
+            <p class="muted">Share of households in each area</p>
+            <div id="areas"></div>
+            <p id="difference"></p>
+          </section>
+        </div>
+        <section class="panel space">
+          <h2 id="historyTitle"></h2>
+          <p id="change"></p>
+          <table>
+            <caption class="muted">
+              Each row is a separate survey. A dash means the figure is
+              unavailable.
+            </caption>
+            <thead>
+              <tr>
+                <th scope="col">Round</th>
+                <th scope="col">National</th>
+                <th scope="col">Urban</th>
+                <th scope="col">Rural</th>
+              </tr>
+            </thead>
+            <tbody id="rounds"></tbody>
+          </table>
+        </section>
+      </div>
+      <footer>
+        <h2>About these surveys</h2>
+        <p id="coverage"></p>
+        <p>
+          Each percentage describes households. These totals can’t tell us how
+          many households had both a particular item and electricity. The
+          national estimate comes directly from the survey. The urban and rural
+          groups can differ in size.
+        </p>
+        <p>
+          Years, survey coverage and definitions can vary. The gaps shown here
+          compare published estimates and may reflect sampling uncertainty.
+        </p>
+        <p id="credit"></p>
+        <p class="row">
+          <a id="source" href="https://api.dhsprogram.com/"
+            >The DHS Program API</a
+          ><a href="../?drawer=dhshomes#explore">Explore the survey records</a
+          ><a href="../world/">Compare Canada with other countries</a>
+        </p>
+      </footer>
+    </main>
+  </body>
+</html>

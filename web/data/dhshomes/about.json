@@ -1,0 +1,52 @@
+{
+  "id": "dhshomes",
+  "adapter": "dhshomes",
+  "name": "Electricity and household possessions by survey",
+  "question": "Which household items are more common than electricity?",
+  "publisher": "The Demographic and Health Surveys (DHS) Program · ICF",
+  "region": "Cross-country / worldwide",
+  "period": "year",
+  "minutes": 43200,
+  "cadence": "Checked every 30 days",
+  "complete_history": true,
+  "minimum_periods": 33,
+  "unit": "%",
+  "default": "KE-electricity",
+  "categorical": true,
+  "labels": {
+    "KE-electricity": "Kenya · electricity"
+  },
+  "indicators": {
+    "electricity": "HC_ELEC_H_ELC",
+    "mobile": "HC_HEFF_H_MPH",
+    "fridge": "HC_HEFF_H_FRG",
+    "tv": "HC_HEFF_H_TLV",
+    "computer": "HC_HEFF_H_CMP",
+    "radio": "HC_HEFF_H_RDO"
+  },
+  "indicator_labels": {
+    "electricity": "Electricity",
+    "mobile": "Mobile phone",
+    "fridge": "Refrigerator",
+    "tv": "Television",
+    "computer": "Computer",
+    "radio": "Radio"
+  },
+  "notes": "Each point is the percentage of households reporting electricity or possession of an item in a DHS survey. The year is the survey identifier year. See the fieldwork label for multi-year rounds. Urban and rural results are separate estimates and do not average to the national figure. Survey definitions and coverage can change. Gaps mean no comparable observation is shown.",
+  "keywords": "Kenya Ghana Nigeria Morocco electricity appliances refrigerator radio television mobile phones access urban rural households Demographic Health Surveys DHS Africa Asia Latin America",
+  "related": "",
+  "url": "https://api.dhsprogram.com/",
+  "feed": "https://api.dhsprogram.com/rest/dhs/data?indicatorIds=HC_ELEC_H_ELC,HC_HEFF_H_MPH,HC_HEFF_H_FRG,HC_HEFF_H_TLV,HC_HEFF_H_CMP,HC_HEFF_H_RDO&breakdown=all&surveyType=DHS&perpage=5000&f=json",
+  "terms": "The DHS Program Indicator Data API · credit ICF with access date",
+  "licence": "https://api.dhsprogram.com/#/terms.cfm",
+  "attribution": "The DHS Program Indicator Data API, The Demographic and Health Surveys (DHS) Program. ICF. Originally funded by the United States Agency for International Development (USAID). Available from api.dhsprogram.com. [Accessed 12-13-2026]",
+  "sources": [
+    {
+      "service": "DHS Program Indicator Data API",
+      "url": "https://api.dhsprogram.com/rest/dhs/data?indicatorIds=HC_ELEC_H_ELC,HC_HEFF_H_MPH,HC_HEFF_H_FRG,HC_HEFF_H_TLV,HC_HEFF_H_CMP,HC_HEFF_H_RDO&breakdown=all&surveyType=DHS&perpage=5000&f=json",
+      "source": "https://api.dhsprogram.com/",
+      "licence": "https://api.dhsprogram.com/#/terms.cfm",
+      "terms": "The DHS Program Indicator Data API · credit ICF with access date"
+    }
+  ]
+}

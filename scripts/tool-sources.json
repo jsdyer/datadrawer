@@ -545,8 +545,40 @@
     "bikecounts": {
       "title": "Bike Counts",
       "url": "/bikecounts/",
-      "revision": "b72e03914c695ec4b3e56e91546389b52b297f2c",
+      "revision": "a1c998db5745a6b50f4f7f4b6e3a79ce2cae959c",
       "services": [
+        {
+          "name": "Bike Share Toronto · CKAN catalogue",
+          "host": "ckan0.cf.opendata.inter.prod-toronto.ca",
+          "kind": "api",
+          "evidence": [
+            "https://github.com/jsdyer/bikecounts/blob/a1c998db5745a6b50f4f7f4b6e3a79ce2cae959c/config/bike-share.json#L13"
+          ]
+        },
+        {
+          "name": "Bike Share Toronto · trip starts",
+          "host": "opendata.toronto.ca",
+          "kind": "feed",
+          "evidence": [
+            "https://github.com/jsdyer/bikecounts/blob/a1c998db5745a6b50f4f7f4b6e3a79ce2cae959c/config/bike-share.json#L14"
+          ]
+        },
+        {
+          "name": "Buenos Aires · EcoBici · CKAN catalogue",
+          "host": "data.buenosaires.gob.ar",
+          "kind": "api",
+          "evidence": [
+            "https://github.com/jsdyer/bikecounts/blob/a1c998db5745a6b50f4f7f4b6e3a79ce2cae959c/config/bike-share.json#L6"
+          ]
+        },
+        {
+          "name": "Buenos Aires · EcoBici · trip starts",
+          "host": "cdn.buenosaires.gob.ar",
+          "kind": "feed",
+          "evidence": [
+            "https://github.com/jsdyer/bikecounts/blob/a1c998db5745a6b50f4f7f4b6e3a79ce2cae959c/config/bike-share.json#L7"
+          ]
+        },
         {
           "name": "ECCC GeoMet daily climate",
           "host": "api.weather.gc.ca",
@@ -5321,7 +5353,7 @@
     "radarscenes": {
       "title": "Radar Scenes",
       "url": "/radarscenes/",
-      "revision": "2a44ca7b1408acc77660844e73a7bc5e20236286",
+      "revision": "0b519fa0d308f88dffe0098eddc9b70e6e19f45b",
       "services": [
         {
           "name": "Copernicus Data Space Sentinel Hub Process",
@@ -5329,6 +5361,22 @@
           "kind": "api",
           "evidence": [
             "https://github.com/jsdyer/radarscenes/blob/2a44ca7b1408acc77660844e73a7bc5e20236286/scripts/terrain.py#L17"
+          ]
+        },
+        {
+          "name": "Digital Earth Africa · surface water observations",
+          "host": "api.digitalearth.africa",
+          "kind": "api",
+          "evidence": [
+            "https://github.com/jsdyer/radarscenes/blob/0b519fa0d308f88dffe0098eddc9b70e6e19f45b/web/africa/water.mjs#L33"
+          ]
+        },
+        {
+          "name": "Digital Earth Africa · waterbody outlines",
+          "host": "geoserver.digitalearth.africa",
+          "kind": "api",
+          "evidence": [
+            "https://github.com/jsdyer/radarscenes/blob/0b519fa0d308f88dffe0098eddc9b70e6e19f45b/web/africa/water.mjs#L14"
           ]
         },
         {
@@ -5376,7 +5424,8 @@
           "host": "geocoding-api.open-meteo.com",
           "kind": "api",
           "evidence": [
-            "https://github.com/jsdyer/radarscenes/blob/2a44ca7b1408acc77660844e73a7bc5e20236286/web/views.mjs#L150"
+            "https://github.com/jsdyer/radarscenes/blob/0b519fa0d308f88dffe0098eddc9b70e6e19f45b/web/views.mjs#L160",
+            "https://github.com/jsdyer/radarscenes/blob/0b519fa0d308f88dffe0098eddc9b70e6e19f45b/web/africa/explorer.mjs#L217"
           ]
         },
         {

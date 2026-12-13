@@ -184,6 +184,26 @@ export function origin(k) {
   return typeof id === "string" ? { id, title: titles[id] } : null;
 }
 const guides = {
+  brazilprices: {
+    "inflation-basket": "Change the weights in a Canadian shopping basket.",
+    yesterdaysgroceries: "Compare Canadian grocery prices over time.",
+  },
+  argprices: {
+    "inflation-basket": "Explore the effect of a different household budget.",
+    bankrates: "Look up a Canadian dollar exchange rate by date.",
+  },
+  sarbrates: {
+    scorecard: "See how often forecasters anticipated the Bank of Canada’s decision.",
+    bankrates: "Compare exchange rates around a decision date.",
+  },
+  morocco: {
+    terminalpulse: "Compare the seasonality of passenger traffic at airports.",
+    tripbrief: "Plan a trip and check official travel information.",
+  },
+  dhshomes: {
+    broadbandatlas: "Explore internet coverage in Canada.",
+    telecompulse: "Compare Canadian telecom indicators.",
+  },
   pricepace: {
     "inflation-basket": "See how different spending patterns affect a Canadian shopping basket.",
     yesterdaysgroceries: "Look up Canadian grocery prices by product and date.",

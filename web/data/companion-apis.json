@@ -1787,5 +1787,71 @@
     "join_fields": "Sample week, place codes and theme tags",
     "use": "Compare shares and co-mentions in sampled web documents using three release files daily. Mentions do not identify an article’s origin.",
     "refresh": "Weekly"
+  },
+  {
+    "tool": "bikecounts",
+    "name": "Bike Share Toronto · CKAN catalogue",
+    "endpoint": "https://ckan0.cf.opendata.inter.prod-toronto.ca/api/3/action/package_show?id=bike-share-toronto-ridership-data",
+    "view": "https://coolcode.ca/bikecounts/bike-share/",
+    "access": "Public API",
+    "join_fields": "Release year, resource URL and licence ID",
+    "use": "Find the Toronto Parking Authority’s annual releases and check for revisions under the Open Government Licence – Toronto.",
+    "refresh": "Weekly check",
+    "no_signup": true
+  },
+  {
+    "tool": "bikecounts",
+    "name": "Bike Share Toronto · trip starts",
+    "endpoint": "https://opendata.toronto.ca/toronto.parking.authority/bike-share-toronto-ridership-data/bikeshare-ridership-2025.zip",
+    "view": "https://coolcode.ca/bikecounts/bike-share/",
+    "access": "Public ZIP of CSV files",
+    "join_fields": "Start_Time · local date and hour",
+    "use": "Count starts per reported day and compare the busiest hours on weekdays and weekends. The sample download covers 2025.",
+    "refresh": "Weekly check",
+    "no_signup": true
+  },
+  {
+    "tool": "bikecounts",
+    "name": "Buenos Aires · EcoBici · CKAN catalogue",
+    "endpoint": "https://data.buenosaires.gob.ar/api/3/action/package_show?id=bicicletas-publicas",
+    "view": "https://coolcode.ca/bikecounts/bike-share/",
+    "access": "Public API",
+    "join_fields": "Release year, resource URL and licence ID",
+    "use": "Find annual trip files in the Bicicletas Públicas catalogue. Exclude user files and credit Buenos Aires Ciudad under CC BY 2.5 Argentina.",
+    "refresh": "Weekly check",
+    "no_signup": true
+  },
+  {
+    "tool": "bikecounts",
+    "name": "Buenos Aires · EcoBici · trip starts",
+    "endpoint": "https://cdn.buenosaires.gob.ar/datosabiertos/datasets/transporte-y-obras-publicas/bicicletas-publicas/recorridos-realizados-2025.zip",
+    "view": "https://coolcode.ca/bikecounts/bike-share/",
+    "access": "Public ZIP of CSV files",
+    "join_fields": "fecha_origen_recorrido · local date and hour",
+    "use": "Compare local start hours with Toronto and shift by six months to align seasons. The 2025 sample counts trips, including repeat riders.",
+    "refresh": "Weekly check",
+    "no_signup": true
+  },
+  {
+    "tool": "radarscenes",
+    "name": "Digital Earth Africa · waterbody outlines",
+    "endpoint": "https://geoserver.digitalearth.africa/geoserver/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=waterbodies%3ADEAfrica_Waterbodies&outputFormat=application%2Fjson&srsName=EPSG%3A4326&count=8&resourceID=DEAfrica_Waterbodies.k3vwmjdbmc",
+    "view": "https://coolcode.ca/radarscenes/africa/",
+    "access": "Public WFS 2.0",
+    "join_fields": "WGS84 bounds, uid, wb_id and area_m2",
+    "use": "Find lakes and reservoirs by area. Use uid for the mapped outline and wb_id for satellite observations. The example shows Theewaterskloof.",
+    "refresh": "Saved examples and live lookups",
+    "no_signup": true
+  },
+  {
+    "tool": "radarscenes",
+    "name": "Digital Earth Africa · surface water observations",
+    "endpoint": "https://api.digitalearth.africa/waterbodies/waterbody/90561/observations/csv?start_date=1984-01-01&end_date=2026-12-12",
+    "view": "https://coolcode.ca/radarscenes/africa/",
+    "access": "Public API · CSV",
+    "join_fields": "wb_id, date, percent_wet, percent_observed and percent_invalid",
+    "use": "Compare median water coverage in the same calendar month across years. Each percentage describes the mapped area and cannot tell you how full a reservoir is.",
+    "refresh": "Saved examples and on-demand refresh",
+    "no_signup": true
   }
 ]
