@@ -1,6 +1,6 @@
 {
   "reviewed": "2026-12-12",
-  "catalogue": "https://github.com/jsdyer/jsdyer.github.io/blob/b6ecf747112de7ac78ad1e231ae6445845371d01/data/tools.json",
+  "catalogue": "https://github.com/jsdyer/jsdyer.github.io/blob/aedbeff8e2e2dea231f7bcaf9caab760a5399442/data/tools.json",
   "tools": {
     "abuse-kit": {
       "title": "Abuse Kit",
@@ -4126,6 +4126,13 @@
         }
       ]
     },
+    "mapeditions": {
+      "title": "Map Editions",
+      "url": "/mapeditions/",
+      "revision": "0b379ac7690f3a547ffa941e880fd4682c57e56e",
+      "services": [],
+      "reviewed": "2026-12-13"
+    },
     "maplegarage": {
       "title": "Maple Garage",
       "url": "/maplegarage/",
@@ -8019,6 +8026,23 @@
         }
       ]
     },
+    "webhistory": {
+      "title": "Web History",
+      "url": "/webhistory/",
+      "revision": "2ebac7dda012c49853f376619437112d4643f3bb",
+      "services": [
+        {
+          "name": "HTTP Archive · web crawl report series",
+          "host": "cdn.httparchive.org",
+          "kind": "feed",
+          "evidence": [
+            "https://github.com/jsdyer/webhistory/blob/2ebac7dda012c49853f376619437112d4643f3bb/scripts/import_reports.py#L12",
+            "https://github.com/jsdyer/webhistory/blob/2ebac7dda012c49853f376619437112d4643f3bb/scripts/import_reports.py#L68"
+          ]
+        }
+      ],
+      "reviewed": "2026-12-13"
+    },
     "welllayers": {
       "title": "Well Layers",
       "url": "/welllayers/",
@@ -8071,6 +8095,13 @@
       "revision": "4ff661573ae67a4f843682d4aa864ab9e7aeb32a",
       "services": []
     },
+    "wordtimeline": {
+      "title": "Word Timeline",
+      "url": "/wordtimeline/",
+      "revision": "92b5758995a11c37b51dccb403136c98945b0c6b",
+      "services": [],
+      "reviewed": "2026-12-13"
+    },
     "wordweave": {
       "title": "Word Weave",
       "url": "/wordweave/",
@@ -8093,6 +8124,23 @@
           ]
         }
       ]
+    },
+    "workplacesafety": {
+      "title": "Workplace Safety",
+      "url": "/workplacesafety/",
+      "revision": "028e4e5eec14c52892e2c044b1303c7c68faeaf7",
+      "services": [
+        {
+          "name": "Ontario Data Catalogue · field visits and workplace orders",
+          "host": "data.ontario.ca",
+          "kind": "api",
+          "evidence": [
+            "https://github.com/jsdyer/workplacesafety/blob/028e4e5eec14c52892e2c044b1303c7c68faeaf7/scripts/ontario.py#L9",
+            "https://github.com/jsdyer/workplacesafety/blob/028e4e5eec14c52892e2c044b1303c7c68faeaf7/scripts/ontario.py#L65"
+          ]
+        }
+      ],
+      "reviewed": "2026-12-13"
     },
     "wrongdoings": {
       "title": "The Government’s Wrongdoing Files",

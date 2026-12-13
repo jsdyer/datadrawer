@@ -35,6 +35,24 @@ class DirectoryTests(unittest.TestCase):
             self.assertIn((tool,host),files)
             self.assertFalse(any(s['host']==host for s in tools[tool]['services']))
 
+    def test_historical_editions_keep_files_embeds_and_reports_separate(self):
+        from urllib.parse import urlsplit
+        tools = tool_register(json.loads((HERE/'tool-sources.json').read_text()))['tools']
+        notes = json.loads((HERE.parent/'web/data/companion-apis.json').read_text())
+        for slug,host,kind in [
+            ('workplacesafety','data.ontario.ca','api'),
+            ('workplacesafety','www.worksafebc.com','file'),
+            ('webhistory','cdn.httparchive.org','feed'),
+            ('mapeditions','topomaps.scholarsportal.info','file'),
+            ('wordtimeline','books.google.com','file'),
+        ]:
+            sources = [r for r in notes if r['tool']==slug and urlsplit(r['endpoint']).hostname==host]
+            self.assertTrue(any(r.get('kind')==kind and r.get('no_signup') for r in sources))
+            for r in sources:
+                self.assertIn('/blob/'+tools[slug]['revision']+'/',r['reference'])
+            active = [r['kind'] for r in tools[slug]['services'] if r['host']==host]
+            self.assertEqual(active,[] if kind=='file' else [kind])
+
     def test_sky_wheel_has_no_target_catalogue(self):
         register=tool_register(json.loads((HERE/'tool-sources.json').read_text()))
         sky=register['tools']['skygeometry']
