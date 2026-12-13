@@ -1,6 +1,6 @@
 # Public APIs Live review · 12 December 2026
 
-[Try the comparisons](https://coolcode.ca/datadrawer/tool-apis/?scope=picks) · [Optional registrations](https://coolcode.ca/datadrawer/tool-apis/?scope=access) · [Future ideas](https://coolcode.ca/datadrawer/tool-apis/?scope=ideas) · [Earlier directory review](directory-review.md)
+[Try the comparisons](https://coolcode.ca/datadrawer/tool-apis/?scope=picks) · [Optional registrations](https://coolcode.ca/datadrawer/tool-apis/?scope=access) · [From ideas to tools](https://coolcode.ca/datadrawer/tool-apis/?scope=ideas) · [Earlier directory review](directory-review.md)
 
 I screened all 5,493 entries in 127 categories in [Public APIs Live](https://manavarya09.github.io/public-apis-live/). Its [source file](https://github.com/manavarya09/public-apis-live/blob/1f487695c18b80826961bf2ae8c33ad522b76e78/data/apis.json) lists 1,524 with no authentication, 1,387 with an API key, 184 with OAuth and 2,398 with access unknown. These labels describe the directory on that date. A reachable documentation page or an authentication error can both come from a working server.
 
@@ -27,7 +27,18 @@ The screen compared hosts, names and descriptions with the CoolCode catalogue an
 
 The [chart register](https://coolcode.ca/datadrawer/chart-apis/) only counts direct Data Drawer sources. The [companion register](https://coolcode.ca/datadrawer/tool-apis/) records one use per service per tool with pinned code evidence. A reference file and a live endpoint have different roles. Reuse notes cover both. This review includes another route to the existing federal CKAN service. That does not increase its service count.
 
-The eight [registration options](https://coolcode.ca/datadrawer/tool-apis/?scope=access) and four [future concepts](https://coolcode.ca/datadrawer/tool-apis/?scope=ideas) have their own lists. None is required to use the comparisons. Review the provider’s display permissions before enabling a new service. In particular, [Schiphol’s conditions](https://developer.schiphol.nl/apis/flight-api/conditions) restrict retention and distribution, [Flickr requires Pro](https://www.flickrhelp.com/hc/en-us/articles/4404070036884-Flickr-API) for a new key and [Pinball Map requires a token](https://pinballmap.com/api_token).
+## From ideas to tools · 13 December 2026
+
+[Explore all four](https://coolcode.ca/datadrawer/tool-apis/?scope=ideas). The original shortlist link now leads to the working tools and explains each data source.
+
+| Tool | Try this | Source and how it counts |
+| --- | --- | --- |
+| [Prize Paths](https://coolcode.ca/prizepaths/) | Search for insulin and compare birthplaces with institutions at award time. | The weekly [Nobel Prize API](https://data.nobelprize.org/) collection counts once. Repeated awards and multiple affiliations can refer to one laureate. |
+| [Chord Steps](https://coolcode.ca/chordsteps/) | Change from C to G and see which fingers move. | Two [Open Guitar Chords files](https://openguitarchords.com/data) supply a local reference. Fixed files stay outside API and feed totals. |
+| [Opening Diary](https://coolcode.ca/openingdiary/) | Compare openings by colour and time control for a public username or a local PGN. | The [Chess.com public API](https://support.chess.com/en/articles/9650547-what-is-the-pubapi-and-how-do-i-use-it) archive index and monthly requests count as one service. |
+| [Pinball Years](https://coolcode.ca/pinballyears/) | Compare manufacturers across decades using selected collection lists or your own CSV. | Pinball Map access is pending. Its records are absent from the tool and its API stays outside the counts. |
+
+The [registration options](https://coolcode.ca/datadrawer/tool-apis/?scope=access) have their own list. None is required to use the comparisons. Review the provider’s display permissions before enabling a new service. In particular, [Schiphol’s conditions](https://developer.schiphol.nl/apis/flight-api/conditions) restrict retention and distribution, [Flickr requires Pro](https://www.flickrhelp.com/hc/en-us/articles/4404070036884-Flickr-API) for a new key and [Pinball Map requires a token](https://pinballmap.com/api_token).
 
 ## Repeat the screen
 

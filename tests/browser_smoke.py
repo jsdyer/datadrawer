@@ -269,8 +269,15 @@ with sync_playwright() as p:
         assert "Météo-France" in page.inner_text("#companionList")
         assert "Prize Paths" not in page.inner_text("#companionList")
         page.select_option("#scope","ideas")
-        assert "Prize Paths" in page.inner_text("#companionList")
-        assert page.locator("#facetLabel").is_hidden()
+        for slug in ("prizepaths", "chordsteps", "openingdiary", "pinballyears"):
+            assert page.locator(f"#companionList a[href='https://coolcode.ca/{slug}/']").count()==1
+        page.select_option("#facet", "pinballyears")
+        assert "Pinball Map access is pending" in page.inner_text("#companionList")
+        page.select_option("#scope", "api")
+        page.fill("#apiFilter", "pinball")
+        assert page.locator("#companionList li").count()==0
+        page.fill("#apiFilter", "Chess.com")
+        assert page.locator("#companionList a[href*='github.com/jsdyer/openingdiary/blob/']").count()>=1
         assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
         assert not errors, errors
         c.close()

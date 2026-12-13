@@ -177,7 +177,7 @@ The [reuse notes](https://coolcode.ca/datadrawer/tool-apis/?scope=notes) in `web
 
 ### Two separate source directories
 
-The [Public APIs Live review](docs/public-apis-live.md) has [twelve comparisons to try](https://coolcode.ca/datadrawer/tool-apis/?scope=picks), [optional registrations](https://coolcode.ca/datadrawer/tool-apis/?scope=access), [ideas for future tools](https://coolcode.ca/datadrawer/tool-apis/?scope=ideas) and a repeatable offline screen for the next catalogue export.
+The [Public APIs Live review](docs/public-apis-live.md) has [twelve comparisons to try](https://coolcode.ca/datadrawer/tool-apis/?scope=picks), [optional registrations](https://coolcode.ca/datadrawer/tool-apis/?scope=access), [four new tools and their data sources](https://coolcode.ca/datadrawer/tool-apis/?scope=ideas) and a repeatable offline screen for the next catalogue export.
 
 [Data Drawer chart APIs](https://coolcode.ca/datadrawer/chart-apis/) and [their JSON](https://coolcode.ca/datadrawer/data/api-register.json) are generated from the collector inventory at each build. A service needs a saved observation. Count each wall card once even when two providers contribute. The v2 file contains only direct API services. Feeds, HTML and saved inputs from other tools have their own [chart references](https://coolcode.ca/datadrawer/data/chart-references.json). The [full source directory](https://coolcode.ca/datadrawer/?view=archive#updates) also covers published files, manual readings and releases with no API.
 

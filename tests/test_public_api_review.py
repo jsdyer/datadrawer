@@ -38,8 +38,18 @@ class DirectoryReview(unittest.TestCase):
         self.assertTrue(all(v['tool'] in register or v['tool']=='datadrawer'
                             for v in choices.values() if v['decision']!='proposal'))
         for idea in load(data/'tool-proposals.json'):
-            self.assertNotIn(idea['proposal'], register)
             self.assertTrue(idea['documentation'].startswith('https://'))
+            self.assertEqual(choices[idea['directory_id']]['decision'], 'proposal')
+        for key, tool, host in [('nobel-prize','prizepaths','api.nobelprize.org'),
+                                ('chess-com','openingdiary','api.chess.com')]:
+            self.assertEqual(choices[key]['decision'], 'api')
+            services = register[tool]['services']
+            self.assertEqual([(s['host'],s['kind']) for s in services], [(host,'api')])
+        launched = {s['tool']:s for s in load(data/'companion-apis.json') if s.get('batch')=='tool-launch'}
+        self.assertIn('lichess-org/chess-openings/tree/', launched['openingdiary']['reference'])
+        self.assertEqual(choices['open-guitar-chords']['decision'], 'file')
+        self.assertEqual(register['chordsteps']['services'], [])
+        self.assertEqual(register['pinballyears']['services'], [])
         self.assertEqual(choices['pinball-map']['decision'], 'proposal')
         self.assertEqual(choices['airnow']['decision'], 'registration')
         self.assertEqual(choices['phishin']['decision'], 'feature')

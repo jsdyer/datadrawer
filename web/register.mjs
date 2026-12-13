@@ -26,7 +26,7 @@ function initTools(reg, notes, queue, ideas) {
       ...r,tool,view:t.url,title:t.title,keywords:t.title+' '+r.host
     }))).sort((a,b)=>a.name.localeCompare(b.name) || a.title.localeCompare(b.title));
     groups[k]={rows,title:n.uses+(k==='api'?' API uses':' feed uses')+' across '+n.tools+' tools',
-      meaning:'Reviewed '+reg.reviewed_tools+' other catalogue entries on '+reg.reviewed+'. The same service can appear under several tools.'};
+      meaning:reg.reviewed_tools+' other tools reviewed. Initial review on '+reg.reviewed+', with later additions linked to their code. The same service can appear under several tools.'};
   }
   notes=notes.map(r=>({...r,title:reg.tools[r.tool]?.title||r.tool,keywords:reg.tools[r.tool]?.title}));
   const publicNotes=notes.filter(r=>r.no_signup===true).reverse();
@@ -37,7 +37,10 @@ function initTools(reg, notes, queue, ideas) {
   picks.sort((a,b)=>Number(first.get(b.tool)===b)-Number(first.get(a.tool)===a));
   const tools=new Set(picks.map(r=>r.tool)).size;
   groups.picks={rows:picks,title:'Public APIs Live · '+tools+' tools',meaning:'These searches, comparisons and public files work without registration. Filter by tool to see how it uses each source. The list includes direct publisher alternatives and related catalogues.'};
-  groups.ideas={rows:ideas.map(r=>({...r,keywords:r.proposal})),title:'Future tool ideas',meaning:'These are proposals. Their sources are excluded from the integration totals. Open the publisher’s documentation to check access.'};
+  // Keep the original shortlist URL useful after an idea becomes a working tool.
+  const launches=notes.filter(r=>r.batch==='tool-launch');
+  const pending=ideas.map(r=>({...r,title:reg.tools[r.tool]?.title,keywords:r.proposal}));
+  groups.ideas={rows:[...launches,...pending],title:'From ideas to tools',meaning:'Try each tool and see where its data comes from. Only active API calls count toward the API totals. Files and pending services are listed separately.'};
   groups.notes={rows:notes, title:'Selected reuse notes',meaning:'Examples of schedules, fields and joins. These notes include files and optional lookups and have their own search.'};
   groups.planned={rows:queue.candidates,title:'Research queue',meaning:'These are possibilities to investigate. They are excluded from the integration totals.'};
   groups.signup={rows:queue.candidates.filter(r=>r.review==='directories-2026-12').map(r=>({...r,title:reg.tools[r.tool]?.title,keywords:reg.tools[r.tool]?.title})).sort((a,b)=>Number(!!b.batch)-Number(!!a.batch)),title:'Optional registrations',meaning:'These sources could add a feature to an existing tool. Each entry describes what opening an account could unlock. They are excluded from active totals.'};
@@ -95,14 +98,15 @@ function otherCard(r,node){
       node.append(rowLink('View code · '+file,path));
     }
   } else {
-    if(r.proposal)node.append(el('code',r.proposal),rowLink('Publisher and access ↗',r.documentation));
-    if(r.view)node.append(rowLink((r.documentation?'Current tool · ':'Open ')+(r.title||r.tool)+' →',r.view));
-    if(r.review && r.documentation)node.append(rowLink('Registration and access ↗',r.documentation));
+    const signup=r.review && r.documentation && !r.no_signup;
+    if(r.view)node.append(rowLink((signup?'Current tool · ':'Open ')+(r.title||r.tool)+' →',r.view));
+    if(signup)node.append(rowLink('Registration and access ↗',r.documentation));
     node.append(el('p',[r.access,r.refresh].filter(Boolean).join(' · '),'category'),el('p',r.use));
     const more=el('details');more.append(el('summary','Source and matching fields'));
     if(r.join_fields) more.append(el('p',r.join_fields));
-    if(r.documentation && !r.proposal && !r.review)more.append(rowLink('Documentation',r.documentation));
-    for(const s of [r.endpoint||r.url,r.trip_updates].filter(s=>s && s!==r.documentation))more.append(el('p',s));
+    if(r.documentation && !signup)more.append(rowLink(r.proposal?'Proposed source and access':'Documentation',r.documentation));
+    if(r.reference)more.append(rowLink('Local reference source',r.reference));
+    for(const s of [r.endpoint||r.url,r.trip_updates,r.additional_endpoint].filter(s=>s && s!==r.documentation))more.append(el('p',s));
     node.append(more);
   }
 }

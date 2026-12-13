@@ -1315,6 +1315,13 @@
         }
       ]
     },
+    "chordsteps": {
+      "title": "Chord Steps",
+      "url": "/chordsteps/",
+      "revision": "5faba938e8f7dd31ad32f75b1c1c053283cff112",
+      "services": [],
+      "reviewed": "2026-12-13"
+    },
     "cityglow": {
       "title": "City Glow",
       "url": "/cityglow/",
@@ -4585,6 +4592,23 @@
       "revision": "c3d9621fcf9b58a129961920cde3fb1ef6881324",
       "services": []
     },
+    "openingdiary": {
+      "title": "Opening Diary",
+      "url": "/openingdiary/",
+      "revision": "bf2f3e3476b6feaf0c62e850209f80a9b6063ac9",
+      "services": [
+        {
+          "name": "Chess.com · completed games",
+          "host": "api.chess.com",
+          "kind": "api",
+          "evidence": [
+            "https://github.com/jsdyer/openingdiary/blob/bf2f3e3476b6feaf0c62e850209f80a9b6063ac9/web/pub.mjs#L6",
+            "https://github.com/jsdyer/openingdiary/blob/bf2f3e3476b6feaf0c62e850209f80a9b6063ac9/web/pub.mjs#L45"
+          ]
+        }
+      ],
+      "reviewed": "2026-12-13"
+    },
     "openseed": {
       "title": "Open Seed",
       "url": "/openseed/",
@@ -4949,6 +4973,13 @@
         }
       ]
     },
+    "pinballyears": {
+      "title": "Pinball Years",
+      "url": "/pinballyears/",
+      "revision": "cdb6b8eda17ae633cc684ff40c69fdccd7be9522",
+      "services": [],
+      "reviewed": "2026-12-13"
+    },
     "pipeda-findings": {
       "title": "PIPEDA Findings",
       "url": "/pipeda-findings/",
@@ -5173,6 +5204,23 @@
           ]
         }
       ]
+    },
+    "prizepaths": {
+      "title": "Prize Paths",
+      "url": "/prizepaths/",
+      "revision": "9f4091b656f3418c3813cd349581cdb0de4b8c0b",
+      "services": [
+        {
+          "name": "Nobel Prize · laureates",
+          "host": "api.nobelprize.org",
+          "kind": "api",
+          "evidence": [
+            "https://github.com/jsdyer/prizepaths/blob/9f4091b656f3418c3813cd349581cdb0de4b8c0b/scripts/refresh.py#L10",
+            "https://github.com/jsdyer/prizepaths/blob/9f4091b656f3418c3813cd349581cdb0de4b8c0b/scripts/refresh.py#L15"
+          ]
+        }
+      ],
+      "reviewed": "2026-12-13"
     },
     "processinghistory": {
       "title": "IRCC Processing Time History",

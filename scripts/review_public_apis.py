@@ -118,6 +118,9 @@ def decisions(root=ROOT):
         spec = row.get('candidate_api', {})
         if spec.get('directory_id'):
             mark(spec['directory_id'], 'registration', spec['tool'], spec['access'])
+    for row in load(root / 'web/data/companion-apis.json'):
+        if row.get('batch') == 'tool-launch':
+            mark(row['directory_id'], row['kind'], row['tool'], row['refresh'])
     for idea in load(root / 'web/data/tool-proposals.json'):
         mark(idea['directory_id'], 'proposal', idea['proposal'], idea['access'])
     return result
