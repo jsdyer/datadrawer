@@ -1697,5 +1697,95 @@
     "join_fields": "Study area bounds, month and gear category",
     "use": "Explore AIS-based apparent fishing hours in six rectangles. Keep missing months blank and link the Global Fishing Watch credit and CC BY-NC 4.0 licence beside each visual.",
     "refresh": "Quarterly check"
+  },
+  {
+    "tool": "weatherarchive",
+    "name": "IPMA · Portuguese weather stations",
+    "endpoint": "https://api.ipma.pt/open-data/observation/meteorology/stations/observations.json",
+    "view": "https://coolcode.ca/weatherarchive/portugal/",
+    "access": "Public API",
+    "join_fields": "Station ID, UTC hour, temperature and relative humidity",
+    "use": "Rank Portuguese stations by mean absolute difference across overlapping hours. IPMA publishes hourly averages.",
+    "refresh": "On demand, rolling 24 hours"
+  },
+  {
+    "tool": "weatherarchive",
+    "name": "ECCC GeoMet · hourly SWOB reports",
+    "endpoint": "https://api.weather.gc.ca/collections/swob-realtime/items",
+    "view": "https://coolcode.ca/weatherarchive/portugal/",
+    "access": "Public API",
+    "join_fields": "Canadian climate ID, UTC hour, temperature and relative humidity",
+    "use": "Match Canadian observations on the hour with the Portuguese hourly averages.",
+    "refresh": "On demand, rolling 24 hours"
+  },
+  {
+    "tool": "gridpulse",
+    "name": "Red Eléctrica de España · REData generation",
+    "endpoint": "https://apidatos.ree.es/en/datos/generacion/estructura-generacion",
+    "view": "https://coolcode.ca/gridpulse/generation-mix/",
+    "access": "Public API",
+    "join_fields": "Month, technology, MWh",
+    "use": "Compare generation shares and absolute energy across Canada, Spain and Brazil.",
+    "refresh": "Monthly"
+  },
+  {
+    "tool": "gridpulse",
+    "name": "ONS Brazil · subsystem energy balance",
+    "endpoint": "https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/balanco_energia_subsistema_ho/BALANCO_ENERGIA_SUBSISTEMA_2025.csv",
+    "view": "https://coolcode.ca/gridpulse/generation-mix/",
+    "access": "Public CSV archives",
+    "join_fields": "Subsystem, hour, technology",
+    "use": "Combine hourly subsystems into monthly totals for Brazil’s interconnected grid. The link is one annual file.",
+    "refresh": "Monthly"
+  },
+  {
+    "tool": "gridpulse",
+    "name": "Statistics Canada · monthly electricity generation",
+    "endpoint": "https://www150.statcan.gc.ca/n1/tbl/csv/25100015-eng.zip",
+    "view": "https://coolcode.ca/gridpulse/generation-mix/",
+    "access": "Public ZIP",
+    "join_fields": "Region, month, generation technology",
+    "use": "Compare Canada and its provinces or territories with Spain and Brazil. Watch for the 2016 survey change.",
+    "refresh": "Monthly"
+  },
+  {
+    "tool": "bidwindow",
+    "name": "ChileCompra · Mercado Público OCDS",
+    "endpoint": "https://api.mercadopublico.cl/APISOCDS/OCDS/listaOCDSAgnoMes/2026/11/0/1",
+    "view": "https://coolcode.ca/bidwindow/chile/",
+    "access": "Public API",
+    "join_fields": "Publication month, total notices",
+    "use": "Compare change from the same month a year earlier. Sample URL shows one month. These are posted notices.",
+    "refresh": "Weekly"
+  },
+  {
+    "tool": "bidwindow",
+    "name": "ChileCompra · Open Contracting Partnership bulk releases",
+    "endpoint": "https://data.open-contracting.org/en/publication/144",
+    "view": "https://coolcode.ca/bidwindow/chile/",
+    "access": "Public bulk download",
+    "join_fields": "Region, opening date and closing date",
+    "use": "Compare Chilean tender windows by region using open procedures with valid dates.",
+    "refresh": "Weekly check"
+  },
+  {
+    "tool": "bidwindow",
+    "name": "CanadaBuys · all tender notices",
+    "endpoint": "https://canadabuys.canada.ca/opendata/pub/tenderNoticeComplete-avisAppelOffresComplet.csv",
+    "view": "https://coolcode.ca/bidwindow/chile/",
+    "access": "Public CSV",
+    "join_fields": "Notice identifier and publication month",
+    "use": "Deduplicate federal notices before comparing within-portal changes with Chile.",
+    "refresh": "Weekly"
+  },
+  {
+    "tool": "headlinevault",
+    "name": "GDELT · Global Knowledge Graph 2.1",
+    "endpoint": "https://data.gdeltproject.org/gdeltv2/",
+    "view": "https://coolcode.ca/headlinevault/world/",
+    "access": "Public ZIP",
+    "join_fields": "Sample week, place codes and theme tags",
+    "use": "Compare shares and co-mentions in sampled web documents using three release files daily. Mentions do not identify an article’s origin.",
+    "refresh": "Weekly"
   }
 ]

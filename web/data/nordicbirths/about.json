@@ -1,0 +1,113 @@
+{
+  "id": "nordicbirths",
+  "adapter": "nordic",
+  "name": "Birth seasons in Canada and the Nordics",
+  "question": "Which months see more births per day than the yearly average?",
+  "period": "month",
+  "unit": "index · yearly daily average = 100",
+  "default": "CAN",
+  "publisher": "CoolCode calculations from UN data, Ontario and four Nordic statistical databases",
+  "url": "https://data.un.org/legacy/Data.aspx?d=POP&f=tableCode%3A55%3BcountryCode%3A124",
+  "terms": "CC BY 4.0 for Iceland, Norway and Finland · CC0 for Swedish data · separate UN data and Ontario terms",
+  "licence": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "CoolCode calculated daily averages and indices from UN data (Demographic Statistics, table 55), Statistics Iceland (MAN05302), Statistics Finland (12dl), Statistics Norway (05531), and Swedish tables TAB4392 and TAB6654. Contains information licensed under the Open Government Licence – Ontario from the Office of the Registrar General.",
+  "notes": "An index of 110 means 10% more births per day than that place’s average for the year. CoolCode divides each month’s count by its calendar days and compares it with the sum of all 12 months divided by 365 or 366. Unknown months are excluded. Monthly sums can differ from published annual totals. This shows seasonality, not fertility rates or exact birthdays. Canada has gaps and excludes Yukon in 2017–2022. Ontario reports registrations and can revise recent counts. Iceland starts in 1878 because earlier counts include late fetal deaths. Sweden combines both sexes through 2024 and adds a small privacy adjustment from 2025. Smaller populations can show larger swings.",
+  "keywords": "births seasonality birthdays leap day February summer Canada Ontario Sweden Norway Finland Iceland Scandinavia Nordic Europe PxWeb UNdata",
+  "minutes": 43200,
+  "cadence": "Checked every 30 days",
+  "minimum_periods": 2100,
+  "complete_history": true,
+  "related": "",
+  "sources": [
+    {
+      "key": "can",
+      "id": "CAN",
+      "name": "Canada",
+      "service": "UN data · Demographic Statistics Database",
+      "url": "https://data.un.org/legacy/Handlers/DownloadHandler.ashx?DataFilter=tableCode%3A55%3BcountryCode%3A124&DataMartId=POP&Format=csv",
+      "source": "https://data.un.org/legacy/Data.aspx?d=POP&f=tableCode%3A55%3BcountryCode%3A124",
+      "terms": "UN data · reuse with credit",
+      "licence": "https://data.un.org/legacy/Host.aspx?Content=UNdataUse",
+      "minimum_years": 47,
+      "kind": "file"
+    },
+    {
+      "key": "on",
+      "id": "CA-ON",
+      "name": "Ontario, Canada",
+      "service": "Ontario Data Catalogue (CKAN)",
+      "url": "https://data.ontario.ca/api/3/action/package_show?id=vital-events-data-by-month",
+      "source": "https://data.ontario.ca/en/dataset/vital-events-data-by-month",
+      "terms": "Open Government Licence – Ontario",
+      "licence": "https://www.ontario.ca/page/open-government-licence-ontario",
+      "minimum_years": 32,
+      "resource": "97622ce6-c06a-4970-afe5-be540c748f24",
+      "first_year": 1994
+    },
+    {
+      "key": "is",
+      "id": "ISL",
+      "name": "Iceland",
+      "service": "Statistics Iceland PxWeb",
+      "url": "https://px.hagstofa.is/pxen/api/v1/en/Ibuar/Faeddirdanir/faeddir/faedingar/MAN05302.px",
+      "source": "https://px.hagstofa.is/pxen/pxweb/en/Ibuar/Ibuar__Faeddirdanir__faeddir__faedingar/MAN05302.px/",
+      "terms": "CC BY 4.0",
+      "licence": "https://statice.is/publications/open-data-access/",
+      "minimum_years": 148,
+      "first_year": 1878
+    },
+    {
+      "key": "fi",
+      "id": "FIN",
+      "name": "Finland",
+      "service": "Statistics Finland StatFin PxWeb",
+      "url": "https://pxdata.stat.fi/PxWeb/api/v1/en/StatFin/synt/12dl.px",
+      "source": "https://pxdata.stat.fi/PxWeb/pxweb/en/StatFin/StatFin__synt/12dl.px/",
+      "terms": "CC BY 4.0",
+      "licence": "https://stat.fi/en/about-us/get-to-know-statistics-finland/legislation/terms-of-use",
+      "minimum_years": 126
+    },
+    {
+      "key": "no",
+      "id": "NOR",
+      "name": "Norway",
+      "service": "Statistics Norway Statbank PxWeb",
+      "url": "https://data.ssb.no/api/pxwebapi/v2/tables/05531/data?lang=en&valueCodes[Maaned]=*&valueCodes[Tid]=*&valueCodes[ContentsCode]=Fodte&outputFormat=json-stat2",
+      "source": "https://www.ssb.no/en/statbank/table/05531/",
+      "terms": "CC BY 4.0",
+      "licence": "https://www.ssb.no/en/diverse/lisens",
+      "minimum_years": 60
+    },
+    {
+      "key": "se1",
+      "id": "SWE",
+      "name": "Sweden",
+      "service": "Statistics Sweden PxWeb",
+      "url": "https://statistikdatabasen.scb.se/api/v2/tables/TAB4392/data?lang=en&valueCodes[Kon]=1,2&valueCodes[ContentsCode]=000000NG&valueCodes[Manad]=01,02,03,04,05,06,07,08,09,10,11,12&valueCodes[Tid]=*&outputFormat=json-stat2",
+      "source": "https://www.statistikdatabasen.scb.se/pxweb/en/ssd/START__BE__BE0101__BE0101G/ManadFoddDod/",
+      "terms": "CC0",
+      "licence": "https://www.scb.se/en/services/open-data-api",
+      "minimum_years": 174
+    },
+    {
+      "key": "se2",
+      "id": "SWE",
+      "name": "Sweden",
+      "service": "Statistics Sweden PxWeb",
+      "url": "https://statistikdatabasen.scb.se/api/v2/tables/TAB6654/data?lang=en&valueCodes[Kon]=TotSa&valueCodes[ContentsCode]=00000878&valueCodes[Manad]=01,02,03,04,05,06,07,08,09,10,11,12&valueCodes[Tid]=*&outputFormat=json-stat2",
+      "source": "https://www.statistikdatabasen.scb.se/pxweb/en/ssd/START__BE__BE0101__BE0101G/ManadFoddDodCKM/",
+      "terms": "CC0",
+      "licence": "https://www.scb.se/en/services/open-data-api",
+      "minimum_years": 1
+    }
+  ],
+  "region": "Canada and northern Europe",
+  "labels": {
+    "CAN": "Canada",
+    "CA-ON": "Ontario, Canada",
+    "ISL": "Iceland",
+    "FIN": "Finland",
+    "NOR": "Norway",
+    "SWE": "Sweden"
+  }
+}

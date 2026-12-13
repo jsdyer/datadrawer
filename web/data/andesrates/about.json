@@ -1,0 +1,44 @@
+{
+  "id": "andesrates",
+  "adapter": "andes",
+  "name": "Canadian and Peruvian policy rates",
+  "question": "When did Canada and Peru set the same policy rate?",
+  "publisher": "Banco Central de Reserva del Perú and Bank of Canada",
+  "region": "Canada and Peru",
+  "period": "month",
+  "minutes": 10080,
+  "cadence": "Checked weekly",
+  "complete_history": true,
+  "minimum_periods": 200,
+  "signed": true,
+  "unit": "%",
+  "default": "CAN",
+  "labels": {
+    "CAN": "Canada",
+    "PER": "Peru"
+  },
+  "keywords": "Canada Peru Perú central bank policy rates interest rates overnight target BCRP BCRPData Bank of Canada monetary policy Lima Ottawa South America",
+  "related": "",
+  "notes": "Compare Canada’s target for the overnight rate with Peru’s monetary policy reference rate. Each month uses the last day with readings from both banks. The exact date appears in the record. The comparison excludes the current month. Rate gaps are in percentage points. These policy rates differ from the interest a bank charges its customers.",
+  "url": "https://estadisticas.bcrp.gob.pe/estadisticas/series/diarias/resultados/PD12301MD/html",
+  "feed": "https://estadisticas.bcrp.gob.pe/estadisticas/series/api/PD12301MD/json",
+  "terms": "BCRPData and Bank of Canada terms · source credit and explanation of changes",
+  "licence": "https://estadisticas.bcrp.gob.pe/estadisticas/series/ayuda/condiciones-de-uso",
+  "attribution": "Sources: Banco Central de Reserva del Perú, BCRPData PD12301MD, and Bank of Canada, Valet V39079. CoolCode selected the last date each month with both daily rates and left the published percentages unchanged.",
+  "sources": [
+    {
+      "service": "BCRPData",
+      "url": "https://estadisticas.bcrp.gob.pe/estadisticas/series/api/PD12301MD/json",
+      "source": "https://estadisticas.bcrp.gob.pe/estadisticas/series/diarias/resultados/PD12301MD/html",
+      "licence": "https://estadisticas.bcrp.gob.pe/estadisticas/series/ayuda/condiciones-de-uso",
+      "terms": "BCRPData · credit Banco Central de Reserva del Perú"
+    },
+    {
+      "service": "Bank of Canada Valet",
+      "url": "https://www.bankofcanada.ca/valet/observations/V39079/json?start_date=2003-09-01",
+      "source": "https://www.bankofcanada.ca/rates/interest-rates/canadian-interest-rates/",
+      "licence": "https://www.bankofcanada.ca/terms/",
+      "terms": "Bank of Canada terms · credit the Bank and identify changes"
+    }
+  ]
+}

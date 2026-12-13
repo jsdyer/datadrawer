@@ -161,7 +161,8 @@
       "anneeditions",
       "dcgrowth",
       "gazetteerplaces",
-      "wpplifespan"
+      "wpplifespan",
+      "nordicbirths"
     ],
     "Technology": [
       "internet",
@@ -262,7 +263,9 @@
       "canexportshares",
       "usunemployment",
       "industrialpower",
-      "uslobbyreports"
+      "uslobbyreports",
+      "pricepace",
+      "andesrates"
     ],
     "Science & research": [
       "perimeter",
@@ -523,9 +526,61 @@
     "localmovements": "Local movements include training circuits and low approaches near the airport. The percentage divides local movements by all reported aircraft movements there that month. A large share can occur at a small airport. Open the records to check both counts. Missing counts and months with no movements leave gaps.",
     "canolashare": "Each line is a province’s share of Canadian canola production by weight that year. Compare shares as the national harvest rises and falls. Open the records for both tonnages. Unreported values leave gaps. The flag r means revised. The latest estimates may change.",
     "cordisstarts": "A project counts once in its start year. The second series counts the subset with at least two distinct Canadian organisations listed. Only completed calendar years with dated starts appear. Early records are sparse and programme coverage has changed. No funding amounts are inferred.",
-    "uslobbyreports": "Each point counts filings for a reporting quarter past its filing deadline. Standard reports, no-activity reports and amendments are separate categories. Amendments can refer to earlier filings. Do not add them to estimate distinct clients or lobbyists. The archive uses the first month of each quarter."
+    "uslobbyreports": "Each point counts filings for a reporting quarter past its filing deadline. Standard reports, no-activity reports and amendments are separate categories. Amendments can refer to earlier filings. Do not add them to estimate distinct clients or lobbyists. The archive uses the first month of each quarter.",
+    "pricepace": "Each rate shows the change in a consumer price index since the same month a year earlier. Compare the two all-items rates in percentage points. The countries use different baskets and weights, so these rates cannot tell you where groceries cost more. Germany’s food and non-alcoholic beverages series shows how one part of its basket compares with overall inflation. Only months published by both countries appear.",
+    "andesrates": "Compare Canada’s target for the overnight rate with Peru’s monetary policy reference rate. Each month uses the last day with readings from both banks. The exact date appears in the record. The comparison excludes the current month. Rate gaps are in percentage points. These policy rates differ from the interest a bank charges its customers.",
+    "nordicbirths": "100 is the average number of births per day for that year. Canada’s 2024 figures are provisional. The 2017–2022 figures exclude Yukon. Choose a Nordic country to compare birth seasons."
   },
   "stories": [
+    {
+      "k": "pricepace",
+      "id": "CAN",
+      "slug": "inflation-canada-germany",
+      "title": "Where did inflation peak first?",
+      "label": "All-items CPI · change from a year earlier (%)",
+      "style": "line",
+      "palette": "lagoon",
+      "note": "Each rate shows the change in a consumer price index since the same month a year earlier. Compare the two all-items rates in percentage points. The countries use different baskets and weights, so these rates cannot tell you where groceries cost more. Germany’s food and non-alcoholic beverages series shows how one part of its basket compares with overall inflation. Only months published by both countries appear.",
+      "next": "canada-peru-rates",
+      "new_chart": true,
+      "world": "prices",
+      "other": "DEU",
+      "names": [
+        "Canada",
+        "Germany"
+      ]
+    },
+    {
+      "k": "andesrates",
+      "id": "CAN",
+      "slug": "canada-peru-rates",
+      "title": "When did Canada and Peru set the same policy rate?",
+      "label": "Central bank rate · last shared date of each month (%)",
+      "style": "line",
+      "palette": "lagoon",
+      "note": "Compare Canada’s target for the overnight rate with Peru’s monetary policy reference rate. Each month uses the last day with readings from both banks. The exact date appears in the record. The comparison excludes the current month. Rate gaps are in percentage points. These policy rates differ from the interest a bank charges its customers.",
+      "next": "nordic-birth-seasons",
+      "new_chart": true,
+      "world": "rates",
+      "other": "PER",
+      "names": [
+        "Canada",
+        "Peru"
+      ]
+    },
+    {
+      "k": "nordicbirths",
+      "id": "CAN",
+      "slug": "nordic-birth-seasons",
+      "title": "When are the most babies born per day?",
+      "label": "Births per day · each year’s daily average = 100",
+      "style": "line",
+      "palette": "lagoon",
+      "note": "100 is the average number of births per day for that year. Canada’s 2024 figures are provisional. The 2017–2022 figures exclude Yukon. Choose a Nordic country to compare birth seasons.",
+      "next": "inflation-canada-germany",
+      "new_chart": true,
+      "world": "births"
+    },
     {
       "k": "localmovements",
       "id": "5100",
@@ -5711,7 +5766,10 @@
     "localmovements": "https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=2310029601",
     "canolashare": "https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=3210035901",
     "cordisstarts": "https://cordis.europa.eu/projects/en",
-    "uslobbyreports": "https://lda.gov/api/v1/filings/"
+    "uslobbyreports": "https://lda.gov/api/v1/filings/",
+    "pricepace": "https://www.destatis.de/EN/Themes/Economy/Prices/Consumer-Price-Index/Tables/Consumer-prices-12-divisions.html",
+    "andesrates": "https://estadisticas.bcrp.gob.pe/estadisticas/series/diarias/resultados/PD12301MD/html",
+    "nordicbirths": "https://data.un.org/legacy/Data.aspx?d=POP&f=tableCode%3A55%3BcountryCode%3A124"
   },
   "independentSources": {
     "papertitles": "https://openalex.org/",
@@ -6151,6 +6209,21 @@
       "default": "amendments",
       "kind": "Filing type",
       "heading": "Compare filing types in the same quarter"
+    },
+    "pricepace": {
+      "default": "DEU",
+      "kind": "Series",
+      "heading": "Compare two series for the same month"
+    },
+    "andesrates": {
+      "default": "PER",
+      "kind": "Country",
+      "heading": "Compare two series for the same month"
+    },
+    "nordicbirths": {
+      "default": "ISL",
+      "kind": "Place",
+      "heading": "Compare two series for the same month"
     }
   }
 }

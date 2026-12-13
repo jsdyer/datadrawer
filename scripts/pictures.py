@@ -102,6 +102,19 @@ def world_fact(k, name, points, labels):
 def insight(points, labels, unit, slug, legend, breaks=(), variant=0):
     # Specific comparisons are recomputed from the selected edition.
     first, last = points[0][1], points[-1][1]
+    if slug == "inflation-canada-germany":
+        peaks = [max(range(len(points)), key=lambda i: points[i][j]) for j in (1, 2)]
+        return " ".join(f"{legend[j-1]} reached {points[i][j]:.1f}% in {labels[i]}."
+                        for j, i in enumerate(peaks, 1))
+    if slug == "canada-peru-rates":
+        ties = [i for i, (_, a, b) in enumerate(points) if a == b]
+        if ties:
+            return (f"The two rates matched in {len(ties)} of {len(points)} months. "
+                    f"The latest tie was {points[ties[-1]][1]:.2f}% in {labels[ties[-1]]}.")
+    if slug == "nordic-birth-seasons":
+        i = max(range(len(points)-12, len(points)), key=lambda i: points[i][1])
+        return (f"In {labels[i]}, Canada recorded {points[i][1]-100:.1f}% more births per day "
+                "than its average that year. Recent Canadian figures can be provisional.")
     if slug in ("airport-local-flying", "canola-by-province"):
         for label, (_, left, right) in reversed(list(zip(labels, points))):
             if left is None or right is None:
@@ -609,6 +622,9 @@ class Pictures:
                 else:
                     card = (f'<h2>{escape(story["title"])}</h2><p>Awaiting a verified chart series. '
                             f'<a href="{escape(meta["url"])}">{escape(meta["publisher"])}</a></p>')
+                if key in {"andesrates", "nordicbirths", "pricepace"}:
+                    topic = story["world"]
+                    card += f'<p><a href="../world/?topic={topic}">Explore the comparison by month →</a></p>'
                 if key == 'landsatscenes':
                     from earth_pictures import gallery
                     card += gallery(self.stage, meta['labels'])

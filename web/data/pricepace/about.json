@@ -1,0 +1,47 @@
+{
+  "id": "pricepace",
+  "adapter": "pricepace",
+  "name": "Inflation in Canada and Germany",
+  "question": "When did prices rise faster in Canada than in Germany?",
+  "publisher": "Statistisches Bundesamt (Destatis) and Statistics Canada via the Bank of Canada",
+  "region": "Canada and Germany",
+  "period": "month",
+  "minutes": 10080,
+  "cadence": "Checked weekly",
+  "complete_history": true,
+  "rolling_history": true,
+  "minimum_periods": 60,
+  "signed": true,
+  "unit": "%",
+  "default": "CAN",
+  "labels": {
+    "CAN": "Canada · all items",
+    "DEU": "Germany · all items",
+    "DEFOOD": "Germany · food and non-alcoholic beverages"
+  },
+  "keywords": "Canada Germany Deutschland inflation consumer prices consumer price index CPI inflation rate price growth food groceries non-alcoholic drinks Destatis Statistics Canada Bank of Canada Europe",
+  "related": "",
+  "notes": "Each rate shows the change in a consumer price index since the same month a year earlier. Compare the two all-items rates in percentage points. The countries use different baskets and weights, so these rates cannot tell you where groceries cost more. Germany’s food and non-alcoholic beverages series shows how one part of its basket compares with overall inflation. Only months published by both countries appear.",
+  "url": "https://www.destatis.de/EN/Themes/Economy/Prices/Consumer-Price-Index/Tables/Consumer-prices-12-divisions.html",
+  "feed": "https://www.destatis.de/EN/Themes/Economy/Prices/Consumer-Price-Index/Tables/Consumer-prices-12-divisions.html",
+  "terms": "Destatis website copyright, Bank of Canada terms and Statistics Canada Open Licence",
+  "licence": "https://www.destatis.de/EN/Service/Legal-Notice/_node.html",
+  "attribution": "German CPI © Statistisches Bundesamt (Destatis). Adapted from Statistics Canada, Consumer Price Index, for the reference months shown. This does not constitute an endorsement by Statistics Canada of this product. CoolCode matched the published rates by month using the Bank of Canada Valet series STATIC_TOTALCPICHANGE and the Destatis consumer price table. The rates are unchanged.",
+  "sources": [
+    {
+      "service": "Destatis · consumer price table",
+      "kind": "page",
+      "url": "https://www.destatis.de/EN/Themes/Economy/Prices/Consumer-Price-Index/Tables/Consumer-prices-12-divisions.html",
+      "source": "https://www.destatis.de/EN/Themes/Economy/Prices/Consumer-Price-Index/Tables/Consumer-prices-12-divisions.html",
+      "licence": "https://www.destatis.de/EN/Service/Legal-Notice/_node.html",
+      "terms": "Destatis website · credit Statistisches Bundesamt (Destatis)"
+    },
+    {
+      "service": "Bank of Canada Valet",
+      "url": "https://www.bankofcanada.ca/valet/observations/STATIC_TOTALCPICHANGE/json?start_date=2020-01-01",
+      "source": "https://www.bankofcanada.ca/stats/cpi",
+      "licence": "https://www.bankofcanada.ca/terms/",
+      "terms": "Credit the Bank, identify changes and retain the Statistics Canada Open Licence notice"
+    }
+  ]
+}

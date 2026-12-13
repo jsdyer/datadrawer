@@ -506,8 +506,32 @@
     "bidwindow": {
       "title": "Bid Window",
       "url": "/bidwindow/",
-      "revision": "4559f59381df5653badace6fca789754989fa172",
+      "revision": "0fa78e87c819c11d2291a5157f056fc1b3747609",
       "services": [
+        {
+          "name": "CanadaBuys · all tender notices",
+          "host": "canadabuys.canada.ca",
+          "kind": "feed",
+          "evidence": [
+            "https://github.com/jsdyer/bidwindow/blob/0fa78e87c819c11d2291a5157f056fc1b3747609/scripts/chile.py#L21"
+          ]
+        },
+        {
+          "name": "ChileCompra · Mercado Público OCDS",
+          "host": "api.mercadopublico.cl",
+          "kind": "api",
+          "evidence": [
+            "https://github.com/jsdyer/bidwindow/blob/0fa78e87c819c11d2291a5157f056fc1b3747609/scripts/chile.py#L20"
+          ]
+        },
+        {
+          "name": "ChileCompra · Open Contracting Partnership bulk releases",
+          "host": "data.open-contracting.org",
+          "kind": "feed",
+          "evidence": [
+            "https://github.com/jsdyer/bidwindow/blob/0fa78e87c819c11d2291a5157f056fc1b3747609/scripts/chile.py#L22"
+          ]
+        },
         {
           "name": "SAM.gov Opportunities",
           "host": "api.sam.gov",
@@ -2817,7 +2841,7 @@
     "gridpulse": {
       "title": "Grid Pulse",
       "url": "/gridpulse/",
-      "revision": "68b3cc2470c78b8606752d17f579beb1a51a74ff",
+      "revision": "fa419067a805c26fcae004aab8209f515879a13a",
       "services": [
         {
           "name": "Alberta Electric System Operator",
@@ -2884,11 +2908,35 @@
           ]
         },
         {
+          "name": "ONS Brazil · subsystem energy balance",
+          "host": "ons-aws-prod-opendata.s3.amazonaws.com",
+          "kind": "feed",
+          "evidence": [
+            "https://github.com/jsdyer/gridpulse/blob/fa419067a805c26fcae004aab8209f515879a13a/scripts/generation_mix.py#L20"
+          ]
+        },
+        {
           "name": "PEI electricity indicators",
           "host": "energy.reinvented.net",
           "kind": "feed",
           "evidence": [
             "https://github.com/jsdyer/gridpulse/blob/1cf57f3412be2932c7b81fcc07d0301929c5d64e/scripts/collect.py#L15"
+          ]
+        },
+        {
+          "name": "Red Eléctrica de España · REData generation",
+          "host": "apidatos.ree.es",
+          "kind": "api",
+          "evidence": [
+            "https://github.com/jsdyer/gridpulse/blob/fa419067a805c26fcae004aab8209f515879a13a/scripts/generation_mix.py#L18"
+          ]
+        },
+        {
+          "name": "Statistics Canada · monthly electricity generation",
+          "host": "www150.statcan.gc.ca",
+          "kind": "feed",
+          "evidence": [
+            "https://github.com/jsdyer/gridpulse/blob/fa419067a805c26fcae004aab8209f515879a13a/feature.json#L29"
           ]
         }
       ]
@@ -3042,8 +3090,17 @@
     "headlinevault": {
       "title": "Headline Vault",
       "url": "/headlinevault/",
-      "revision": "d22c34ec40c1eeda4700f7bae33324861ee8a172",
+      "revision": "1b3ad326eea710f958cda69c8887d70ff9d8e830",
       "services": [
+        {
+          "name": "GDELT · Global Knowledge Graph 2.1",
+          "host": "data.gdeltproject.org",
+          "kind": "feed",
+          "evidence": [
+            "https://github.com/jsdyer/headlinevault/blob/1b3ad326eea710f958cda69c8887d70ff9d8e830/scripts/world_news.py#L15",
+            "https://github.com/jsdyer/headlinevault/blob/1b3ad326eea710f958cda69c8887d70ff9d8e830/scripts/world_news.py#L16"
+          ]
+        },
         {
           "name": "Library of Congress Chronicling America",
           "host": "loc.gov",
@@ -7421,7 +7478,7 @@
     "weatherarchive": {
       "title": "Weather Archive",
       "url": "/weatherarchive/",
-      "revision": "43bc6276f7461bf28b83751c9e6fb7aea825ead1",
+      "revision": "0e0f175b85bbe9e894bfe05130e33630c542a3cd",
       "services": [
         {
           "name": "Copernicus Climate Data Store ERA5",
@@ -7436,7 +7493,16 @@
           "host": "api.weather.gc.ca",
           "kind": "api",
           "evidence": [
-            "https://github.com/jsdyer/weatherarchive/blob/fcfee56c41d39e0aaa7609bb85947226ae90777f/model.mjs#L2"
+            "https://github.com/jsdyer/weatherarchive/blob/fcfee56c41d39e0aaa7609bb85947226ae90777f/model.mjs#L2",
+            "https://github.com/jsdyer/weatherarchive/blob/0e0f175b85bbe9e894bfe05130e33630c542a3cd/portugal/model.mjs#L3"
+          ]
+        },
+        {
+          "name": "IPMA · Portuguese weather stations",
+          "host": "api.ipma.pt",
+          "kind": "api",
+          "evidence": [
+            "https://github.com/jsdyer/weatherarchive/blob/0e0f175b85bbe9e894bfe05130e33630c542a3cd/portugal/model.mjs#L2"
           ]
         },
         {

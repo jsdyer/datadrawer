@@ -133,6 +133,8 @@ def build(root=ROOT):
             generate(stage)
             from inputs import generate as publish_inputs
             publish_inputs(stage)
+            from world import generate as publish_world
+            publish_world(stage)
             from digest import generate as publish_digest
             publish_digest(stage)
             finish_navigation(stage)

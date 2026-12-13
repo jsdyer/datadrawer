@@ -142,6 +142,7 @@ const titles = {
   stormtracks: "Storm Tracks",
   sunledger: "Sun Ledger",
   telecompulse: "Telecom Pulse",
+  scorecard: "Scorecard",
   terminalpulse: "Terminal Pulse",
   trackerxray: "Tracker X-Ray",
   transitreceipt: "Transit Receipt",
@@ -183,6 +184,18 @@ export function origin(k) {
   return typeof id === "string" ? { id, title: titles[id] } : null;
 }
 const guides = {
+  pricepace: {
+    "inflation-basket": "See how different spending patterns affect a Canadian shopping basket.",
+    yesterdaysgroceries: "Look up Canadian grocery prices by product and date.",
+  },
+  andesrates: {
+    bankrates: "Compare Canadian dollar exchange rates on specific dates.",
+    scorecard: "Check forecasts against the Bank of Canada’s published rate decisions.",
+  },
+  nordicbirths: {
+    namewaves: "Look up the baby names parents chose that year.",
+    "census-lens": "Explore age groups in a Canadian community.",
+  },
   localmovements: {planehere: "Separate local flights from itinerant traffic and check monthly counts."},
   canolashare: {harvestcompare: "Compare provincial harvests in tonnes, hectares and yield."},
   cordisstarts: {researchgrants: "Find individual EU projects and see their Canadian partners."},

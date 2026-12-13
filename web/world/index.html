@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en-CA">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Canada &amp; the world | Data Drawer · CoolCode</title>
+    <meta
+      name="description"
+      content="Compare inflation in Canada and Germany, policy rates in Canada and Peru, and seasonal birth patterns across Canada and the Nordic countries."
+    />
+    <link rel="canonical" href="https://coolcode.ca/datadrawer/world/" />
+    <link rel="icon" href="../mark.svg" />
+    <link rel="stylesheet" href="../style.css" />
+    <link rel="stylesheet" href="../wall.css" />
+    <link rel="stylesheet" href="world.css" />
+    <script
+      defer
+      src="/assets/tool-layout.js"
+      referrerpolicy="no-referrer"
+    ></script>
+    <script type="module" src="world.mjs"></script>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to the comparison</a>
+    <header class="mast">
+      <div class="wrap">
+        <a href="/">CoolCode.ca</a> / <a href="../">Data Drawer</a
+        ><a class="right" href="https://github.com/jsdyer/datadrawer"
+          >Source code</a
+        >
+      </div>
+    </header>
+    <nav class="wrap drawer-views" aria-label="Data Drawer views">
+      <a href="../">Chart wall</a><a href="../new-charts/">New charts</a
+      ><a href="../compare-places/">Compare places</a
+      ><a href="./" aria-current="page">Canada &amp; the world</a
+      ><a href="../international/">International sources</a
+      ><a href="../chart-apis/">Chart APIs</a>
+    </nav>
+    <main class="wrap" id="main">
+      <div class="head">
+        <div>
+          <h1>Canada &amp; the world</h1>
+          <p>
+            Choose a comparison. Explore a month, then see where the two lines
+            diverged most.
+          </p>
+        </div>
+        <nav class="topics" aria-label="Compare by topic">
+          <a href="?topic=prices" id="prices">Inflation</a>
+          <a href="?topic=rates" id="rates">Policy rates</a>
+          <a href="?topic=births" id="births">Birth seasons</a>
+        </nav>
+      </div>
+      <p data-coolcode-commitments class="fine">
+        No CoolCode account · No ads ·
+        <a href="/about/#our-commitments">How CoolCode works</a>
+      </p>
+      <p id="status" role="status">Opening the latest collection…</p>
+      <section class="sheet" id="sheet" hidden>
+        <div class="options">
+          <label
+            ><span class="first">First series</span
+            ><select id="a"></select
+          ></label>
+          <button id="swap" title="Swap series" aria-label="Swap series">
+            ⇄
+          </button>
+          <label
+            ><span class="second">Second series</span
+            ><select id="b"></select
+          ></label>
+          <label id="period">Period<select id="range"></select></label>
+          <a href="" id="share">Link to this view</a>
+        </div>
+        <div class="display">
+          <div class="chart">
+            <h2 id="question"></h2>
+            <p id="measure"></p>
+            <div id="plot"></div>
+            <label class="scrub"
+              ><span id="month"></span
+              ><input
+                type="range"
+                min="0"
+                step="1"
+                aria-label="Inspect month"
+                id="slider"
+            /></label>
+          </div>
+          <aside>
+            <p class="eyebrow" id="date"></p>
+            <div id="readings" aria-live="polite"></div>
+            <p id="gap"></p>
+            <div id="finding"></div>
+            <div class="jump">
+              <button id="wide">Widest gap</button
+              ><button id="near">Closest</button
+              ><button id="latest">Latest</button>
+            </div>
+          </aside>
+        </div>
+        <p id="explain"></p>
+        <div class="actions">
+          <a id="records">Check the records</a
+          ><a id="csv" download>Download comparison CSV</a
+          ><a id="card">Open on the chart wall</a>
+        </div>
+        <details>
+          <summary>View the numbers</summary>
+          <div class="scroll"><table id="values"></table></div>
+        </details>
+        <details>
+          <summary>Sources and method</summary>
+          <p id="method"></p>
+          <p id="credit"></p>
+          <ul id="sources"></ul>
+        </details>
+        <p class="fine" id="checked"></p>
+      </section>
+      <section class="more">
+        <h2>More comparisons across CoolCode</h2>
+        <a href="/gridpulse/generation-mix/"
+          ><b>Power</b>Wind, solar and hydro in Canadian provinces, Spain and
+          Brazil ↗</a
+        >
+        <a href="/weatherarchive/portugal/"
+          ><b>Weather</b>Find a Portuguese station with weather like yours ↗</a
+        >
+        <a href="/bidwindow/chile/"
+          ><b>Public tenders</b>How often do Canada and Chile post notices? ↗</a
+        >
+        <a href="/headlinevault/world/"
+          ><b>News</b>Which places appear together in news articles? ↗</a
+        >
+      </section>
+      <footer>
+        Selections stay in this browser. Sharing the link includes your
+        selections. Source links open the publisher’s site.
+      </footer>
+    </main>
+  </body>
+</html>

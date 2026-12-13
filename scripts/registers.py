@@ -32,8 +32,13 @@ def split_charts(directory, register):
                 c["compare"] = "snapshots/?drawer=" + c["id"]
             if d.get("pictures"):
                 c["wall"] = d["pictures"]
-        if service["name"] in OTHER_INPUTS:
-            related.append(dict(service, kind=OTHER_INPUTS[service["name"]]))
+        formats = {"page": "Published table", "file": "Published file"}
+        kinds = {c.get("kind", "api") for c in service["collections"]}
+        if len(kinds) > 1:
+            raise ValueError("Use distinct service names for different access methods")
+        kind = OTHER_INPUTS.get(service["name"]) or formats.get(kinds.pop())
+        if kind:
+            related.append(dict(service, kind=kind))
         else:
             active.append(service)
     for key, d in directory.items():

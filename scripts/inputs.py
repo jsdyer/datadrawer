@@ -193,6 +193,11 @@ def safe(url):
 
 
 def classify(k, d):
+    if d.get("sources"):
+        links = {}
+        for source in d["sources"]:
+            links.setdefault(source["service"], source["url"])
+        return "open", links
     if d.get("api_access") in {"open", "key"}:
         request = d["request"]
         return d["api_access"], {request["service"]: request["url"]}
@@ -246,6 +251,21 @@ def inventory(drawers, cards):
             archive="?drawer=" + k + "#explore",
             pictures="?group=" + k,
         )
+        if d.get("sources"):
+            providers = result[k]["providers"] = {}
+            for s in d["sources"]:
+                provider = providers.setdefault(s["service"], dict(
+                    source=safe(s["source"]), terms=s["terms"],
+                    licence=safe(s["licence"]), kind=s.get("kind", "api")))
+                if s.get("key") in {"is", "fi"} and k == "nordicbirths":
+                    from drawers.nordic import query
+                    provider["request"] = dict(service=s["service"], method="POST", url=safe(s["url"]),
+                                               documentation=safe(s["source"]), body=query(s["key"]),
+                                               access="No key", selection=d["name"])
+                if links[s["service"]] != s["url"]:
+                    provider.setdefault("additional_requests", []).append(dict(
+                        name=s["service"], method=s.get("method", "GET"), url=safe(s["url"]),
+                        documentation=safe(s["source"]), selection=s.get("selection", d["name"])))
         if d.get("checked_access"):
             result[k]["checked_access"] = d["checked_access"]
         if "request" in d:
@@ -291,6 +311,8 @@ def api_register(directory, guides):
         for name, url in item["links"].items():
             collection = dict(id=key, name=item["collection"], region=item["region"], url=url,
                               source=item["source"], terms=item["terms"], licence=item["licence"])
+            if name in item.get("providers", {}):
+                collection.update(item["providers"][name])
             if item.get("request", {}).get("service") == name:
                 collection["request"] = item["request"]
             for field in ("additional_requests", "connections", "federal_agencies", "checked_access", "checked", "first", "last", "archive"):
