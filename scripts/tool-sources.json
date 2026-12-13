@@ -416,7 +416,7 @@
     "ballothistory": {
       "title": "Ballot History",
       "url": "/ballothistory/",
-      "revision": "d39f6a859a9ab745024eb7b9fb8c2934c28b1f11",
+      "revision": "4bee9abc31c5326095b661f889fb99ece25f4f25",
       "services": []
     },
     "bankfamily": {
@@ -482,7 +482,7 @@
     "beachsheet": {
       "title": "Beach Sheet",
       "url": "/beachsheet/",
-      "revision": "9667f9de3e021ef287c41402aba26befcc76274d",
+      "revision": "9edc06d708ccf1536fd1d36d9bf28193cef7fbd2",
       "services": [
         {
           "name": "Halifax beach water quality (ArcGIS)",
@@ -514,6 +514,14 @@
           "kind": "api",
           "evidence": [
             "https://github.com/jsdyer/beachsheet/blob/9667f9de3e021ef287c41402aba26befcc76274d/scripts/sources.py#L2"
+          ]
+        },
+        {
+          "name": "ECCC · daily precipitation near sampled beaches",
+          "host": "api.weather.gc.ca",
+          "kind": "api",
+          "evidence": [
+            "https://github.com/jsdyer/beachsheet/blob/9edc06d708ccf1536fd1d36d9bf28193cef7fbd2/scripts/rain.py#L10"
           ]
         }
       ]
@@ -883,7 +891,7 @@
     "buoybench": {
       "title": "Buoy Bench",
       "url": "/buoybench/",
-      "revision": "57491dade29a069a55633ddd53f56e3df2b8496c",
+      "revision": "a88dcba5c5b87202ea81c2e100785f2f3a7f16b5",
       "services": [
         {
           "name": "ECCC MSC Datamart marine observations and forecasts",
@@ -891,6 +899,14 @@
           "kind": "feed",
           "evidence": [
             "https://github.com/jsdyer/buoybench/blob/57491dade29a069a55633ddd53f56e3df2b8496c/scripts/refresh.py#L13"
+          ]
+        },
+        {
+          "name": "Open-Meteo · ECMWF WAM single forecast runs",
+          "host": "single-runs-api.open-meteo.com",
+          "kind": "api",
+          "evidence": [
+            "https://github.com/jsdyer/buoybench/blob/a88dcba5c5b87202ea81c2e100785f2f3a7f16b5/scripts/waves.py#L8"
           ]
         }
       ]
@@ -934,7 +950,7 @@
     "campcalendar": {
       "title": "Camp Calendar",
       "url": "/campcalendar/",
-      "revision": "fd6ff2337928635fa1727d0ac5ae6ffe9db8385d",
+      "revision": "90b6861324ffb08cc2a8eb2df8579d10adc101fd",
       "services": []
     },
     "canadaanalytics": {
@@ -1587,7 +1603,7 @@
     "contractpatterns": {
       "title": "Contract Patterns",
       "url": "/contractpatterns/",
-      "revision": "2d670aae0a6b147c34f6bba7028014e12b0b2932",
+      "revision": "972a6e61daed6c4be81a784e18cd92dcb785e5c6",
       "services": [
         {
           "name": "Open Government Canada CKAN DataStore",
@@ -2685,14 +2701,15 @@
     "fossilneighbours": {
       "title": "Fossil Neighbours",
       "url": "/fossilneighbours/",
-      "revision": "1b7d55c0148d9ca3cee93b55e06823b20e8ebef9",
+      "revision": "c016a47bcf9c4d8e2771c41840eb787d68091d64",
       "services": [
         {
           "name": "Macrostrat · geological map units",
           "host": "macrostrat.org",
           "kind": "api",
           "evidence": [
-            "https://github.com/jsdyer/fossilneighbours/blob/1b7d55c0148d9ca3cee93b55e06823b20e8ebef9/web/rock-model.mjs#L1"
+            "https://github.com/jsdyer/fossilneighbours/blob/1b7d55c0148d9ca3cee93b55e06823b20e8ebef9/web/rock-model.mjs#L1",
+            "https://github.com/jsdyer/fossilneighbours/blob/c016a47bcf9c4d8e2771c41840eb787d68091d64/scripts/age_maps.py#L10"
           ]
         },
         {
@@ -3332,7 +3349,7 @@
     "hiddenwater": {
       "title": "Hidden Water",
       "url": "/hiddenwater/",
-      "revision": "57a3ab1731e257045a8ea7eb1790a46bc12e1d51",
+      "revision": "70170eecf8207dc3d0b45bd0331db0cada3527b5",
       "services": [
         {
           "name": "BC fish passage crossings (ArcGIS)",
@@ -3371,7 +3388,8 @@
           "host": "services5.arcgis.com",
           "kind": "api",
           "evidence": [
-            "https://github.com/jsdyer/hiddenwater/blob/57a3ab1731e257045a8ea7eb1790a46bc12e1d51/scripts/refresh.py#L10"
+            "https://github.com/jsdyer/hiddenwater/blob/57a3ab1731e257045a8ea7eb1790a46bc12e1d51/scripts/refresh.py#L10",
+            "https://github.com/jsdyer/hiddenwater/blob/70170eecf8207dc3d0b45bd0331db0cada3527b5/scripts/refresh.py#L12"
           ]
         },
         {
@@ -4221,14 +4239,15 @@
     "marinenames": {
       "title": "Marine Names",
       "url": "/marinenames/",
-      "revision": "b85c2afc5ff8947694a8ba1c25bd794f7a9b4973",
+      "revision": "138188191d956341682e98ae464efad8f7e54e90",
       "services": [
         {
           "name": "OBIS · marine occurrence records",
           "host": "api.obis.org",
           "kind": "api",
           "evidence": [
-            "https://github.com/jsdyer/marinenames/blob/b85c2afc5ff8947694a8ba1c25bd794f7a9b4973/web/coast-model.mjs#L3"
+            "https://github.com/jsdyer/marinenames/blob/b85c2afc5ff8947694a8ba1c25bd794f7a9b4973/web/coast-model.mjs#L3",
+            "https://github.com/jsdyer/marinenames/blob/138188191d956341682e98ae464efad8f7e54e90/web/checklist-model.mjs#L8"
           ]
         },
         {
@@ -4567,7 +4586,7 @@
     "nightfinder": {
       "title": "Nightfinder",
       "url": "/nightfinder/",
-      "revision": "057b8294712bac5490e62c8e47bb18f90ec70143",
+      "revision": "a8e268cf05cddda066910700cf07f8e7c0525420",
       "services": [
         {
           "name": "NASA Satellite Situation Center",
@@ -5302,8 +5321,17 @@
     "postmarkplaces": {
       "title": "Postmark Places",
       "url": "/postmarkplaces/",
-      "revision": "f9f5fed4c3e1c06599afa0a25d96bc4cb8b160b4",
-      "services": []
+      "revision": "bb270ce9efaf960ca5ccbbbe61f8a7452d1eca7b",
+      "services": [
+        {
+          "name": "BC Geographical Names · place decisions",
+          "host": "apps.gov.bc.ca",
+          "kind": "api",
+          "evidence": [
+            "https://github.com/jsdyer/postmarkplaces/blob/bb270ce9efaf960ca5ccbbbe61f8a7452d1eca7b/scripts/place_records.py#L35"
+          ]
+        }
+      ]
     },
     "powerreturn": {
       "title": "Power Return",
@@ -6936,7 +6964,7 @@
     "snowcourses": {
       "title": "Snow Courses",
       "url": "/snowcourses/",
-      "revision": "6cb2cddc2ae948bb72ec09d6caa92335cd673951",
+      "revision": "41635ff5e8c2ca4e4c6c9f2d370a1f5504c61ac2",
       "services": [
         {
           "name": "Swiss SLF manual snow depths",
@@ -6944,6 +6972,14 @@
           "kind": "feed",
           "evidence": [
             "https://github.com/jsdyer/snowcourses/blob/6cb2cddc2ae948bb72ec09d6caa92335cd673951/scripts/swiss.py#L10"
+          ]
+        },
+        {
+          "name": "ECCC · Fraser daily mean discharge at Hope",
+          "host": "api.weather.gc.ca",
+          "kind": "api",
+          "evidence": [
+            "https://github.com/jsdyer/snowcourses/blob/41635ff5e8c2ca4e4c6c9f2d370a1f5504c61ac2/scripts/fraser.py#L10"
           ]
         }
       ]
@@ -6979,6 +7015,12 @@
       "title": "Split Tab",
       "url": "/splittab/",
       "revision": "90b08bef917130f36e0af858e12638e278ee40a1",
+      "services": []
+    },
+    "springclock": {
+      "title": "Spring Clock",
+      "url": "/springclock/",
+      "revision": "96bf6944d81366ed74dd47d873f2d0d5d9a957de",
       "services": []
     },
     "stampshelf": {
@@ -7888,6 +7930,12 @@
         }
       ]
     },
+    "watershedjourney": {
+      "title": "Watershed Journey",
+      "url": "/watershedjourney/",
+      "revision": "e3cf3219fd24b8a1ac9551351a284c86cde22c60",
+      "services": []
+    },
     "waystation": {
       "title": "Waystation",
       "url": "https://github.com/jsdyer/jsdyer.github.io/tree/main/tools/waystation",
@@ -8046,14 +8094,15 @@
     "welllayers": {
       "title": "Well Layers",
       "url": "/welllayers/",
-      "revision": "619018933e96c330de9da6d8f0d87a89c8d314f2",
+      "revision": "cc4bee86d2d1f6e2a4641366965ae9aa251e75e7",
       "services": [
         {
           "name": "BC GWELLS",
           "host": "apps.nrs.gov.bc.ca",
           "kind": "api",
           "evidence": [
-            "https://github.com/jsdyer/welllayers/blob/619018933e96c330de9da6d8f0d87a89c8d314f2/scripts/refresh.py#L19"
+            "https://github.com/jsdyer/welllayers/blob/619018933e96c330de9da6d8f0d87a89c8d314f2/scripts/refresh.py#L19",
+            "https://github.com/jsdyer/welllayers/blob/cc4bee86d2d1f6e2a4641366965ae9aa251e75e7/scripts/bc_locations.py#L10"
           ]
         },
         {

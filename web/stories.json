@@ -43,7 +43,9 @@
       "clarkair",
       "cornstates",
       "beaconparticles",
-      "islandstats"
+      "islandstats",
+      "springdates",
+      "fraserpeaks"
     ],
     "Everyday life": [
       "maple",
@@ -72,7 +74,8 @@
       "englandae",
       "acsborder",
       "residentialpower",
-      "canolashare"
+      "canolashare",
+      "campdays"
     ],
     "Music & film": [
       "radio",
@@ -575,7 +578,10 @@
     "municipalshare": "Canadian municipalities use their own accounts, excluding separately listed enterprises. A local sector covers all municipalities and other local public administrations in that province or territory. Canadian years refer to the fiscal year ending nearest December 31. CoolCode divides employee compensation by total expenses. South African metros use audited costs for the year to June 30. Employee costs exclude councillor pay. For years before 2023 the denominator sums reported expense lines. Different service responsibilities, utilities, outsourcing and accounting rules affect these shares. A higher share does not measure efficiency or pay per employee.",
     "islandstats": "Each line starts at 100 in 2015. A reading of 80 means the reported weight fell 20% from its own starting point. Fisheries and Oceans Canada uses live-weight equivalents for commercial marine landings, including marine plants in the total. Greenland totals sum reported live-weight fish and shellfish landings across species. The Faroese wet weight can fall when more processing takes place at sea. Cod, haddock and saithe there cover Faroese waters. The Pacific Community reports diagnostic model estimates of catches across each stock. These estimates cannot establish stock health or guide harvest decisions. Compare how the series change. They differ in species, coverage and weighing methods.",
     "oilpace": "Divide each monthly oil volume by calendar days, then compare that daily rate with the same place’s average day in 2016. An index of 120 means output ran 20% above that baseline. Statistics Canada reports crude oil production in cubic metres. Canadian totals include oil sands production. Norway reports net saleable oil in standard cubic metres, excluding gas, natural gas liquids and condensate. Compare changes within each series. Maintenance can move a single month sharply. Suppressed values remain unavailable.",
-    "estsales": "Of the Estonian annual reports that list positive sales by region, what percentage name this destination with a positive amount? One report may name several markets and counts once per destination. This measures how often a place appears, regardless of sales value. Only reports with the optional geographic breakdown that match a published annual file are included. Consolidated reports are excluded. The figures cannot measure trade totals or all Estonian businesses. The most recent year is provisional and later filings can change earlier years."
+    "estsales": "Of the Estonian annual reports that list positive sales by region, what percentage name this destination with a positive amount? One report may name several markets and counts once per destination. This measures how often a place appears, regardless of sales value. Only reports with the optional geographic breakdown that match a published annual file are included. Consolidated reports are excluded. The figures cannot measure trade totals or all Estonian businesses. The most recent year is provisional and later filings can change earlier years.",
+    "springdates": "Zero is May 1. Negative values fall earlier, positive ones later. Each dot is the median reported date on a shared leap-year calendar, January 2 to August 31. At least five distinct site-days per province, year and signal are required. Locations and reporting effort change. Frog calls are all reports of calling, not first calls.",
+    "campdays": "Median days booked ahead for Friday and Saturday arrivals before the holiday, minus the median across both neighbouring weekends combined. A negative number means less advance notice. Requires at least five bookings per weekend. Only successful reservations are recorded. The data cannot show availability or unsuccessful searches.",
+    "fraserpeaks": "Subtract the date of peak water stored in the snow at one station from the date of peak daily mean discharge on the Fraser River at Hope. Both maxima are the first recorded for March through July, with all 153 days required. Negative values mean the river peaked first. This measures calendar separation, not travel time or cause."
   },
   "stories": [
     {
@@ -5983,6 +5989,61 @@
         "Washington",
         "California"
       ]
+    },
+    {
+      "k": "springdates",
+      "id": "NS-bloom-dandelion",
+      "slug": "nova-scotia-dandelions",
+      "title": "Did dandelions bloom before May in Nova Scotia?",
+      "label": "First bloom reports · days relative to May 1",
+      "style": "balance",
+      "palette": "meadow",
+      "note": "Zero is May 1. Negative values fall earlier, positive ones later. Each dot is the median reported date on a shared leap-year calendar, January 2 to August 31. At least five distinct site-days per province, year and signal are required. Locations and reporting effort change. Frog calls are all reports of calling, not first calls.",
+      "next": "spring-peepers"
+    },
+    {
+      "k": "springdates",
+      "id": "NS-frog-spring-peeper",
+      "slug": "spring-peepers",
+      "title": "When did people hear spring peepers in Nova Scotia?",
+      "label": "Median calling report · days relative to May 1",
+      "style": "dots",
+      "palette": "lagoon",
+      "note": "Zero is May 1. Negative values fall earlier, positive ones later. Each dot is the median reported date on a shared leap-year calendar, January 2 to August 31. At least five distinct site-days per province, year and signal are required. Locations and reporting effort change. Frog calls are all reports of calling, not first calls.",
+      "next": "ontario-ice-off"
+    },
+    {
+      "k": "springdates",
+      "id": "ON-ice-ice-off",
+      "slug": "ontario-ice-off",
+      "title": "When did the ice disappear in Ontario?",
+      "label": "Median ice-off report · days relative to May 1",
+      "style": "line",
+      "palette": "ice",
+      "note": "Zero is May 1. Negative values fall earlier, positive ones later. Each dot is the median reported date on a shared leap-year calendar, January 2 to August 31. At least five distinct site-days per province, year and signal are required. Locations and reporting effort change. Frog calls are all reports of calling, not first calls.",
+      "next": "fraser-peak-gap"
+    },
+    {
+      "k": "fraserpeaks",
+      "id": "1A03P",
+      "slug": "fraser-peak-gap",
+      "title": "Did the Fraser peak after the snow at Barkerville?",
+      "label": "Days from the snow water peak to peak discharge at Hope",
+      "style": "dots",
+      "palette": "night",
+      "note": "Subtract the date of peak water stored in the snow at one station from the date of peak daily mean discharge on the Fraser River at Hope. Both maxima are the first recorded for March through July, with all 153 days required. Negative values mean the river peaked first. This measures calendar separation, not travel time or cause.",
+      "next": "long-weekend-bookings"
+    },
+    {
+      "k": "campdays",
+      "id": "all-parks-all-labour-day",
+      "slug": "long-weekend-bookings",
+      "title": "How much earlier did Nova Scotia campers book for Labour Day?",
+      "label": "Extra days ahead compared with the neighbouring weekends",
+      "style": "bars",
+      "palette": "maple",
+      "note": "Median days booked ahead for Friday and Saturday arrivals before the holiday, minus the median across both neighbouring weekends combined. A negative number means less advance notice. Requires at least five bookings per weekend. Only successful reservations are recorded. The data cannot show availability or unsuccessful searches.",
+      "next": "nova-scotia-dandelions"
     }
   ],
   "publicSources": {
@@ -6244,7 +6305,9 @@
     "municipalshare": "https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=1010016901",
     "islandstats": "https://open.canada.ca/data/en/dataset/6e16f703-9c57-46c9-9194-6573398c17e6",
     "oilpace": "https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=2510006301",
-    "estsales": "https://avaandmed.ariregister.rik.ee/en/downloading-open-data"
+    "estsales": "https://avaandmed.ariregister.rik.ee/en/downloading-open-data",
+    "campdays": "https://data.novascotia.ca/datasets/4zt7-x443",
+    "fraserpeaks": "https://coolcode.ca/snowcourses/"
   },
   "independentSources": {
     "papertitles": "https://openalex.org/",
@@ -6266,7 +6329,8 @@
     "gmcentrants": "https://www.gmc-uk.org/about/what-we-do-and-why/data-and-research/the-state-of-medical-education-and-practice-in-the-uk/workforce-report",
     "crossrefjournals": "https://www.crossref.org/documentation/retrieve-metadata/rest-api/",
     "oonivolume": "https://ooni.org/data/",
-    "anneeditions": "https://openlibrary.org/works/OL77746W"
+    "anneeditions": "https://openlibrary.org/works/OL77746W",
+    "springdates": "https://www.naturewatch.ca/download/"
   },
   "comparisons": {
     "usfood": {

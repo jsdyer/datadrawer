@@ -1,0 +1,32 @@
+{
+  "id": "springdates",
+  "adapter": "seasonpairs",
+  "complete_history": true,
+  "minutes": 43200,
+  "cadence": "Checks the companion edition monthly",
+  "related": "",
+  "period": "year",
+  "region": "Canada",
+  "signed": true,
+  "minimum_periods": 127,
+  "independent": true,
+  "name": "Signs of spring in Canada",
+  "question": "When did volunteers report flowers, calling frogs and ice breaking up?",
+  "unit": "days relative to May 1",
+  "keywords": "frogs flowers phenology volunteers lakes ice first bloom leaf Canada Spring Clock NatureWatch",
+  "default": "NS-bloom-dandelion",
+  "labels": {
+    "NS-bloom-dandelion": "Nova Scotia · first dandelion blooms",
+    "NS-frog-spring-peeper": "Nova Scotia · spring peeper calls",
+    "ON-ice-ice-off": "Ontario · ice off",
+    "ON-frog-spring-peeper": "Ontario · spring peeper calls",
+    "NL-bloom-bunchberry": "Newfoundland and Labrador · bunchberry"
+  },
+  "notes": "Zero is May 1. Negative values fall earlier, positive ones later. Each dot is the median reported date on a shared leap-year calendar, January 2 to August 31. At least five distinct site-days per province, year and signal are required. Locations and reporting effort change. Frog calls are all reports of calling, not first calls.",
+  "publisher": "NatureWatch Canada · via Spring Clock",
+  "url": "https://www.naturewatch.ca/download/",
+  "feed": "https://coolcode.ca/springclock/data/seasons.json",
+  "terms": "NatureWatch Canada · non-profit research and education",
+  "licence": "https://www.naturewatch.ca/data-policy/",
+  "attribution": "NatureWatch Canada, www.naturewatch.ca, University of Ottawa, Canada. PlantWatch 1979–2026, FrogWatch 1999–2026 and IceWatch 1900–2026. Downloaded 13 December 2026. CoolCode aggregated the observations for education."
+}

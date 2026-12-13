@@ -1,5 +1,7 @@
 // Reviewed public destinations. Only carry identifiers supported by the receiving tool.
 const titles = {
+  springclock: "Spring Clock",
+  campcalendar: "Camp Calendar",
   routearchaeologist: "Route Archaeologist",
   paperchequetrail: "Paper Cheque Trail",
   insolvencyatlas: "Insolvency Atlas",
@@ -157,6 +159,9 @@ const titles = {
 // Keep related suggestions independent of this register.
 const suppliers = {
   localmovements: "planehere",
+  springdates: "springclock",
+  campdays: "campcalendar",
+  fraserpeaks: "snowcourses",
   canolashare: "harvestcompare",
   cordisstarts: "researchgrants",
   uslobbyreports: "lobbytrail",
@@ -236,6 +241,9 @@ const guides = {
     "census-lens": "Explore age groups in a Canadian community.",
   },
   localmovements: {planehere: "Separate local flights from itinerant traffic and check monthly counts."},
+  springdates: {springclock: "Compare the same signal across two provinces or try guessing which came first."},
+  campdays: {campcalendar: "See the distribution of booking times at individual parks in Nova Scotia."},
+  fraserpeaks: {snowcourses: "Inspect the full snow season at the mountain station."},
   canolashare: {harvestcompare: "Compare provincial harvests in tonnes, hectares and yield."},
   cordisstarts: {researchgrants: "Find individual EU projects and see their Canadian partners."},
   uslobbyreports: {lobbytrail: "Compare U.S. filing types and open the original lobbying reports."},
@@ -1230,6 +1238,12 @@ export function destinations(k, id, other = "", period = "") {
       if (/^\d+$/.test(other)) params.set("b", other);
       if (/^\d{4}-\d{2}$/.test(period)) params.set("month", period);
       path += "airport-traffic/?" + params;
+    }
+    if (tool === "campcalendar" && k === "campdays") path += "weekends/";
+    if (tool === "snowcourses" && k === "fraserpeaks") {
+      const params = new URLSearchParams({view:"river", station:id});
+      if (/^\d{4}-\d{2}$/.test(period)) params.set("a", period.slice(0,4));
+      path += "?" + params;
     }
     if (tool === "harvestcompare" && k === "canolashare") {
       const params = new URLSearchParams({ source: "ca", crop: "16", metric: "production" });

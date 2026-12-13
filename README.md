@@ -3,6 +3,7 @@
 Shuffle illustrated histories by subject or place. Inspect a date, guess the ending or open the full record to compare dates and download the source data.
 
 <!-- coolcode:guide -->
+Open New charts and pick Spring to see whether frogs called before the ice disappeared. Compare peak snowpack with peak Fraser River flow, then check how far ahead campers reserved long weekends in Nova Scotia.
 In Canada & the world, compare snow crab landings with Greenland, daily oil production in Newfoundland and Labrador with Norway, or sales to Canada and the U.S. in Estonian filings. Switch series, inspect shared dates and download the figures.
 Open Canada & the world to compare inflation in Vancouver, Halifax or any province with Canada or Hong Kong. Choose Banknotes to see when $100 bills passed half the value of Canadian notes. City spending compares employee costs in Canadian cities and South African metros over shared fiscal years. Compare rice inflation by household income or switch to mining to see how copper, cobalt and gold production changed in Canada and DR Congo. Malaysia cars shows fuel shares and counts. Switch to month-end policy rates, Morocco’s guest nights or Cape Town’s reservoirs. Open Household surveys to compare electricity and mobile phone access within one survey, then split the results by urban and rural households.
 You can also spot months when Peru and Canada set the same policy rate, or look for a birth season in Canada, Ontario, Hong Kong, five Nordic countries, Estonia and the Netherlands. South Korea records the filing month for birth registrations. Choose the year or date range, inspect a month and share your selection.
@@ -33,6 +34,18 @@ Search microplastics to compare yearly title counts in PubMed. Try IPv6 to compa
 [Browse the open API directory](https://coolcode.ca/datadrawer/?view=archive&inputs=open#updates) or [download the current source list](https://coolcode.ca/datadrawer/data/inputs.json). Both update on publication.
 
 DigitalNZ is a direct catalogue link only. The Open Library collector requests the distinct publication years for three work IDs in one monthly search. Its chart counts years with a dated edition, so five editions in one year contribute one. The archive retains query provenance and source-specific terms. Edit the work IDs in `web/data/anneeditions/about.json` and run `python scripts/collect.py --only anneeditions --force` to refresh the collection.
+
+### Canadian comparisons
+
+Open a pair, change the filters, select a row to inspect the measurements and follow its source. Share the URL to reopen that comparison, or download the matching rows as CSV. No visitor searches are sent to data providers.
+
+* [Spring dates](https://coolcode.ca/datadrawer/new-charts/#spring) compares two NatureWatch Canada signals within one province. Spring Clock groups site-days by species, event, province and year, with at least five site-days per median. The archive records days relative to May 1 using a common leap calendar. Observers and sites change. Frog reports mark calls heard, not necessarily the first call of the season.
+* [Camping weekends](https://coolcode.ca/datadrawer/new-charts/#camps) compares successful Friday and Saturday reservations with both neighbouring weekends pooled. A positive gap means campers booked the holiday further ahead. Missing comparisons stay blank.
+* [Fraser peaks](https://coolcode.ca/datadrawer/new-charts/#peaks) pairs the earliest snow-water maximum at a single station with the earliest peak daily mean discharge at Hope. Both records must span every day of March through July. Their separation does not measure water travel time.
+
+These three archives use public companion snapshots. The existing collection job checks them monthly. To rebuild one, run `python scripts/collect.py --only springdates --force` (or `campdays`, `fraserpeaks`) and `python scripts/build.py`. The gallery and comparison view use the same editions.
+
+Four other charts read the companion tools’ saved files on demand. Compare [2021 estimates and 2025 winners](https://coolcode.ca/datadrawer/new-charts/#voting) on common federal riding boundaries, [modelled and observed waves](https://coolcode.ca/datadrawer/new-charts/#height) at a buoy, [samples after wet and dry spells](https://coolcode.ca/datadrawer/new-charts/#samples) at a beach, or [recorded layers](https://coolcode.ca/datadrawer/new-charts/#layers) at a chosen depth in selected well logs. The beach comparison is historical and cannot establish the cause of a reading or whether a beach is safe today.
 
 ### Charts built from other CoolCode tools
 

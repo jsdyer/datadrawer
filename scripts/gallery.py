@@ -37,6 +37,9 @@ def generate(stage):
                     versions[item["period"]] = item
         if set(versions) != set(index):
             raise ValueError("Missing dates in " + k)
+        if d.get("adapter") == "seasonpairs":
+            from drawers.seasonpairs import publish
+            publish(root, k, versions)
         step = d.get("interval_months") or {"year": 12, "quarter": 3, "month": 1}.get(
             d.get("period")
         )
@@ -80,7 +83,7 @@ def generate(stage):
         units = {key: r.get("unit", d["unit"]) for key, r in names.items()}
         # Use the selected archived edition, so a revised document follows its own point.
         documents = {}
-        if d.get("sources") or d.get("api_access") or d.get("adapter") == "reviewed" or d.get("reader") in ("regional_sources", "agency_statistics", "public_catalogues", "federal_series", "public_programmes", "marine_safety", "civic_files", "civic_queries", "regulatory_series", "overseas", "agency_series", "crawl", "global_series", "networks", "world_data") or k in ("uscomplaints", "usdebt", "treasuryrates", "inflation", "realgrowth", "waterstress"):
+        if d.get("adapter") == "seasonpairs" or d.get("sources") or d.get("api_access") or d.get("adapter") == "reviewed" or d.get("reader") in ("regional_sources", "agency_statistics", "public_catalogues", "federal_series", "public_programmes", "marine_safety", "civic_files", "civic_queries", "regulatory_series", "overseas", "agency_series", "crawl", "global_series", "networks", "world_data") or k in ("uscomplaints", "usdebt", "treasuryrates", "inflation", "realgrowth", "waterstress"):
             for t, edition in versions.items():
                 for row in edition["rows"]:
                     url = row.get("document") or row.get("source") or edition["source"]

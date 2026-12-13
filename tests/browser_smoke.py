@@ -239,6 +239,21 @@ with sync_playwright() as p:
         assert page.locator("#measure option").count() >= 19
         assert not page.locator("#feedback").is_visible()
         assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+        page.goto(url+"new-charts/#spring")
+        page.select_option("#pair-display select[name=region]", "ON")
+        page.select_option("#pair-display select[name=a]", "ON-ice-ice-off")
+        page.select_option("#pair-display select[name=b]", "ON-frog-spring-peeper")
+        page.locator(".pair-lines button").last.click()
+        assert "row=" in page.url
+        page.reload()
+        page.wait_for_selector(".pair-fact")
+        assert page.input_value("select[name=region]") == "ON"
+        assert page.locator(".pair-lines button").last.get_attribute("aria-pressed") == "true"
+        for pair, label in (("camps", "Labour Day"), ("peaks", "river peaked")):
+            page.click("#" + pair)
+            page.wait_for_selector(".pair-fact")
+            assert label in page.inner_text(".pair-fact")
+            assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
         page.goto(url+"tool-apis/?scope=signup")
         page.wait_for_selector("#apiFilter:enabled")
         assert "DataStream" in page.inner_text("#companionList")

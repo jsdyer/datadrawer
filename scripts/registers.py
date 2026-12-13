@@ -12,6 +12,11 @@ OTHER_INPUTS = {
 }
 SNAPSHOTS = {"dropday", "dolfields", "gazetteerplaces", "provincialland"}
 SHARED = [
+    ("Fraser River daily discharge at Hope", "Snow Courses", "snowcourses/fraser.json", "new-charts/#peaks"),
+    ("Federal election results on common boundaries", "Ballot History", "ballothistory/data/boundaries.json", "new-charts/#voting"),
+    ("Wave height forecasts and observations", "Buoy Bench", "buoybench/data/waves.json", "new-charts/#height"),
+    ("Beach samples and precipitation", "Beach Sheet", "beachsheet/data/rain.json", "new-charts/#samples"),
+    ("Geological intervals in selected wells", "Well Layers", "welllayers/data/logs.json", "new-charts/#layers"),
     ("Monthly apparent fishing hours by area", "Trawl Deck", "trawldeck/data/effort.json", "new-charts/#fishing"),
     ("Federal repository archive coverage", "Lost Code", "lostcode/data/heritage.json", "new-charts/#repository-coverage"),
     ("Crop production, harvested area and yield", "Harvest Compare", "harvestcompare/data/index.json", "compare-places/?topic=crops"),

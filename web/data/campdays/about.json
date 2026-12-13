@@ -1,0 +1,28 @@
+{
+  "id": "campdays",
+  "adapter": "seasonpairs",
+  "complete_history": true,
+  "minutes": 43200,
+  "cadence": "Checks the companion edition monthly",
+  "related": "",
+  "period": "year",
+  "region": "Canada",
+  "signed": true,
+  "minimum_periods": 14,
+  "name": "Long weekends in Nova Scotia parks",
+  "question": "How much earlier did campers book for a long weekend?",
+  "unit": "extra days ahead",
+  "keywords": "Canada camping RV tents parks reservations summer holiday Nova Scotia Camp Calendar",
+  "default": "all-parks-all-labour-day",
+  "labels": {
+    "all-parks-all-labour-day": "Labour Day",
+    "all-parks-all-natal-day": "Natal Day"
+  },
+  "notes": "Median days booked ahead for Friday and Saturday arrivals before the holiday, minus the median across both neighbouring weekends combined. A negative number means less advance notice. Requires at least five bookings per weekend. Only successful reservations are recorded. The data cannot show availability or unsuccessful searches.",
+  "publisher": "Nova Scotia provincial parks · via Camp Calendar",
+  "url": "https://data.novascotia.ca/datasets/4zt7-x443",
+  "feed": "https://coolcode.ca/campcalendar/data/weekends.json",
+  "terms": "Open Government Licence – Nova Scotia",
+  "licence": "https://support.novascotia.ca/services/open-data-portal-licence",
+  "attribution": "Contains information licensed under the Open Government Licence – Nova Scotia. Government of Nova Scotia, provincial park reservations."
+}

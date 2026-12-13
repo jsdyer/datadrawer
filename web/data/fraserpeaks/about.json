@@ -1,0 +1,32 @@
+{
+  "id": "fraserpeaks",
+  "adapter": "seasonpairs",
+  "complete_history": true,
+  "minutes": 43200,
+  "cadence": "Checks the companion edition monthly",
+  "related": "",
+  "period": "year",
+  "region": "Canada",
+  "signed": true,
+  "minimum_periods": 48,
+  "name": "Two peaks in the Fraser basin",
+  "question": "How far apart were the mountain snow and river peaks?",
+  "unit": "days from snow peak",
+  "keywords": "BC British Columbia Canada snow water equivalent mountain runoff melt Fraser River Hope ECCC water Snow Courses",
+  "default": "1A03P",
+  "labels": {
+    "1A03P": "Barkerville",
+    "1A01P": "Yellowhead Lake",
+    "1A02P": "McBride Upper",
+    "1C18P": "Mission Ridge",
+    "1C29P": "Shovelnose Mountain"
+  },
+  "notes": "Subtract the date of peak water stored in the snow at one station from the date of peak daily mean discharge on the Fraser River at Hope. Both maxima are the first recorded for March through July, with all 153 days required. Negative values mean the river peaked first. This measures calendar separation, not travel time or cause.",
+  "publisher": "BC Snow Survey and Environment and Climate Change Canada · via Snow Courses",
+  "url": "https://coolcode.ca/snowcourses/",
+  "feed": "https://coolcode.ca/snowcourses/records.json.gz",
+  "flow": "https://coolcode.ca/snowcourses/fraser.json",
+  "terms": "Open Government Licences – British Columbia and Canada",
+  "licence": "https://www2.gov.bc.ca/gov/content/data/open-data/open-government-licence-bc",
+  "attribution": "Contains information licensed under the Open Government Licences – British Columbia and Canada. BC Snow Survey and Environment and Climate Change Canada, Water Survey of Canada, station 08MF005."
+}
