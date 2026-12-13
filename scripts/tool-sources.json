@@ -1,6 +1,6 @@
 {
   "reviewed": "2026-12-12",
-  "catalogue": "https://github.com/jsdyer/jsdyer.github.io/blob/0ef40569cb421811b75dcef61b4d93f01d4ec7d3/data/tools.json",
+  "catalogue": "https://github.com/jsdyer/jsdyer.github.io/blob/b6ecf747112de7ac78ad1e231ae6445845371d01/data/tools.json",
   "tools": {
     "abuse-kit": {
       "title": "Abuse Kit",
@@ -676,14 +676,14 @@
     "bookgraveyard": {
       "title": "Book Graveyard",
       "url": "/bookgraveyard/",
-      "revision": "7f48b78a5f092c71f8418abc97b244ceb6062def",
+      "revision": "6e5af67e5601eb99592dbfca82e5121a256da91b",
       "services": [
         {
           "name": "Google Books",
           "host": "googleapis.com",
           "kind": "api",
           "evidence": [
-            "https://github.com/jsdyer/bookgraveyard/blob/165a7dad32ff67c828759c7dcea46f4c9331fcfd/scripts/google_books.py#L31"
+            "https://github.com/jsdyer/bookgraveyard/blob/6e5af67e5601eb99592dbfca82e5121a256da91b/scripts/google_books.py#L31"
           ]
         },
         {
@@ -691,7 +691,7 @@
           "host": "catalog.hathitrust.org",
           "kind": "api",
           "evidence": [
-            "https://github.com/jsdyer/bookgraveyard/blob/165a7dad32ff67c828759c7dcea46f4c9331fcfd/web/hathi-model.mjs#L2"
+            "https://github.com/jsdyer/bookgraveyard/blob/6e5af67e5601eb99592dbfca82e5121a256da91b/web/hathi-model.mjs#L2"
           ]
         },
         {
@@ -699,7 +699,7 @@
           "host": "archive.org",
           "kind": "api",
           "evidence": [
-            "https://github.com/jsdyer/bookgraveyard/blob/165a7dad32ff67c828759c7dcea46f4c9331fcfd/scripts/refresh_canadian.py#L30"
+            "https://github.com/jsdyer/bookgraveyard/blob/6e5af67e5601eb99592dbfca82e5121a256da91b/scripts/refresh_canadian.py#L30"
           ]
         },
         {
@@ -707,7 +707,7 @@
           "host": "openlibrary.org",
           "kind": "api",
           "evidence": [
-            "https://github.com/jsdyer/bookgraveyard/blob/165a7dad32ff67c828759c7dcea46f4c9331fcfd/scripts/refresh_data.py#L52"
+            "https://github.com/jsdyer/bookgraveyard/blob/6e5af67e5601eb99592dbfca82e5121a256da91b/scripts/refresh_data.py#L52"
           ]
         },
         {
@@ -715,7 +715,7 @@
           "host": "poetrydb.org",
           "kind": "api",
           "evidence": [
-            "https://github.com/jsdyer/bookgraveyard/blob/7f48b78a5f092c71f8418abc97b244ceb6062def/web/poetry/model.mjs#L7"
+            "https://github.com/jsdyer/bookgraveyard/blob/6e5af67e5601eb99592dbfca82e5121a256da91b/web/poetry/model.mjs#L7"
           ]
         },
         {
@@ -723,10 +723,20 @@
           "host": "gutenberg.org",
           "kind": "feed",
           "evidence": [
-            "https://github.com/jsdyer/bookgraveyard/blob/7f48b78a5f092c71f8418abc97b244ceb6062def/scripts/poetry_shelf.py#L15"
+            "https://github.com/jsdyer/bookgraveyard/blob/6e5af67e5601eb99592dbfca82e5121a256da91b/scripts/poetry_shelf.py#L15"
+          ]
+        },
+        {
+          "name": "Seattle Public Library · Checkouts by Title",
+          "host": "data.seattle.gov",
+          "kind": "api",
+          "evidence": [
+            "https://github.com/jsdyer/bookgraveyard/blob/6e5af67e5601eb99592dbfca82e5121a256da91b/scripts/borrow_waves.py#L13",
+            "https://github.com/jsdyer/bookgraveyard/blob/6e5af67e5601eb99592dbfca82e5121a256da91b/web/borrow-waves/model.mjs#L26"
           ]
         }
-      ]
+      ],
+      "reviewed": "2026-12-13"
     },
     "boomerang-meter": {
       "title": "Boomerang Meter",
@@ -746,14 +756,14 @@
     "borderpulse": {
       "title": "Border Pulse",
       "url": "/borderpulse/",
-      "revision": "aa2fbe16210677ff6b5c272e13e04042a352b182",
+      "revision": "0d71a115424ecd2a7467fb465518390dd01c8151",
       "services": [
         {
           "name": "CBSA current border wait times",
           "host": "cbsa-asfc.gc.ca",
           "kind": "feed",
           "evidence": [
-            "https://github.com/jsdyer/borderpulse/blob/aa2fbe16210677ff6b5c272e13e04042a352b182/scripts/source.py#L14"
+            "https://github.com/jsdyer/borderpulse/blob/0d71a115424ecd2a7467fb465518390dd01c8151/scripts/source.py#L14"
           ]
         },
         {
@@ -761,10 +771,11 @@
           "host": "cbsa-asfc.gc.ca",
           "kind": "feed",
           "evidence": [
-            "https://github.com/jsdyer/borderpulse/blob/aa2fbe16210677ff6b5c272e13e04042a352b182/scripts/refresh_offices.py#L11"
+            "https://github.com/jsdyer/borderpulse/blob/0d71a115424ecd2a7467fb465518390dd01c8151/scripts/refresh_offices.py#L11"
           ]
         }
-      ]
+      ],
+      "reviewed": "2026-12-13"
     },
     "bridgeledger": {
       "title": "Bridge Ledger",
@@ -2388,8 +2399,26 @@
     "exportneighbours": {
       "title": "Export Neighbours",
       "url": "/exportneighbours/",
-      "revision": "34e268b8513e803192e7fb9d9fe4fa33d8b5f6d4",
-      "services": []
+      "revision": "8b2b94c473c9035e0dc96675c50defdff6b50075",
+      "services": [
+        {
+          "name": "Statistics Canada Web Data Service · trade table releases",
+          "host": "www150.statcan.gc.ca",
+          "kind": "api",
+          "evidence": [
+            "https://github.com/jsdyer/exportneighbours/blob/8b2b94c473c9035e0dc96675c50defdff6b50075/scripts/states.py#L16"
+          ]
+        },
+        {
+          "name": "Statistics Canada · merchandise trade with US states",
+          "host": "www150.statcan.gc.ca",
+          "kind": "feed",
+          "evidence": [
+            "https://github.com/jsdyer/exportneighbours/blob/8b2b94c473c9035e0dc96675c50defdff6b50075/scripts/states.py#L14"
+          ]
+        }
+      ],
+      "reviewed": "2026-12-13"
     },
     "federal-property-atlas": {
       "title": "Federal Property Atlas",
@@ -4876,17 +4905,18 @@
     "pantryprices": {
       "title": "Pantry Prices",
       "url": "/pantryprices/",
-      "revision": "b21878b31022372c0b6f56b13dea88f694e053ef",
+      "revision": "97e270049b570db067b90353c4d4108e2cac31d6",
       "services": [
         {
           "name": "Bank of Canada Valet",
           "host": "bankofcanada.ca",
           "kind": "api",
           "evidence": [
-            "https://github.com/jsdyer/pantryprices/blob/b21878b31022372c0b6f56b13dea88f694e053ef/scripts/coffee.py#L17"
+            "https://github.com/jsdyer/pantryprices/blob/97e270049b570db067b90353c4d4108e2cac31d6/scripts/coffee.py#L17"
           ]
         }
-      ]
+      ],
+      "reviewed": "2026-12-13"
     },
     "paperchequetrail": {
       "title": "Paper Cheque Trail",
@@ -4935,17 +4965,26 @@
     "parkvisits": {
       "title": "Park Visits",
       "url": "/parkvisits/",
-      "revision": "2ed14c65dac6655d12ab71e24a6ed75942305c27",
+      "revision": "59e31d64bfe081c1b8a46027e998e74ece4dcbc0",
       "services": [
         {
           "name": "Open Canada CKAN",
           "host": "open.canada.ca",
           "kind": "api",
           "evidence": [
-            "https://github.com/jsdyer/parkvisits/blob/2ed14c65dac6655d12ab71e24a6ed75942305c27/scripts/refresh.py#L11"
+            "https://github.com/jsdyer/parkvisits/blob/59e31d64bfe081c1b8a46027e998e74ece4dcbc0/scripts/refresh.py#L11"
+          ]
+        },
+        {
+          "name": "US National Park Service · monthly recreation visits",
+          "host": "raw.githubusercontent.com",
+          "kind": "feed",
+          "evidence": [
+            "https://github.com/jsdyer/parkvisits/blob/59e31d64bfe081c1b8a46027e998e74ece4dcbc0/scripts/international.py#L15"
           ]
         }
-      ]
+      ],
+      "reviewed": "2026-12-13"
     },
     "patchsignal": {
       "title": "Patch Signal",
@@ -4997,17 +5036,27 @@
     "patentattic": {
       "title": "Patent Attic",
       "url": "/patentattic/",
-      "revision": "aa2d52d8be462e1e9df4001811d797975462d62d",
+      "revision": "c93303e758c87693f09a3118c8a9d8343c58b772",
       "services": [
         {
           "name": "European Patent Office Open Patent Services",
           "host": "ops.epo.org",
           "kind": "api",
           "evidence": [
-            "https://github.com/jsdyer/patentattic/blob/aa2d52d8be462e1e9df4001811d797975462d62d/scripts/families.py#L111"
+            "https://github.com/jsdyer/patentattic/blob/c93303e758c87693f09a3118c8a9d8343c58b772/scripts/families.py#L111"
+          ]
+        },
+        {
+          "name": "OECD SDMX · Canadian patent trends",
+          "host": "sdmx.oecd.org",
+          "kind": "api",
+          "evidence": [
+            "https://github.com/jsdyer/patentattic/blob/c93303e758c87693f09a3118c8a9d8343c58b772/scripts/inventions.py#L6",
+            "https://github.com/jsdyer/patentattic/blob/c93303e758c87693f09a3118c8a9d8343c58b772/scripts/inventions.py#L10"
           ]
         }
-      ]
+      ],
+      "reviewed": "2026-12-13"
     },
     "paygrid": {
       "title": "Pay Grid",
@@ -5994,14 +6043,14 @@
     "researchledger": {
       "title": "Research Ledger",
       "url": "/researchledger/",
-      "revision": "a19fd535105c91204644b503a854ccc2e6f1e217",
+      "revision": "f939823e99eb9be007af1a502bf303d62c727342",
       "services": [
         {
           "name": "Crossref",
           "host": "api.crossref.org",
           "kind": "api",
           "evidence": [
-            "https://github.com/jsdyer/researchledger/blob/a72b67dc8f81f3648967dccd3856f795ce4d27fc/scripts/collect.py#L70"
+            "https://github.com/jsdyer/researchledger/blob/f939823e99eb9be007af1a502bf303d62c727342/scripts/collect.py#L70"
           ]
         },
         {
@@ -6009,7 +6058,8 @@
           "host": "api.datacite.org",
           "kind": "api",
           "evidence": [
-            "https://github.com/jsdyer/researchledger/blob/9f004ae79e237724a49cc910629d00c1b258ff42/web/dataset-model.mjs#L25"
+            "https://github.com/jsdyer/researchledger/blob/f939823e99eb9be007af1a502bf303d62c727342/web/dataset-model.mjs#L25",
+            "https://github.com/jsdyer/researchledger/blob/f939823e99eb9be007af1a502bf303d62c727342/scripts/connections.py#L34"
           ]
         },
         {
@@ -6017,8 +6067,8 @@
           "host": "ebi.ac.uk",
           "kind": "api",
           "evidence": [
-            "https://github.com/jsdyer/researchledger/blob/a19fd535105c91204644b503a854ccc2e6f1e217/web/citation-model.mjs#L3",
-            "https://github.com/jsdyer/researchledger/blob/a19fd535105c91204644b503a854ccc2e6f1e217/web/citation-model.mjs#L26"
+            "https://github.com/jsdyer/researchledger/blob/f939823e99eb9be007af1a502bf303d62c727342/web/citation-model.mjs#L3",
+            "https://github.com/jsdyer/researchledger/blob/f939823e99eb9be007af1a502bf303d62c727342/web/citation-model.mjs#L26"
           ]
         },
         {
@@ -6026,7 +6076,7 @@
           "host": "api.adsabs.harvard.edu",
           "kind": "api",
           "evidence": [
-            "https://github.com/jsdyer/researchledger/blob/a72b67dc8f81f3648967dccd3856f795ce4d27fc/scripts/trails.py#L16"
+            "https://github.com/jsdyer/researchledger/blob/f939823e99eb9be007af1a502bf303d62c727342/scripts/trails.py#L16"
           ]
         },
         {
@@ -6034,7 +6084,7 @@
           "host": "eutils.ncbi.nlm.nih.gov",
           "kind": "api",
           "evidence": [
-            "https://github.com/jsdyer/researchledger/blob/a72b67dc8f81f3648967dccd3856f795ce4d27fc/scripts/trails.py#L17"
+            "https://github.com/jsdyer/researchledger/blob/f939823e99eb9be007af1a502bf303d62c727342/scripts/trails.py#L17"
           ]
         },
         {
@@ -6042,7 +6092,7 @@
           "host": "api.openalex.org",
           "kind": "api",
           "evidence": [
-            "https://github.com/jsdyer/researchledger/blob/a72b67dc8f81f3648967dccd3856f795ce4d27fc/scripts/open_copies.py#L13"
+            "https://github.com/jsdyer/researchledger/blob/f939823e99eb9be007af1a502bf303d62c727342/scripts/open_copies.py#L13"
           ]
         },
         {
@@ -6050,10 +6100,11 @@
           "host": "api.semanticscholar.org",
           "kind": "api",
           "evidence": [
-            "https://github.com/jsdyer/researchledger/blob/a72b67dc8f81f3648967dccd3856f795ce4d27fc/scripts/trails.py#L18"
+            "https://github.com/jsdyer/researchledger/blob/f939823e99eb9be007af1a502bf303d62c727342/scripts/trails.py#L18"
           ]
         }
-      ]
+      ],
+      "reviewed": "2026-12-13"
     },
     "respiratoryseasons": {
       "title": "Respiratory Seasons",
@@ -7474,14 +7525,22 @@
     "transitreceipt": {
       "title": "Transit Receipt",
       "url": "/transitreceipt/",
-      "revision": "eb373aa3b3f4338d78901f1257f97ba08c194240",
+      "revision": "88b343c00231dd3aea4df10260f8c11da25ef8e6",
       "services": [
+        {
+          "name": "Edmonton Transit · monthly bus punctuality",
+          "host": "data.edmonton.ca",
+          "kind": "api",
+          "evidence": [
+            "https://github.com/jsdyer/transitreceipt/blob/88b343c00231dd3aea4df10260f8c11da25ef8e6/scripts/performance.py#L13"
+          ]
+        },
         {
           "name": "Fintraffic · Digitraffic passenger rail",
           "host": "rata.digitraffic.fi",
           "kind": "api",
           "evidence": [
-            "https://github.com/jsdyer/transitreceipt/blob/2abd14145bca9bcf090f3268e641ff8ca1f9a9a6/web/finland.mjs#L3"
+            "https://github.com/jsdyer/transitreceipt/blob/88b343c00231dd3aea4df10260f8c11da25ef8e6/web/finland.mjs#L3"
           ]
         },
         {
@@ -7489,7 +7548,7 @@
           "host": "gtfs.halifax.ca",
           "kind": "feed",
           "evidence": [
-            "https://github.com/jsdyer/transitreceipt/blob/4a8f83c63a30251a9e7ab62ec357eae2192c7448/config.json#L6"
+            "https://github.com/jsdyer/transitreceipt/blob/88b343c00231dd3aea4df10260f8c11da25ef8e6/config.json#L6"
           ]
         },
         {
@@ -7497,7 +7556,7 @@
           "host": "api.mobilitydatabase.org",
           "kind": "api",
           "evidence": [
-            "https://github.com/jsdyer/transitreceipt/blob/4a8f83c63a30251a9e7ab62ec357eae2192c7448/scripts/world.py#L202"
+            "https://github.com/jsdyer/transitreceipt/blob/88b343c00231dd3aea4df10260f8c11da25ef8e6/scripts/world.py#L202"
           ]
         },
         {
@@ -7505,7 +7564,7 @@
           "host": "gtfsrt.prod.obanyc.com",
           "kind": "feed",
           "evidence": [
-            "https://github.com/jsdyer/transitreceipt/blob/4a8f83c63a30251a9e7ab62ec357eae2192c7448/scripts/world.py#L76"
+            "https://github.com/jsdyer/transitreceipt/blob/88b343c00231dd3aea4df10260f8c11da25ef8e6/scripts/world.py#L76"
           ]
         },
         {
@@ -7513,7 +7572,7 @@
           "host": "api.stm.info",
           "kind": "feed",
           "evidence": [
-            "https://github.com/jsdyer/transitreceipt/blob/4a8f83c63a30251a9e7ab62ec357eae2192c7448/scripts/qc.py#L22"
+            "https://github.com/jsdyer/transitreceipt/blob/88b343c00231dd3aea4df10260f8c11da25ef8e6/scripts/qc.py#L22"
           ]
         },
         {
@@ -7521,7 +7580,7 @@
           "host": "gtfs.sto.ca",
           "kind": "feed",
           "evidence": [
-            "https://github.com/jsdyer/transitreceipt/blob/4a8f83c63a30251a9e7ab62ec357eae2192c7448/scripts/qc.py#L23"
+            "https://github.com/jsdyer/transitreceipt/blob/88b343c00231dd3aea4df10260f8c11da25ef8e6/scripts/qc.py#L23"
           ]
         },
         {
@@ -7529,7 +7588,7 @@
           "host": "transit.land",
           "kind": "api",
           "evidence": [
-            "https://github.com/jsdyer/transitreceipt/blob/4a8f83c63a30251a9e7ab62ec357eae2192c7448/scripts/world.py#L170"
+            "https://github.com/jsdyer/transitreceipt/blob/88b343c00231dd3aea4df10260f8c11da25ef8e6/scripts/world.py#L170"
           ]
         },
         {
@@ -7537,7 +7596,7 @@
           "host": "gtfsapi.translink.ca",
           "kind": "feed",
           "evidence": [
-            "https://github.com/jsdyer/transitreceipt/blob/4a8f83c63a30251a9e7ab62ec357eae2192c7448/config.json#L24"
+            "https://github.com/jsdyer/transitreceipt/blob/88b343c00231dd3aea4df10260f8c11da25ef8e6/config.json#L24"
           ]
         },
         {
@@ -7545,7 +7604,7 @@
           "host": "api.tfl.gov.uk",
           "kind": "api",
           "evidence": [
-            "https://github.com/jsdyer/transitreceipt/blob/4a8f83c63a30251a9e7ab62ec357eae2192c7448/scripts/world.py#L97"
+            "https://github.com/jsdyer/transitreceipt/blob/88b343c00231dd3aea4df10260f8c11da25ef8e6/scripts/world.py#L97"
           ]
         },
         {
@@ -7553,7 +7612,23 @@
           "host": "data.bus-data.dft.gov.uk",
           "kind": "api",
           "evidence": [
-            "https://github.com/jsdyer/transitreceipt/blob/4a8f83c63a30251a9e7ab62ec357eae2192c7448/scripts/world.py#L135"
+            "https://github.com/jsdyer/transitreceipt/blob/88b343c00231dd3aea4df10260f8c11da25ef8e6/scripts/world.py#L135"
+          ]
+        },
+        {
+          "name": "Winnipeg Transit · departure archive directory",
+          "host": "data.winnipeg.ca",
+          "kind": "api",
+          "evidence": [
+            "https://github.com/jsdyer/transitreceipt/blob/88b343c00231dd3aea4df10260f8c11da25ef8e6/scripts/performance.py#L14"
+          ]
+        },
+        {
+          "name": "Winnipeg Transit · GPS departure logs",
+          "host": "wpgopendata.blob.core.windows.net",
+          "kind": "feed",
+          "evidence": [
+            "https://github.com/jsdyer/transitreceipt/blob/88b343c00231dd3aea4df10260f8c11da25ef8e6/scripts/performance.py#L15"
           ]
         }
       ],
