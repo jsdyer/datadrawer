@@ -3,7 +3,7 @@
 Shuffle illustrated histories by subject or place. Inspect a date, guess the ending or open the full record to compare dates and download the source data.
 
 <!-- coolcode:guide -->
-Open [Canada & the world](https://coolcode.ca/datadrawer/world/) to compare inflation in Germany and Canada, spot months when Peru and Canada set the same policy rate, or look for a birth season in four Nordic countries, Canada and Ontario. Choose the year or date range, inspect a month and share your selection.
+Open Canada & the world to compare inflation in Germany and Canada, spot months when Peru and Canada set the same policy rate, or look for a birth season in four Nordic countries, Canada and Ontario. Choose the year or date range, inspect a month and share your selection.
 Open Compare places to explore 19 World Bank indicators, compare changes in wheat yield, race two airports or compare home prices across the UK. Try the hidden result challenge. Chart APIs shows which sources feed a collection. Other tools have their own directory.
 Open **New charts** to compare the share of local flying at Langley and Vancouver International, then choose two other airports. Follow Canada’s canola harvest by province, Canadian partners in European research and U.S. lobbying disclosures by quarter. Compare fishing seasons or check which federal software listings have an archived copy.
 Data Drawer shows charts. Choose a subject above the first chart or leave All subjects selected for a surprise. The Feed is a separate page for tools, news, experiments and pictures.
