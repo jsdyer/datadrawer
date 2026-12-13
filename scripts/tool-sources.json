@@ -2881,7 +2881,7 @@
     "gridpulse": {
       "title": "Grid Pulse",
       "url": "/gridpulse/",
-      "revision": "d0e2526b5b279f110048af427dd7fcdf4cef6067",
+      "revision": "f63634938f8e09ad377ba0b23ddedd0aa73cc19a",
       "services": [
         {
           "name": "Alberta Electric System Operator",
@@ -2896,7 +2896,8 @@
           "host": "www.smard.de",
           "kind": "api",
           "evidence": [
-            "https://github.com/jsdyer/gridpulse/blob/d0e2526b5b279f110048af427dd7fcdf4cef6067/scripts/generation_mix.py#L38"
+            "https://github.com/jsdyer/gridpulse/blob/d0e2526b5b279f110048af427dd7fcdf4cef6067/scripts/generation_mix.py#L38",
+            "https://github.com/jsdyer/gridpulse/blob/f63634938f8e09ad377ba0b23ddedd0aa73cc19a/scripts/generation_mix.py#L39"
           ]
         },
         {
@@ -2912,7 +2913,8 @@
           "host": "api.energidataservice.dk",
           "kind": "api",
           "evidence": [
-            "https://github.com/jsdyer/gridpulse/blob/d0e2526b5b279f110048af427dd7fcdf4cef6067/scripts/generation_mix.py#L30"
+            "https://github.com/jsdyer/gridpulse/blob/d0e2526b5b279f110048af427dd7fcdf4cef6067/scripts/generation_mix.py#L30",
+            "https://github.com/jsdyer/gridpulse/blob/f63634938f8e09ad377ba0b23ddedd0aa73cc19a/scripts/generation_mix.py#L30"
           ]
         },
         {
@@ -4328,7 +4330,7 @@
     "namewaves": {
       "title": "Name Waves",
       "url": "/namewaves/",
-      "revision": "059402de144d2cb9f8e3b1f7aac19f648703452d",
+      "revision": "669dd6b75a5802d7c19a254caf11ecd9ca96689f",
       "services": [
         {
           "name": "Nova Scotia baby names (Socrata)",
@@ -4336,6 +4338,15 @@
           "kind": "api",
           "evidence": [
             "https://github.com/jsdyer/namewaves/blob/059402de144d2cb9f8e3b1f7aac19f648703452d/web/config.json#L31"
+          ]
+        },
+        {
+          "name": "Statistics Iceland · baby names",
+          "host": "px.hagstofa.is",
+          "kind": "api",
+          "evidence": [
+            "https://github.com/jsdyer/namewaves/blob/669dd6b75a5802d7c19a254caf11ecd9ca96689f/web/config.json#L220",
+            "https://github.com/jsdyer/namewaves/blob/669dd6b75a5802d7c19a254caf11ecd9ca96689f/web/config.json#L221"
           ]
         }
       ]
@@ -5321,8 +5332,24 @@
     "quakeecho": {
       "title": "Quake Echo",
       "url": "/quakeecho/",
-      "revision": "a3d868ff5edd650487a08cf0cbeecba88239a558",
+      "revision": "9b82ab7fc062ae164338405a8c6c9e1da72caf87",
       "services": [
+        {
+          "name": "GeoNet · FDSN events",
+          "host": "service.geonet.org.nz",
+          "kind": "api",
+          "evidence": [
+            "https://github.com/jsdyer/quakeecho/blob/9b82ab7fc062ae164338405a8c6c9e1da72caf87/scripts/depth_catalog.py#L10"
+          ]
+        },
+        {
+          "name": "Icelandic Meteorological Office · EPOS",
+          "host": "api.vedur.is",
+          "kind": "api",
+          "evidence": [
+            "https://github.com/jsdyer/quakeecho/blob/9b82ab7fc062ae164338405a8c6c9e1da72caf87/scripts/depth_catalog.py#L11"
+          ]
+        },
         {
           "name": "USGS Earthquake Catalog",
           "host": "earthquake.usgs.gov",
@@ -6651,8 +6678,17 @@
     "snowcourses": {
       "title": "Snow Courses",
       "url": "/snowcourses/",
-      "revision": "c14b12ae13b58fb600918bed1d9823272ddec5be",
-      "services": []
+      "revision": "6cb2cddc2ae948bb72ec09d6caa92335cd673951",
+      "services": [
+        {
+          "name": "Swiss SLF manual snow depths",
+          "host": "measurement-data.slf.ch",
+          "kind": "feed",
+          "evidence": [
+            "https://github.com/jsdyer/snowcourses/blob/6cb2cddc2ae948bb72ec09d6caa92335cd673951/scripts/swiss.py#L10"
+          ]
+        }
+      ]
     },
     "spectrum-explorer": {
       "title": "Spectrum Explorer",
@@ -6988,7 +7024,7 @@
     "tidereceipt": {
       "title": "Tide Receipt",
       "url": "/tidereceipt/",
-      "revision": "35b21301bc1c0f40deaf456d60bf3572a0d086bc",
+      "revision": "17884099d45dde6aa94c082f9d8208ce1ab601db",
       "services": [
         {
           "name": "Canadian Hydrographic Service water levels",
@@ -7012,6 +7048,14 @@
           "kind": "api",
           "evidence": [
             "https://github.com/jsdyer/tidereceipt/blob/35b21301bc1c0f40deaf456d60bf3572a0d086bc/web/us/model.mjs#L21"
+          ]
+        },
+        {
+          "name": "Rijkswaterstaat · WaterWebservices",
+          "host": "ddapi20-waterwebservices.rijkswaterstaat.nl",
+          "kind": "api",
+          "evidence": [
+            "https://github.com/jsdyer/tidereceipt/blob/17884099d45dde6aa94c082f9d8208ce1ab601db/scripts/coasts.py#L12"
           ]
         }
       ]

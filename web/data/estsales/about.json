@@ -1,0 +1,50 @@
+{
+  "id": "estsales",
+  "adapter": "northern",
+  "name": "Sales to Canada in Estonian annual reports",
+  "question": "How often do Estonian annual reports name Canada as a sales destination?",
+  "publisher": "Centre of Registers and Information Systems (RIK), Estonia",
+  "region": "Estonia and sales destinations",
+  "period": "year",
+  "minutes": 43200,
+  "cadence": "Annual reports checked every 30 days",
+  "complete_history": true,
+  "minimum_periods": 6,
+  "rolling_history": true,
+  "unit": "share of reports (%)",
+  "default": "CAN",
+  "labels": {
+    "CAN": "Canada",
+    "USA": "United States",
+    "GBR": "United Kingdom",
+    "DEU": "Germany",
+    "FIN": "Finland",
+    "SWE": "Sweden",
+    "NOR": "Norway",
+    "LVA": "Latvia",
+    "LTU": "Lithuania",
+    "FRA": "France",
+    "NLD": "Netherlands",
+    "POL": "Poland",
+    "DNK": "Denmark",
+    "EST": "Estonia"
+  },
+  "keywords": "Estonia business register annual reports Canada sales destinations RIK Baltic geography markets United States",
+  "related": "",
+  "notes": "Of the Estonian annual reports that list positive sales by region, what percentage name this destination with a positive amount? One report may name several markets and counts once per destination. This measures how often a place appears, regardless of sales value. Only reports with the optional geographic breakdown that match a published annual file are included. Consolidated reports are excluded. The figures cannot measure trade totals or all Estonian businesses. The most recent year is provisional and later filings can change earlier years.",
+  "url": "https://avaandmed.ariregister.rik.ee/en/downloading-open-data",
+  "terms": "CC BY 4.0 · Centre of Registers and Information Systems (RIK)",
+  "licence": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "Estonian e-Business Register, Centre of Registers and Information Systems (RIK), CC BY 4.0. CoolCode matched the sales geography file to annual report years and calculated aggregate counts and percentages.",
+  "sources": [
+    {
+      "key": "EE",
+      "service": "Estonian e-Business Register · annual report statistics",
+      "source": "https://avaandmed.ariregister.rik.ee/en/downloading-open-data",
+      "url": "https://avaandmed.ariregister.rik.ee/en/downloading-open-data",
+      "terms": "CC BY 4.0 · Centre of Registers and Information Systems (RIK)",
+      "licence": "https://creativecommons.org/licenses/by/4.0/",
+      "kind": "file"
+    }
+  ]
+}

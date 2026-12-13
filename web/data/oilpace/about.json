@@ -1,0 +1,56 @@
+{
+  "id": "oilpace",
+  "adapter": "northern",
+  "name": "Crude oil in Canada and Norway",
+  "question": "How has daily oil production changed in Newfoundland and Labrador and off Norway?",
+  "publisher": "Statistics Canada and the Norwegian Offshore Directorate",
+  "region": "Canada and Norway",
+  "period": "month",
+  "minutes": 10080,
+  "cadence": "Monthly data checked weekly",
+  "complete_history": true,
+  "minimum_periods": 120,
+  "unit": "daily production index · 2016 average = 100",
+  "default": "CA-NL",
+  "labels": {
+    "CA-NL": "Newfoundland and Labrador",
+    "NOR": "Norway · continental shelf",
+    "CAN": "Canada",
+    "CA-AB": "Alberta",
+    "CA-BC": "British Columbia",
+    "CA-MB": "Manitoba",
+    "CA-NT": "Northwest Territories",
+    "CA-ON": "Ontario",
+    "CA-SK": "Saskatchewan"
+  },
+  "keywords": "Canada Newfoundland Labrador offshore oil Norwegian continental shelf SODIR crude production Alberta British Columbia petroleum oil sands",
+  "related": "",
+  "notes": "Divide each monthly oil volume by calendar days, then compare that daily rate with the same place’s average day in 2016. An index of 120 means output ran 20% above that baseline. Statistics Canada reports crude oil production in cubic metres. Canadian totals include oil sands production. Norway reports net saleable oil in standard cubic metres, excluding gas, natural gas liquids and condensate. Compare changes within each series. Maintenance can move a single month sharply. Suppressed values remain unavailable.",
+  "url": "https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=2510006301",
+  "terms": "Statistics Canada Open Licence · Norwegian Licence for Open Government Data",
+  "licence": "https://www.statcan.gc.ca/en/terms-conditions/open-licence",
+  "attribution": "Adapted from Statistics Canada, Supply and disposition of crude oil and equivalent, table 25-10-0063-01 (2016 onward). This does not constitute an endorsement by Statistics Canada of this product. Contains data under the Norwegian licence for Open Government data (NLOD) distributed by the Norwegian Offshore Directorate. FactPages, monthly total production. CoolCode calculated daily averages and indices.",
+  "sources": [
+    {
+      "key": "CA",
+      "service": "Statistics Canada · crude oil production (25-10-0063-01)",
+      "source": "https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=2510006301",
+      "url": "https://www150.statcan.gc.ca/n1/tbl/csv/25100063-eng.zip",
+      "terms": "Statistics Canada Open Licence",
+      "licence": "https://www.statcan.gc.ca/en/terms-conditions/open-licence",
+      "kind": "file"
+    },
+    {
+      "key": "NO",
+      "service": "Norwegian Offshore Directorate · FactPages monthly output",
+      "source": "https://factpages.sodir.no/en/field/TableView/Production/Saleable/TotalNcsMonth",
+      "url": "https://factpages.sodir.no/public?/Factpages/external/tableview/field_production_totalt_NCS_month__DisplayAllRows&rs:Command=Render&rc:Toolbar=false&rc:Parameters=f&IpAddress=not_used&CultureCode=en&rs:Format=CSV&Top100=false",
+      "terms": "Norwegian Licence for Open Government Data",
+      "licence": "https://data.norge.no/nlod/en",
+      "kind": "file"
+    }
+  ],
+  "federal_agencies": [
+    "Statistics Canada"
+  ]
+}

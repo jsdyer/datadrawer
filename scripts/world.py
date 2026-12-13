@@ -3,7 +3,7 @@ from archive import read, save
 import math
 import re
 
-TOPICS = {"banknotes": "banknotes", "municipal": "municipalshare", "prices": "pricepace", "rates": "andesrates", "births": "nordicbirths",
+TOPICS = {"fisheries": "islandstats", "oil": "oilpace", "sales": "estsales", "banknotes": "banknotes", "municipal": "municipalshare", "prices": "pricepace", "rates": "andesrates", "births": "nordicbirths",
           "cars": "mycars", "mines": "drcmines", "policy": "sarbrates", "morocco": "morocco", "cape": "capedams"}
 
 
@@ -40,6 +40,12 @@ def series(base, topic):
                     point.extend([r["prior"], r["current"], r["vector"]])
                 if topic == "cars":
                     point.extend([r["count"], r["total"]])
+                if topic == "sales":
+                    point.extend([r["count"], r["total"], r["provisional"]])
+                if topic == "fisheries":
+                    point.extend([r["quantity"], r["quantity_unit"], r["model_year"]])
+                if topic == "oil":
+                    point.extend([r["quantity"], r["quantity_unit"], r["provisional"], r["monthly_volume"], r["days"]])
                 if topic == "mines":
                     point.extend([r["quantity"], r["quantity_unit"], r.get("provisional", False)])
                 if topic == "births":

@@ -22,6 +22,17 @@ class Comparisons(TestCase):
                 share, count, total = result["places"]["electric"]["2025-05"]
                 self.assertAlmostEqual(share, 100*count/total, places=5)
                 self.assertGreaterEqual(share, 5)
+            elif topic == "fisheries":
+                self.assertEqual(result["places"]["CA-ALL"]["2015-01"][0], 100)
+                self.assertIn("SPC-SWO", result["places"])
+                self.assertIn("GL-CRAB", result["places"])
+            elif topic == "oil":
+                _, average, unit, _, volume, days = result["places"]["CA-NL"]["2016-02"]
+                self.assertEqual(days, 29)
+                self.assertAlmostEqual(average, volume / days, places=2)
+            elif topic == "sales":
+                percent, count, total, _ = result["places"]["CAN"]["2019-01"]
+                self.assertAlmostEqual(percent, count/total*100, places=4)
             elif topic == "mines":
                 self.assertEqual(result["places"]["CA-CU"]["2019-01"][0], 100)
                 self.assertEqual(result["places"]["CD-CU"]["2023-01"][:3], [200.09, 2842022, "tonnes"])

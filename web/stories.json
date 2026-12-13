@@ -42,7 +42,8 @@
       "capedams",
       "clarkair",
       "cornstates",
-      "beaconparticles"
+      "beaconparticles",
+      "islandstats"
     ],
     "Everyday life": [
       "maple",
@@ -284,7 +285,9 @@
       "annualcpi",
       "localcpi",
       "banknotes",
-      "municipalshare"
+      "municipalshare",
+      "oilpace",
+      "estsales"
     ],
     "Science & research": [
       "perimeter",
@@ -569,9 +572,66 @@
     "annualcpi": "World Bank series from IMF International Financial Statistics. Each economy has its own basket. These annual changes differ from the monthly year-over-year readings in Canada & the world. A falling positive rate still means rising prices. Country and regional totals can overlap. Earlier estimates may change.",
     "localcpi": "Each rate compares the monthly consumer price index with its level 12 months earlier. Rates start in January 1995, or December 2003 for Iqaluit. The all-items series cover Canada, provinces and selected urban areas. The spending categories cover Canada as a whole. Different baskets and weights mean these changes cannot tell you where living costs are higher.",
     "banknotes": "Each line shows one denomination’s share of the total face value of central bank notes outstanding on December 31. A single $100 bill carries as much value as five $20 bills. These shares cannot tell us how many notes people carry or how often they pay with cash. Coins are excluded. Canada’s K1K total includes retired Bank of Canada denominations still outstanding and excludes other issuers. Japan’s MACCV2 total includes older notes beyond the denominations listed. Japan’s breakdown starts in 1982 and its ¥2,000 series in 2000. Amounts are in local currency, rounded at source to thousands of Canadian dollars or hundreds of millions of yen.",
-    "municipalshare": "Canadian municipalities use their own accounts, excluding separately listed enterprises. A local sector covers all municipalities and other local public administrations in that province or territory. Canadian years refer to the fiscal year ending nearest December 31. CoolCode divides employee compensation by total expenses. South African metros use audited costs for the year to June 30. Employee costs exclude councillor pay. For years before 2023 the denominator sums reported expense lines. Different service responsibilities, utilities, outsourcing and accounting rules affect these shares. A higher share does not measure efficiency or pay per employee."
+    "municipalshare": "Canadian municipalities use their own accounts, excluding separately listed enterprises. A local sector covers all municipalities and other local public administrations in that province or territory. Canadian years refer to the fiscal year ending nearest December 31. CoolCode divides employee compensation by total expenses. South African metros use audited costs for the year to June 30. Employee costs exclude councillor pay. For years before 2023 the denominator sums reported expense lines. Different service responsibilities, utilities, outsourcing and accounting rules affect these shares. A higher share does not measure efficiency or pay per employee.",
+    "islandstats": "Each line starts at 100 in 2015. A reading of 80 means the reported weight fell 20% from its own starting point. Fisheries and Oceans Canada uses live-weight equivalents for commercial marine landings, including marine plants in the total. Greenland totals sum reported live-weight fish and shellfish landings across species. The Faroese wet weight can fall when more processing takes place at sea. Cod, haddock and saithe there cover Faroese waters. The Pacific Community reports diagnostic model estimates of catches across each stock. These estimates cannot establish stock health or guide harvest decisions. Compare how the series change. They differ in species, coverage and weighing methods.",
+    "oilpace": "Divide each monthly oil volume by calendar days, then compare that daily rate with the same place’s average day in 2016. An index of 120 means output ran 20% above that baseline. Statistics Canada reports crude oil production in cubic metres. Canadian totals include oil sands production. Norway reports net saleable oil in standard cubic metres, excluding gas, natural gas liquids and condensate. Compare changes within each series. Maintenance can move a single month sharply. Suppressed values remain unavailable.",
+    "estsales": "Of the Estonian annual reports that list positive sales by region, what percentage name this destination with a positive amount? One report may name several markets and counts once per destination. This measures how often a place appears, regardless of sales value. Only reports with the optional geographic breakdown that match a published annual file are included. Consolidated reports are excluded. The figures cannot measure trade totals or all Estonian businesses. The most recent year is provisional and later filings can change earlier years."
   },
   "stories": [
+    {
+      "k": "islandstats",
+      "id": "CA-ALL",
+      "other": "FO-ALL",
+      "names": [
+        "Canada",
+        "Faroe Islands"
+      ],
+      "slug": "canada-faroe-landings",
+      "title": "How did fish landings change in Canada and the Faroe Islands?",
+      "label": "Reported weight · 2015 = 100",
+      "style": "line",
+      "palette": "lagoon",
+      "new_chart": true,
+      "world": "fisheries",
+      "note": "Each line starts at 100 in 2015. A reading of 80 means the reported weight fell 20% from its own starting point. Fisheries and Oceans Canada uses live-weight equivalents for commercial marine landings, including marine plants in the total. Greenland totals sum reported live-weight fish and shellfish landings across species. The Faroese wet weight can fall when more processing takes place at sea. Cod, haddock and saithe there cover Faroese waters. The Pacific Community reports diagnostic model estimates of catches across each stock. These estimates cannot establish stock health or guide harvest decisions. Compare how the series change. They differ in species, coverage and weighing methods.",
+      "next": "newfoundland-norway-oil"
+    },
+    {
+      "k": "oilpace",
+      "id": "CA-NL",
+      "other": "NOR",
+      "names": [
+        "Newfoundland and Labrador",
+        "Norway"
+      ],
+      "slug": "newfoundland-norway-oil",
+      "title": "How has offshore oil production changed since 2016?",
+      "label": "Daily output · each place’s 2016 average = 100",
+      "style": "line",
+      "palette": "lagoon",
+      "new_chart": true,
+      "world": "oil",
+      "note": "Divide each monthly oil volume by calendar days, then compare that daily rate with the same place’s average day in 2016. An index of 120 means output ran 20% above that baseline. Statistics Canada reports crude oil production in cubic metres. Canadian totals include oil sands production. Norway reports net saleable oil in standard cubic metres, excluding gas, natural gas liquids and condensate. Compare changes within each series. Maintenance can move a single month sharply. Suppressed values remain unavailable.",
+      "next": "estonia-canada-sales"
+    },
+    {
+      "k": "estsales",
+      "id": "CAN",
+      "other": "USA",
+      "names": [
+        "Canada",
+        "United States"
+      ],
+      "slug": "estonia-canada-sales",
+      "title": "How often do Estonian businesses report sales to Canada?",
+      "label": "Share of reports with a positive sales breakdown (%)",
+      "style": "line",
+      "palette": "lagoon",
+      "new_chart": true,
+      "world": "sales",
+      "note": "Of the Estonian annual reports that list positive sales by region, what percentage name this destination with a positive amount? One report may name several markets and counts once per destination. This measures how often a place appears, regardless of sales value. Only reports with the optional geographic breakdown that match a published annual file are included. Consolidated reports are excluded. The figures cannot measure trade totals or all Estonian businesses. The most recent year is provisional and later filings can change earlier years.",
+      "next": "halifax-vancouver-inflation"
+    },
     {
       "k": "localcpi",
       "id": "CA-HFX",
@@ -6181,7 +6241,10 @@
     "annualcpi": "https://data.worldbank.org/indicator/FP.CPI.TOTL.ZG",
     "localcpi": "https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=1810000401",
     "banknotes": "https://www.bankofcanada.ca/rates/banking-and-financial-statistics/bank-of-canada-note-liabilities-formerly-k1/",
-    "municipalshare": "https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=1010016901"
+    "municipalshare": "https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=1010016901",
+    "islandstats": "https://open.canada.ca/data/en/dataset/6e16f703-9c57-46c9-9194-6573398c17e6",
+    "oilpace": "https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=2510006301",
+    "estsales": "https://avaandmed.ariregister.rik.ee/en/downloading-open-data"
   },
   "independentSources": {
     "papertitles": "https://openalex.org/",
@@ -6712,6 +6775,21 @@
     },
     "municipalshare": {
       "default": "ZA-CPT",
+      "kind": "Series",
+      "heading": "Compare two series for the same year"
+    },
+    "islandstats": {
+      "default": "FO-ALL",
+      "kind": "Series",
+      "heading": "Compare two series for the same year"
+    },
+    "oilpace": {
+      "default": "NOR",
+      "kind": "Series",
+      "heading": "Compare two series for the same month"
+    },
+    "estsales": {
+      "default": "USA",
       "kind": "Series",
       "heading": "Compare two series for the same year"
     }

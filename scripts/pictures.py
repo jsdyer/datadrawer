@@ -86,6 +86,16 @@ def world_fact(k, name, points, labels):
     if k == "localcpi" and len(points[-1]) == 3:
         return (f"In {labels[-1]}, prices changed by {last:+.1f}% in Halifax and "
                 f"{points[-1][2]:+.1f}% in Vancouver over the previous year.")
+    if k in ("islandstats", "oilpace", "estsales") and len(points[-1]) == 3:
+        t, left, right = next(p for p in reversed(points) if None not in p)
+        if k == "islandstats":
+            return (f"In {t[:4]}, Canadian landings were {left-100:+.1f}% relative to 2015 and Faroese wet fish "
+                    f"landings were {right-100:+.1f}%. Weighing methods differ.")
+        if k == "oilpace":
+            return (f"In {labels[-1]}, daily oil output was {left-100:+.1f}% from the 2016 average in Newfoundland "
+                    f"and Labrador and {right-100:+.1f}% on Norway’s continental shelf.")
+        return (f"In {t[:4]}, {left:.2f}% of Estonian reports with positive sales by destination named Canada "
+                f"and {right:.2f}% named the United States. The latest year is provisional.")
     if k == "drcmines" and len(points[-1]) == 3:
         t, left, right = next(p for p in reversed(points) if None not in p)
         return (f"By {t[:4]}, Canadian recoverable copper output had changed by {left-100:+.1f}% "
@@ -395,7 +405,7 @@ class Pictures:
             self.used.add(slug)
             keys = [key, other] if other else [key]
             indices = sorted(set().union(*(rows[q] for q in keys)))
-            if k in ("municipalshare", "banknotes") and other:
+            if k in ("municipalshare", "banknotes", "islandstats", "oilpace", "estsales") and other:
                 indices = sorted(set(rows[key]).intersection(rows[other]))
             points = [[periods[i], *(rows[q].get(i) for q in keys)] for i in indices]
             dates = [p[0] for p in points]
@@ -669,7 +679,7 @@ class Pictures:
                     card += '<p><a href="../households/">Compare household possessions and electricity by survey →</a></p>'
                 elif story.get("world") == "countries":
                     card += f'<p><a href="../compare-places/?topic=world&amp;metric={key}&amp;a={story["id"]}&amp;b={story["other"]}&amp;view=amount">Choose your own countries →</a></p>'
-                elif story.get("world") in ("mines", "cars", "rates", "prices", "births", "morocco", "policy", "cape", "municipal", "banknotes"):
+                elif story.get("world") in ("oil", "sales", "fisheries", "mines", "cars", "rates", "prices", "births", "morocco", "policy", "cape", "municipal", "banknotes"):
                     topic = story["world"]
                     ids = f'&amp;a={story["id"]}&amp;b={story["other"]}' if story.get("other") else ""
                     card += f'<p><a href="../world/?topic={topic}{ids}">Explore this comparison →</a></p>'

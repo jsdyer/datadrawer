@@ -41,7 +41,10 @@ for (const [selector, id, title] of [
 const birth = topic === "births",
   rates = topic === "rates" || topic === "policy",
   cars = topic === "cars",
-  mines = topic === "mines",
+  fisheries = topic === "fisheries",
+  oil = topic === "oil",
+  sales = topic === "sales",
+  mines = topic === "mines" || oil || fisheries,
   stays = topic === "morocco",
   municipal = topic === "municipal",
   cash = topic === "banknotes",
@@ -60,6 +63,27 @@ const examples = {
     ["Toronto & Johannesburg", "CA-3520005", "ZA-JHB"],
     ["Halifax & Vancouver", "CA-1209034", "CA-5915022"],
     ["Local governments in BC & Ontario", "CA-BC", "CA-ON"],
+  ],
+  fisheries: [
+    ["Canada & Faroe Islands", "CA-ALL", "FO-ALL"],
+    ["Snow crab", "CA-CRAB", "GL-CRAB"],
+    ["Halibut", "CA-HAL", "GL-HAL"],
+    ["Cod in Canada & Greenland", "CA-COD", "GL-COD"],
+    ["B.C. & Nova Scotia", "CA-BC", "CA-NS"],
+    ["Canadian tuna & Pacific skipjack", "CA-TUNA", "SPC-SKJ"],
+    ["Swordfish", "CA-SWO", "SPC-SWO"],
+  ],
+  oil: [
+    ["Newfoundland & Labrador and Norway", "CA-NL", "NOR"],
+    ["Canada & Norway", "CAN", "NOR"],
+    ["B.C. & Alberta", "CA-BC", "CA-AB"],
+    ["Alberta & Saskatchewan", "CA-AB", "CA-SK"],
+  ],
+  sales: [
+    ["Canada & U.S.", "CAN", "USA"],
+    ["Canada & U.K.", "CAN", "GBR"],
+    ["Canada & Finland", "CAN", "FIN"],
+    ["Canada & Estonia", "CAN", "EST"],
   ],
   mines: [
     ["Copper", "CA-CU", "CD-CU"], ["Cobalt", "CA-CO", "CD-CO"],
@@ -171,12 +195,14 @@ function start(data) {
   }
   if (annual) el("slider").setAttribute("aria-label", "Inspect year");
   function setOptions(select, selected, restrict = false) {
-    if (!stays && !prices && !cash && !municipal)
+    if (!stays && !prices && !cash && !municipal && !fisheries)
       return options(select, choices, selected);
     const groups = new Map();
     for (const [code, text] of choices) {
       if (restrict && stays && data.groups[code] !== data.groups[a]) continue;
-      const group = municipal
+      const group = fisheries
+        ? ({CA:"Canada",GL:"Greenland",FO:"Faroe Islands",SPC:"Pacific assessment"})[code.split("-")[0]]
+        : municipal
         ? {municipality:"Canadian municipalities", metro:"South African metros",
            "local sector":"Canadian local governments by province or territory"}[data.groups[code]]
         : cash ? (code.startsWith("CA-") ? "Canadian dollars" : "Japanese yen")
@@ -232,6 +258,8 @@ function start(data) {
             !chosen.some(k => k.split("-")[0].toLowerCase() === src.key ||
                 (src.key === "phlow" && k.startsWith("PH-LOW")))) continue;
         if (birth && !chosen.includes(src.id)) continue;
+        if (fisheries && !chosen.some(k => k.startsWith(src.key + "-"))) continue;
+        if (oil && !chosen.some(k => (k === "NOR" ? "NO" : "CA") === src.key)) continue;
         if (cash && !chosen.some(k => k.startsWith(src.key + "-"))) continue;
         if (municipal && !chosen.some(k => ({
             municipality:"CA", "local sector":"PT", metro:"ZA"
@@ -281,6 +309,8 @@ function start(data) {
       : municipal ? money(p) + " · year ending " + p[4] +
         (p[5] ? " · preliminary" : "") + (p[6] === "reported" ? "" : " · sum of expense lines")
       : prices && p[3] ? p[3] + " · index " + p[1] + " to " + p[2]
+      : fisheries ? p[1].toLocaleString("en-CA") + " tonnes" + (p[3] ? " · " + p[3] + " assessment" : "")
+      : sales ? p[1].toLocaleString("en-CA") + " of " + p[2].toLocaleString("en-CA") + " reports" + (p[3] ? " · provisional" : "")
       : mines
       ? p[1].toLocaleString("en-CA") + " " + p[2] + (p[3] ? " (provisional)" : "")
       : cars ? p[1].toLocaleString("en-CA") + " of " + p[2].toLocaleString("en-CA") + " cars"
@@ -317,7 +347,7 @@ function start(data) {
       el("question").textContent = "When did daily counts peak in " + range + "?";
       el("measure").textContent = "Daily counts by reported month · each annual daily average = 100";
     } else el("measure").textContent = rules.unit;
-    el("canada").hidden = !(prices || birth || rates) || a === "CAN";
+    el("canada").hidden = !(prices || birth || rates || oil || sales) || a === "CAN";
     el("finding").textContent = finding(series, topic, names);
     el("slider").max = rows.length - 1;
     for (const [id, code] of [
@@ -376,7 +406,19 @@ function start(data) {
     if (stays)
       text =
         "One guest staying three nights counts as three guest nights. Choose a destination, origin market or national total first. The second list shows the same type. These historical tables end in 2020.";
-    if (mines)
+    if (sales)
+      text = "Each eligible Estonian report lists positive sales by destination. A report can name several markets. The percentages show how often a market appears, regardless of sale size. The latest filing year can change.";
+    if (oil)
+      text = "We divide each month’s output by the number of days in that month. A value of 120 means 20% more oil per day than that place produced on average in 2016. Only shared months appear. Withheld production stays blank.";
+    if (fisheries) {
+      text = "A reading of 80 means 20% less weight than in 2015. Species, fishing areas and weighing methods differ. Use the lines to compare changes over time.";
+      const regions = new Set(nz.map(code => code.split("-")[0]));
+      if (nz.includes("CA-ATL")) text += " DFO’s Atlantic coast includes Quebec.";
+      if (regions.has("SPC")) text += " The Pacific Community models catches for an entire stock. The figures cannot tell you how healthy a stock is.";
+      if (regions.has("FO")) text += " Faroese weights include fish processed at sea. Canadian landings use live-weight equivalents.";
+      if (regions.has("GL")) text += " Greenland reports landings in live weight.";
+    }
+    if (topic === "mines")
       text = "100 is each series’ own production in 2019. Canada reports recoverable metal. DR Congo reports production on a different basis. Compare growth, and check the original quantities below.";
     if (cars)
       text = "Each percentage uses all car registrations in Malaysia that month. The counts below are registrations by fuel. Sales and the fleet already on the road can differ.";
@@ -486,7 +528,7 @@ function start(data) {
     idx =
       i >= 0
         ? i
-        : annual || cars || prices || topic === "policy"
+        : annual || cars || prices || oil || topic === "policy"
           ? rows.length - 1
           : topic === "cape"
             ? series.lows[0]
@@ -507,7 +549,7 @@ function start(data) {
         const row = node("div", ""),
           key = node("span", names[j]);
         key.className = j ? "second" : "first";
-        if (mines || cars || cash || municipal) key.append(node("small", detail(p)));
+        if (mines || cars || cash || municipal || sales) key.append(node("small", detail(p)));
         if (birth)
           key.append(
             node(

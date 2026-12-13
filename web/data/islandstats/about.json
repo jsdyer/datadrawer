@@ -1,0 +1,149 @@
+{
+  "id": "islandstats",
+  "adapter": "islandstats",
+  "name": "Marine landings and Pacific catches",
+  "question": "How have Canadian fish landings changed since 2015?",
+  "publisher": "Fisheries and Oceans Canada, Statistics Greenland, Statistics Faroe Islands and Pacific Community",
+  "region": "Canada, North Atlantic and Pacific",
+  "period": "year",
+  "minutes": 43200,
+  "cadence": "Checked every 30 days for new years and revisions",
+  "complete_history": true,
+  "minimum_periods": 11,
+  "unit": "weight index · 2015 = 100",
+  "default": "CA-ALL",
+  "labels": {
+    "CA-ALL": "Canada · commercial marine landings",
+    "CA-ATL": "Atlantic Canada · landings",
+    "CA-NL": "Newfoundland and Labrador · landings",
+    "CA-NS": "Nova Scotia · landings",
+    "CA-PE": "Prince Edward Island · landings",
+    "CA-NB": "New Brunswick · landings",
+    "CA-QC": "Quebec · landings",
+    "CA-BC": "British Columbia · landings",
+    "CA-COD": "Canada · cod",
+    "CA-HAL": "Canada · Greenland halibut / turbot",
+    "CA-CRAB": "Canada · snow crab",
+    "CA-SHR": "Canada · shrimp",
+    "CA-CAP": "Canada · capelin",
+    "CA-RED": "Canada · redfish",
+    "CA-HER": "Canada · herring",
+    "CA-MAC": "Canada · mackerel",
+    "CA-HAD": "Canada · haddock",
+    "CA-POL": "Canada · pollock",
+    "CA-LOB": "Canada · lobster",
+    "CA-SAL": "Canada · salmon",
+    "CA-TUNA": "Canada · tuna",
+    "CA-SWO": "Canada · swordfish",
+    "CA-GRD": "Canada · all groundfish",
+    "CA-PEL": "Canada · all pelagics",
+    "CA-SHELL": "Canada · all shellfish",
+    "GL-ALL": "Greenland · fish and shellfish landings",
+    "GL-COD": "Greenland · Atlantic cod",
+    "GL-HAL": "Greenland · Greenland halibut",
+    "GL-CRAB": "Greenland · snow crab",
+    "GL-SHR": "Greenland · northern prawn",
+    "GL-CAP": "Greenland · capelin",
+    "GL-RED": "Greenland · redfish",
+    "FO-ALL": "Faroe Islands · wet fish landings",
+    "FO-COD": "Faroe Islands · Atlantic cod in Faroese waters",
+    "FO-HAD": "Faroe Islands · haddock in Faroese waters",
+    "FO-POL": "Faroe Islands · saithe in Faroese waters",
+    "FO-HER": "Faroe Islands · Atlantic herring",
+    "FO-MAC": "Faroe Islands · Atlantic mackerel",
+    "FO-WHI": "Faroe Islands · blue whiting",
+    "SPC-SKJ": "Pacific assessment · skipjack tuna",
+    "SPC-ALB": "Pacific assessment · South Pacific albacore",
+    "SPC-BET": "Pacific assessment · bigeye tuna",
+    "SPC-YFT": "Pacific assessment · yellowfin tuna",
+    "SPC-SWO": "Pacific assessment · Southwest Pacific swordfish"
+  },
+  "keywords": "commercial fisheries landings catch Canada Atlantic Pacific British Columbia Newfoundland Labrador New Brunswick Nova Scotia Quebec Prince Edward Island Greenland Faroe Islands SPC fish cod crab halibut shrimp shellfish lobster tuna swordfish mackerel herring trawldeck",
+  "related": "",
+  "notes": "Each line starts at 100 in 2015. A reading of 80 means the reported weight fell 20% from its own starting point. Fisheries and Oceans Canada uses live-weight equivalents for commercial marine landings, including marine plants in the total. Greenland totals sum reported live-weight fish and shellfish landings across species. The Faroese wet weight can fall when more processing takes place at sea. Cod, haddock and saithe there cover Faroese waters. The Pacific Community reports diagnostic model estimates of catches across each stock. These estimates cannot establish stock health or guide harvest decisions. Compare how the series change. They differ in species, coverage and weighing methods.",
+  "url": "https://open.canada.ca/data/en/dataset/6e16f703-9c57-46c9-9194-6573398c17e6",
+  "terms": "See each source for reuse and attribution",
+  "licence": "https://open.canada.ca/en/open-government-licence-canada",
+  "attribution": "CoolCode calculated the annual indices, converted weights to tonnes and summed Greenland’s species. Sources include Fisheries and Oceans Canada, Zonal Interchange File (Open Government Licence – Canada), Statistics Greenland FIX012, Statistics Faroe Islands AVR01020 (CC BY 4.0) and Pacific Community (SPC), Oceanic Fisheries Programme, DF_SAM_CATCH 2.0. Calculations and interpretation are CoolCode’s own.",
+  "sources": [
+    {
+      "key": "CA",
+      "service": "Canada Open Government (CKAN)",
+      "source": "https://open.canada.ca/data/en/dataset/6e16f703-9c57-46c9-9194-6573398c17e6",
+      "url": "https://open.canada.ca/data/api/3/action/package_show?id=6e16f703-9c57-46c9-9194-6573398c17e6",
+      "terms": "Open Government Licence – Canada",
+      "licence": "https://open.canada.ca/en/open-government-licence-canada"
+    },
+    {
+      "key": "FO",
+      "service": "Statistics Faroe Islands · wet fish catches (AVR01020)",
+      "source": "https://hagstova.fo/en/business/primary-sector/fish-catches",
+      "url": "https://hagstova.fo/en/business/primary-sector/fish-catches",
+      "kind": "file",
+      "terms": "CC BY 4.0 · Statistics Faroe Islands",
+      "licence": "https://hagstova.fo/en/terms-use"
+    },
+    {
+      "key": "GL",
+      "service": "Statistics Greenland Statbank (PxWeb)",
+      "source": "https://bank.stat.gl/pxweb/en/Greenland/Greenland__FI__FI10/FIX012.px/",
+      "url": "https://bank.stat.gl/api/v1/en/Greenland/FI/FI10/FIX012.px",
+      "method": "POST",
+      "terms": "Reuse with attribution to Statistics Greenland",
+      "licence": "https://stat.gl/en/about/api/api.html"
+    },
+    {
+      "key": "SPC",
+      "service": "Pacific Data Hub .Stat (SDMX)",
+      "source": "https://stats.pacificdata.org/vis?locale=en&dataflow[datasourceId]=SPC2&dataflow[agencyId]=SPC&dataflow[dataflowId]=DF_SAM_CATCH&dataflow[version]=2.0",
+      "url": "https://stats-sdmx-disseminate.pacificdata.org/rest/data/SPC,DF_SAM_CATCH,2.0/..A.catch._T._T._T._T._T?format=csvfile&startPeriod=2015",
+      "terms": "Other (Open) · Pacific Community, DF_SAM_CATCH 2.0",
+      "licence": "https://pacificdata.org/data/dataset/fish-stock-assessment-of-tuna-billfish-and-sharks-in-the-pacific-ocean-df-sam-catch"
+    }
+  ],
+  "federal_agencies": [
+    "Fisheries and Oceans Canada"
+  ],
+  "request": {
+    "service": "Statistics Greenland Statbank (PxWeb)",
+    "access": "No key",
+    "method": "POST",
+    "url": "https://bank.stat.gl/api/v1/en/Greenland/FI/FI10/FIX012.px",
+    "documentation": "https://stat.gl/en/about/api/api.html",
+    "body": {
+      "query": [
+        {
+          "code": "enhed",
+          "selection": {
+            "filter": "item",
+            "values": [
+              "TON"
+            ]
+          }
+        },
+        {
+          "code": "species",
+          "selection": {
+            "filter": "all",
+            "values": [
+              "*"
+            ]
+          }
+        },
+        {
+          "code": "time",
+          "selection": {
+            "filter": "all",
+            "values": [
+              "*"
+            ]
+          }
+        }
+      ],
+      "response": {
+        "format": "json-stat2"
+      }
+    },
+    "selection": "FIX012 annual live-weight landings in tonnes, all species. Omit district, vessel type, segment and month for annual totals. Exclude the current year."
+  }
+}

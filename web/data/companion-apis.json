@@ -1865,26 +1865,6 @@
     "refresh": "Visitor request"
   },
   {
-    "tool": "gridpulse",
-    "name": "Energinet · generation in Denmark",
-    "endpoint": "https://api.energidataservice.dk/dataset/ProductionConsumptionSettlement",
-    "view": "https://coolcode.ca/gridpulse/generation-mix/",
-    "access": "Public API",
-    "join_fields": "Month and generation technology",
-    "use": "Compare Denmark and Canada by wind share or total production.",
-    "refresh": "Monthly"
-  },
-  {
-    "tool": "gridpulse",
-    "name": "Bundesnetzagentur · SMARD Germany",
-    "endpoint": "https://www.smard.de/app/chart_data/4067/DE/4067_DE_month_1735686000000.json",
-    "view": "https://coolcode.ca/gridpulse/generation-mix/",
-    "access": "Public API",
-    "join_fields": "Month and generation technology",
-    "use": "Compare public grid generation by source in Germany. This example returns a year of monthly data for one series.",
-    "refresh": "Monthly"
-  },
-  {
     "tool": "bidwindow",
     "name": "Nigeria · NOCOPO via Open Contracting Partnership",
     "endpoint": "https://data.open-contracting.org/en/publication/64/download?name=full.jsonl.gz",
@@ -1893,5 +1873,75 @@
     "join_fields": "Opening year, tender period, procedure",
     "use": "Compare shares by bidding window with CanadaBuys. Missing or invalid periods are excluded and counted separately.",
     "refresh": "Weekly check"
+  },
+  {
+    "tool": "namewaves",
+    "name": "Statistics Iceland · baby names",
+    "endpoint": "https://px.hagstofa.is/pxen/api/v1/en/Ibuar/Faeddirdanir/Nofn/x_nofneldra/MAN11103.px",
+    "view": "https://coolcode.ca/namewaves/?view=iceland",
+    "access": "Public API",
+    "join_fields": "Birth year, sex and source spelling group",
+    "use": "Compare Canadian and Icelandic first-name ranks for babies born in 2021. Oliver and Óliver each ranked ninth in their male lists.",
+    "refresh": "Monthly check of the 2021 edition"
+  },
+  {
+    "tool": "tidereceipt",
+    "name": "Rijkswaterstaat · WaterWebservices",
+    "endpoint": "https://ddapi20-waterwebservices.rijkswaterstaat.nl/ONLINEWAARNEMINGENSERVICES/OphalenWaarnemingen",
+    "view": "https://coolcode.ca/tidereceipt/coasts/",
+    "access": "Public API",
+    "join_fields": "Station code, hour in UTC and measurement quality",
+    "use": "Compare Canadian and Dutch daily water level ranges and rises from each gauge’s own midnight reading. Find the closest Dutch range among eight gauges.",
+    "refresh": "Daily"
+  },
+  {
+    "tool": "snowcourses",
+    "name": "Swiss SLF manual snow depths",
+    "endpoint": "https://measurement-data.slf.ch/study-plot/data/all-stations.csv",
+    "view": "https://coolcode.ca/snowcourses/?view=alps",
+    "access": "Public CSV",
+    "join_fields": "Study plot, actual visit date and snow depth in cm",
+    "use": "Compare unflagged B.C. snow depths with Swiss manual plots on actual visit dates. Find the closest depths across ten or more shared dates.",
+    "refresh": "30 days"
+  },
+  {
+    "tool": "quakeecho",
+    "name": "GeoNet · FDSN events",
+    "endpoint": "https://service.geonet.org.nz/fdsnws/event/1/query?format=text&starttime=2026-01-01&minmagnitude=3&eventtype=earthquake&minlatitude=-49&maxlatitude=-33&minlongitude=165&maxlongitude=180",
+    "view": "https://coolcode.ca/quakeecho/depth/",
+    "access": "Public API",
+    "join_fields": "Event ID, origin time in UTC, depth, magnitude and type",
+    "use": "Match the Sunshine Coast earthquake with New Zealand events of similar magnitude and compare depths. GeoNet FDSN covers magnitude 3+ in the New Zealand region from 2016.",
+    "refresh": "Monthly"
+  },
+  {
+    "tool": "quakeecho",
+    "name": "Icelandic Meteorological Office · EPOS",
+    "endpoint": "https://api.vedur.is/epos/seismic/bulletin?volcano=Katla&start_time=2016-01-01T00%3A00%3A00&end_time=2020-01-01T00%3A00%3A00&min_magnitude=3",
+    "view": "https://coolcode.ca/quakeecho/depth/#event=us2000j2is&network=iceland&match=20171026T230207435000",
+    "access": "Public API",
+    "join_fields": "Reviewed bulletin, UTC time, area, depth and magnitude",
+    "use": "Compare the Saint John, NB event with quake depths at five volcanic areas and the South Iceland Seismic Zone. The reviewed Mw 3+ bulletin covers 2016–2019.",
+    "refresh": "Monthly"
+  },
+  {
+    "tool": "gridpulse",
+    "name": "Energinet · generation in Denmark",
+    "endpoint": "https://api.energidataservice.dk/dataset/ProductionConsumptionSettlement",
+    "view": "https://coolcode.ca/gridpulse/generation-mix/?area=ns&fuel=split&partner=dk&range=years&unit=share&when=2025",
+    "access": "Public API",
+    "join_fields": "Month, area, onshore and offshore generation in GWh",
+    "use": "Compare all wind in any Canadian region with Danish onshore and offshore wind. Find the closest match by generation share or GWh.",
+    "refresh": "Monthly"
+  },
+  {
+    "tool": "gridpulse",
+    "name": "Bundesnetzagentur · SMARD Germany",
+    "endpoint": "https://www.smard.de/app/chart_data/4067/DE/4067_DE_month_1735686000000.json",
+    "view": "https://coolcode.ca/gridpulse/generation-mix/?area=qc&fuel=split&partner=de&range=years&unit=share&when=2025",
+    "access": "Public API",
+    "join_fields": "Month, area, onshore and offshore generation in GWh",
+    "use": "Compare Canadian wind with the German public grid’s onshore and offshore wind. The linked file covers onshore output in 2025.",
+    "refresh": "Monthly"
   }
 ]

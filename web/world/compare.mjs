@@ -11,6 +11,24 @@ export const topics = {
     unit: "Employee costs as a share of expenses (%) · fiscal years",
     slug: "vancouver-cape-town-expenses",
   },
+  fisheries: {
+    pair: ["CA-ALL", "FO-ALL"],
+    title: "How have reported catches and landings changed?",
+    unit: "Annual weight relative to each series’ own 2015 level (100)",
+    slug: "canada-faroe-landings",
+  },
+  oil: {
+    pair: ["CA-NL", "NOR"],
+    title: "How has daily oil production changed since 2016?",
+    unit: "Daily output each month · each place’s average day in 2016 = 100",
+    slug: "newfoundland-norway-oil",
+  },
+  sales: {
+    pair: ["CAN", "USA"],
+    title: "Which markets appear in Estonian annual reports?",
+    unit: "Share of reports listing positive sales by destination (%)",
+    slug: "estonia-canada-sales",
+  },
   mines: {
     pair: ["CA-CU", "CD-CU"],
     title: "How has mine production changed since 2019?",
@@ -79,7 +97,7 @@ export function pairFor(data, topic, a, b) {
 }
 export const ordinal = (m) => Number(m.slice(0, 4)) * 12 + Number(m.slice(5));
 export const dated = (topic) => ["rates", "policy", "cape"].includes(topic);
-export const yearly = (topic) => ["morocco", "mines", "municipal", "banknotes"].includes(topic);
+export const yearly = (topic) => ["fisheries", "sales", "morocco", "mines", "municipal", "banknotes"].includes(topic);
 export const displayTime = (time, topic) =>
   yearly(topic) ? time.slice(0, 4) : monthLabel(time);
 
@@ -145,7 +163,7 @@ export const amount = (v, topic) =>
     ? v.toLocaleString("en-CA")
     : v.toFixed(topic === "births" ? 1 : 2);
 export const value = (v, topic) =>
-  amount(v, topic) + (["births", "morocco", "mines"].includes(topic) ? "" : "%");
+  amount(v, topic) + (["births", "morocco", "mines", "oil", "fisheries"].includes(topic) ? "" : "%");
 export function finding(series, topic, names) {
   const { rows, peaks } = series;
   if (topic === "banknotes" || topic === "municipal") {
@@ -169,6 +187,19 @@ export function finding(series, topic, names) {
         return names[i] + (diff ? (diff > 0 ? " rose " : " fell ") +
           amount(Math.abs(diff), topic) + " percentage points" : " was unchanged");
       }).join(" and ") + ".";
+  }
+  if (topic === "sales") {
+    const {m,x,y} = rows.at(-1);
+    return "Of " + x[2].toLocaleString("en-CA") + " eligible reports in " + m.slice(0,4) +
+      (x[3] ? " (provisional)" : "") + ", " +
+      [x,y].map((p,i) => p[1].toLocaleString("en-CA") + " reported sales to " + names[i]).join(" and ") + ".";
+  }
+  if (topic === "oil" || topic === "fisheries") {
+    const {m,x,y} = rows.at(-1);
+    return "In " + displayTime(m, topic) + ", " + [x,y].map(([n],i) =>
+      names[i] + (n === 100 ? " matched" : " was " + amount(Math.abs(n-100), topic) +
+      (n > 100 ? "% above" : "% below")) +
+      (topic === "oil" ? " its 2016 daily average" : " its 2015 weight")).join(" and ") + ".";
   }
   if (topic === "mines") {
     const r = rows.at(-1);
@@ -274,13 +305,16 @@ export function toCSV(rows, topic, a, b, sources = []) {
     a,
     b,
     "first_minus_second_" +
-      (topic === "mines" ? "index_points" : topic === "morocco"
+      (["mines","fisheries","oil"].includes(topic) ? "index_points" : topic === "morocco"
         ? "guest_nights"
         : topic === "births"
           ? "index_points"
           : "percentage_points"),
   ];
   const fields = {
+    oil: ["output_per_day","unit","provisional","monthly_volume","days"],
+    sales: ["reports_naming_destination","eligible_reports","provisional"],
+    fisheries: ["weight","unit","assessment_year"],
     municipal: ["employee_costs","expenses","currency","fiscal_end","provisional","expense_basis","treasury_publication"],
     banknotes: ["denomination_value","total_notes_value","currency","source_code"],
     prices: ["index_year_ago","index_now","statcan_vector"],
