@@ -64,6 +64,44 @@ with sync_playwright() as p:
         check_stream(page,url)
         check_profiles(page,url)
         check_world(page,url)
+        page.goto(url+"world/?challenge=CA-HFX&end=2022-06&cut=2021-12")
+        page.wait_for_selector("#guess-rate")
+        assert "8.1%" in page.inner_text("#clue")
+        assert "9.1%" not in page.text_content("#challenge")
+        assert page.locator("#game-table tr").last.text_content().endswith("Hidden")
+        assert len(page.get_attribute('[data-line="local"]',"points").split()) == 18
+        assert len(page.get_attribute('[data-line="country"]',"points").split()) == 24
+        replay = page.locator("#game-link").evaluate("a=>a.href")
+        assert "edition=" in replay and "cut=2021-12" in replay
+        page.fill("#guess-rate","7.9")
+        page.press("#guess-rate","Enter")
+        assert "9.1%" in page.inner_text("#game-answer")
+        assert "1.2 percentage points below" in page.inner_text("#game-answer")
+        assert len(page.get_attribute('[data-line="local"]',"points").split()) == 24
+        assert page.url == replay and "7.9" not in replay
+        page.click("#game-answer summary")
+        assert "v41692858" in page.inner_text("#game-answer")
+        assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+        page.click("#game-answer a")
+        page.wait_for_selector("#readings strong")
+        assert "9.10%" in page.inner_text("#readings") and "2022" in page.inner_text("#date")
+        page.goto(replay)
+        page.wait_for_selector("#guess-rate")
+        assert page.input_value("#guess-rate") == "4.4"
+        assert "9.1%" not in page.text_content("#challenge")
+        page.click("#game-options summary")
+        page.select_option("#game-area","CA-VAN")
+        page.select_option("#game-end","2021-06")
+        page.select_option("#game-cut","2021-05")
+        page.click("#choose-round button")
+        page.wait_for_selector("#prompt:has-text('Vancouver')")
+        assert page.locator("#game-table td",has_text="Hidden").count()==1
+        page.goto(replay+"0")
+        page.wait_for_selector("#status a")
+        assert "changed" in page.inner_text("#status") and page.is_hidden("#challenge")
+        page.click("#status a")
+        page.wait_for_selector("#guess-rate")
+        assert page.url == replay
         page.goto(url+"?view=archive", timeout=90000)
         page.locator(ready).first.wait_for(timeout=60000)
         page.screenshot(path=out / f"{width}.png", full_page=True)

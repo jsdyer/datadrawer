@@ -3,6 +3,7 @@
 Shuffle illustrated histories by subject or place. Inspect a date, guess the ending or open the full record to compare dates and download the source data.
 
 <!-- coolcode:guide -->
+Try Guess Halifax inflation. Follow Canada’s line to June 2022, enter your guess and reveal the local rate. Compare both calculations, choose another place or change how many months to hide. Your challenge link gives a friend the same clues without your guess.
 Open New charts and pick Spring to see whether frogs called before the ice disappeared. Compare peak snowpack with peak Fraser River flow, then check how far ahead campers reserved long weekends in Nova Scotia.
 In Canada & the world, compare snow crab landings with Greenland, daily oil production in Newfoundland and Labrador with Norway, or sales to Canada and the U.S. in Estonian filings. Switch series, inspect shared dates and download the figures.
 Open Canada & the world to compare inflation in Vancouver, Halifax or any province with Canada or Hong Kong. Choose Banknotes to see when $100 bills passed half the value of Canadian notes. City spending compares employee costs in Canadian cities and South African metros over shared fiscal years. Compare rice inflation by household income or switch to mining to see how copper, cobalt and gold production changed in Canada and DR Congo. Malaysia cars shows fuel shares and counts. Switch to month-end policy rates, Morocco’s guest nights or Cape Town’s reservoirs. Open Household surveys to compare electricity and mobile phone access within one survey, then split the results by urban and rural households.
@@ -94,6 +95,8 @@ By Jeffrey Dyer. Free access without an account. The public interface reads save
 - [CAD per euro](https://coolcode.ca/datadrawer/?card=cad-euro-month) keeps the published monthly average and closing quotes, with ECB and Bundesbank attribution. [Rubles per CAD](https://coolcode.ca/datadrawer/?card=cad-ruble-range) uses the Bank of Russia’s official R01350 series. The row includes the effective date of each extreme. The two charts have opposite quotation directions and do not share an axis.
 
 ## Expand or customize
+
+For the [local inflation challenge](https://coolcode.ca/datadrawer/world/?challenge=CA-HFX&end=2022-06&cut=2021-12), adjust the place, target month and last clue in the page. New Canadian all-items places come from the labels and matching Statistics Canada vectors in `web/data/localcpi/about.json`. Follow the existing all-items label convention. Refresh with `python3 scripts/collect.py --only localcpi --force` if changing coverage, check the records, run the tests and `python3 scripts/build.py`, then publish the verified changes to main.
 
 For these comparisons, edit the relevant labels, source fields and check interval in `web/data/<id>/about.json`. Configure the matching parser in `scripts/drawers/`, for example the BIS source identity and historic coverage in `sarbrates.py`, or add a WDI indicator using `under15` as a template. Update the question in `web/stories.json`, tool links in `web/tools.mjs` and any comparison defaults in `web/world/` or `web/compare-places/`. Run `python scripts/collect.py --only mycars --force` with the relevant ID, inspect status and source dates, run the test suites and build, and publish the reviewed files to main. The existing collection workflow discovers the manifests automatically. Mining, births and the Japanese catalogue check every 30 days. The remaining new series check weekly. Current partial months are excluded for money quotes and cars. Prior editions stay in the archive. A failed refresh must leave the last usable history available.
 
@@ -569,6 +572,10 @@ The Data Drawer workflow reads the following repository bindings only in the col
 Each new selection lives in `web/data/<collection>/about.json`. To add a compatible state or country, edit that manifest’s labels and selection, run `python scripts/collect.py --only COLLECTION --force` with the corresponding provider binding, then run the normal tests and build. Receipts retain dates, units and qualifiers needed by other CoolCode tools. Open Library uses a lightweight monthly anonymous search. The Australian Health Workforce Data Tool and the ADMIRALTY subscription have separate entries in the source guide with their remaining product or reuse questions.
 
 ## Canada & the world
+
+**Guess local inflation** uses 24 consecutive months from the same all-items CPI table for Canada and a city or province. Hide the final one to twelve months of the local series. Each value is the percent change from the same month a year earlier. A higher rate means faster price growth, which does not establish where things cost more. After revealing the answer, open the calculation to see both year-over-year index pairs and vector IDs, or open the comparison at the selected month.
+
+The browser creates a share link with the place, end month, last visible month and a fingerprint of both series in this window. Later months leave the challenge intact. If any paired observation changes, a warning appears before a player can start the revised round. If a month disappears, a new round is offered. The guess and score remain in the browser. This is a self-test and the public dataset includes the answers.
 
 The [comparison page](https://coolcode.ca/datadrawer/world/) and chart wall use the same saved observations. The browser compares shared months and offers a share link and CSV. It sends no choices to the publishers. For a year-long birth comparison the page requires 12 months for both places.
 

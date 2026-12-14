@@ -774,7 +774,14 @@ fetch(topic + ".json")
     if (!r.ok) throw Error();
     return r.json();
   })
-  .then(start)
+  .then(async data => {
+    if (prices && params.has("challenge")) {
+      const { startChallenge } = await import("./challenge.mjs");
+      return startChallenge(data, params);
+    }
+    el("try-inflation").hidden = !prices;
+    start(data);
+  })
   .catch(() => {
     el("status").hidden = false;
     el("status").textContent =

@@ -69,6 +69,7 @@
       </p>
       <p id="status" role="status">Opening the latest collection…</p>
       <section class="sheet" id="sheet" hidden>
+        <a id="try-inflation" hidden href="?challenge=CA-HFX&amp;end=2022-06&amp;cut=2021-12">Guess Halifax inflation with Canada as a clue →</a>
         <div id="presets" aria-label="Example comparisons"></div>
         <div class="options">
           <label
@@ -133,6 +134,47 @@
           <ul id="sources"></ul>
         </details>
         <p class="fine" id="checked"></p>
+      </section>
+      <section class="sheet" id="challenge" hidden>
+        <div class="game-body">
+          <div>
+            <h2 id="prompt"></h2>
+            <p id="clue"></p>
+            <div class="game-key">
+              <span>Canada</span><span id="local-key"></span><span>Your guess</span>
+            </div>
+            <div id="game-plot"></div>
+          </div>
+          <div class="game-turn">
+            <form id="guess-form" autocomplete="off">
+              <label for="guess-rate">Your guess (%)</label>
+              <input id="guess-rate" type="number" step="0.1" min="-100" max="100" required />
+              <input id="guess-slider" type="range" step="0.1" aria-label="Adjust your guess" />
+              <button type="submit" class="primary">Reveal the ending</button>
+            </form>
+            <div id="game-answer" tabindex="-1" hidden></div>
+            <button id="another" type="button">Try another place</button>
+          </div>
+        </div>
+        <div class="game-links">
+          <button id="copy-round" type="button">Copy challenge link</button>
+          <a id="game-link">Open a fresh round</a>
+          <span id="copy-status" role="status">The link leaves out your guess.</span>
+        </div>
+        <details id="game-options">
+          <summary>Change place, month or how much to hide</summary>
+          <form id="choose-round">
+            <label>Place<select id="game-area"></select></label>
+            <label>Month to guess<select id="game-end"></select></label>
+            <label>Last clue<select id="game-cut"></select></label>
+            <button type="submit">Start round</button>
+          </form>
+        </details>
+        <details>
+          <summary id="clue-label">Read the clues as a table</summary>
+          <table id="game-table"></table>
+        </details>
+        <p class="fine" id="game-credit"></p>
       </section>
       <section class="more">
         <h2>More comparisons across CoolCode</h2>
