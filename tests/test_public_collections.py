@@ -122,6 +122,42 @@ class PublicCollectionsTest(unittest.TestCase):
         self.assertEqual((row["id"], row["value"]), ("campus", 21))
         self.assertIn("_RV.csv", row["detail"])
 
+    def test_australian_workforce_is_a_reviewed_publication(self):
+        guides = read(DATA / "source-guides.json")
+        guide, = [g for g in guides if urlsplit(g["url"]).hostname == "hwd.health.gov.au"]
+        self.assertEqual(guide["kind"], "Data download")
+        self.assertIn("non-commercial", guide["use"])
+        self.assertIn("Commonwealth of Australia (Department of Health, Disability and Ageing)", guide["use"])
+        self.assertIn("endorsement", guide["use"])
+        self.assertEqual(guide["collections"], ["ausworkforce"])
+        self.assertNotIn("candidate_api", guide)
+        d = read(DATA / "status.json")["drawers"]["ausworkforce"]
+        self.assertEqual(d["checked"], d["reviewed"])
+        self.assertEqual(d["publisher"], "Commonwealth of Australia (Department of Health, Disability and Ageing)")
+        self.assertIn(d["publisher"], d["attribution"])
+        self.assertIn("endorsement", d["attribution"])
+        directory = inventory({"ausworkforce": d}, [])
+        self.assertEqual(directory["ausworkforce"]["method"], "review")
+        self.assertEqual(directory["ausworkforce"]["source"], d["url"])
+        self.assertFalse(api_register(directory, [guide])["active"])
+
+    def test_australian_workforce_retains_headcounts_and_published_totals(self):
+        source = metadata("ausworkforce")
+        path = DATA / "ausworkforce"
+        index = read(path / "index.json")["latest"]
+        totals = [642479, 670416, 688555, 722318, 757517]
+        for year, total in enumerate(totals, 2020):
+            period = f"{year}-01"
+            pointer = index[period]
+            edition, = [row for row in read(path / pointer["file"]) if row["hash"] == pointer["hash"]]
+            self.assertEqual(edition["source"], source["url"])
+            values = {r["id"]: r["value"] for r in edition["rows"]}
+            self.assertEqual(values.pop("total"), total)
+            self.assertEqual(len(values), 15)
+            self.assertEqual(sum(values.values()), total)
+            if year == 2024:
+                self.assertEqual((values["medical"], values["nursing"]), (122116, 409794))
+
     def test_register_separates_active_requests_and_candidate_access(self):
         directory = inventory(read(DATA / "status.json")["drawers"], [])
         register = api_register(directory, read(DATA / "source-guides.json"))

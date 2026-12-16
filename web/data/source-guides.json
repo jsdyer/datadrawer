@@ -781,17 +781,14 @@
     "integration": "Documented for future use"
   },
   {
-    "title": "Australian Health Workforce Data Tool API",
-    "url": "https://www.hwd.health.gov.au/datatool/",
-    "kind": "API reference",
-    "use": "The general site copyright notice covers personal and internal reproduction. Check the public reuse licence for the specific NHWDS profession-by-year table, then use its exported Open Data API query. Preserve suppression and distinguish headcount from full-time equivalents.",
+    "title": "Australian Health Workforce Data Tool",
+    "url": "https://hwd.health.gov.au/datatool/",
+    "kind": "Data download",
+    "use": "Data Drawer uses the published 2020–2024 headcounts of registered and employed practitioners. The Data Tool and dashboards also offer downloads. There is no workforce API. CoolCode uses public aggregates for non-commercial purposes with credit to the Commonwealth of Australia (Department of Health, Disability and Ageing). No departmental endorsement of CoolCode or its adaptations is implied.",
     "collections": [
-      "healthyears"
+      "ausworkforce"
     ],
-    "integration": "Documented for future use",
-    "candidate_api": {
-      "access": "Account API key, an exported public table definition and its public reuse licence"
-    }
+    "integration": "Reviewed annual headcounts by profession"
   },
   {
     "title": "UN Comtrade data reuse and attribution",

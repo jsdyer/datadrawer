@@ -70,6 +70,7 @@
       "canrecallupdates",
       "dinmarketdates",
       "npideactivations",
+      "ausworkforce",
       "ausmedicare",
       "englandae",
       "acsborder",
@@ -517,6 +518,7 @@
     "cfpbnorthwest": "Group published complaint entries by consumer state and the calendar year the CFPB received them. The aggregate requests return exact totals. Publication rules, awareness and reporting volumes change. The figures cannot measure the prevalence or merits of complaints.",
     "uscomplaints": "Each bar counts public database entries by the year the CFPB received the complaint. Only completed calendar years from 2012 are included. Publication takes time and totals can change. Coverage, reporting behaviour and products accepted have changed. Complaints are allegations and this count cannot tell us how common a problem is. The response breakdown uses the company response labels in this edition. Monetary relief is a category, not an amount. Earlier records also used a general relief category. Timeliness is a separate field. Neither measure tells us whether the consumer was satisfied.",
     "tcvehiclefile": "Transport Canada’s rolling 60-day file includes updated campaigns, including recalls originally issued in earlier years. Each campaign counts once per product category. A campaign can cover several categories or model years. Grouping by original issue year counts each recall number once.",
+    "ausworkforce": "Headcounts from the first table in Registered and Employed in Australia 2020–2024. The Department reports full-time equivalents separately. Each bar counts practitioners in the selected year.",
     "ausmedicare": "Financial year ending in June. Services Australia counts accepted services processed, including Child Dental Benefits Schedule services. One person may receive several services. Published totals and claiming channels are rounded independently.",
     "englandae": "Monthly activity across A&E department types in England. Admissions cover admissions via A&E. The long-wait clock starts at the decision to admit and ends at admission. Over-12-hour waits are included in over-four-hour waits. NHS England apportioned weekly activity for some early months. Values are rounded to whole counts.",
     "usrecallcamp": "The annual count uses the date NHTSA received the Part 573 report and counts each campaign number once across all affected models. Vehicle, equipment, child seat and tire campaigns use the publisher’s type codes. Only complete calendar years appear.",
@@ -5393,6 +5395,39 @@
       "next": "washington-consumer-complaints"
     },
     {
+      "k": "ausworkforce",
+      "id": "total",
+      "slug": "australian-health-workforce",
+      "title": "How many health practitioners were registered and employed in Australia?",
+      "label": "All 15 profession groups · published headcount",
+      "note": "The first table in Registered and Employed in Australia 2020–2024 lists annual headcounts. Compare a profession with the published total to see how its share changed. The Department reports full-time equivalents separately.",
+      "palette": "orchid",
+      "next": "australian-medical-practitioners",
+      "style": "bars"
+    },
+    {
+      "k": "ausworkforce",
+      "id": "medical",
+      "slug": "australian-medical-practitioners",
+      "title": "How many medical practitioners worked in Australia?",
+      "label": "Medical practitioners · registered and employed",
+      "note": "The first table counts all registered and employed medical practitioners, including specialists. A higher headcount alone cannot tell us whether it became easier to find a family doctor.",
+      "palette": "maple",
+      "next": "australian-nurses-and-midwives",
+      "style": "bars"
+    },
+    {
+      "k": "ausworkforce",
+      "id": "nursing",
+      "slug": "australian-nurses-and-midwives",
+      "title": "How many nurses and midwives worked in Australia?",
+      "label": "Nurses and midwives · registered and employed",
+      "note": "The Department combines nurses and midwives in one row. The first table reports headcounts for each year. The second gives a separate measure of full-time equivalents for 2024.",
+      "palette": "orchid",
+      "next": "australian-health-workforce",
+      "style": "bars"
+    },
+    {
       "k": "ausmedicare",
       "id": "total",
       "slug": "australian-medicare-services",
@@ -6245,6 +6280,7 @@
     "echowater": "https://echo.epa.gov/trends/loading-tool/get-data/state-statistics",
     "cfpbnorthwest": "https://www.consumerfinance.gov/data-research/consumer-complaints/",
     "tcvehiclefile": "https://open.canada.ca/data/en/dataset/1991fef6-9dfe-40e2-a0c6-19c60ddf4a02",
+    "ausworkforce": "https://hwd.health.gov.au/resources/data/summary-all.html",
     "ausmedicare": "https://www.servicesaustralia.gov.au/annual-report-2025-26?context=22",
     "englandae": "https://www.england.nhs.uk/statistics/statistical-work-areas/ae-waiting-times-and-activity/",
     "usrecallcamp": "https://www.nhtsa.gov/nhtsa-datasets-and-apis",
@@ -6660,6 +6696,11 @@
       "default": "or",
       "kind": "US state",
       "heading": "Compare state counts in the same receipt year"
+    },
+    "ausworkforce": {
+      "default": "medical",
+      "kind": "Profession",
+      "heading": "Compare Australian health workforce headcounts"
     },
     "ausmedicare": {
       "default": "bulk",

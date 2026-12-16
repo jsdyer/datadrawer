@@ -28,7 +28,13 @@ async function openMarket(){
     group.addEventListener('click',()=>{select.selectedIndex=i;read();});svg.append(group);
     if(i===0||i===rows.length-1)svg.append(draw('text',{x:x(i),y:175,'text-anchor':'middle'},date.slice(5)));
   });
-  function read(){const [date,mean,min,max]=rows[select.selectedIndex];output.textContent=date+' · Mean '+dollars.format(mean)+', low '+dollars.format(min)+', high '+dollars.format(max)+' per MWh.';}
+  function read(){
+    const [date,mean,min,max]=rows[select.selectedIndex];
+    output.textContent=date+' · Mean '+dollars.format(mean)+', low '+dollars.format(min)+', high '+dollars.format(max)+' per MWh.';
+    const detail=section.querySelector('[data-grid-day]');
+    detail.href='https://coolcode.ca/gridpulse/market-data/?date='+encodeURIComponent(date)+'#daily-prices';
+    detail.textContent='See '+date+' in Grid Pulse';
+  }
   section.querySelector('.market-controls').hidden=false;svg.hidden=false;
   select.onchange=read;select.selectedIndex=rows.length-1;read();
 }

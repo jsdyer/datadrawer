@@ -551,6 +551,7 @@ const guides = {
   oonivolume: { ispreportcard: "Compare seven Canadian internet networks, then explore the most common CCTS internet complaints by provider, province and year." },
   echowater: { pollutantledger: "Explore reports from familiar airports, breweries, factories and utilities. Map Canadian pollutant releases and inspect transfers, disposals and greenhouse gas histories." },
   cfpbnorthwest: { obsiledger: "Compare Canadian bank complaints by firm and year. Follow a number back to the report or find a published case like yours." },
+  ausworkforce: { doctorcompass: "Looking for care in Canada? Find the official primary care service and physician register for your province or territory." },
   ausmedicare: { doctorcompass: "Choose a province or territory to find the official route to primary care. Check a physician separately with the regulator that covers the practice." },
   englandae: { waitatlas: "Look up published surgery waits, explore Québec waiting lists and browse historical Ontario queues. Nine provinces have records, with different dates and measures." },
   usrecallcamp: { recallradar: "Compare Canadian recall and safety notices over the same months in three years. Explore the Salmonella spike or check a vehicle or child car seat." },
