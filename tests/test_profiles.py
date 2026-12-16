@@ -2,12 +2,15 @@ import calendar
 import json
 import pathlib
 import sys
+import tempfile
 import unittest
 from datetime import datetime, timedelta
 from unittest.mock import patch
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1] / "scripts"))
 from drawers import profiles as p
+from collect import add
+from lunar_sources import PREVIOUS, ROOT, releases
 
 
 class Profiles(unittest.TestCase):
@@ -91,6 +94,46 @@ class Profiles(unittest.TestCase):
             with self.assertRaises(ValueError):
                 read()
 
+    @patch("lunar_sources.datetime")
+    def test_only_complete_nasa_releases(self, clock):
+        clock.now.return_value = datetime(2026, 12, 16)
+        files = {str(y): {"data": f"jsons/years/mooninfo_{y}.json"} for y in (2026, 2027)}
+        manifest = {"years": files, "maxTime": "2027-12-31T23:00"}
+
+        def read():
+            return list(releases(json.dumps(manifest), 2026))
+
+        self.assertEqual([url for _, url, _ in read()], list(PREVIOUS))
+        for wrong in ("jsons/years/mooninfo_2027.json", "https://example.org/2026"):
+            files["2026"]["data"] = wrong
+            with self.assertRaisesRegex(ValueError, "2026"):
+                read()
+        del files["2026"]
+        with self.assertRaisesRegex(ValueError, "2026"):
+            read()
+        manifest["maxTime"] = "2027-12-30T23:00"
+        with self.assertRaisesRegex(ValueError, "coverage"):
+            read()
+        clock.now.return_value = datetime(2028, 1, 1)
+        with self.assertRaisesRegex(ValueError, "next annual"):
+            read()
+
+    def test_nasa_migration_preserves_editions_until_a_value_changes(self):
+        new = ROOT + "jsons/years/mooninfo_2026.json"
+        old = PREVIOUS[new]
+        meta = {"id": "moonlight", "period": "day", "adapter": "profiles"}
+        index = {"latest": {}}
+        with tempfile.TemporaryDirectory() as tmp:
+            directory = pathlib.Path(tmp)
+            for source, value, checked in ((old, 1, "a"), (new, 1, "b"), (new, 2, "c")):
+                rows = [{"id": "light", "name": "Light", "value": value}]
+                add(directory, index, "2026-01-01", source, rows, checked, meta=meta)
+            editions = json.loads((directory / "2026-01.json").read_text())
+            self.assertEqual(
+                [(e["source"], e["observed"]) for e in editions],
+                [(old, "a"), (new, "c")],
+            )
+
     def test_noon_on_leap_day(self):
         hours = [
             dict(
@@ -108,6 +151,8 @@ class Profiles(unittest.TestCase):
             dict(p.lunar_days(json.dumps(hours), 2028))["2028-02-29"],
             [384400, 40, 1864, 1],
         )
+        with self.assertRaisesRegex(ValueError, "full year"):
+            list(p.lunar_days(json.dumps(hours[:-1]), 2028))
         hours[12]["diameter"] = 2100
         with self.assertRaises(ValueError):
             list(p.lunar_days(json.dumps(hours), 2028))

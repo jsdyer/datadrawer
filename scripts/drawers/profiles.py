@@ -7,13 +7,13 @@ import json
 import math
 import re
 from collections import defaultdict
-from datetime import date, datetime, timedelta, timezone
-from urllib.parse import urljoin
+from datetime import date, datetime, timedelta
 from zoneinfo import ZoneInfo
 
 from bs4 import BeautifulSoup
 
 from drawers import DATA, get, now, read, row
+from lunar_sources import releases
 
 
 def unique(mapping, key, value):
@@ -241,25 +241,8 @@ def lunar_days(raw, year):
 
 
 def moon(meta, fetch):
-    y = meta["first_year"]
-    page = meta["url"]
-    while page:
-        doc = BeautifulSoup(fetch(str(y), page), "html.parser")
-        links = [
-            (a.get_text(" ", strip=True), urljoin(page, a["href"]))
-            for a in doc.select("a[href]")
-        ]
-        urls = {
-            u
-            for _, u in links
-            if re.fullmatch(
-                r"https://svs\.gsfc\.nasa\.gov/vis/[a-z0-9/]+/mooninfo_"
-                + str(y)
-                + r"\.json",
-                u,
-            )
-        }
-        (url,) = urls
+    raw = fetch("moon-manifest", meta["feed"])
+    for y, url, page in releases(raw, meta["first_year"]):
         for day, p in lunar_days(fetch("moon" + str(y), url), y):
             rows = [
                 row(
@@ -292,19 +275,6 @@ def moon(meta, fetch):
                 )
             ]
             yield day, url, rows
-        y += 1
-        # Follow NASA's own next north-up release when available. Never guess an ID.
-        pages = {
-            u.rstrip("/") + "/"
-            for label, u in links
-            if re.fullmatch(r"(?:\d+: )?Moon Phase and Libration, " + str(y), label)
-            and re.fullmatch(r"https://svs\.gsfc\.nasa\.gov/\d+/?", u)
-        }
-        if len(pages) > 1:
-            raise ValueError("Ambiguous next NASA release")
-        page = next(iter(pages), None)
-    if y <= datetime.now(timezone.utc).year:
-        raise ValueError("Check for NASA’s next annual release")
 
 
 def collect_source(meta, seed, index, errors):

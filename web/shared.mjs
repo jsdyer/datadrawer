@@ -7,6 +7,11 @@ export function el(tag, text, cls) {
 }
 // Keep archived hashes intact and send visitors to the replacement export.
 export function currentExport(url) {
+  const lunar = "https://science.nasa.gov/specials/apps/dial-a-moon/jsons/years/";
+  if (url === "https://svs.gsfc.nasa.gov/vis/a000000/a005500/a005587/mooninfo_2026.json")
+    return lunar + "mooninfo_2026.json";
+  if (url === "https://svs.gsfc.nasa.gov/vis/a000000/a005600/a005691/mooninfo_2027.json")
+    return lunar + "mooninfo_2027.json";
   return String(url).replace(
     /^(https:\/\/data\.(?:novascotia\.ca|calgary\.ca|seattle\.gov))\/api\/views\/([a-z0-9]{4}-[a-z0-9]{4})\/rows\.csv\?accessType=DOWNLOAD$/,
     "$1/api/v3/views/$2/export.csv",

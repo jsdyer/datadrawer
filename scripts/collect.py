@@ -2,6 +2,7 @@
 
 from archive import *
 from municipal_csv import previous_download
+from lunar_sources import PREVIOUS as PREVIOUS_MOON
 from importlib import import_module
 import argparse, math, re
 
@@ -33,6 +34,8 @@ def add(folder, index, period, source, rows, observed, revision="", *, meta=None
     # A replacement URL alone must not create a new edition or change its date.
     prior = index["latest"].get(period, {}).get("hash")
     legacy = previous_download(source)
+    if meta.get("id") == "moonlight":
+        legacy = PREVIOUS_MOON.get(source)
     if prior == h or (legacy and prior == sha(dump([rows, legacy]))):
         index["latest"][period]["revision"] = revision
         return

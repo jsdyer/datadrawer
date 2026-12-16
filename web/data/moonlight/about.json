@@ -12,10 +12,11 @@
   "first_year": 2026,
   "minimum_periods": 730,
   "publisher": "NASA’s Scientific Visualization Studio",
-  "url": "https://svs.gsfc.nasa.gov/5587/",
-  "terms": "NASA SVS usage information",
-  "licence": "https://svs.gsfc.nasa.gov/help/",
+  "url": "https://science.nasa.gov/specials/apps/dial-a-moon/",
+  "feed": "https://science.nasa.gov/specials/apps/dial-a-moon/jsons/manifest.json",
+  "terms": "NASA images and media guidelines",
+  "licence": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
   "attribution": "Calculations from Moon Phase and Libration by NASA’s Scientific Visualization Studio, Ernie Wright. CoolCode draws the disk.",
   "keywords": "moon lunar orbit phases full crescent supermoon astronomy earth perigee apogee size distance",
-  "notes": "NASA calculates the view from Earth’s centre. We take one sample per day at 12:00 UTC, including future dates. Distance joins the two centres. One degree spans 3,600 arcseconds. The disk shows the sunlit fraction and apparent size on a fixed scale. Its bright side follows waxing or waning in a simplified northern view. Local orientation, terrain and weather vary. A daily sample can miss the exact full phase or closest approach. Open the year’s NASA page for hourly values."
+  "notes": "NASA calculates the view from Earth’s centre. We take one sample per day at 12:00 UTC, including future dates. Distance joins the two centres. One degree spans 3,600 arcseconds. The disk shows the sunlit fraction and apparent size on a fixed scale. Its bright side follows waxing or waning in a simplified northern view. Local orientation, terrain and weather vary. A daily sample can miss the exact full phase or closest approach. Open NASA’s Dial-A-Moon for other times."
 }
