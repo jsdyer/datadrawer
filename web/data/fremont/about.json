@@ -13,7 +13,7 @@
   "minimum_periods": 160,
   "publisher": "Seattle Department of Transportation",
   "url": "https://data.seattle.gov/d/65db-xm6k",
-  "feed": "https://data.seattle.gov/api/views/65db-xm6k/rows.csv?accessType=DOWNLOAD",
+  "feed": "https://data.seattle.gov/api/v3/views/65db-xm6k/export.csv",
   "terms": "City of Seattle · Public Domain",
   "licence": "https://data.seattle.gov/api/views/65db-xm6k.json",
   "attribution": "Computed from the City of Seattle’s Fremont Bridge combined bicycle and scooter counter, both sidewalk sensors.",

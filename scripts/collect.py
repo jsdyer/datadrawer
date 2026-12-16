@@ -1,6 +1,7 @@
 """A drawer owns its source, history, check state and errors. No cross-drawer joins."""
 
 from archive import *
+from municipal_csv import previous_download
 from importlib import import_module
 import argparse, math, re
 
@@ -29,7 +30,10 @@ def add(folder, index, period, source, rows, observed, revision="", *, meta=None
         bucket = (period[:7] if meta.get("period") == "day" else period[:3] + "0s") + ".json"
     rows.sort(key=lambda r: r["id"])
     h = sha(dump([rows, source]))
-    if index["latest"].get(period, {}).get("hash") == h:
+    # A replacement URL alone must not create a new edition or change its date.
+    prior = index["latest"].get(period, {}).get("hash")
+    legacy = previous_download(source)
+    if prior == h or (legacy and prior == sha(dump([rows, legacy]))):
         index["latest"][period]["revision"] = revision
         return
     versions = read(folder / bucket, [])

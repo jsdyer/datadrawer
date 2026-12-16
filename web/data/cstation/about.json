@@ -9,7 +9,7 @@
   "minutes": 10080,
   "cadence": "Checked weekly",
   "period": "year",
-  "feed": "https://data.calgary.ca/api/views/3u7d-jj5c/rows.csv?accessType=DOWNLOAD",
+  "feed": "https://data.calgary.ca/api/v3/views/3u7d-jj5c/export.csv",
   "adapter": "historical",
   "reader": "public_series",
   "related": "",

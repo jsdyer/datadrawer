@@ -247,6 +247,12 @@ class Archive(unittest.TestCase):
                     GITHUB_OUTPUT="",
                 ),
             ):
+                def municipal_response(url):
+                    if url.endswith("?$select=count(*)"):
+                        return b'[{"count":"1"}]'
+                    self.assertTrue(url.endswith("/api/v3/views/3u7d-jj5c/export.csv"))
+                    return fetch.return_value
+                fetch.side_effect = municipal_response
                 for year in [2024, 2025, 2026]:
                     fetch.return_value = (
                         f"Year,Station,Boardings\n{year},City Hall,10\n".encode()

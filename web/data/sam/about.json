@@ -14,7 +14,7 @@
   "related": "",
   "publisher": "Province of Nova Scotia · Shubenacadie Wildlife Park",
   "url": "https://data.novascotia.ca/d/4y37-h2yu",
-  "feed": "https://data.novascotia.ca/api/views/4y37-h2yu/rows.csv?accessType=DOWNLOAD",
+  "feed": "https://data.novascotia.ca/api/v3/views/4y37-h2yu/export.csv",
   "terms": "Open Government Licence – Nova Scotia",
   "licence": "https://support.novascotia.ca/services/open-data-portal-licence",
   "attribution": "Contains information licensed under the Open Government Licence – Nova Scotia.",

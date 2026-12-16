@@ -380,7 +380,12 @@ def records(meta, fetch, *, offline=False):
 
 
 def collect_source(meta, seed, index, errors):
+    import municipal_csv
     def fetch(key, url, body=None, *, accept=None, credential=None):
+        if municipal_csv.EXPORT.fullmatch(url):
+            if seed:
+                return municipal_csv.validated_csv((seed / ("src-" + key)).read_bytes())
+            return municipal_csv.download(url, get)
         if seed:
             return (seed / ("src-" + key)).read_bytes()
         if credential:

@@ -5,9 +5,16 @@ export function el(tag, text, cls) {
   if (cls) n.className = cls;
   return n;
 }
+// Keep archived hashes intact and send visitors to the replacement export.
+export function currentExport(url) {
+  return String(url).replace(
+    /^(https:\/\/data\.(?:novascotia\.ca|calgary\.ca|seattle\.gov))\/api\/views\/([a-z0-9]{4}-[a-z0-9]{4})\/rows\.csv\?accessType=DOWNLOAD$/,
+    "$1/api/v3/views/$2/export.csv",
+  );
+}
 export function link(text, url) {
   const a = el("a", text);
-  const u = new URL(url, location.href);
+  const u = new URL(currentExport(url), location.href);
   if (u.origin === location.origin || u.protocol === "https:") a.href = u.href;
   return a;
 }

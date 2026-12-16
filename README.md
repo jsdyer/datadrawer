@@ -599,3 +599,8 @@ To expand a comparison, update the corresponding `web/data/<id>/about.json` labe
 - [Estonian sales](https://coolcode.ca/datadrawer/world/?topic=sales) uses RIK’s annual report indicators and geographic sales files. For each reporting year count each matched report with positive sales once per destination and once in the total. Report codes are used in memory only. Exclude unmatched reports. The share measures how often a market was named. Trade values and market share require different sources. The latest year is provisional.
 
 The scheduled collector checks oil weekly and sales and fisheries every 30 days. Follow the existing collect, test and publish steps. Use `python scripts/collect.py --only islandstats --force`, substituting `oilpace` or `estsales` as needed. To add series, edit the respective mapping in scripts/drawers/islandstats.py or northern.py and the collection’s web/data/<id>/about.json. Confirm the units, full baseline and year coverage, then test the paired view, its CSV and credit lines. Source URLs and licences travel with each edition. Keep bulk files separate from API services in the register.
+
+
+### Municipal CSV checks
+
+The Calgary transit and station tables, Nova Scotia birth, marriage and groundhog records, and Seattle Fremont Bridge counts use the publisher’s version 3 export. Each fresh download must agree with the independent row count for the same dataset and contain complete rows. The importer accepts grouped thousands in numeric fields and preserves commas in place names. Stored editions keep their original source and fingerprint. Their links open the equivalent current download. A URL migration alone does not count as a new observation.

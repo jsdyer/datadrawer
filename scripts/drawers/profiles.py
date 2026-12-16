@@ -308,7 +308,12 @@ def moon(meta, fetch):
 
 
 def collect_source(meta, seed, index, errors):
+    import municipal_csv
     def fetch(key, url):
+        if municipal_csv.EXPORT.fullmatch(url):
+            if seed:
+                return municipal_csv.validated_csv((seed / ("src-" + key)).read_bytes())
+            return municipal_csv.download(url, get)
         return (seed / ("src-" + key)).read_bytes() if seed else get(url)
 
     readers = {
