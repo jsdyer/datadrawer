@@ -1,6 +1,6 @@
 import { exhibits as exhibitLinks } from "./routes.mjs";
 import { $, el, link, get, fmt, stamp, download as saveCSV } from "./shared.mjs";
-import { prepare, match, mix, dateText, neighbour } from "./mix.mjs";
+import { prepare, match, findExhibits, mix, dateText, neighbour } from "./mix.mjs";
 import { destinations, glowPlace } from "./tools.mjs";
 import { puzzle } from "./guess.mjs";
 import { poster } from "./poster.mjs";
@@ -744,6 +744,14 @@ function render(restore = batch) {
   $("exitStream").href = p.shelf === "world" ? "?shelf=world" : "./";
   filters(stream && $("filterStream").getAttribute("aria-expanded") === "true");
   observer?.disconnect();
+  const related = $("relatedExhibits");
+  const exhibits = findExhibits(p.q);
+  related.hidden = !exhibits.length;
+  related.replaceChildren();
+  if (exhibits.length) {
+    related.append(el("strong", exhibits.length === 1 ? "Related exhibit" : "Related exhibits"));
+    for (const { label, url } of exhibits) related.append(link(label + " →", url));
+  }
   const matched = match(cards, p, saved);
   const deck = stream ? explore(matched, seed) : mix(matched, seed);
   $("quickFind").hidden = stream || !!(p.q || p.card || p.group || p.shelf || p.guess || p.topic || p.period);
@@ -811,7 +819,7 @@ function render(restore = batch) {
         "h2",
         p.shelf === "saved"
           ? "No saved charts match yet"
-          : "No charts match this combination",
+          : exhibits.length ? "No separate charts match these filters" : "No charts match this combination",
       ),
       el(
         "p",

@@ -202,3 +202,27 @@ export const dateText = (t, rate) =>
       : t.includes("T")
         ? t.slice(0, 16).replace("T", " ") + " UTC"
         : t;
+
+// These are interactive exhibits outside the wall's chart catalogue. Keep
+// them out of counts, guesses and the shuffle, even when a search finds both.
+const exhibits = [
+  ["revisions", "Compare saved editions", "what changed revisions honey harvest"],
+  ["life-in-minutes", "Life in Minutes · weekday and weekend clocks", "two clocks time use sleep asleep"],
+  ["rail-freight", "Rail freight by month", "train railway seasons wheat cargo"],
+  ["deep-climate", "Deep Climate · 800,000 years of Antarctic ice cores", "icecore icecores Antarctica CO₂ carbon dioxide Mauna Loa 800000 years"],
+  ["waste", "Waste Ledger · disposal and diversion", "garbage recycling plastic plastics"],
+  ["building-energy", "Energy use in Ontario buildings", "library libraries properties"],
+  ["minerals", "Canadian metals · production and trade", "minerals copper iron aluminum nickel"],
+  ["emissions", "Canada’s greenhouse gas emissions", "Canada sectors GHG emissions"],
+  ["debt-service", "Household debt payments", "debt service mortgage interest"],
+  ["measurement", "Measurement Canada inspections", "inspected devices scales meters"],
+];
+
+export function findExhibits(query) {
+  const words = clean(query).split(" ").filter((w) => w && !["of", "the", "in"].includes(w));
+  if (!words.some((w) => w.length >= 3)) return [];
+  return exhibits.filter(([path, label, terms]) => {
+    const tokens = clean([path, label, terms].join(" ")).split(" ").flatMap(forms);
+    return words.every((w) => forms(w).some((v) => tokens.includes(v)));
+  }).map(([path, label]) => ({ url: "./" + path + "/", label }));
+}

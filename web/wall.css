@@ -918,3 +918,15 @@ body:has(main.wall) .drawer-views a { flex: none; font-size: .94rem }
 .exhibitStrip a:focus-visible {outline:3px solid #b95b21;outline-offset:3px}
 @media(max-width:850px){.exhibitStrip a{padding:.55rem;gap:.45rem}.exhibitStrip svg{width:2rem}}
 @media(max-width:720px){.exhibitStrip{grid-template-columns:1fr 1fr;gap:.4rem}.exhibitStrip a{font-size:.8rem}.exhibitStrip strong{font-size:.93rem}.exhibitStrip a:last-child{grid-column:1/-1;justify-content:center}.exhibitStrip a:last-child strong{display:inline;margin-right:.6rem}.exhibitStrip svg{display:none}}
+#relatedExhibits:not([hidden]) {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: .35rem 1rem;
+  margin-block: .65rem;
+  padding: .65rem .85rem;
+  background: #e3f2ed;
+  color: #113d49;
+  border-left: .3rem solid #25685e;
+}
+#relatedExhibits a { color: #10444d; font-weight: 650; text-decoration: underline }
