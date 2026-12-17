@@ -705,7 +705,8 @@
       "note": "Monthly non-intermodal freight loaded in Canada. The month a railway loads grain can differ from when a producer delivers it.",
       "new_chart": true,
       "recent": true,
-      "exhibit": "rail-freight"
+      "exhibit": "rail-freight",
+      "next": "canadian-copper"
     },
     {
       "k": "caemissions",
@@ -718,7 +719,8 @@
       "note": "Figures from the latest saved inventory exclude land use, land-use change and forestry. Choose a year to compare revisions.",
       "new_chart": true,
       "recent": true,
-      "exhibit": "emissions"
+      "exhibit": "emissions",
+      "next": "ontario-library-emissions"
     },
     {
       "k": "debtservice",
@@ -731,7 +733,8 @@
       "note": "The Canadian household sector’s principal and interest payments as a share of disposable income before interest. Seasonally adjusted.",
       "new_chart": true,
       "recent": true,
-      "exhibit": "debt-service"
+      "exhibit": "debt-service",
+      "next": "extra-bedroom"
     },
     {
       "k": "socialtime",
@@ -744,7 +747,8 @@
       "note": "Seven time-use surveys. Excludes sleep and personal care. Survey methods changed, and being alone does not measure loneliness.",
       "new_chart": true,
       "recent": true,
-      "exhibit": "life-in-minutes/?view=alone"
+      "exhibit": "life-in-minutes/?view=alone",
+      "next": "canada-debt-payments"
     },
     {
       "k": "wastediversion",
@@ -757,7 +761,8 @@
       "note": "Reported tonnes entering diversion programmes. The dates are survey years and processing can lead to further losses.",
       "new_chart": true,
       "recent": true,
-      "exhibit": "waste/?material=Plastics"
+      "exhibit": "waste/?material=Plastics",
+      "next": "canada-time-alone"
     },
     {
       "k": "onbuildingenergy",
@@ -770,7 +775,8 @@
       "note": "Median annual energy use per square metre for Ontario library properties matched across the published years. Weather and hours of use can differ.",
       "new_chart": true,
       "recent": true,
-      "exhibit": "building-energy"
+      "exhibit": "building-energy",
+      "next": "canada-disposal"
     },
     {
       "k": "cametals",
@@ -783,7 +789,8 @@
       "note": "Monthly recoverable copper production. Trade figures cover different product forms and are measured in dollars.",
       "new_chart": true,
       "recent": true,
-      "exhibit": "minerals"
+      "exhibit": "minerals",
+      "next": "copper-ore-exports"
     },
     {
       "k": "camineraltrade",
@@ -796,7 +803,8 @@
       "note": "Monthly trade values in current dollars can change with both prices and quantities.",
       "new_chart": true,
       "recent": true,
-      "exhibit": "minerals"
+      "exhibit": "minerals",
+      "next": "canada-ghg"
     },
     {
       "k": "wastedisposal",
@@ -809,7 +817,8 @@
       "note": "The national series combines residential and non-residential sources. Survey coverage differs from household waste alone.",
       "new_chart": true,
       "recent": true,
-      "exhibit": "waste"
+      "exhibit": "waste",
+      "next": "canada-diverted-plastics"
     },
     {
       "k": "onbuildingghg",
@@ -822,7 +831,8 @@
       "note": "Median greenhouse gas intensity of library properties in the matched Ontario public buildings sample.",
       "new_chart": true,
       "recent": true,
-      "exhibit": "building-energy/?metric=ghg"
+      "exhibit": "building-energy/?metric=ghg",
+      "next": "ontario-library-energy"
     },
     {
       "k": "nsboardings",
