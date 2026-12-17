@@ -1,7 +1,7 @@
 import { exhibits as exhibitLinks } from "./routes.mjs";
 import { $, el, link, get, fmt, stamp, download as saveCSV } from "./shared.mjs";
 import { prepare, match, findExhibits, mix, dateText, neighbour } from "./mix.mjs";
-import { destinations, glowPlace } from "./tools.mjs";
+import { destinations, glowPlace, retailSearch } from "./tools.mjs";
 import { puzzle } from "./guess.mjs";
 import { poster } from "./poster.mjs";
 
@@ -744,6 +744,9 @@ function render(restore = batch) {
   $("exitStream").href = p.shelf === "world" ? "?shelf=world" : "./";
   filters(stream && $("filterStream").getAttribute("aria-expanded") === "true");
   observer?.disconnect();
+  const retail = !stream && retailSearch(p.q);
+  $("relatedPrices").hidden = !retail;
+  $("relatedPrices").replaceChildren(...(retail ? [link(retail.label, retail.path)] : []));
   const related = $("relatedExhibits");
   const exhibits = findExhibits(p.q);
   related.hidden = !exhibits.length;

@@ -1,5 +1,5 @@
-import { destinations, glowPlace, linkedNames, visitMeasures } from "./tools.mjs";
-import { $, el, fold, fmt, get, svg } from "./shared.mjs";
+import { destinations, glowPlace, retailSearch, linkedNames, visitMeasures } from "./tools.mjs";
+import { $, el, link, fold, fmt, get, svg, seriesTerms } from "./shared.mjs";
 import { reading, selectEvents, decorate, spread } from "./findings.mjs";
 export const yearOnly = (k, d) => k === "licences" || d.period === "year";
 export function monthFor(periods, p) {
@@ -39,13 +39,23 @@ export function rank(index, meta, query, scope = "") {
       );
     const title = normalize(d.name);
     const titleScore = phrase && title.includes(phrase) ? 6 : 0;
+    const scoped = ["localcpi", "carents", "cavacancy", "grocer"].includes(k)
+      ? seriesTerms(cards.map(row => row[1])) : null;
+    const filters = words
+      .filter(w => !scoped || words.length === 1 || !["in", "of", "the"].includes(w))
+      .map(w => k === "grocer" && w === "egg" ? "eggs" : w);
     const matches = [];
     for (const [id, name, unit, line, count] of cards) {
       const place = k === "glow" ? glowPlace(id) : "";
       const narrow = normalize(name + " " + id + " " + unit + " " + place);
-      const has = (s, w) =>
-        w.length < 3 ? (" " + s + " ").includes(" " + w + " ") : s.includes(w);
-      if (!words.every((w) => has(narrow, w) || has(broad, w))) continue;
+      const has = (s, w) => {
+        // "Toronto rent" should find rentals, never the Brentwood library.
+        if (w === "rent" || w === "rents") return /\brents?\b|\brentals?\b/.test(s);
+        return w.length < 3 ? (" " + s + " ").includes(" " + w + " ") : s.includes(w);
+      };
+      if (!filters.every((w) => scoped?.has(w)
+        ? (" " + normalize(name) + " ").includes(" " + w + " ")
+        : has(narrow, w) || has(broad, w))) continue;
       let score = words.reduce((v, w) => v + (has(narrow, w) ? 4 : 0), 0);
       if (phrase) {
         const label = normalize(name);
@@ -296,6 +306,9 @@ export async function discover(meta, open) {
     year.disabled = random;
     $("surprise").textContent = kind.value ? "↻ Shuffle" : "✦ Surprise me";
     reading(search.value, scope.value);
+    const retail = retailSearch(search.value);
+    $("relatedPrices").hidden = !retail;
+    $("relatedPrices").replaceChildren(...(retail ? [link(retail.label, retail.path)] : []));
     document.dispatchEvent(new Event("drawersearch"));
     let hits = rank(index, meta, search.value, scope.value).filter(
       (h) => h.count,

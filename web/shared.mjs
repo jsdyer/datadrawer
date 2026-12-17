@@ -81,6 +81,12 @@ export const fold = (s) =>
     .normalize("NFD")
     .replace(/\p{M}/gu, "")
     .toLowerCase();
+// Place and spending category names can also occur in collection keywords.
+// Require them on the series itself. Keep national searches collection-wide.
+export function seriesTerms(names) {
+  return new Set(fold(names.join(" ")).split(/[^\p{L}\p{N}]+/u)
+    .filter(w => w.length >= 3 && w !== "canada"));
+}
 export function download(name, text, type) {
   const a = el("a");
   a.download = name;

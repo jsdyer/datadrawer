@@ -1,4 +1,4 @@
-import { fold } from "./shared.mjs";
+import { fold, seriesTerms } from "./shared.mjs";
 import { linkedNames, origin } from "./tools.mjs";
 const clean = (s) =>
   fold(s)
@@ -8,6 +8,7 @@ const clean = (s) =>
 // Match whole words and their beginnings, so rain finds rainfall without
 // finding trains. Only a complete related tool name broadens the search.
 const aliases = new Map([
+  ["egg", ["egg", "eggs"]],
   ["baby", ["baby", "birth"]],
   ["babies", ["baby", "birth"]],
   ["plane", ["airline", "aviation", "aircraft"]],
@@ -36,7 +37,14 @@ export function prepare(index) {
       tools: linkedNames(k).map(clean),
       subject: clean(d.topic),
     });
+  for (const c of index.cards) {
+    if (!c.seriesNames) continue;
+    const group = groups.get(c.k);
+    group.seriesTerms ??= new Set();
+    for (const word of seriesTerms(c.seriesNames)) group.seriesTerms.add(word);
+  }
   return index.cards.map((c) => ({
+    ...(c.seriesNames ? { seriesText: " " + clean(c.seriesNames.join(" ")) + " " } : {}),
     ...c,
     group: groups.get(c.k),
     text:
@@ -99,6 +107,10 @@ export function match(cards, p, saved) {
     if (["fred", "federal reserve economic data", "economic history"].includes(query))
       return c.group.searchText.includes(" economic history ");
     if (exactTopic) return c.group.subject === query;
+    if (c.seriesText && words.some(variants =>
+      variants.some(w => c.group.seriesTerms.has(w)) &&
+      !variants.some(w => c.seriesText.includes(" " + w + " "))
+    )) return false;
     if (!broad.has(c.k)) {
       const tools = c.group.tools
         .filter((t) => phrase.includes(" " + t + " "))

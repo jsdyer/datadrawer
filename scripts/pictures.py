@@ -546,6 +546,10 @@ class Pictures:
                     and style != "log"
                     and not d.get("categorical")
                     and not other,
+                    # Keep the actual series names separate from story notes. A note
+                    # about Iqaluit's coverage should not make it a Halifax series.
+                    **({"seriesNames": [name] + ([names[other]["name"]] if other else [])}
+                       if k in ("carents", "cavacancy", "localcpi") else {}),
                     words=" ".join(
                         [
                             unit,

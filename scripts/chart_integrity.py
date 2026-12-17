@@ -115,7 +115,12 @@ def audit_charts(stage):
                         or doc["archive"] != ref["file"] or doc["hash"] != ref["hash"]):
                     raise ValueError(f"Wrong interactive exhibit on {slug}")
                 continue
-            cells += verify_points(card, doc, series, units, partners.get((k, card["id"])))
+            partner = partners.get((k, card["id"]))
+            cells += verify_points(card, doc, series, units, partner)
+            if k in ("carents", "cavacancy", "localcpi") or "seriesNames" in card:
+                expected = [labels[card["id"]]] + ([labels[partner]] if partner else [])
+                if card.get("seriesNames") != expected:
+                    raise ValueError(f"Search labels differ from source series on {slug}")
             if k in config.get("comparisons", {}):
                 name = doc["comparison"]["file"]
                 if comparison_file is None:

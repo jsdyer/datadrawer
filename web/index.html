@@ -108,6 +108,7 @@
 <button id="blind" type="button" aria-pressed="false">Guess first</button>
 </form>
 <div id="quickFind" hidden><a href="?shelf=recent">Just added</a><span>Try</span><button type="button" data-example="ferry">Halifax</button><button type="button" data-example="eggs-price">Eggs</button><button type="button" data-example="honey">Honey</button><button type="button">Inflation</button></div>
+<nav id="relatedPrices" aria-label="Related retail prices" hidden></nav>
 <nav id="relatedExhibits" aria-label="Related exhibits" aria-live="polite" hidden></nav>
 <div id="wallStatus"><span id="tally" role="status">From the archive</span><a id="clearWall" href="./" hidden>Clear filters</a></div>
 <noscript>Here are four stories from the collection. Enable JavaScript to shuffle, search and inspect each reading.</noscript>
@@ -143,6 +144,7 @@
 <label>Year<input aria-label="Discovery year" type="search" id="eventYear" inputmode="numeric" maxlength="4" placeholder="Any year"></label>
 <button type="button" id="allCharts" hidden>Back to all charts</button></div>
 <details id="howFind" hidden><summary>How are these picked?</summary><p>Each high or low is the extreme in one saved series. Each rise or drop is its largest change in original units between consecutive reporting periods. These four searches need at least five readings. If several dates tie, we show the latest.</p><p>Overtakes compare selected pairs in matching units. The leader must switch between two consecutive observations. We skip gaps and ties. The year filter uses the later date. A change can reflect seasonality, revised methods or coverage. Open a card to see the full history and sources.</p></details>
+<nav id="relatedPrices" aria-label="Related retail prices" hidden></nav>
 <nav id="askDrawer" class="compareLinks" aria-label="Questions matching this search" hidden></nav><section id="reading" hidden aria-label="Related historical sources"></section>
 <p id="found" aria-live="polite">Loading the chart index…</p><div id="gallery" class="cards"></div><button id="showMore" hidden>More charts</button>
 <nav id="comparisons" class="compareLinks" aria-label="Example comparisons"><strong>Try a comparison</strong>

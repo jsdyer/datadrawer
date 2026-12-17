@@ -23,7 +23,17 @@ def check_wall(page, url):
     page.locator("#quickFind").get_by_text("Eggs", exact=True).click()
     expect(card).to_have_attribute("data-slug", "eggs-price")
     expect(card.locator("a.handoff")).to_have_attribute("href", re.compile(r".*priceatlas/\?product=v1353834290&"))
+    page.fill("#q", "Halifax inflation")
+    expect(page.locator("#prints [data-slug=halifax-vancouver-inflation]")).to_be_visible()
+    expect(page.locator("#prints [data-slug]")).to_have_count(1)
+    page.fill("#q", "rent in Halifax")
+    expect(page.locator("#prints [data-slug=extra-bedroom] a.handoff")).to_have_attribute(
+        "href", re.compile(r".*/housing-pulse/\?.*market=Halifax%2C"))
+    page.fill("#q", "milk prices")
+    expect(page.locator("#relatedPrices a")).to_have_attribute(
+        "href", re.compile(r".*/priceatlas/\?product=v1353834283&"))
     page.fill("#q", "ice cores")
+    expect(page.locator("#relatedPrices")).to_be_hidden()
     exhibit = page.locator("#relatedExhibits a")
     expect(exhibit).to_be_visible()
     expect(exhibit).to_have_attribute("href", re.compile(r".*/deep-climate/$"))

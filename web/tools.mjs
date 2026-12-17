@@ -1096,6 +1096,52 @@ const groceryProducts = new Map([
   ["flour", ["v1353834329", "wheat flour, 2.5 kg"]],
   ["sugar", ["v1353834330", "white sugar, 2 kg"]],
 ]);
+function retailPath(product) {
+  return "/priceatlas/?" + new URLSearchParams({product, areas:"CA,BC,ON,NS"}) + "#explore";
+}
+
+// Today's retail series is a different dataset. Never count this as an archive
+// match or pass through a historical date, location, or arbitrary search text.
+export function retailSearch(term) {
+  const query = String(term ?? "").toLowerCase().trim().replace(/\s+/g, " ");
+  const food = query.replace(/^(?:prices?|cost) of /, "").replace(/ (?:prices?|cost)$/, "");
+  const item = /^(?:milk|(?:1 ?(?:l|litre|liter)|1000 ?ml) milk|milk (?:1 ?(?:l|litre|liter)|1000 ?ml))$/.test(food)
+    ? ["v1353834283", "milk, 1 L"]
+    : groceryProducts.get(food === "egg" ? "eggs" : food);
+  return item && {label:"Compare recent Canadian prices for " + item[1] + " in Price Atlas →", path:retailPath(item[0])};
+}
+
+// Reviewed two-bedroom asking rent markets in Housing Pulse. Keep this
+// keyed by stable source row ID. A former series or a metro subdivision
+// with no direct equivalent should open the general comparison.
+const rentMarkets = {
+  carents: {
+    r10: "Halifax", r67: "Barrie", r70: "Brantford",
+    r146: "Calgary", r33: "Drummondville", r148: "Edmonton",
+    r18: "Fredericton", r121: "Greater Sudbury", r81: "Guelph",
+    r85: "Hamilton", r168: "Kamloops", r169: "Kelowna",
+    r90: "Kingston", r153: "Lethbridge", r96: "London",
+    r20: "Moncton", r46: "Montréal", r172: "Nanaimo",
+    r104: "Oshawa", r110: "Peterborough", r48: "Québec",
+    r156: "Red Deer", r140: "Regina", r22: "Saint John",
+    r141: "Saskatoon", r56: "Sherbrooke", r6: "St. John's",
+    r122: "Thunder Bay", r125: "Toronto", r184: "Vancouver",
+    r186: "Victoria", r128: "Windsor", r134: "Winnipeg",
+    r162: "Chilliwack",
+  },
+  cavacancy: {
+    v5: "Halifax", v32: "Barrie", v33: "Brantford",
+    v2: "Calgary", v4: "Edmonton", v22: "Greater Sudbury",
+    v34: "Guelph", v6: "Hamilton", v35: "Kelowna",
+    v31: "Kingston", v8: "London", v36: "Moncton",
+    v11: "Oshawa", v37: "Peterborough", v15: "Québec",
+    v16: "Regina", v18: "Saint John", v20: "Saskatoon",
+    v21: "Sherbrooke", v19: "St. John's", v23: "Thunder Bay",
+    v24: "Toronto", v26: "Vancouver", v27: "Victoria",
+    v28: "Windsor", v29: "Winnipeg", v10: "Montréal",
+  },
+};
+
 export function destinations(k, id, other = "", period = "") {
   const guide = { ...guides[k] };
   const item = k === "grocer" && groceryProducts.get(id);
@@ -1148,16 +1194,16 @@ export function destinations(k, id, other = "", period = "") {
       handoff = "Explore annual Halifax traffic in Terminal Pulse →";
     }
     if (tool === "housing-pulse" && (k === "carents" || k === "cavacancy")) {
-      // Explicitly reviewed markets. Never infer a city from a retired series name.
-      const cities = k === "carents" ? {r10:"Halifax", r184:"Vancouver"} : {v5:"Halifax", v26:"Vancouver"};
+      const cities = rentMarkets[k];
       if (Object.hasOwn(cities, id)) {
-        path += query({measure:"Average asking rent", unit:"Apartment - 2 bedrooms",
-          market:cities[id] + ", Census metropolitan area (CMA)"}) + "#content";
+        const market = cities[id] + ", Census metropolitan area (CMA)";
+        path += query({measure:"Average asking rent", unit:"Apartment - 2 bedrooms", market}) + "#content";
         handoff = "See recent two-bedroom asking rents in " + cities[id] + " →";
+        description = "Two-bedroom asking rents in " + cities[id] + " from a separate quarterly survey. The measure and dates differ.";
       }
     }
     if (tool === "priceatlas" && item) {
-      path += "?" + new URLSearchParams({product:item[0], areas:"CA,BC,ON,NS"}) + "#explore";
+      path = retailPath(item[0]);
       handoff = "Compare recent Canadian prices for " + item[1] + " →";
     }
     if (tool === "priceatlas" && area) {

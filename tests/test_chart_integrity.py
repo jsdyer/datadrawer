@@ -57,6 +57,13 @@ class ChartIntegrity(unittest.TestCase):
     def test_sparse_dates_missing_secondary_and_real_zero(self):
         self.assertEqual(self.check(), dict(cards=2, cells=11, comparisons=1))
 
+    def test_correct_numbers_cannot_hide_swapped_place_names(self):
+        self.cards[0]["seriesNames"] = ["Town A", "Town B"]
+        self.check()
+        self.cards[0]["seriesNames"].reverse()
+        with self.assertRaisesRegex(ValueError, "Search labels"):
+            self.check()
+
     def test_equal_size_series_swap(self):
         self.docs["a"]["points"][2][1:] = [7, 2]
         with self.assertRaisesRegex(ValueError, "Reading differs"):
