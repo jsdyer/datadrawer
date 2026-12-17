@@ -47,6 +47,10 @@ def verify_points(card, doc, series, units, partner):
     if (not dates or [p[0] for p in doc["points"]] != sorted(dates)
             or card["start"] != min(dates) or card["end"] != max(dates)):
         raise ValueError(f"Missing or misplaced chart dates on {slug}")
+    for field in ("documents", "pages"):
+        refs = doc.get(field, {})
+        if not isinstance(refs, dict) or list(refs) != sorted(refs):
+            raise ValueError(f"Unordered source dates in {field} on {slug}")
     for date, *cells in doc["points"]:
         if (any(isinstance(v, bool) for v in cells)
                 or cells != [series[i].get(date) for i in ids]):

@@ -31,12 +31,15 @@ def generate(stage):
             periods = [t for t in periods if t.startswith(periods[-1][:7])]
             index = {t: index[t] for t in periods}
         versions = {}
-        for name in {v["file"] for v in index.values()}:
+        for name in sorted({v["file"] for v in index.values()}):
             for item in read(folder / name):
                 if index.get(item["period"], {}).get("hash") == item["hash"]:
                     versions[item["period"]] = item
         if set(versions) != set(index):
             raise ValueError("Missing dates in " + k)
+        # Newer revisions can be appended after later dates. Keep dated
+        # sources chronological so identical charts keep the same digest.
+        versions = {t: versions[t] for t in periods}
         if d.get("adapter") == "seasonpairs":
             from drawers.seasonpairs import publish
             publish(root, k, versions)

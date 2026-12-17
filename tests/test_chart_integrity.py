@@ -84,3 +84,11 @@ class ChartIntegrity(unittest.TestCase):
         self.cards.pop()
         with self.assertRaisesRegex(ValueError, "Series missing"):
             self.check()
+
+    def test_dated_sources_keep_a_stable_order(self):
+        for field in ("documents", "pages"):
+            with self.subTest(field=field):
+                self.docs["a"][field] = {"2022-01": ["later"], "2019-01": ["earlier"]}
+                with self.assertRaisesRegex(ValueError, "Unordered source dates in " + field):
+                    self.check()
+                del self.docs["a"][field]
