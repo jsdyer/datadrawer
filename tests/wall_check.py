@@ -1,5 +1,6 @@
 """Exercise both browsing modes without sending analytics or a guess."""
 
+import csv
 import re
 
 from playwright.sync_api import expect
@@ -19,6 +20,9 @@ def check_wall(page, url):
     slug = card.get_attribute("data-slug")
     page.click("#shuffle")
     assert card.get_attribute("data-slug") != slug
+    page.locator("#quickFind").get_by_text("Eggs", exact=True).click()
+    expect(card).to_have_attribute("data-slug", "eggs-price")
+    expect(card.locator("a.handoff")).to_have_attribute("href", re.compile(r".*priceatlas/\?product=v1353834290&"))
     page.fill("#q", "Shubenacadie")
     expect(page.locator("[data-slug=groundhog]")).to_be_visible()
     page.goto(url + "?card=perimeter-talks")
@@ -75,6 +79,19 @@ def check_wall(page, url):
     assert "at=2017-01" in card.get_by_text("Chart link", exact=True).get_attribute(
         "href"
     )
+    card.get_by_role("button", name="Pin date", exact=True).click()
+    card.locator(".jumps").get_by_text("Latest", exact=True).click()
+    comparison = card.get_by_text("Chart link", exact=True).get_attribute("href")
+    assert "&pin=2017-01" in comparison and "&at=" in comparison
+    card.get_by_text("Chart link", exact=True).click()
+    expect(card.locator(".difference")).to_contain_text("34,756")
+    expect(card.locator(".jumps")).to_contain_text("Unpin")
+    with page.expect_download(timeout=30000) as data:
+        card.get_by_text("Download CSV", exact=True).click()
+    with data.value.path().open(encoding="utf-8", newline="") as handle:
+        rows = list(csv.DictReader(handle))
+    assert rows[0]["series_id"] == "FerryDH" and rows[0]["value"] == "34756"
+    assert rows[0]["period_key"] == "2017-01" and rows[-1]["period_key"] in comparison
     card.get_by_text("☆ Save").click()
     if page.locator("#extra").is_visible():
         page.click("#extra")

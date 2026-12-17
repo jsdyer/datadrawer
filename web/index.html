@@ -9,7 +9,15 @@
 <header class="mast"><div class="wrap"><a href="/">CoolCode.ca</a> / <a href="./">{{TITLE}}</a><a class="right" href="{{SOURCE_URL}}">Source code</a></div></header>
 <nav class="wrap drawer-views" aria-label="Data Drawer views"><a href="./">Chart wall</a><a href="./new-charts/">New charts</a><a href="./compare-places/">Compare places</a><a href="./world/">Canada &amp; the world</a><a href="./households/">Household surveys</a><a id="international" href="./international/">International sources</a><a href="./chart-apis/">Chart APIs</a></nav>
 <main id="main" class="wrap wall" data-no-coolcode-discovery>
-<div class="wallIntro"><div><h1>Data Drawer</h1><p>Compare <a href="./new-charts/#spring">signs of spring</a>, <a href="./new-charts/#peaks">snow and river peaks</a> or <a href="./new-charts/#camps">camping weekends</a>. Play <a href="?card=canada-day">a day in Canada</a>, inspect <a href="?card=fraser-fields">fields from space</a> or try <a href="?card=dial-up">today’s web on dial-up</a>.</p>
+<div class="wallIntro">
+<div><h1><svg aria-hidden="true" width="44" height="42" viewBox="0 0 44 42"><rect x="1" y="1" width="42" height="40" rx="8" fill="#113d49"/><path fill="none" d="M9 30V18m9 12V8m9 22V16m9 14V11" stroke="#81dfc8" stroke-width="5"/><path fill="#ffda67" d="M6 24h32v11H6z"/><path stroke="#113d49" stroke-width="2" d="M17 28h10"/></svg>Data Drawer</h1>
+<p>Find a chart, pick a date and see what changed.</p>
+{{COMMITMENTS}}</div>
+<nav aria-label="More ways to explore"><a id="openStream" href="?stream=1">∞ Scroll charts</a><a class="dailyPlay" href="./play/">Play five charts</a><a id="savedWall" href="?shelf=saved">Saved charts</a></nav>
+</div>
+<details class="wallGuide"><summary>More ways to explore</summary>
+<div><nav aria-label="Explore the collection"><a href="./?view=archive#find">Full archive</a><a href="./yearbook/">Compare years</a><a href="./yearbook/#guess">Guess the ending</a><a href="/facts/data-drawer/">Facts &amp; quiz</a><a href="/feed/">The Feed · all of CoolCode</a></nav>
+<p>Compare <a href="./new-charts/#spring">signs of spring</a>, <a href="./new-charts/#peaks">snow and river peaks</a> or <a href="./new-charts/#camps">camping weekends</a>. Play <a href="?card=canada-day">a day in Canada</a>, inspect <a href="?card=fraser-fields">fields from space</a> or try <a href="?card=dial-up">today’s web on dial-up</a>.</p>
 <p><a href="./world/?challenge=CA-HFX&amp;end=2022-06&amp;cut=2021-12"><strong>Guess Halifax inflation →</strong></a> See Canada’s line, then try to finish the local one.</p>
 <p><a href="?stream=1&amp;shelf=world"><strong>Take a world tour →</strong></a> Compare countries, trace <a href="?card=bank-failures">bank failures</a> or <a href="?card=bread-bananas">spend US$10 in 1980</a>.</p>
 <p><a href="?stream=1&amp;shelf=interactive">Scroll hands-on charts →</a> · <a href="?stream=1&amp;shelf=interactive&amp;sources=all">Include independent collections</a></p>
@@ -69,8 +77,7 @@
 <a href="?card=telephone">Find when telephone overtook telegraph in Google Books</a>
 <a href="?card=quantum-papers">Find quantum computing titles in OpenAlex</a>
 <a href="?card=mobile-weight">Compare mobile page sizes in HTTP Archive</a>
-</details>{{COMMITMENTS}}</div>
-<nav aria-label="More ways to explore"><a id="openStream" href="?stream=1">∞ Scroll charts</a><a href="/feed/">The Feed · all of CoolCode</a><a class="dailyPlay" href="./play/">Play five charts</a><a href="./?view=archive#find">Full archive</a><a href="./yearbook/">Compare years</a><a href="./yearbook/#guess">Guess the ending</a><a href="/facts/data-drawer/">Facts &amp; quiz</a></nav></div>
+</details></div></details>
 <div id="streamBar" hidden>
 <a href="./" id="exitStream">Grid</a>
 <button id="filterStream" type="button" aria-expanded="false" aria-controls="wallFilters">Filters</button>
@@ -83,7 +90,7 @@
 <a class="siteFeed" href="/feed/">The Feed · all of CoolCode →</a>
 </div>
 <form id="wallFilters" hidden role="search" aria-label="Find charts">
-<input type="search" id="q" name="q" aria-label="Search charts by subject or place" placeholder="Try Halifax, honey, phones…">
+<input type="search" id="q" name="q" aria-label="Search charts by subject or place" placeholder="Search charts or places…">
 <button id="shuffle" type="button">Shuffle</button>
 <select id="topic" aria-label="Subject"><option value="">All subjects</option></select>
 <button type="button" id="extra" aria-expanded="false" aria-controls="period shelf">More filters</button>
@@ -95,6 +102,7 @@
 </div>
 <button id="blind" type="button" aria-pressed="false">Guess first</button>
 </form>
+<div id="quickFind" hidden><span>Try</span><button type="button" data-example="ferry">Halifax</button><button type="button" data-example="eggs-price">Eggs</button><button type="button" data-example="honey">Honey</button><button type="button">Inflation</button></div>
 <div id="wallStatus"><span id="tally" role="status">From the archive</span><a id="clearWall" href="./" hidden>Clear filters</a></div>
 <noscript>Here are four stories from the collection. Enable JavaScript to shuffle, search and inspect each reading.</noscript>
 <section class="prints" id="prints" aria-label="Charts"><!-- chart-feed --></section>

@@ -1,3 +1,4 @@
+from hashlib import sha256
 import json, sys, tempfile, unittest
 from pathlib import Path
 from xml.etree import ElementTree
@@ -46,7 +47,9 @@ class Feed(unittest.TestCase):
                 {"new": True, "gap": False},
             )
             for r in result["cards"]:
-                f = json.loads((p / "feed" / (r["slug"] + ".json")).read_text())
+                payload = (p / "feed" / (r["slug"] + ".json")).read_bytes()
+                self.assertEqual(r["rev"], sha256(payload).hexdigest()[:24])
+                f = json.loads(payload)
                 self.assertEqual(len(f["pos"]), len(rows[r["id"]]))
                 ElementTree.fromstring(f["svg"])
 

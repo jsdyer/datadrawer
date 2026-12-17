@@ -1,5 +1,6 @@
 // Reviewed public destinations. Only carry identifiers supported by the receiving tool.
 const titles = {
+  priceatlas: "Canadian Grocery Price Comparison",
   springclock: "Spring Clock",
   campcalendar: "Camp Calendar",
   routearchaeologist: "Route Archaeologist",
@@ -1057,8 +1058,20 @@ export function glowPlace(id) {
   return glowPlaces[id] || "";
 }
 
+// Explicit product equivalents only. A historical pound of bread and a modern
+// 675 g loaf are different packages. Do not transfer an out-of-range date.
+const groceryProducts = new Map([
+  ["bread", ["v1353834326", "white bread, 675 g"]],
+  ["butter", ["v1353834287", "butter, 454 g"]],
+  ["eggs", ["v1353834290", "eggs, 1 dozen"]],
+  ["flour", ["v1353834329", "wheat flour, 2.5 kg"]],
+  ["sugar", ["v1353834330", "white sugar, 2 kg"]],
+]);
 export function destinations(k, id, other = "", period = "") {
   const guide = { ...guides[k] };
+  const item = k === "grocer" && groceryProducts.get(id);
+  const area = k === "localcpi" && /^CA-(BC|AB|SK|MB|ON|QC|NB|NS|PE|NL)$/.test(id) && id.slice(3);
+  if (item || area) guide.priceatlas = "See recent Statistics Canada retail prices in a separate table. Dates, units and methods can differ.";
   if (k === "bcmun" && [id, other].some((i) => ["15001", "15002"].includes(i)))
     guide.langleychanges =
       "Follow development applications and Township permits around Langley.";
@@ -1090,6 +1103,19 @@ export function destinations(k, id, other = "", period = "") {
           ...(year ? { year: year + "/" + (+year + 1) } : {}),
         }) +
         "#fees";
+    }
+    let handoff;
+    if (tool === "priceatlas" && item) {
+      path += "?" + new URLSearchParams({product:item[0], areas:"CA,BC,ON,NS"}) + "#explore";
+      handoff = "Compare recent Canadian prices for " + item[1] + " →";
+    }
+    if (tool === "priceatlas" && area) {
+      path += "?" + new URLSearchParams({areas:"CA," + area, yearArea:area}) + "#year-changes";
+      handoff = "See recent grocery price changes in " + area + " →";
+    }
+    if (k === "honey" && tool === "importtrail") {
+      path += "records/hs-040900/" + (year === "2023" ? "2023/" : "");
+      handoff = "See Canadian honey importers" + (year === "2023" ? " in 2023" : " in the latest edition") + " →";
     }
     if (k === "grocer" && tool === "yesterdaysgroceries")
       path += "#" + new URLSearchParams({ s: "urban", p: year, q: id + ".1" });
@@ -1310,6 +1336,7 @@ export function destinations(k, id, other = "", period = "") {
     if (tool === "bidwindow" && k === "publicjobs") path += "#extensions";
     return {
       title: titles[tool],
+      ...(handoff ? { handoff } : {}),
       path,
       description,
       ...(tool === suppliers[k] ? { supplies: true } : {}),

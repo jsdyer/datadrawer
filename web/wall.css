@@ -854,3 +854,52 @@ body:has(main.stream) :is(#streamEnd, .nextPage, footer, cc-links) {
     font-size:.85rem;
   }
 }
+
+/* Keep chart search and the first plot in reach, including on phones. */
+body:has(main.wall) .drawer-views {
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  white-space: nowrap;
+  scrollbar-width: thin;
+  margin-block: .25rem;
+  border-bottom-color: #a8bfba;
+}
+body:has(main.wall) .drawer-views a { flex: none; font-size: .94rem }
+.wall:not(.stream) .wallIntro { padding: .85rem 0 .25rem; gap: .55rem }
+.wallIntro h1 { display: flex; align-items: center; gap: .62rem }
+.wallIntro h1 svg { width: .91em; height: .91em; flex: none }
+.wall:not(.stream) .wallIntro h1 { font-size: clamp(2rem,4vw,3.15rem) }
+.wall:not(.stream) .wallIntro nav { display: flex; flex-wrap: wrap; align-items: center; gap: .55rem; margin: 0 }
+.wall:not(.stream) .wallIntro nav a { display: inline-flex; align-items: center; justify-content: center; padding: .52rem .72rem; min-height: 2.5rem }
+#savedWall { border: 1px solid #537a78; border-radius: .8rem; background: #f9fffc }
+.wallGuide { margin: .2rem 0 .7rem; font-size: .94rem }
+.wallGuide > summary { color: var(--ink); font-weight: 650; padding-block: .28rem; width: fit-content }
+.wallGuide > div { margin-top: .45rem; padding: .9rem 1rem; background: #f9fcf9; border-left: 4px solid #267e76 }
+.wallGuide nav { display: flex; flex-wrap: wrap; gap: .4rem 1rem; font-weight: 650 }
+.wallGuide .discover a { display: block; padding: .4rem 0 }
+.wallGuide .discover summary { font-weight: 650 }
+.stream .wallGuide, .stream #quickFind { display: none }
+#quickFind:not([hidden]) { display: flex; flex-wrap: wrap; align-items: center; gap: .35rem; margin-top: .58rem; font-size: .87rem }
+#quickFind button { background: #d4e7e1; color: #124c4d; border: 1px solid #b3d1c6; padding: .25rem .63rem; border-radius: 1rem; font-size: inherit; margin: 0 }
+#quickFind button:hover { background: #badbd2 }
+.wall:not(.stream) #wallStatus { margin: .56rem 0 }
+.wall:not(.stream) .jumps button { font-size: .88rem; padding: .4rem .25rem }
+.wall:not(.stream) .jumps button[aria-pressed="true"] { background: #113d49; color: white }
+.wall:not(.stream) .jumps button:last-child { background: #ffdf70; color: #102f3a }
+.printCard .handoff { display:block; padding:.5rem .75rem; margin:.65rem 0; background:#e7f4f0; color:#154943; border-left:3px solid #1c7267; font-weight:630 }
+.wall:not(.stream) .printCard .follow { margin-bottom: .35rem }
+@media (max-width: 860px) {
+  .wall:not(.stream) .wallIntro { flex-direction:column; align-items:flex-start }
+  .wall:not(.stream) .wallIntro nav { width:100%; gap:.38rem }
+  .wall:not(.stream) .wallIntro nav a { font-size: .85rem; padding: .38rem .5rem }
+  .wallGuide { margin: 0 0 .44rem; font-size: .87rem }
+  .wall:not(.stream) #wallFilters #topic { font-size: .9rem; padding-left: .25rem }
+  .wall:not(.stream) .jumps button { font-size: .81rem; padding: .34rem .1rem; min-height: 2.45rem }
+  .wall:not(.stream) .wallIntro [data-coolcode-commitments] { font-size: .83rem }
+}
+@media (max-width: 380px) {
+  .wall:not(.stream) .wallIntro nav a { font-size: .79rem; padding: .36rem .35rem }
+  #quickFind button { padding: .25rem .46rem }
+  .wall:not(.stream) .jumps { gap:.21rem }
+}
+@media print { .wallGuide, #quickFind, .wall:not(.stream) .wallIntro nav { display:none !important } }

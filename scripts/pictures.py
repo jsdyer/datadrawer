@@ -11,9 +11,9 @@ from plots import draw, INK
 
 
 def dump(path, value):
-    path.write_text(
-        json.dumps(value, ensure_ascii=False, separators=(",", ":"), allow_nan=False)
-    )
+    payload = json.dumps(value, ensure_ascii=False, separators=(",", ":"), allow_nan=False).encode()
+    path.write_bytes(payload)
+    return sha256(payload).hexdigest()[:24]
 
 
 def fingerprint(points):
@@ -337,7 +337,7 @@ class Pictures:
         self.cards.append(dict(k=k, id=d["default"], slug=slug, style="interactive",
             **({"world": True} if d.get("world") else {}),
             title=d["question"], start=t, end=t, game=False, featured=True, interactive=True, words=d["span"]))
-        dump(self.folder / (slug + ".json"), dict(
+        self.cards[-1]["rev"] = dump(self.folder / (slug + ".json"), dict(
             slug=slug, exhibit=k, range=d["span"], title=d["question"],
             archive=ref["file"], period=t, hash=ref["hash"],
             feed=d["feed"] if k in ("dayclock", "solarplaces") else ""
@@ -642,9 +642,10 @@ class Pictures:
                     licence=d["licence"],
                     terms=d["terms"],
                 )
-            else:
-                data["svg"] = graphic
-            dump(self.folder / (slug + ".json"), data)
+            # Keep the drawing and its readings in one verified response.
+            # Standalone images still serve static previews and The Feed.
+            data["svg"] = graphic
+            self.cards[-1]["rev"] = dump(self.folder / (slug + ".json"), data)
 
     def finish(self):
         if not self.cfg:

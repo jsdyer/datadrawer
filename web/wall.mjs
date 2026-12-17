@@ -1,4 +1,4 @@
-import { $, el, link, get, fmt, stamp } from "./shared.mjs";
+import { $, el, link, get, fmt, stamp, download as saveCSV } from "./shared.mjs";
 import { prepare, match, mix, dateText, neighbour } from "./mix.mjs";
 import { destinations, glowPlace } from "./tools.mjs";
 import { puzzle } from "./guess.mjs";
@@ -8,9 +8,14 @@ import { explore, landmarks, difference } from "./stream.mjs";
 import { mountStream } from "./scroll.mjs";
 import { profileView } from "./profiles.mjs";
 import { evidence } from "./trace.mjs";
+import { readCard, chartCSV } from "./wall-data.mjs";
 import { comparePanel } from "./world.mjs";
 
-let stopStream;
+let stopStream, loading, searchTimer;
+function savedCount() {
+  const n = saved.size;
+  $("savedWall").textContent = n ? "Saved (" + n + ")" : "Saved charts";
+}
 const storage = "coolcode:datadrawer:prints",
   grid = $("prints"),
   batch = 8;
@@ -85,9 +90,9 @@ function buildCard(host, c, d, options = {}) {
     "Chart for " +
     d.range +
     ". Use the slider or open the list below for individual values.";
-  img.src = c.featured
-    ? "./feed/" + c.slug + ".svg"
-    : "data:image/svg+xml;charset=utf-8," + encodeURIComponent(d.svg);
+  img.src = d.svg
+    ? "data:image/svg+xml;charset=utf-8," + encodeURIComponent(d.svg)
+    : "./feed/" + c.slug + ".svg";
   marker.setAttribute("aria-hidden", "true");
   plot.append(img, marker);
   const body = el("div", null, "ink lower"),
@@ -179,6 +184,7 @@ function buildCard(host, c, d, options = {}) {
   });
   // The chart stays here. Optional views in The Feed follow the same date.
   const relatedLinks = el("div", null, "related chartLinks");
+  const nextTool = el("div");
   const visual =
     g.publicSource &&
     {
@@ -189,7 +195,14 @@ function buildCard(host, c, d, options = {}) {
     }[c.k];
   let selected = -1,
     baseline = null;
+  const comparable = c.slug !== "groundhog" && !d.other && d.points.length > 1;
   function compare() {
+    if (!comparable) return;
+    const at = d.points[selected][0];
+    const query = "&at=" + encodeURIComponent(at) +
+      (baseline === null ? "" : "&pin=" + encodeURIComponent(d.points[baseline][0]));
+    permalink.href = cardURL + query;
+    title.firstChild.href = permalink.href;
     flag.hidden = baseline === null || baseline === selected;
     pin.textContent = baseline === null ? "Pin date" : "Unpin";
     pin.setAttribute("aria-pressed", String(baseline !== null));
@@ -219,7 +232,7 @@ function buildCard(host, c, d, options = {}) {
     proof.update(i);
     pair?.update(d.points[i][0]);
     profile?.update(i);
-    if (stream) compare();
+
     options.select?.(d.points[i][0]);
     for (const b of jumps.querySelectorAll("[data-point]"))
       b.setAttribute("aria-pressed", String(+b.dataset.point === i));
@@ -273,6 +286,7 @@ function buildCard(host, c, d, options = {}) {
         ),
       );
     relatedLinks.replaceChildren();
+    nextTool.replaceChildren();
     if (visual || d.explore) {
       const params = new URLSearchParams({ item: "chart-" + c.slug, at: t });
       relatedLinks.append(
@@ -282,7 +296,11 @@ function buildCard(host, c, d, options = {}) {
     for (const x of destinations(c.k, c.id, d.other || "", t)) {
       const a = link((x.supplies ? "Records via " : "") + x.title, x.path);
       a.title = x.description;
-      relatedLinks.append(a);
+      if (!stream && x.handoff) {
+        a.textContent = x.handoff;
+        a.className = "handoff";
+        nextTool.append(a);
+      } else relatedLinks.append(a);
     }
     const one = link(
       "Inspect " + dateText(t, g.rate) + " in the archive",
@@ -306,6 +324,7 @@ function buildCard(host, c, d, options = {}) {
       );
     permalink.href = cardURL + "&at=" + encodeURIComponent(t);
     if (stream) title.firstChild.href = permalink.href;
+    compare();
   }
   slider.oninput = () => inspect(+slider.value);
   function point(e) {
@@ -386,6 +405,7 @@ function buildCard(host, c, d, options = {}) {
         "Storage is unavailable. Changes last only on this page.";
     }
     savedLabel();
+    savedCount();
     if (p.shelf === "saved") render();
   });
   function savedLabel() {
@@ -405,7 +425,9 @@ function buildCard(host, c, d, options = {}) {
   const copy = button("Copy link", async () => {
     try {
       await navigator.clipboard.writeText(permalink.href);
-      msg.textContent = "Copied the chart and selected date.";
+      msg.textContent = baseline === null
+        ? "Copied the chart and selected date."
+        : "Copied the chart with both dates.";
     } catch {
       msg.replaceChildren(
         "Copy this address  ",
@@ -425,7 +447,11 @@ function buildCard(host, c, d, options = {}) {
     "./play/?mode=shapes&card=" + encodeURIComponent(c.slug),
   );
   if (c.game) actions.append(twins);
-  actions.append(save, download, copy, permalink);
+  const exportValues = button("Download CSV", () => {
+    saveCSV(c.slug + ".csv", chartCSV(c, d), "text/csv;charset=utf-8");
+    msg.textContent = "CSV includes all plotted periods, series IDs, units and sources.";
+  });
+  actions.append(save, exportValues, download, copy, permalink);
   if (c.k === "courses")
     body.append(el("small", "Pick a school year to see what changed."));
   body.append(read, slider);
@@ -439,20 +465,26 @@ function buildCard(host, c, d, options = {}) {
     pub.append(
       el("strong", " · Latest check incomplete. Showing earlier records."),
     );
-  if (stream) {
+  if (comparable) {
     const buttons = landmarks(d.points);
-    if (c.slug !== "groundhog" && !d.other) {
-      for (const [name, i] of buttons) {
-        const b = button(name, () => inspect(i));
-        b.dataset.point = i;
-        b.title = dateText(d.points[i][0], g.rate);
-        jumps.append(b);
-      }
-      pin.title = "Keep this reading on the chart and compare another date";
-      jumps.append(pin);
-      plot.append(flag);
-      slider.after(jumps, comparison);
+    for (const [name, i] of buttons) {
+      const b = button(name, () => inspect(i));
+      b.dataset.point = i;
+      b.title = dateText(d.points[i][0], g.rate);
+      jumps.append(b);
     }
+    pin.title = "Keep this reading on the chart and compare another date";
+    jumps.append(pin);
+    plot.append(flag);
+    comparison.setAttribute("role", "status");
+    slider.after(jumps, comparison);
+    if (p.card === c.slug && p.pin) {
+      const index = d.points.findIndex(r => r[0] === p.pin);
+      if (index >= 0) baseline = index;
+      else msg.textContent = "The pinned date is unavailable. No comparison was made.";
+    }
+  }
+  if (stream) {
     const creditLine = el("div", null, "creditLine");
     creditLine.append("Data from ", source(g));
     if (g.incomplete) creditLine.append(" · Latest check incomplete");
@@ -498,6 +530,7 @@ function buildCard(host, c, d, options = {}) {
       el("p", d.fact, "fact"),
       pub,
       proof.panel,
+      nextTool,
       paths,
       actions,
       msg,
@@ -521,6 +554,10 @@ function buildCard(host, c, d, options = {}) {
   }
   const requested = options.date || (c.slug === p.card ? p.at : null);
   let i = d.points.findIndex((r) => r[0] === requested);
+  if (requested && i < 0) {
+    baseline = null;
+    msg.textContent = "The requested date is unavailable. Showing the chart’s highlighted date.";
+  }
   if (i < 0)
     i = Math.max(
       0,
@@ -532,9 +569,7 @@ function buildCard(host, c, d, options = {}) {
 }
 async function fill(node, c, options = {}) {
   try {
-    const d = await get("./feed/" + c.slug + ".json", {
-      signal: options.signal,
-    });
+    const d = await readCard(c, options.signal);
     if (!node.isConnected || options.signal?.aborted) return;
     if (d.exhibit) {
       const { exhibit } = await import("./exhibits.mjs");
@@ -556,6 +591,7 @@ async function fill(node, c, options = {}) {
           save.title = "Saved only until you leave this page";
         }
         save.textContent = saved.has(c.slug) ? "★ Saved" : "☆ Save";
+        savedCount();
         if (p.shelf === "saved") render();
       });
       await exhibit(
@@ -589,7 +625,7 @@ async function fill(node, c, options = {}) {
   } catch (e) {
     if (options.signal?.aborted) return;
     node.replaceChildren(
-      el("p", "This chart could not load."),
+      el("p", "Couldn’t verify this chart. Retry or reload the page to use the latest edition."),
       button("Retry", () => fill(node, c, options)),
       link(
         "Open the archive",
@@ -611,7 +647,7 @@ function more(focus = false) {
     a.append(el("p", "Loading chart…", "ink"));
     grid.append(a);
     shown++;
-    fill(a, c);
+    fill(a, c, {signal:loading.signal});
   }
   $("loadMore").hidden = shown >= order.length;
   $("loadMore").textContent =
@@ -639,7 +675,7 @@ function filters(open) {
 }
 function restart() {
   const first = order[0]?.slug;
-  p.card = p.at = "";
+  p.card = p.at = p.pin = "";
   offset = 0;
   seed = random();
   change();
@@ -651,6 +687,11 @@ function restart() {
   $("remix").focus({ preventScroll: true });
 }
 function render(restore = batch) {
+  clearTimeout(searchTimer);
+  searchTimer = null;
+  loading?.abort();
+  loading = new AbortController();
+  savedCount();
   stopStream?.();
   stopStream = null;
   const stream = !!p.stream;
@@ -681,6 +722,7 @@ function render(restore = batch) {
   observer?.disconnect();
   const matched = match(cards, p, saved);
   const deck = stream ? explore(matched, seed) : mix(matched, seed);
+  $("quickFind").hidden = stream || !!(p.q || p.card || p.group || p.shelf || p.guess || p.topic || p.period);
   if (offset >= deck.length) offset = 0;
   order = deck.slice(offset).concat(deck.slice(0, offset));
   const pin = order.findIndex((c) => c.slug === p.card);
@@ -812,6 +854,7 @@ function restore() {
       "group",
       "card",
       "at",
+      "pin",
       "guess",
       "stream",
       "sources",
@@ -859,31 +902,48 @@ async function start() {
       !cards.some((c) => c.group.publicSource && c.group.origin?.id === p.via)
     )
       p.via = "tools";
-    p.card = p.at = "";
+    p.card = p.at = p.pin = "";
     offset = 0;
     change();
   };
   $("wallFilters").hidden = false;
-  $("wallFilters").onsubmit = (e) => e.preventDefault();
+  $("wallFilters").onsubmit = (e) => {
+    e.preventDefault();
+    if (searchTimer) change(false);
+  };
   $("loadMore").onclick = () => more(true);
   for (const id of ["q", "topic", "period", "shelf"])
     $(id).addEventListener(id === "q" ? "input" : "change", () => {
       p[id] = $(id).value;
-      p.card = p.at = "";
+      p.card = p.at = p.pin = "";
       if (id === "topic" || id === "q") p.group = "";
       offset = 0;
-      change(id !== "q");
+      // Wait for a brief typing pause before requesting the next eight charts.
+      if (id === "q") {
+        clearTimeout(searchTimer);
+        searchTimer = setTimeout(() => change(false), 150);
+      } else change();
     });
+  for (const shortcut of $("quickFind").querySelectorAll("button")) {
+    shortcut.onclick = () => {
+      $("q").value = p.q = shortcut.textContent;
+      p.card = shortcut.dataset.example || "";
+      p.at = p.pin = "";
+      offset = 0;
+      change();
+      $("q").focus({preventScroll:true});
+    };
+  }
   $("blind").onclick = () => {
     p.guess = p.guess ? "" : "1";
-    p.card = p.at = "";
+    p.card = p.at = p.pin = "";
     offset = 0;
     change();
   };
   $("shuffle").onclick = () => {
     if (p.stream) return restart();
     const first = order[0].slug;
-    p.card = p.at = "";
+    p.card = p.at = p.pin = "";
     offset =
       (offset + Math.min(shown, Math.max(1, order.length - 1))) % order.length;
     if (!offset) seed = random();

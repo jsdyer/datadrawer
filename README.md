@@ -3,6 +3,8 @@
 Shuffle illustrated histories by subject or place. Inspect a date, guess the ending or open the full record to compare dates and download the source data.
 
 <!-- coolcode:guide -->
+Search Halifax, open the ferry chart and choose First. Pin that date, then choose Latest to see how boardings changed. Copy the chart link to share both dates or download a CSV of the plotted readings with units and sources.
+Try Eggs to see historical prices. Follow the link for a dozen eggs to compare recent provincial prices. The two sources cover different periods and use different methods. The honey charts also link to Canadian importers.
 Try Guess Halifax inflation. Follow Canada’s line to June 2022, enter your guess and reveal the local rate. Compare both calculations, choose another place or change how many months to hide. Your challenge link gives a friend the same clues without your guess.
 Open New charts and pick Spring to see whether frogs called before the ice disappeared. Compare peak snowpack with peak Fraser River flow, then check how far ahead campers reserved long weekends in Nova Scotia.
 In Canada & the world, compare snow crab landings with Greenland, daily oil production in Newfoundland and Labrador with Norway, or sales to Canada and the U.S. in Estonian filings. Switch series, inspect shared dates and download the figures.
@@ -95,6 +97,8 @@ By Jeffrey Dyer. Free access without an account. The public interface reads save
 - [CAD per euro](https://coolcode.ca/datadrawer/?card=cad-euro-month) keeps the published monthly average and closing quotes, with ECB and Bundesbank attribution. [Rubles per CAD](https://coolcode.ca/datadrawer/?card=cad-ruble-range) uses the Bank of Russia’s official R01350 series. The row includes the effective date of each extreme. The two charts have opposite quotation directions and do not share an axis.
 
 ## Expand or customize
+
+The chart wall uses the first 24 hexadecimal digits of the SHA-256 digest of each chart file in its index. An HTTPS browser with Web Crypto checks the bytes before drawing. The index, file and series must agree. Keep artwork and values in one response when adding chart types. The wall CSV has one row per series per plotted period. Read period_key with frequency, since annual data uses January keys. Missing comparisons are marked, and the full archive retains additional source context. On single-series charts, at and pin in the copied link store the two selected period keys. Only link across collections when the receiving tool supports the item, area or year. Review those mappings in web/tools.mjs and run the wall data tests when updating them.
 
 For the [local inflation challenge](https://coolcode.ca/datadrawer/world/?challenge=CA-HFX&end=2022-06&cut=2021-12), adjust the place, target month and last clue in the page. New Canadian all-items places come from the labels and matching Statistics Canada vectors in `web/data/localcpi/about.json`. Follow the existing all-items label convention. Refresh with `python3 scripts/collect.py --only localcpi --force` if changing coverage, check the records, run the tests and `python3 scripts/build.py`, then publish the verified changes to main.
 
