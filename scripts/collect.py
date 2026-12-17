@@ -4,31 +4,17 @@ from archive import *
 from municipal_csv import previous_download
 from lunar_sources import PREVIOUS as PREVIOUS_MOON
 from importlib import import_module
-import argparse, math, re
+from copy import deepcopy
+from archive_integrity import audit_archive, bucket_for, check_batch, check_drawer, validate, valid_source
+import argparse
 
 
-def validate(rows, signed=False):
-    if not rows or len({x["id"] for x in rows}) != len(rows):
-        raise ValueError("Empty edition or duplicate identifier")
-    for r in rows:
-        if not r["id"] or not r["name"]:
-            raise ValueError("Missing identifier or display name")
-        if r["value"] is not None and (
-            not math.isfinite(r["value"]) or (not signed and r["value"] < 0)
-        ):
-            raise ValueError("Invalid value")
-
-
-def add(folder, index, period, source, rows, observed, revision="", *, meta=None):
+def add(folder, index, period, source, rows, observed, revision="", *, meta=None, pending=None):
     meta = meta or {}
-    validate(rows, meta.get("signed", False))
-    if not re.fullmatch(r"\d{4}-\d\d(?:-\d\d(?:T\d\d:\d\d:\d\dZ)?)?", period):
-        raise ValueError("Invalid date")
-    if not source.startswith("https://"):
-        raise ValueError("Missing source")
-    bucket = period[:7] + ".json" if "T" in period else period[:4] + ".json"
-    if meta.get("adapter") in ("historical", "profiles", "experiments") or meta.get("complete_history"):
-        bucket = (period[:7] if meta.get("period") == "day" else period[:3] + "0s") + ".json"
+    if pending is None:
+        validate(rows, meta.get("signed", False))
+        valid_source(source)
+    bucket = bucket_for(meta, period)
     rows.sort(key=lambda r: r["id"])
     h = sha(dump([rows, source]))
     # A replacement URL alone must not create a new edition or change its date.
@@ -39,7 +25,12 @@ def add(folder, index, period, source, rows, observed, revision="", *, meta=None
     if prior == h or (legacy and prior == sha(dump([rows, legacy]))):
         index["latest"][period]["revision"] = revision
         return
-    versions = read(folder / bucket, [])
+    if pending is None:
+        versions = read(folder / bucket, [])
+    else:
+        if bucket not in pending:
+            pending[bucket] = read(folder / bucket, [])
+        versions = pending[bucket]
     versions.append(
         dict(
             period=period,
@@ -50,7 +41,8 @@ def add(folder, index, period, source, rows, observed, revision="", *, meta=None
             hash=h,
         )
     )
-    save(folder / bucket, versions)
+    if pending is None:
+        save(folder / bucket, versions)
     index["latest"][period] = dict(
         file=bucket, hash=h, revision=revision, count=len(rows)
     )
@@ -92,8 +84,15 @@ def collect(seed=None, only=None, force=False, initialize=False):
         # A reviewed document has no automatic upstream check. Keep its real review date.
         if meta.get("adapter") == "reviewed" and index.get("checked") == meta["reviewed"] and not force:
             continue
-        errors = []
+        # Never issue a fresh checksum for a previously damaged archive.
+        if meta.get("id") != k:
+            raise ValueError(f"{k} folder and metadata disagree")
+        prior_status = old["drawers"].get(k)
+        if prior_status is not None:
+            check_drawer(f.parent, prior_status, index, prior_status)
+        errors, pending = [], {}
         index.pop("retry_after", None)
+        prior_index, prior_meta = deepcopy(index), deepcopy(meta)
         try:
             module = import_module("drawers." + meta.get("adapter", k))
             incoming = (
@@ -101,32 +100,17 @@ def collect(seed=None, only=None, force=False, initialize=False):
                 if meta.get("adapter")
                 else module.collect(seed, index, errors)
             )
-            # Check the entire historical download before writing any revisions.
-            if meta.get("adapter") in ("historical", "profiles", "experiments") or meta.get("complete_history"):
-                incoming = list(incoming)
-                periods = {a[0] for a in incoming}
-                if meta.get("complete_history") and (len(periods) != len(incoming)
-                        or len(periods) < meta["minimum_periods"]):
-                    raise ValueError("Incomplete or duplicate companion periods")
-                # Some annual feeds retire older years. Keep archived editions
-                # before the new window, but reject gaps and backward moves.
-                required = set(index["latest"])
-                if meta.get("rolling_history") and periods:
-                    required = {t for t in required if t >= min(periods)}
-                if not meta.get("exhibit") and not required.issubset(periods):
-                    raise ValueError(
-                        "A previously published period is missing. Check source coverage."
-                    )
-                for period, url, rows, *_ in incoming:
-                    datetime.strptime(period, "%Y-%m-%d" if meta.get("period") == "day" else "%Y-%m")
-                    if not url.startswith("https://"):
-                        raise ValueError("Missing source")
-                    validate(rows, meta.get("signed", False))
+            # Incremental feeds can legitimately return no changes. Exhaust
+            # every generator first so late failures cannot publish a prefix.
+            incoming = list(incoming)
+            check_batch(f.parent, index, meta, incoming)
             for args in incoming:
-                add(f.parent, index, *args, meta=meta)
+                add(f.parent, index, *args, meta=meta, pending=pending)
             if not index["latest"]:
                 raise ValueError("No usable observations")
         except Exception as exc:
+            index, meta = prior_index, prior_meta
+            pending.clear()
             if getattr(exc, "retry_after", None):
                 index["retry_after"] = exc.retry_after
             errors.append(str(exc)[:220])
@@ -174,6 +158,8 @@ def collect(seed=None, only=None, force=False, initialize=False):
             )
         if meta.get("adapter") == "reviewed" and not errors:
             index.update(checked=meta["reviewed"], attempted=meta["reviewed"], checked_run="", checked_method="Manual document review")
+        for bucket, versions in pending.items():
+            save(f.parent / bucket, versions)
         save(path, index)
         periods = sorted(index["latest"])
         old["drawers"][k] = dict(
@@ -194,6 +180,7 @@ def collect(seed=None, only=None, force=False, initialize=False):
         return
     if not any(d["periods"] for d in old["drawers"].values()):
         raise ValueError("No saved data")
+    audit_archive(DATA, seal=True, status=old)
     finish(old, [k + " · " + e for k, d in old["drawers"].items() for e in d["errors"]])
 
 

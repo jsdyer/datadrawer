@@ -77,6 +77,7 @@ SERVICES = {
 }
 FILES = set(
     (
+        "pwtoutput pwtlabour pwtliving cahousing carents cavacancy cawages nsboardings nsroomnights nscruise nsvisits "
         "localcpi jmasakura usrecallcamp asicshorts npideactivations pop bcmun tpl loans cards temp co2 sun ustemp usrain move cal cstation eia gb gblocal "
         "honey maple ns nsbirth drivein movies music radio sam tapes tv particles lakeice pantry "
         "hadcet islands ozone sown moonlight fremont dayclock gdprevisions solarplaces solarradio phmsaincidents atlanticseasons ipedsheadcounts "
@@ -121,6 +122,7 @@ AG = "https://agriculture.canada.ca/imagery-images/rest/services/annual_crop_inv
 # Geography follows the observations. A publisher's headquarters can be elsewhere.
 COVERAGE = {
     "Canada": (
+        "cahousing carents cavacancy cawages nsboardings nsroomnights nscruise nsvisits "
         "checkpointtime dropday jobbank licences parkingspaces provincialland webeditions pop bcmun "
         "vanpermits tpl loans cards boc halifax move cal cstation honey maple ns nsbirth drivein "
         "movies music radio sam tapes tv webcookies webdomains standards publicjobs particles ports "
@@ -137,6 +139,7 @@ COVERAGE = {
     "United Kingdom": "gb gblocal hadcet ukcomplaints onlinesales nhsrtt",
     "Europe": "euenergy leavinghome",
     "Cross-country / worldwide": (
+        "pwtoutput pwtlabour pwtliving "
         "internet lifecsv renew temp mobile fertility air forest rail visitors lakeice phones broadband "
         "mapanchors clocks loonie worldpop poweraccess inflation realgrowth urban infantmortality waterstress "
         "displacement healthyears homiciderate dptcoverage importtariffs seaparks researchshare youthwork "

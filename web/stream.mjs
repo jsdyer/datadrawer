@@ -100,3 +100,11 @@ export function difference(from, to, unit) {
   });
   return "is " + amount + " " + units + (delta > 0 ? " higher." : " lower.");
 }
+
+// Never substitute a neighbouring month, even on sparse or thinned charts.
+export function previousYear(points, selected) {
+  const t = points[selected]?.[0];
+  if (!/^\d{4}-(0[1-9]|1[0-2])$/.test(t)) return -1;
+  const previous = String(Number(t.slice(0, 4)) - 1).padStart(4, "0") + t.slice(4);
+  return points.findIndex(([date, value]) => date === previous && Number.isFinite(value));
+}

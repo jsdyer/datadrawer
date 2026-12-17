@@ -480,7 +480,7 @@ class Pictures:
                     f"{number(old['Offices'])} offices. In {dates[-1][:4]}, "
                     f"{number(latest['Commercial banks'])} banks had {number(latest['Offices'])} offices."
                 )
-            focus = story.get("focus", dates[-1] if k in ("leavinghome", "usagencies") else periods[peak])
+            focus = story.get("focus", dates[-1] if story.get("recent") or k in ("leavinghome", "usagencies") else periods[peak])
             crossing = milestone(points, labels, story.get("milestone"), unit, legend)
             if crossing:
                 i, fact = crossing
@@ -536,6 +536,7 @@ class Pictures:
                     end=dates[-1],
                     style=style,
                     featured=bool(story),
+                    **({"recent": True} if story.get("recent") else {}),
                     **({"world": True} if story.get("world") else {}),
                     **({"interactive": True} if profiles else {}),
                     **({"next": story["next"]} if story.get("next") else {}),

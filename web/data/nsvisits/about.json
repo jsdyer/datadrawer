@@ -1,0 +1,52 @@
+{
+  "id": "nsvisits",
+  "name": "Canadian overnight visitors to Nova Scotia",
+  "question": "Did more visitors from Ontario arrive by road or by air?",
+  "default": "ontario-road",
+  "unit": "overnight visitors",
+  "keywords": "Canada Atlantic Canada Nova Scotia tourism travel non-resident visitation road air arrivals Atlantic Canada Quebec Ontario Western Canada estimates",
+  "notes": "This archived series covers non-resident overnight visitors from Canada during 2006–2025. Choose an origin and travel mode. Estimates round to the nearest hundred. Blank cells stay unavailable. In February to November 2021, the source reversed the country and origin fields. We match each named region to Canada in either column.",
+  "publisher": "Tourism Nova Scotia",
+  "url": "https://data.novascotia.ca/d/n783-4gmh",
+  "terms": "Open Government Licence – Nova Scotia",
+  "licence": "https://support.novascotia.ca/services/open-data-portal-licence",
+  "attribution": "Contains information licensed under the Open Government Licence – Nova Scotia. Tourism Nova Scotia.",
+  "feed": "https://data.novascotia.ca/api/v3/views/n783-4gmh/export.csv",
+  "metadata_url": "https://data.novascotia.ca/api/views/n783-4gmh.json",
+  "adapter": "regional_life",
+  "view": "n783-4gmh",
+  "period": "month",
+  "region": "Canada",
+  "minutes": 43200,
+  "cadence": "Archived series checked monthly",
+  "complete_history": true,
+  "minimum_periods": 240,
+  "related": "",
+  "labels": {
+    "ontario-air": "Ontario by air",
+    "ontario-road": "Ontario by road",
+    "atlantic-air": "Atlantic Canada by air",
+    "atlantic-road": "Atlantic Canada by road",
+    "quebec-air": "Quebec by air",
+    "quebec-road": "Quebec by road",
+    "western-air": "Western Canada by air",
+    "western-road": "Western Canada by road"
+  },
+  "origins": {
+    "ontario": "Ontario",
+    "atlantic": "Atlantic Canada",
+    "quebec": "Quebec",
+    "western": "Western Canada"
+  },
+  "additional_requests": [
+    {
+      "name": "Provincial catalogue check",
+      "url": "https://data.novascotia.ca/api/views/n783-4gmh.json",
+      "documentation": "https://data.novascotia.ca/d/n783-4gmh",
+      "method": "GET",
+      "format": "JSON",
+      "access": "No key",
+      "selection": "Check the source ID, licence, date range, columns, row count and number of blanks in each column against the CSV."
+    }
+  ]
+}

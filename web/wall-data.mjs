@@ -45,14 +45,14 @@ export function chartCSV(card, data) {
   validateCard(card, data);
   const g = card.group;
   const rows = [["period_key", "frequency", "collection", "series_id", "series",
-    "value", "unit", "observation_note", "source", "source_url", "last_checked"]];
+    "value", "unit", "observation_note", "source", "source_url", "last_checked", "attribution", "terms_url"]];
   for (const [date, ...values] of data.points) {
     values.forEach((value, i) => {
       const id = i ? data.other : card.id;
       const flag = data.comparison?.flags?.[date]?.[id] ||
         (data.comparison?.provisional?.[date]?.includes(id) ? "provisional" : "");
       rows.push([date, g.rate, card.k, id, data.legend[i] || data.name, value, data.unit,
-        value == null ? "No reading" : flag, g.publisher, data.documents?.[date]?.[0] || g.url, g.checked]);
+        value == null ? "No reading" : flag, g.publisher, data.documents?.[date]?.[0] || g.url, g.checked, g.credit || g.publisher, g.licence || ""]);
     });
   }
   return csv(rows);

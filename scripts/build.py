@@ -128,6 +128,9 @@ def build(root=ROOT):
                           url=f'{tool["url"]}{entry["slug"]}/')
             body = render_page(definition.read_text(encoding="utf-8"), preset, "../")
             (directory / "index.html").write_text(body, encoding="utf-8")
+        if tool["id"] == "datadrawer":
+            from archive_integrity import audit_archive
+            print("Verified saved archive", audit_archive(stage / "data"))
         if is_coolcode(tool):
             from gallery import generate
             generate(stage)

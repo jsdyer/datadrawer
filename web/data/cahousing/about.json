@@ -1,0 +1,32 @@
+{
+  "id": "cahousing",
+  "adapter": "historical",
+  "reader": "canadian_life",
+  "region": "Canada",
+  "name": "What kinds of homes Canada started building",
+  "question": "What share of new housing starts were apartments or other units?",
+  "default": "h1-6",
+  "unit": "% of housing starts",
+  "period": "year",
+  "minimum_periods": 71,
+  "minutes": 43200,
+  "cadence": "Checked every 30 days",
+  "retain_coverage": true,
+  "signed": false,
+  "keywords": "Canada Canadian homebuilding real estate construction homes residential detached semi detached row apartments house provincial housing mix",
+  "related": "",
+  "publisher": "CMHC via Statistics Canada · Table 34-10-0126-01",
+  "url": "https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=3410012601",
+  "feed": "https://www150.statcan.gc.ca/n1/tbl/csv/34100126-eng.zip",
+  "product": "34100126",
+  "table_title": "Canada Mortgage and Housing Corporation, housing starts, under construction and completions, all areas, annual",
+  "terms": "CMHC Licence Agreement for the Use of Data · CoolCode calculations",
+  "licence": "https://www.cmhc-schl.gc.ca/professionals/housing-markets-data-and-research/housing-data/cmhc-licence-agreement-use-of-data",
+  "attribution": "Adapted from Canada Mortgage and Housing Corporation, Housing starts, under construction and completions, all areas, annual (Statistics Canada Table 34-10-0126-01), reference years shown for each series. This does not constitute an endorsement by Canada Mortgage and Housing Corporation of this product.",
+  "notes": "For each year and province, divide starts of each type by all housing starts there. Canada covers the ten provinces. Count each dwelling unit once, so a 100-unit apartment building can contribute 100 starts. The apartment category includes other unit types. Starts mark the beginning of construction. Completion dates and occupancy can differ. Shares are rounded to two decimals. Area definitions can change with the census.",
+  "inventory": {
+    "through": 2025,
+    "rows": 13134,
+    "sha256": "5cc9f747bea71064855f134e0fd69de20bb9a06ec81aaf618d133929c55e7d0c"
+  }
+}

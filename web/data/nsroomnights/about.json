@@ -1,0 +1,46 @@
+{
+  "id": "nsroomnights",
+  "name": "Room nights sold across Nova Scotia",
+  "question": "How does the summer rush compare across Nova Scotia’s tourism regions?",
+  "default": "province",
+  "unit": "room nights",
+  "keywords": "Canada Atlantic Canada Nova Scotia tourism travel hotels motels B&B cottages accommodation Halifax Cape Breton Eastern Shore Fundy South Shore Yarmouth Northumberland Annapolis",
+  "notes": "One room, suite or cottage sold for one night counts once, regardless of guest count. Estimates cover licensed fixed-roof accommodations. The province requires reports from at least 85% of available units in a region. Blanks stay unavailable. Values round to the nearest thousand, so regions can differ from the published provincial total.",
+  "publisher": "Tourism Nova Scotia",
+  "url": "https://data.novascotia.ca/d/458x-qn7p",
+  "terms": "Open Government Licence – Nova Scotia",
+  "licence": "https://support.novascotia.ca/services/open-data-portal-licence",
+  "attribution": "Contains information licensed under the Open Government Licence – Nova Scotia. Tourism Nova Scotia.",
+  "feed": "https://data.novascotia.ca/api/v3/views/458x-qn7p/export.csv",
+  "metadata_url": "https://data.novascotia.ca/api/views/458x-qn7p.json",
+  "adapter": "regional_life",
+  "view": "458x-qn7p",
+  "period": "month",
+  "region": "Canada",
+  "minutes": 43200,
+  "cadence": "Checked monthly for provincial releases",
+  "complete_history": true,
+  "minimum_periods": 235,
+  "related": "",
+  "labels": {
+    "province": "Nova Scotia",
+    "halifax": "Halifax Metro",
+    "cape-breton": "Cape Breton",
+    "eastern": "Eastern Shore",
+    "northumberland": "Northumberland Shore",
+    "fundy": "Bay of Fundy/Annapolis Valley",
+    "south": "South Shore",
+    "yarmouth": "Yarmouth/Acadian Shores"
+  },
+  "additional_requests": [
+    {
+      "name": "Provincial catalogue check",
+      "url": "https://data.novascotia.ca/api/views/458x-qn7p.json",
+      "documentation": "https://data.novascotia.ca/d/458x-qn7p",
+      "method": "GET",
+      "format": "JSON",
+      "access": "No key",
+      "selection": "Check the source ID, licence, date range, columns, row count and number of blanks in each column against the CSV."
+    }
+  ]
+}

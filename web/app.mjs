@@ -258,7 +258,16 @@ async function start() {
     }));
     if (!editions.length) throw Error("Missing selected editions");
     names = new Map();
-    for (const e of editions) for (const r of e.rows) names.set(r.id, r);
+    const hasValue = new Set();
+    for (const e of editions) for (const r of e.rows) {
+      names.set(r.id, r);
+      if (r.value != null) hasValue.add(r.id);
+    }
+    // An archived gap still belongs in the download. A market with no
+    // usable rent pair in any year cannot produce a chart, even on its own.
+    if (k === "carents") {
+      for (const key of names.keys()) if (!hasValue.has(key)) names.delete(key);
+    }
     const opts = editions.map((e) => [e.period, date(e.period)]);
     const end = editions.at(-1).period;
     const annual =
@@ -286,7 +295,7 @@ async function start() {
     );
   }
   function fitDates() {
-    if (d.adapter !== "historical") return;
+    if (d.adapter !== "historical" && !d.complete_history) return;
     const valid = editions.filter(
       (e) => row(e, $("series").value)?.value != null,
     );

@@ -47,6 +47,10 @@ def statewide(directory, fetch, url, temperature):
 
 
 def records(meta, fetch, *, offline=False):
+    if meta.get("reader") == "canadian_life":
+        from drawers.canadian_life import records as life_records
+        yield from life_records(meta, fetch)
+        return
     k = meta["id"]
     url = meta["feed"]
     if meta.get("reader") == "provider_series":

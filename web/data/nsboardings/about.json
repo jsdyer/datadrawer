@@ -1,0 +1,39 @@
+{
+  "id": "nsboardings",
+  "name": "Halifax Stanfield passenger boardings",
+  "question": "Which months were busiest for flights leaving Halifax?",
+  "default": "yhz",
+  "unit": "passenger boardings",
+  "keywords": "Canada Atlantic Canada Nova Scotia tourism travel Halifax Stanfield International Airport air travel airport passengers departures YHZ flights enplanements",
+  "notes": "Each person boarding a flight counts, including Nova Scotia residents and passengers changing planes. The airport rounds to the nearest thousand. Identical repeats count once. The first download had 11 repeated months and no October 2024 figure. A gap means the source supplied no number.",
+  "publisher": "Tourism Nova Scotia · Halifax International Airport Authority",
+  "url": "https://data.novascotia.ca/d/n65x-28it",
+  "terms": "Open Government Licence – Nova Scotia",
+  "licence": "https://support.novascotia.ca/services/open-data-portal-licence",
+  "attribution": "Contains information licensed under the Open Government Licence – Nova Scotia. Tourism Nova Scotia · Halifax International Airport Authority.",
+  "feed": "https://data.novascotia.ca/api/v3/views/n65x-28it/export.csv",
+  "metadata_url": "https://data.novascotia.ca/api/views/n65x-28it.json",
+  "adapter": "regional_life",
+  "view": "n65x-28it",
+  "period": "month",
+  "region": "Canada",
+  "minutes": 43200,
+  "cadence": "Checked monthly for provincial releases",
+  "complete_history": true,
+  "minimum_periods": 235,
+  "related": "",
+  "labels": {
+    "yhz": "Halifax Stanfield Airport"
+  },
+  "additional_requests": [
+    {
+      "name": "Provincial catalogue check",
+      "url": "https://data.novascotia.ca/api/views/n65x-28it.json",
+      "documentation": "https://data.novascotia.ca/d/n65x-28it",
+      "method": "GET",
+      "format": "JSON",
+      "access": "No key",
+      "selection": "Check the source ID, licence, date range, columns, row count and number of blanks in each column against the CSV."
+    }
+  ]
+}

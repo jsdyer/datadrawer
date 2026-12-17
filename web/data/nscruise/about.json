@@ -1,0 +1,40 @@
+{
+  "id": "nscruise",
+  "name": "Cruise passenger visits to Halifax and Sydney",
+  "question": "How many passenger visits did each port report during the cruise season?",
+  "default": "halifax",
+  "unit": "passenger visits",
+  "keywords": "Canada Atlantic Canada Nova Scotia tourism travel cruise ships harbour port Halifax Sydney Cape Breton passengers visitors season marine harbour",
+  "notes": "A passenger can visit both ports. Each point sums the published reporting windows for one port. Most cover April to December. The 2022 season covers April to November. The province reports no visits in 2020 or 2021 and paused reporting, so those years stay blank. Only completed seasons appear.",
+  "publisher": "Tourism Nova Scotia",
+  "url": "https://data.novascotia.ca/d/cz56-9pdm",
+  "terms": "Open Government Licence – Nova Scotia",
+  "licence": "https://support.novascotia.ca/services/open-data-portal-licence",
+  "attribution": "Contains information licensed under the Open Government Licence – Nova Scotia. Tourism Nova Scotia.",
+  "feed": "https://data.novascotia.ca/api/v3/views/cz56-9pdm/export.csv",
+  "metadata_url": "https://data.novascotia.ca/api/views/cz56-9pdm.json",
+  "adapter": "regional_life",
+  "view": "cz56-9pdm",
+  "period": "year",
+  "region": "Canada",
+  "minutes": 43200,
+  "cadence": "Checked monthly for provincial releases",
+  "complete_history": true,
+  "minimum_periods": 17,
+  "related": "",
+  "labels": {
+    "halifax": "Halifax",
+    "sydney": "Sydney, Cape Breton"
+  },
+  "additional_requests": [
+    {
+      "name": "Provincial catalogue check",
+      "url": "https://data.novascotia.ca/api/views/cz56-9pdm.json",
+      "documentation": "https://data.novascotia.ca/d/cz56-9pdm",
+      "method": "GET",
+      "format": "JSON",
+      "access": "No key",
+      "selection": "Check the source ID, licence, date range, columns, row count and number of blanks in each column against the CSV."
+    }
+  ]
+}

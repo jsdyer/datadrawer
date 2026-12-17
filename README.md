@@ -3,6 +3,7 @@
 Shuffle illustrated histories by subject or place. Inspect a date, guess the ending or open the full record to compare dates and download the source data.
 
 <!-- coolcode:guide -->
+Choose Just added for the rent gap between Halifax and Vancouver, the shift in Canadian housing starts, or economic output per hour in Canada and France. On a single monthly chart, compare the selected month with the same month a year earlier. Missing months stay blank.
 Search Halifax, open the ferry chart and choose First. Pin that date, then choose Latest to see how boardings changed. Copy the chart link to share both dates or download a CSV of the plotted readings with units and sources.
 Try Eggs to see historical prices. Follow the link for a dozen eggs to compare recent provincial prices. The two sources cover different periods and use different methods. The honey charts also link to Canadian importers.
 Try Guess Halifax inflation. Follow Canada’s line to June 2022, enter your guess and reveal the local rate. Compare both calculations, choose another place or change how many months to hide. Your challenge link gives a friend the same clues without your guess.
@@ -38,7 +39,24 @@ Search microplastics to compare yearly title counts in PubMed. Try IPv6 to compa
 
 DigitalNZ is a direct catalogue link only. The Open Library collector requests the distinct publication years for three work IDs in one monthly search. Its chart counts years with a dated edition, so five editions in one year contribute one. The archive retains query provenance and source-specific terms. Edit the work IDs in `web/data/anneeditions/about.json` and run `python scripts/collect.py --only anneeditions --force` to refresh the collection.
 
-### Canadian comparisons
+### Housing, pay, travel and productivity
+
+[Just added](https://coolcode.ca/datadrawer/?shelf=recent) opens the eleven featured charts. Use the comparison selector to change markets or economies, or open the full record to download dates, values and source references.
+
+- [The cost of another bedroom](https://coolcode.ca/datadrawer/?card=extra-bedroom) compares two-bedroom and one-bedroom average rents within each market in surveyed buildings with at least six units. The Housing Pulse link switches to recent advertised rents. These measures describe different homes.
+- [Housing starts](https://coolcode.ca/datadrawer/?card=homes-started) counts units started in each building category. [Vacancy changes](https://coolcode.ca/datadrawer/?card=rental-vacancies) uses percentage points. [Hourly pay](https://coolcode.ca/datadrawer/?card=middle-pay) compares median and mean pay in dollars of the year shown.
+- [Trips from Ontario](https://coolcode.ca/datadrawer/?card=ontario-to-nova-scotia), [room nights](https://coolcode.ca/datadrawer/?card=nova-scotia-stays), [cruise visits](https://coolcode.ca/datadrawer/?card=cruise-seasons) and [departing passengers](https://coolcode.ca/datadrawer/?card=stanfield-boardings) use four Tourism Nova Scotia exports. Count a port visit separately at each port. For annual comparisons of monthly data, the chart looks for the exact calendar month. October 2024 is missing from the boarding data.
+- [Output per hour](https://coolcode.ca/datadrawer/?card=output-per-hour), [labour’s share](https://coolcode.ca/datadrawer/?card=labour-share) and [GDP per person](https://coolcode.ca/datadrawer/?card=spending-per-person) draw on [Penn World Table 11.0](https://doi.org/10.34894/FABVLR) by Robert C. Feenstra, Robert Inklaar and Marcel P. Timmer, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). See Feenstra, Inklaar and Timmer (2015), “The Next Generation of the Penn World Table”, American Economic Review 105(10), 3150–3182. CoolCode calculates and rounds the measures. Price levels are adjusted for purchasing power. Review a new edition before replacing the fixed workbook.
+
+### Verifying imports
+
+Run `python3 scripts/build.py` to check the saved files without downloading new data. The build reconciles the index with every edition, including earlier revisions. Each collection’s `archive_sha256` in the public status covers its ID, filenames and bucket contents. Changing the saved files without updating the index or moving equivalent rows to another date can invalidate the archive. Investigate mismatches using the last good Git revision and the publisher's files before making corrections.
+
+The normal scheduled collector uses public files for all eleven additions. To check one now, run `python3 scripts/collect.py --only nsboardings --force` and inspect the resulting index and status. Canadian housing and pay come from four Statistics Canada bulk tables. Review the vector, geography and year inventory when a release changes coverage. Keep the derived housing measures, CMHC notices and reference dates together. The Nova Scotia reader checks licence, coverage, field layout and counts from the open data catalogue against the actual downloads. Equal airport repeats count once. Conflicts reject the batch. Unavailable observations keep their place in the archive.
+
+Source or identity checks can reject a new batch and retain the last accepted history. Regular series enforce declared intervals. A publisher can have genuine reporting gaps. Internal checks cannot independently establish that a publisher measured every figure correctly.
+
+## Canadian comparisons
 
 Open a pair, change the filters, select a row to inspect the measurements and follow its source. Share the URL to reopen that comparison, or download the matching rows as CSV. No visitor searches are sent to data providers.
 

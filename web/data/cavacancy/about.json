@@ -1,0 +1,32 @@
+{
+  "id": "cavacancy",
+  "adapter": "historical",
+  "reader": "canadian_life",
+  "region": "Canada",
+  "name": "Rental vacancy changes across Canadian metros",
+  "question": "Where did rental vacancy rates rise or fall in one year?",
+  "default": "v5",
+  "unit": "percentage points",
+  "period": "year",
+  "minimum_periods": 33,
+  "minutes": 43200,
+  "cadence": "Checked every 30 days",
+  "retain_coverage": true,
+  "signed": true,
+  "keywords": "Canada Canadian rental vacancies apartment row housing private rental city CMA change metropolitan annual vacancy rates tenants rents CMHC",
+  "related": "",
+  "publisher": "CMHC via Statistics Canada · Table 34-10-0130-01",
+  "url": "https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=3410013001",
+  "feed": "https://www150.statcan.gc.ca/n1/tbl/csv/34100130-eng.zip",
+  "product": "34100130",
+  "table_title": "Canada Mortgage and Housing Corporation, vacancy rates, row and apartment structures of three units and over, privately initiated in census metropolitan areas, weighted average",
+  "terms": "CMHC Licence Agreement for the Use of Data · CoolCode calculations",
+  "licence": "https://www.cmhc-schl.gc.ca/professionals/housing-markets-data-and-research/housing-data/cmhc-licence-agreement-use-of-data",
+  "attribution": "Adapted from Canada Mortgage and Housing Corporation, Vacancy rates, row and apartment structures of three units and over, privately initiated in census metropolitan areas, weighted average (Statistics Canada Table 34-10-0130-01), reference years shown for each series. This does not constitute an endorsement by Canada Mortgage and Housing Corporation of this product.",
+  "notes": "Subtract the previous year’s vacancy rate from the selected year’s rate. A change from 2% to 3% is a rise of one percentage point. A negative reading means vacancies fell as a share of units. CMHC covers privately initiated row and apartment structures with three or more units. Its combined figure is a weighted average. Each comparison needs the same series in both years. Area definitions can change with the census.",
+  "inventory": {
+    "through": 2025,
+    "rows": 1224,
+    "sha256": "8de502b97397bee509ae659f49a29680575e73f98b66f72b3b029645bd9137fa"
+  }
+}

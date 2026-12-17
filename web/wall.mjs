@@ -4,7 +4,7 @@ import { destinations, glowPlace } from "./tools.mjs";
 import { puzzle } from "./guess.mjs";
 import { poster } from "./poster.mjs";
 
-import { explore, landmarks, difference } from "./stream.mjs";
+import { explore, landmarks, difference, previousYear } from "./stream.mjs";
 import { mountStream } from "./scroll.mjs";
 import { profileView } from "./profiles.mjs";
 import { evidence } from "./trace.mjs";
@@ -196,6 +196,14 @@ function buildCard(host, c, d, options = {}) {
   let selected = -1,
     baseline = null;
   const comparable = c.slug !== "groundhog" && !d.other && d.points.length > 1;
+  const seasonal = comparable && g.rate === "month" && !stream;
+  const yearAgo = button("Compare with last year", () => {
+    const i = previousYear(d.points, selected);
+    if (i < 0) return;
+    baseline = i;
+    compare();
+    pin.focus({ preventScroll: true });
+  });
   function compare() {
     if (!comparable) return;
     const at = d.points[selected][0];
@@ -206,6 +214,15 @@ function buildCard(host, c, d, options = {}) {
     flag.hidden = baseline === null || baseline === selected;
     pin.textContent = baseline === null ? "Pin date" : "Unpin";
     pin.setAttribute("aria-pressed", String(baseline !== null));
+    if (seasonal) {
+      const i = previousYear(d.points, selected);
+      yearAgo.hidden = baseline !== null;
+      yearAgo.disabled = i < 0;
+      yearAgo.textContent = i < 0
+        ? "No matching month a year earlier"
+        : "Compare with " + new Date(d.points[i][0] + "-01T00:00:00Z")
+          .toLocaleDateString("en-CA", {month:"long", year:"numeric", timeZone:"UTC"});
+    }
     comparison.replaceChildren();
     if (baseline === null) return;
     const [t, base] = d.points[baseline],
@@ -478,6 +495,10 @@ function buildCard(host, c, d, options = {}) {
     plot.append(flag);
     comparison.setAttribute("role", "status");
     slider.after(jumps, comparison);
+    if (seasonal) {
+      yearAgo.className = "yearAgo";
+      jumps.after(yearAgo);
+    }
     if (p.card === c.slug && p.pin) {
       const index = d.points.findIndex(r => r[0] === p.pin);
       if (index >= 0) baseline = index;
@@ -733,6 +754,7 @@ function render(restore = batch) {
     collections = new Set(order.map((c) => c.k)).size;
   const group = order[0]?.group.name;
   $("tally").textContent =
+    (p.shelf === "recent" && !stream ? "Just added · " : "") +
     (p.card && pin < 0 ? "That chart is unavailable here. " : "") +
     count +
     (p.guess ? " mysteries" : order.length === 1 ? " chart" : " charts") +
@@ -808,7 +830,7 @@ function render(restore = batch) {
       p.q,
       p.group && group,
       p.period,
-      p.shelf === "interactive" ? "Hands-on charts" : p.shelf === "world" ? "World tour" : p.shelf,
+      p.shelf === "interactive" ? "Hands-on charts" : p.shelf === "world" ? "World tour" : p.shelf === "recent" ? "Just added" : p.shelf,
     ]
       .filter(Boolean)
       .join(" · ");

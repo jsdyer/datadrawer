@@ -1,0 +1,32 @@
+{
+  "id": "cawages",
+  "adapter": "historical",
+  "reader": "canadian_life",
+  "region": "Canada",
+  "name": "Hourly wages across Canada",
+  "question": "How far apart were average and median hourly pay in your province?",
+  "default": "v2108920",
+  "unit": "CAD per hour",
+  "period": "year",
+  "minimum_periods": 29,
+  "minutes": 43200,
+  "cadence": "Checked every 30 days",
+  "retain_coverage": true,
+  "signed": false,
+  "keywords": "Canada Canadian earnings employment jobs pay worker salary hourly average median labour force survey benefits union contract province youth older permanent temporary",
+  "related": "",
+  "publisher": "Statistics Canada · Table 14-10-0066-01",
+  "url": "https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=1410006601",
+  "feed": "https://www150.statcan.gc.ca/n1/tbl/csv/14100066-eng.zip",
+  "product": "14100066",
+  "table_title": "Employee wages by job permanency and union coverage, annual",
+  "terms": "Statistics Canada Open Licence",
+  "licence": "https://www.statcan.gc.ca/en/terms-conditions/open-licence",
+  "stat_product": "Employee wages by job permanency and union coverage, annual, Table 14-10-0066-01",
+  "notes": "Employees’ usual main-job pay before deductions includes tips, commissions and bonuses. The median is the middle pay rate. The average can move more when the highest earners get raises. Use the same age range and group when comparing provinces. Union coverage includes some non-members covered by agreements. Dollars are from the year shown, with no inflation adjustment. All genders combined. Canada excludes the territories. A 2006 processing change may affect comparisons across that year.",
+  "inventory": {
+    "through": 2025,
+    "rows": 172260,
+    "sha256": "6000c6c81df98b1dd374bfa2a77d4429e619d93c8aa745c0c553f948d527f2aa"
+  }
+}

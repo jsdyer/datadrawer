@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { explore, landmarks, difference } from "../web/stream.mjs";
+import { explore, landmarks, difference, previousYear } from "../web/stream.mjs";
 import { prepare, match } from "../web/mix.mjs";
 
 const groups = {
@@ -118,4 +118,13 @@ test("supplying tools, public publishers and topics are independent filters", ()
   assert.deepEqual(keys({ via: "tuitiontrail" }), ["fees"]);
   assert.deepEqual(keys({ via: "ix-ledger" }), []);
   assert.deepEqual(keys({ sources: "all" }), ["grocer", "fees", "ports"]);
+});
+
+test("match exact prior calendar month even when months are skipped", () => {
+  const points = [["2024-09", 0], ["2024-11", 7], ["2025-09", 3], ["2025-10", 5], ["2025-11", 9]];
+  assert.equal(previousYear(points, 2), 0);
+  assert.equal(previousYear(points, 3), -1);
+  assert.equal(previousYear(points, 4), 1);
+  assert.equal(previousYear(points, 0), -1);
+  assert.equal(previousYear([["2024-01", null], ["2025-01", 9]], 1), -1);
 });

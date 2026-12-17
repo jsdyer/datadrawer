@@ -149,3 +149,12 @@ test("saved research and IPv6 links carry the cursor and comparison", () => {
   );
   assert.equal(destinations("medtitles", "private text")[0].path, "/researchledger/?view=trends");
 });
+
+test("reviewed Canadian market keys and the Halifax airport carry across tools", () => {
+  const url = (k,id) => new URL(destinations(k,id)[0].path, "https://coolcode.ca");
+  assert.equal(url("nsboardings","yhz").searchParams.get("airport"), "annual-Halifax/Robert L Stanfield International, Nova Scotia");
+  assert.match(url("carents","r184").searchParams.get("market"), /^Vancouver,/);
+  assert.equal(url("cavacancy","v5").searchParams.get("unit"), "Apartment - 2 bedrooms");
+  assert.equal(url("carents","v5").searchParams.has("market"), false);
+  assert.equal(url("cahousing","h11-2").searchParams.get("province"), "British Columbia");
+});

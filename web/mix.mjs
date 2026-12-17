@@ -87,6 +87,7 @@ export function match(cards, p, saved) {
         (p.period === "century"
           ? Number(c.end.slice(0, 4)) - Number(c.start.slice(0, 4)) < 100
           : c.group.rate !== p.period)) ||
+      (p.shelf === "recent" && !c.recent) ||
       (p.shelf === "interactive" && !c.interactive) ||
       (p.shelf === "world" && !c.world) ||
       (p.shelf === "saved"

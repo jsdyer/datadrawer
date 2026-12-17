@@ -191,6 +191,17 @@ export function origin(k) {
   return typeof id === "string" ? { id, title: titles[id] } : null;
 }
 const guides = {
+  pwtoutput: { metroeconomy: "Compare economic output across Canadian metropolitan areas." },
+  pwtliving: { "census-lens": "Look at household incomes in Canadian communities." },
+  pwtlabour: { businessbench: "Compare labour costs across Canadian industries." },
+  cawages: { wagewindow: "Compare pay for a specific job across Canadian regions." },
+  nsvisits: { parkvisits: "See how visits to national parks have changed." },
+  nsroomnights: { halifaxtimelens: "Explore historical images of Halifax." },
+  nscruise: { halifaxtimelens: "Explore the history of Halifax and its waterfront." },
+  carents: { "housing-pulse": "Compare recent advertised apartment rents by city." },
+  cavacancy: { "housing-pulse": "Explore recent rents and market comparisons." },
+  cahousing: { "housing-pulse": "Explore Canadian housing construction by province." },
+  nsboardings: { terminalpulse: "Explore annual passenger traffic at Halifax Stanfield." },
   brazilprices: {
     "inflation-basket": "Change the weights in a Canadian shopping basket.",
     yesterdaysgroceries: "Compare Canadian grocery prices over time.",
@@ -1104,7 +1115,29 @@ export function destinations(k, id, other = "", period = "") {
         }) +
         "#fees";
     }
+    const query = (values) => "?" + new URLSearchParams(values);
     let handoff;
+    if (tool === "housing-pulse" && k === "cahousing" && /^h11-[2356]$/.test(id)) {
+      path += query({province:"British Columbia"}) + "#annual";
+      handoff = "Compare BC housing and earnings over time →";
+    }
+    if (tool === "wagewindow" && k === "cawages" && ["v2108935", "v2108932"].includes(id)) {
+      path += query({cpi:"Nova Scotia", from:"2000-01", to:"2025-01"}) + "#raise-form";
+      handoff = "Compare purchasing power with Nova Scotia inflation →";
+    }
+    if (tool === "terminalpulse" && k === "nsboardings") {
+      path += query({ airport: airports.Halifax });
+      handoff = "Explore annual Halifax traffic in Terminal Pulse →";
+    }
+    if (tool === "housing-pulse" && (k === "carents" || k === "cavacancy")) {
+      // Explicitly reviewed markets. Never infer a city from a retired series name.
+      const cities = k === "carents" ? {r10:"Halifax", r184:"Vancouver"} : {v5:"Halifax", v26:"Vancouver"};
+      if (Object.hasOwn(cities, id)) {
+        path += query({measure:"Average asking rent", unit:"Apartment - 2 bedrooms",
+          market:cities[id] + ", Census metropolitan area (CMA)"}) + "#content";
+        handoff = "See recent two-bedroom asking rents in " + cities[id] + " →";
+      }
+    }
     if (tool === "priceatlas" && item) {
       path += "?" + new URLSearchParams({product:item[0], areas:"CA,BC,ON,NS"}) + "#explore";
       handoff = "Compare recent Canadian prices for " + item[1] + " →";
@@ -1182,7 +1215,6 @@ export function destinations(k, id, other = "", period = "") {
           ...(y ? { at: Date.UTC(y, +m - 1, 1, 12) / 1000 } : {}),
         });
     }
-    const query = (values) => "?" + new URLSearchParams(values);
     if (
       tool === "census-lens" &&
       ["pop", "move", "bcmun", "ns", "nsbirth"].includes(k)

@@ -76,7 +76,9 @@
       "acsborder",
       "residentialpower",
       "canolashare",
-      "campdays"
+      "campdays",
+      "carents",
+      "cavacancy"
     ],
     "Music & film": [
       "radio",
@@ -119,7 +121,11 @@
       "uswaterfreight",
       "localmovements",
       "morocco",
-      "mycars"
+      "mycars",
+      "nsboardings",
+      "nsroomnights",
+      "nscruise",
+      "nsvisits"
     ],
     "People & places": [
       "bcmun",
@@ -173,7 +179,9 @@
       "dhshomes",
       "under15",
       "older65",
-      "density"
+      "density",
+      "cahousing",
+      "pwtliving"
     ],
     "Technology": [
       "internet",
@@ -291,7 +299,10 @@
       "banknotes",
       "municipalshare",
       "oilpace",
-      "estsales"
+      "estsales",
+      "cawages",
+      "pwtoutput",
+      "pwtlabour"
     ],
     "Science & research": [
       "perimeter",
@@ -583,9 +594,216 @@
     "estsales": "Of the Estonian annual reports that list positive sales by region, what percentage name this destination with a positive amount? One report may name several markets and counts once per destination. This measures how often a place appears, regardless of sales value. Only reports with the optional geographic breakdown that match a published annual file are included. Consolidated reports are excluded. The figures cannot measure trade totals or all Estonian businesses. The most recent year is provisional and later filings can change earlier years.",
     "springdates": "Zero is May 1. Negative values fall earlier, positive ones later. Each dot is the median reported date on a shared leap-year calendar, January 2 to August 31. At least five distinct site-days per province, year and signal are required. Locations and reporting effort change. Frog calls are all reports of calling, not first calls.",
     "campdays": "Median days booked ahead for Friday and Saturday arrivals before the holiday, minus the median across both neighbouring weekends combined. A negative number means less advance notice. Requires at least five bookings per weekend. Only successful reservations are recorded. The data cannot show availability or unsuccessful searches.",
-    "fraserpeaks": "Subtract the date of peak water stored in the snow at one station from the date of peak daily mean discharge on the Fraser River at Hope. Both maxima are the first recorded for March through July, with all 153 days required. Negative values mean the river peaked first. This measures calendar separation, not travel time or cause."
+    "fraserpeaks": "Subtract the date of peak water stored in the snow at one station from the date of peak daily mean discharge on the Fraser River at Hope. Both maxima are the first recorded for March through July, with all 153 days required. Negative values mean the river peaked first. This measures calendar separation, not travel time or cause.",
+    "carents": "Compare average rents in surveyed buildings with at least six units. These are dollars of the year shown. The apartments can differ in more than bedroom count.",
+    "cahousing": "Each unit counts separately. The other housing types, including row houses, make up the remaining share.",
+    "cawages": "The median splits employees into two equal groups by pay. A few high wages can raise the average. Amounts use dollars of the year shown.",
+    "cavacancy": "Above zero means a larger share of surveyed units was vacant. A rise from 2% to 3% counts as one percentage point.",
+    "nsboardings": "Look at the same month a year earlier to account for seasonal travel. The source skips October 2024.",
+    "nsroomnights": "One room for three nights counts as three room nights, regardless of how many guests stayed.",
+    "nscruise": "One passenger can visit both ports. The archive skips 2020 and 2021. The 2022 season covers April through November.",
+    "nsvisits": "Estimates are rounded to the nearest hundred. The historical series ends in 2025. Unavailable figures stay blank.",
+    "pwtoutput": "Divide real economic output by estimated hours worked across the economy. Workers receive only part of that output as pay.",
+    "pwtlabour": "Includes estimates for self-employed workers. A country’s share can rise even if workers’ purchasing power falls.",
+    "pwtliving": "These price-adjusted figures include investment and government spending. They measure more than household spending."
   },
   "stories": [
+    {
+      "k": "carents",
+      "id": "r10",
+      "slug": "extra-bedroom",
+      "title": "How much more did a second bedroom cost?",
+      "label": "Two-bedroom minus one-bedroom rent · CA$ per month",
+      "style": "line",
+      "palette": "maple",
+      "note": "Compare average rents in surveyed buildings with at least six units. These are dollars of the year shown. The apartments can differ in more than bedroom count.",
+      "next": "homes-started",
+      "new_chart": true,
+      "recent": true,
+      "other": "r184",
+      "names": [
+        "Halifax",
+        "Vancouver"
+      ]
+    },
+    {
+      "k": "cahousing",
+      "id": "h1-6",
+      "slug": "homes-started",
+      "title": "What kinds of homes did Canada start building?",
+      "label": "Share of new dwellings started · %",
+      "style": "line",
+      "palette": "lagoon",
+      "note": "Each unit counts separately. The other housing types, including row houses, make up the remaining share.",
+      "next": "middle-pay",
+      "new_chart": true,
+      "recent": true,
+      "other": "h1-2",
+      "names": [
+        "Apartments and other",
+        "Single-detached"
+      ]
+    },
+    {
+      "k": "cawages",
+      "id": "v2108920",
+      "slug": "middle-pay",
+      "title": "What did the middle Canadian employee earn?",
+      "label": "Hourly wage before deductions · CA$",
+      "style": "line",
+      "palette": "paper",
+      "note": "The median splits employees into two equal groups by pay. A few high wages can raise the average. Amounts use dollars of the year shown.",
+      "next": "rental-vacancies",
+      "new_chart": true,
+      "recent": true,
+      "other": "v2108917",
+      "names": [
+        "Median",
+        "Average"
+      ]
+    },
+    {
+      "k": "cavacancy",
+      "id": "v5",
+      "slug": "rental-vacancies",
+      "title": "Where did the rental vacancy rate rise?",
+      "label": "Change from the previous year · percentage points",
+      "style": "line",
+      "palette": "meadow",
+      "note": "Above zero means a larger share of surveyed units was vacant. A rise from 2% to 3% counts as one percentage point.",
+      "next": "stanfield-boardings",
+      "new_chart": true,
+      "recent": true,
+      "other": "v26",
+      "names": [
+        "Halifax",
+        "Vancouver"
+      ]
+    },
+    {
+      "k": "nsboardings",
+      "id": "yhz",
+      "slug": "stanfield-boardings",
+      "title": "When were the busiest months to fly out of Halifax?",
+      "label": "Passengers boarding flights at Halifax Stanfield",
+      "style": "line",
+      "palette": "night",
+      "note": "Look at the same month a year earlier to account for seasonal travel. The source skips October 2024.",
+      "next": "nova-scotia-stays",
+      "new_chart": true,
+      "recent": true
+    },
+    {
+      "k": "nsroomnights",
+      "id": "halifax",
+      "slug": "nova-scotia-stays",
+      "title": "How seasonal are overnight stays in Nova Scotia?",
+      "label": "Room nights sold per month",
+      "style": "line",
+      "palette": "ice",
+      "note": "One room for three nights counts as three room nights, regardless of how many guests stayed.",
+      "next": "cruise-seasons",
+      "new_chart": true,
+      "recent": true,
+      "other": "cape-breton",
+      "names": [
+        "Halifax",
+        "Cape Breton"
+      ]
+    },
+    {
+      "k": "nscruise",
+      "id": "halifax",
+      "slug": "cruise-seasons",
+      "title": "How many cruise passengers visited each port?",
+      "label": "Passenger visits by cruise season",
+      "style": "line",
+      "palette": "lagoon",
+      "note": "One passenger can visit both ports. The archive skips 2020 and 2021. The 2022 season covers April through November.",
+      "next": "ontario-to-nova-scotia",
+      "new_chart": true,
+      "recent": true,
+      "other": "sydney",
+      "names": [
+        "Halifax",
+        "Sydney"
+      ]
+    },
+    {
+      "k": "nsvisits",
+      "id": "ontario-road",
+      "slug": "ontario-to-nova-scotia",
+      "title": "How did visitors from Ontario get to Nova Scotia?",
+      "label": "Estimated overnight visitors per month",
+      "style": "line",
+      "palette": "maple",
+      "note": "Estimates are rounded to the nearest hundred. The historical series ends in 2025. Unavailable figures stay blank.",
+      "next": "output-per-hour",
+      "new_chart": true,
+      "recent": true,
+      "other": "ontario-air",
+      "names": [
+        "By road",
+        "By air"
+      ]
+    },
+    {
+      "k": "pwtoutput",
+      "id": "CAN",
+      "slug": "output-per-hour",
+      "title": "Which economy produced more per hour worked?",
+      "label": "Output per hour · 2021 US$ at purchasing power parity",
+      "style": "line",
+      "palette": "night",
+      "note": "Divide real economic output by estimated hours worked across the economy. Workers receive only part of that output as pay.",
+      "next": "labour-share",
+      "new_chart": true,
+      "recent": true,
+      "other": "FRA",
+      "names": [
+        "Canada",
+        "France"
+      ],
+      "world": "economies"
+    },
+    {
+      "k": "pwtlabour",
+      "id": "CAN",
+      "slug": "labour-share",
+      "title": "How much of GDP went to workers?",
+      "label": "Labour compensation as a share of GDP · %",
+      "style": "line",
+      "palette": "meadow",
+      "note": "Includes estimates for self-employed workers. A country’s share can rise even if workers’ purchasing power falls.",
+      "next": "spending-per-person",
+      "new_chart": true,
+      "recent": true,
+      "other": "USA",
+      "names": [
+        "Canada",
+        "United States"
+      ],
+      "world": "economies"
+    },
+    {
+      "k": "pwtliving",
+      "id": "CAN",
+      "slug": "spending-per-person",
+      "title": "How much has South Korea closed the GDP gap with Canada?",
+      "label": "Expenditure-side GDP per person · 2021 US$ at purchasing power parity",
+      "style": "line",
+      "palette": "paper",
+      "note": "These price-adjusted figures include investment and government spending. They measure more than household spending.",
+      "next": "extra-bedroom",
+      "new_chart": true,
+      "recent": true,
+      "other": "KOR",
+      "names": [
+        "Canada",
+        "South Korea"
+      ],
+      "world": "economies"
+    },
     {
       "k": "islandstats",
       "id": "CA-ALL",
@@ -6343,7 +6561,18 @@
     "oilpace": "https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=2510006301",
     "estsales": "https://avaandmed.ariregister.rik.ee/en/downloading-open-data",
     "campdays": "https://data.novascotia.ca/datasets/4zt7-x443",
-    "fraserpeaks": "https://coolcode.ca/snowcourses/"
+    "fraserpeaks": "https://coolcode.ca/snowcourses/",
+    "carents": "https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=3410013301",
+    "cahousing": "https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=3410012601",
+    "cawages": "https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=1410006601",
+    "cavacancy": "https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=3410013001",
+    "nsboardings": "https://data.novascotia.ca/d/n65x-28it",
+    "nsroomnights": "https://data.novascotia.ca/d/458x-qn7p",
+    "nscruise": "https://data.novascotia.ca/d/cz56-9pdm",
+    "nsvisits": "https://data.novascotia.ca/d/n783-4gmh",
+    "pwtoutput": "https://www.rug.nl/ggdc/productivity/pwt/?lang=en",
+    "pwtlabour": "https://www.rug.nl/ggdc/productivity/pwt/?lang=en",
+    "pwtliving": "https://www.rug.nl/ggdc/productivity/pwt/?lang=en"
   },
   "independentSources": {
     "papertitles": "https://openalex.org/",
@@ -6897,6 +7126,56 @@
       "default": "USA",
       "kind": "Series",
       "heading": "Compare two series for the same year"
+    },
+    "carents": {
+      "default": "r184",
+      "kind": "Market",
+      "heading": "Compare two markets in the same year"
+    },
+    "cahousing": {
+      "default": "h1-2",
+      "kind": "Series",
+      "heading": "Compare two series in the same year"
+    },
+    "cawages": {
+      "default": "v2108917",
+      "kind": "Pay measure",
+      "heading": "Compare two pay measures in the same year"
+    },
+    "cavacancy": {
+      "default": "v26",
+      "kind": "Market",
+      "heading": "Compare two markets in the same year"
+    },
+    "nsroomnights": {
+      "default": "cape-breton",
+      "kind": "Region",
+      "heading": "Compare two regions in the same month"
+    },
+    "nscruise": {
+      "default": "sydney",
+      "kind": "Port",
+      "heading": "Compare two ports in the same year"
+    },
+    "nsvisits": {
+      "default": "ontario-air",
+      "kind": "Series",
+      "heading": "Compare two series in the same month"
+    },
+    "pwtoutput": {
+      "default": "FRA",
+      "kind": "Economy",
+      "heading": "Compare two economies in the same year"
+    },
+    "pwtlabour": {
+      "default": "USA",
+      "kind": "Economy",
+      "heading": "Compare two economies in the same year"
+    },
+    "pwtliving": {
+      "default": "KOR",
+      "kind": "Economy",
+      "heading": "Compare two economies in the same year"
     }
   }
 }

@@ -23,9 +23,20 @@ def due(meta, index, at):
     return age.total_seconds() >= meta["minutes"] * 60
 
 
+def _unique_fields(pairs):
+    # Python otherwise keeps the last value and silently drops earlier keys,
+    # including repeated periods in a saved index.
+    fields = {}
+    for key, value in pairs:
+        if key in fields:
+            raise ValueError("Repeated JSON field in archive")
+        fields[key] = value
+    return fields
+
+
 def read(p, default=None):
     p = Path(p)
-    return json.loads(p.read_text()) if p.exists() else default
+    return json.loads(p.read_text(), object_pairs_hook=_unique_fields) if p.exists() else default
 
 
 def dump(obj):
@@ -62,9 +73,16 @@ def get(url, limit=55000000, *, body=None, accept=None):
             with urllib.request.urlopen(
                 urllib.request.Request(url, headers=headers, data=payload), timeout=45
             ) as r:
+                # A bounded read can return a valid-looking prefix after a
+                # dropped connection, even if the response advertised more.
+                length = getattr(r, "headers", {}).get("Content-Length")
+                if getattr(r, "status", None) == 206:
+                    raise OSError("Partial response to a full download request")
                 b = r.read(limit + 1)
                 if len(b) > limit or not b:
                     raise ValueError("Unexpected document size")
+                if length is not None and int(length) != len(b):
+                    raise OSError("Incomplete download, size differs from Content-Length")
                 return b
         except (OSError, urllib.error.URLError):
             if n == 2:

@@ -903,3 +903,7 @@ body:has(main.wall) .drawer-views a { flex: none; font-size: .94rem }
   .wall:not(.stream) .jumps { gap:.21rem }
 }
 @media print { .wallGuide, #quickFind, .wall:not(.stream) .wallIntro nav { display:none !important } }
+#quickFind a { color: #113d49; background: #ffdf70; border-radius: 1rem; padding: .29rem .67rem; font-weight: 700 }
+.wall .yearAgo { padding: .4rem .7rem; margin: 0 0 .5rem; background: #d4e7e1; color: #124c4d; font-size: .9rem }
+.wall .yearAgo:disabled { background: none; border: 0; padding-left: 0; opacity: 1; color: #485f6a; cursor: default }
+@media print { .wall .yearAgo {display:none} }
