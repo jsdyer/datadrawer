@@ -1,4 +1,5 @@
 import csv
+import hashlib
 import io
 import json
 from pathlib import Path
@@ -8,7 +9,7 @@ import unittest
 from unittest.mock import patch
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]/"scripts"))
 from drawers import emissions as e
-from revisions import summary, classify, generate
+from revisions import summary, classify, generate, recent_pair
 
 
 def example(i, value, label="Production", unit="kg"):
@@ -27,6 +28,51 @@ class RevisionTests(unittest.TestCase):
         self.assertEqual(classify(a,example("1",5,label="Exports"),""),"definition")
         self.assertEqual(classify(a,example("1",None),""),"availability")
         self.assertEqual(classify(a,example("1",1),""),"changed")
+
+    def test_adjacent_pair_can_revert_to_the_earliest_value(self):
+        copies = [dict(observed=f"2026-12-0{n}T00:00:00Z", hash=str(n),
+                       rows=[example("z", x), example("a", 0), example("b", None if n == 2 else 7)])
+                  for n,x in enumerate((20, 10, 20), 1)]
+        copies[1]["rows"][0]["detail"]="Provisional"
+        copies[2]["rows"].reverse()
+        pair=recent_pair("sample","2025-01",copies,{})
+        self.assertEqual(summary(copies[0],copies[2],"")["changed"], 0)
+        self.assertEqual(pair["records"],[dict(id="z",name="Production",unit="kg",x=10,y=20,earlier="Provisional")])
+        self.assertEqual(pair["first"],"2")
+        with self.assertRaisesRegex(ValueError,"out of order"):
+            recent_pair("sample","2025-01",copies[::-1],{})
+
+    def test_no_invented_change_from_metadata_and_no_silent_duplicate(self):
+        copies=[dict(observed="2026-01-01T00:00:00Z",hash=str(n),rows=[example("x",n,unit=u)])
+                for n,u in enumerate(("lb","kg"))]
+        self.assertEqual(recent_pair("test","2025-01",copies,{})["records"],[])
+        copies[1]["rows"].append(example("x",12))
+        with self.assertRaisesRegex(ValueError,"Duplicate"):
+            summary(*copies,"")
+        copies[1]["rows"]=[example("x",True)]
+        with self.assertRaisesRegex(ValueError,"numeric"):
+            summary(*copies,"")
+
+    def test_generated_digest_matches_reversal_and_latest_pair(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root=Path(tmp)
+            output=root/"revisions"
+            output.mkdir()
+            folder=root/"data"/"test"
+            folder.mkdir(parents=True)
+            (folder.parent/"status.json").write_text(json.dumps(dict(attempted="sample",drawers={"test":{"name":"Sample","url":"https://example.org/"}})))
+            (folder/"index.json").write_text('{"latest":{"2025-01":{"file":"2025.json","hash":"c"}}}')
+            copies=[dict(period="2025-01",observed=f"2026-12-0{i}T02:00:00Z",hash=h,rows=[example("x",n)])
+                    for i,(h,n) in enumerate(zip("abc",[10,11,10]),1)]
+            (folder/"2025.json").write_text(json.dumps(copies))
+            generate(root)
+            index=json.loads((output/"index.json").read_text())
+            raw=(output/"recent.json").read_bytes()
+            self.assertEqual(index["latest_hash"],hashlib.sha256(raw).hexdigest())
+            self.assertEqual(index["changes"],0)
+            self.assertEqual(index["latest_changes"],1)
+            self.assertEqual(index["drawers"]["test"]["periods"]["2025-01"]["previous"],"b")
+            self.assertEqual(json.loads(raw)["pairs"][0]["records"][0]["x"],11)
 
     def test_wrong_final_hash_rejected(self):
         with tempfile.TemporaryDirectory() as tmp:

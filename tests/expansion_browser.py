@@ -65,6 +65,32 @@ def check_expansion(page, url):
     assert "Honey production" in focus and "631,000 lb" in focus
     link("#links a", drawer="honey", id="v47879", to="2025-01")
 
+    visit("revisions/?view=recent", "#recent-list .change")
+    page.select_option("#collection", "honey")
+    page.fill("#find", "Canada 2025 production")
+    assert page.locator("#recent-list .change").count() == 1
+    assert "-631,000 lb" in page.inner_text("#recent-list")
+    assert "find" not in parse_qs(urlsplit(page.url).query)
+    assert parse_qs(urlsplit(page.url).fragment)["find"] == ["Canada 2025 production"]
+    link("#recent-list a", drawer="honey", period="2025-01", id="v47879", earlier="0", later="1")
+    with page.expect_download() as saved:
+        page.click("#recent-download")
+    assert '"-631000"' in saved.value.path().read_text()
+    page.click("#recent-list a")
+    page.wait_for_selector("#focus")
+    page.click("#open-recent")
+    page.wait_for_selector("#recent-list .change")
+    assert page.input_value("#collection") == "honey"
+    assert page.input_value("#find") == "Canada 2025 production"
+    page.fill("#find", "No results whatsoever")
+    assert page.is_disabled("#recent-download")
+    visit("revisions/?drawer=caemissions&period=2020-01&id=canada", "#focus")
+    page.click("#adjacent")
+    assert int(page.input_value("#last")) - int(page.input_value("#first")) == 1
+    link("#links a:nth-child(2)", drawer="caemissions", earlier=page.input_value("#first"))
+    page.click("#range")
+    assert page.input_value("#first") == "0"
+
     visit("waste/?area=59&year=2024&material=All+organic+materials", "#viewer")
     assert "British Columbia" in page.inner_text("#headline")
     assert "All organic materials" in page.inner_text("#detail")
