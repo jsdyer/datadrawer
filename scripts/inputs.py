@@ -76,6 +76,7 @@ SERVICES = {
     "Google Books Ngram JSON": "wordhistory",
 }
 FILES = set(
+    "dayminutes socialtime railfreight wastedisposal wastediversion wasteearlier wastesectors cametals camineraltrade onbuildingenergy onbuildingghg debtservice caemissions ".split() +
     (
         "pwtoutput pwtlabour pwtliving cahousing carents cavacancy cawages nsboardings nsroomnights nscruise nsvisits "
         "localcpi jmasakura usrecallcamp asicshorts npideactivations pop bcmun tpl loans cards temp co2 sun ustemp usrain move cal cstation eia gb gblocal "
@@ -84,7 +85,7 @@ FILES = set(
         "webweight usfood mapanchors websize webprotocol webfetch weblanguages areacodes netnumbers gbroaddeaths gbvehicles ukgamingduty eeaindustry eucncodes imlsvisits"
     ).split()
 )
-PAGES = set("uswaterfreight asrsintake asrssamples checkpointtime eclipse usnotes gaobids firecost ukcomplaints oshainspections federalturnout".split())
+PAGES = set("measures uswaterfreight asrsintake asrssamples checkpointtime eclipse usnotes gaobids firecost ukcomplaints oshainspections federalturnout".split())
 COPIES = set(
     (
         "webeditions webcookies webdomains ports radar mergers outages petitions streets glow scititles medtitles routetables "

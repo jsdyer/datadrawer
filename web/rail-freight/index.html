@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en-CA"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Canadian railway freight by commodity and month · Data Drawer · CoolCode</title>
+<meta name="description" content="Compare Canadian rail carloadings in the Eastern and Western divisions since 1999. Pick a commodity, find peak shipping months and export the original monthly counts.">
+<link rel="canonical" href="https://coolcode.ca/datadrawer/rail-freight/">
+<link rel="icon" href="../mark.svg"><link rel="stylesheet" href="./rail.css">
+<script type="module" src="./rail.mjs"></script>
+</head>
+<body>
+<header><a href="https://coolcode.ca/">CoolCode.ca</a><a href="../">← Data Drawer</a><a href="#sources">Sources</a></header>
+<main>
+<div class="mast">
+<div class="intro"><p class="tag">Freight ledger · Canada</p><h1>What moves by rail?</h1>
+<p>Pick a shipment to compare the two railway divisions. Choose a month to see what changed in a year.</p>
+<small>No account · No tracking · <a href="/about/#our-commitments">How CoolCode works</a></small></div>
+<svg viewBox="0 0 260 108" aria-hidden="true">
+<circle fill="#efb246" cx="172" cy="47" r="42"/>
+<path d="M0 55L48 12L86 51L117 26L166 65L200 42L260 68V96H0Z" fill="#94ccc0"/>
+<path d="M0 51L47 12L86 51L56 36L43 42L28 34Z" fill="#fbf6ea"/>
+<g fill="#163940"><path d="M0 52H114V76L100 88H14L0 75ZM124 52H216L222 34H247L252 72H260V88H124Z"/>
+<path stroke="#163940" stroke-width="4" d="M0 100H260M112 81H127M217 32H252M13 48H101"/>
+<circle cx="24" cy="91" r="7"/><circle cx="89" cy="91" r="7"/><circle cx="144" cy="91" r="7"/><circle cx="230" cy="91" r="7"/></g>
+<path fill="#efb246" d="M225 40H241V53H225ZM124 67H249V73H124Z"/>
+<path stroke="#678a81" stroke-width="3" d="M13 59V74M31 59V79M49 59V79M67 59V79M85 59V79M103 59V74"/>
+</svg>
+</div>
+<p id="loading" role="status">Opening the railway archive…</p>
+<noscript>Enable JavaScript for the monthly comparison or use the Statistics Canada table below.</noscript>
+<div id="lab" hidden>
+<nav class="mode" aria-label="Railway activity"><button id="explore" aria-pressed="true">Explore freight</button><button id="play" aria-pressed="false">Guess the peak</button></nav>
+<div class="controls">
+<label>Commodity or total<select id="commodity"></select></label>
+<label>Measure<select id="unit"><option value="tonnes">Tonnes</option><option value="cars">Rail cars</option></select></label>
+<label id="period">Month<select id="month"></select></label>
+</div>
+<p id="scope"></p>
+<section class="card" id="challenge" hidden>
+<p class="tag">Guess the peak · Canada</p>
+<h2 id="question"></h2>
+<p>Choose the month with the largest national reading. Only complete years with a single winning month appear.</p>
+<div id="choices"></div><p id="answer" role="status"></p>
+<button id="another">Another year</button> <button id="openAnswer" hidden>See that year →</button>
+</section>
+<div id="analysis">
+<section class="card">
+<div aria-live="polite"><p id="when" class="tag"></p><h2 id="headline"></h2><p id="difference"></p></div>
+<div class="split">
+<div><strong class="east">Eastern division</strong><span id="east"></span></div>
+<div><strong class="west">Western division</strong><span id="west"></span></div>
+</div>
+<div class="bar" id="balance" aria-hidden="true"></div>
+<p class="legend">The division boundary crosses Ontario. Thunder Bay is in the West and Armstrong is in the East. The two divisions describe loading areas. They do not trace a route.</p>
+</section>
+<section class="card">
+<p class="tag">Seasonal pattern</p><h2 id="trendTitle"></h2>
+<p id="peak"></p>
+<div class="tablewrap"><table><caption id="caption"></caption>
+<thead><tr><th scope="col">Month</th><th scope="col">This year</th><th scope="col">Prior year</th></tr></thead><tbody id="months"></tbody></table></div>
+<p id="scale" class="legend"></p>
+</section>
+<section id="cropBox" class="card" hidden>
+<h2>From the Prairies</h2>
+<p id="cropText"></p>
+<a class="action" id="crop">Open Prairie Grain</a>
+<p class="legend">Prairie Grain counts deliveries at shipping points during a Western crop year (August to July). A delivery can precede a rail shipment. The geographical boundaries and crop categories also differ.</p>
+</section>
+<div class="links">
+<a id="timeline" class="action">Compare divisions since 1999</a>
+<button id="export">Download monthly CSV</button>
+<a id="share">Link to this view</a>
+</div>
+</div>
+</div>
+<section class="card" id="sources"><h2>How to read the figures</h2>
+<p id="coverage"></p>
+<p>Named commodities cover non-intermodal traffic. Intermodal freight moves in containers or truck trailers on flat cars. Total traffic carried includes both modes and receipts from US connections. Receipts from Canadian connections are reported separately. These categories overlap. Adding the options together double-counts some freight.</p>
+<p>The table reports metric tonnes. Rail cars are available for a subset of rows. A dash marks an unpublished reading. Zeros are published zeros. Bars and peaks compare monthly amounts without adjusting for the number of days in a month.</p>
+<details><summary>Changes in reporting and reconciliation</summary>
+<p>In January 2019, unidentified loads in intermodal containers moved out of mixed freight and into the container category. Use caution across that break. In February and April 2011 the published total and intermodal figures for Canada and the Eastern division differ from the sums of their components by one tonne. We preserve the published figures.</p>
+<p>Monthly revisions appear in Data Drawer. Each import checks the source vectors, units, coverage and sums for both divisions. Suppressed values stay blank, including historical gypsum readings. The CSV includes all three geographies in the chosen measure. The share link contains the commodity, month and measure.</p></details>
+<p>Adapted from Statistics Canada, Railway carloadings statistics, monthly, Table 23-10-0216. This does not constitute an endorsement by Statistics Canada of this product.</p>
+<div class="sources"><a href="https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=2310021602">Commodities</a>
+<a href="https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=2310021601">Total traffic</a>
+<a href="https://www150.statcan.gc.ca/n1/tbl/csv/23100216-eng.zip">Source ZIP</a>
+<a href="https://www.statcan.gc.ca/en/terms-conditions/open-licence">Open licence</a>
+<a href="https://www150.statcan.gc.ca/n1/daily-quotidien/260325/dq260325d-eng.htm">Division definitions</a>
+<a href="https://www.canada.ca/en/grain-commission/services/grain-quality/official-grain-grading-guide/28-glossary/glossary.html">Crop year definition</a></div>
+</section>
+<footer>By Jeffrey Dyer · <a href="https://github.com/jsdyer/datadrawer">Code and methods</a> · <a href="../">Explore Data Drawer</a></footer>
+</main></body></html>

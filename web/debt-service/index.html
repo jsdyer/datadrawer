@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Canada’s household debt service ratio by quarter since 1990 | Data Drawer</title>
+<meta name="description" content="Compare how much of every $100 of Canadian household income went to mortgages, other debt and interest. Explore quarterly Statistics Canada data and download the figures.">
+<link rel="canonical" href="https://coolcode.ca/datadrawer/debt-service/">
+<link rel="icon" href="../mark.svg">
+<link rel="stylesheet" href="./debt.css">
+<script type="module" src="./debt.mjs"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the comparison</a>
+<header><a class="brand" href="https://coolcode.ca/"><img width="29" height="29" src="../mark.svg" alt="">CoolCode</a><a href="../">← Data Drawer</a><a href="#sources">Source &amp; method</a></header>
+<main id="main">
+<div class="intro">
+<div class="kicker">Canada &nbsp; / &nbsp; Household debt service</div>
+<h1>How much of every $100<br>goes to debt payments?</h1>
+<p>We look at the combined disposable income of all Canadian households before interest payments. That includes households with no debt.</p>
+<p data-coolcode-commitments><small>No CoolCode account · No ads · <a href="/about/#our-commitments">How CoolCode works</a></small></p>
+</div>
+<p id="loading" role="status">Checking the quarterly archive…</p>
+<noscript>Enable JavaScript for the comparison, or use the original data below.</noscript>
+<div id="ready" hidden>
+<section class="comparison" aria-label="Compare quarters">
+<div class="controls">
+<label>Show<select id="measure"></select></label>
+<label>Earlier quarter<select id="from"></select></label>
+<label>Later quarter<select id="to"></select></label>
+</div>
+<div class="actions">
+<span>Compare latest with</span>
+<button data-back="1">Prior quarter</button>
+<button data-back="4">1 year ago</button>
+<button data-back="20">5 years ago</button>
+<button data-back="0">1990 Q1</button>
+</div>
+<div class="reading">
+<div aria-live="polite" aria-atomic="true">
+<div id="caption" class="kicker"></div>
+<strong id="total"></strong><span class="hundred"> / $100</span>
+<h2 id="change"></h2>
+<p id="earlier"></p>
+<p id="explain"></p>
+</div>
+<div>
+<svg id="plot" role="img" aria-label="Quarterly share of income since 1990"></svg>
+<div class="legend"><span id="first-mark"></span><span id="last-mark"></span></div>
+<small id="history"></small>
+</div>
+</div>
+<div class="actions"><a id="archive" href="../?drawer=debtservice#explore">Open this series in Data Drawer →</a>
+<button id="copy">Copy link</button><span id="copied" role="status"></span></div>
+</section>
+<section class="breakdown">
+<h2>Where does the money go?</h2>
+<p>Each figure is a share of the same $100. Interest is already inside the payments. Choose a row to chart it above.</p>
+<table><thead><tr><th scope="col">Per $100</th><th scope="col" id="left-date"></th><th scope="col" id="right-date"></th><th scope="col">Change</th></tr></thead>
+<tbody id="table"></tbody></table>
+<small>“Other debt” covers all non-mortgage borrowing. Consumer debt interest is part of that group. Rounded amounts can differ by a cent when added.</small>
+<details><summary>How did you calculate the selected share?</summary><p id="math"></p><p>Statistics Canada first adds interest paid back to disposable income. This keeps the same interest from reducing income and counting as a payment in the calculation.</p></details>
+<div class="actions"><button id="csv">Download all quarters as CSV</button><span id="coverage"></span></div>
+</section>
+</div>
+<section id="sources"><h2>What does the ratio tell us?</h2>
+<p>The debt service ratio tracks the share of income needed for required repayments, including interest and principal. A lower share can reflect higher income even if payments rise. An individual household’s payment burden can be very different.</p>
+<p>Each quarter covers three months. Q1 begins in January, Q2 in April, Q3 in July and Q4 in October. The underlying cash amounts are seasonally adjusted and expressed at annual rates. Both sides of the ratio use the same scale.</p>
+<p id="checked"></p>
+<p id="credit">Adapted from Statistics Canada, Table 11-10-0065-01. This does not constitute an endorsement by Statistics Canada of this product.</p>
+<p><a href="https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=1110006501">Official table</a> · <a href="https://www150.statcan.gc.ca/n1/tbl/csv/11100065-eng.zip">Source ZIP</a> · <a href="https://www150.statcan.gc.ca/n1/pub/13-605-x/2015006/article/14219-eng.htm">How the ratio works</a> · <a href="https://www.statcan.gc.ca/en/terms-conditions/open-licence">Statistics Canada Open Licence</a></p>
+</section>
+</main><footer>By Jeffrey Dyer · <a href="https://github.com/jsdyer/datadrawer/blob/main/scripts/drawers/debtservice.py">Import checks</a> · <a href="https://coolcode.ca/report/?tool=datadrawer">Report an issue</a></footer>
+</body></html>

@@ -1,3 +1,4 @@
+import { exhibits as exhibitLinks } from "./routes.mjs";
 import { calendar, setupTrails } from "./trails.mjs";
 import { destinations, visitMeasures } from "./tools.mjs";
 import { updates, credit, verification } from "./updates.mjs";
@@ -420,6 +421,9 @@ async function start() {
     });
     document.dispatchEvent(new Event("chartchange"));
     $("results").hidden = false;
+    const exhibits = $("exhibitLinks");
+    exhibits.replaceChildren(...exhibitLinks(k, id, b.period, a.period).map(([label, path]) => link(label, path)));
+    exhibits.hidden = !exhibits.childElementCount;
     $("message").textContent =
       editions.length === 1
         ? "First saved date. Browse the records now. A time comparison will appear after another date is available."

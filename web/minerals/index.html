@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en-CA"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Canadian metals by month · Production, imports and exports · Data Drawer</title>
+<meta name="description" content="Compare copper, nickel, iron and aluminum production in Canada with monthly imports and exports. See trade values and quantities on separate scales and open related importer records.">
+<link rel="canonical" href="https://coolcode.ca/datadrawer/minerals/">
+<link rel="icon" href="../mark.svg"><link rel="stylesheet" href="minerals.css"><script type="module" src="app.mjs"></script></head>
+<body>
+<header><a href="https://coolcode.ca/">CoolCode.ca</a><a href="../">← Data Drawer</a><a href="#sources">Sources</a></header>
+<main>
+<section class="intro">
+<div><p class="tag">Canada / mineral production and trade</p><h1>Metals by month</h1>
+<p>How much did Canada produce? What were its exports and imports worth? Compare both with the same month a year earlier.</p>
+<small data-coolcode-commitments>No CoolCode account · No ads · <a href="/about/#our-commitments">How CoolCode works</a></small></div>
+<svg aria-hidden="true" viewBox="0 0 166 160" width="166" height="160">
+<path d="M0 135h166M0 144h166M0 153h166" stroke="#6e9386"/>
+<path d="M59 86L53 30 77 4 112 17 121 73 98 141 66 135Z" fill="#ebac7b"/>
+<path d="M53 30L76 41 112 17 77 4Z" fill="#ffe4b1"/>
+<path d="M76 41L112 17 121 73 98 141Z" fill="#be6139"/>
+<path d="M6 78L21 56 60 59 86 129 52 151 26 132Z" fill="#83d9bf"/>
+<path d="M6 78L38 89 60 59 21 56Z" fill="#c7fce3"/>
+<path d="M38 89L60 59 86 129 52 151Z" fill="#429c89"/>
+<path d="M83 145L112 77 148 68 161 98 135 150Z" fill="#efbb88"/>
+<path d="M112 77L148 68 161 98 137 110Z" fill="#ffe4b1"/>
+<path d="M137 110L161 98 135 150 115 148Z" fill="#cf764c"/>
+</svg>
+</section>
+<p role="status" id="loading">Opening the two monthly archives…</p>
+<noscript>Enable JavaScript for the monthly comparison or use the source links below.</noscript>
+<section id="lab" hidden>
+<p role="status" id="requested" hidden></p>
+<div class="controls">
+<label>Metal<select id="metal"></select></label>
+<label>Traded form<select id="form"></select></label>
+<label>Shared month<select id="month"></select></label>
+</div>
+<div class="toolbar"><button id="prev">← Earlier</button><button id="next">Later →</button><button id="latest">Latest month</button></div>
+<p role="status" id="summary"></p>
+<section class="readings" aria-label="Monthly results" id="results"></section>
+<p class="key">The bars show up to 13 months, oldest first. Both trade strips use one dollar scale. The production strip uses tonnes. A dash means no figure was published.</p>
+<p><span id="context"></span> <a id="full"></a></p>
+<div class="toolbar"><a id="share">Link to this month</a><button id="download">Download visible history (CSV)</button></div>
+<details><summary>Read this period as a table</summary>
+<div class="scroll" role="region" aria-label="Monthly figures" tabindex="0"><table><caption id="caption"></caption><thead><tr><th>Month</th><th>Tonnes</th><th>Exports<br>million CAD</th><th>Imports<br>million CAD</th></tr></thead><tbody id="body"></tbody></table></div>
+</details>
+<section class="next">
+<h2>Follow the metal</h2>
+<div class="links"><a id="production"></a><a id="trade"></a><a id="africa"></a></div>
+<p id="crosswalk"></p>
+</section>
+</section>
+<section id="sources"><h2>How to read this</h2>
+<p>Customs values are current Canadian dollars, unadjusted for seasonality, for all trading partners. Price and exchange-rate changes can move dollar values even when the amount shipped stays flat. A rounded $0.0 million can include small shipments.</p>
+<p>Each trade flow can include material produced elsewhere or in an earlier month. Trade values and production weights cannot tell you what share of output was exported. An increase in one does not explain a change in another.</p>
+<p>Recoverable metal is an estimate of how much metal can be extracted. Concentrates can include other materials. Unwrought metal has yet to be worked into products such as wire or sheet.</p>
+<p>Your choices appear in the page link. The CSV includes each Statistics Canada series number (vector) and status. The status codes x, .. and F mean confidential, unavailable and too unreliable to publish. The letters p and r mean preliminary and revised.</p>
+<p id="coverage"></p>
+<p>Adapted from Statistics Canada, <a href="https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=1610001901">production of metallic minerals (16-10-0019-01)</a> and <a href="https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=1210016301">international merchandise trade (12-10-0163-01)</a>, reference months shown. This does not constitute an endorsement by Statistics Canada of this product.</p>
+<a href="https://www.statcan.gc.ca/en/terms-conditions/open-licence">Statistics Canada Open Licence</a>
+</section>
+<footer>By Jeffrey Dyer · <a href="https://github.com/jsdyer/datadrawer/blob/main/scripts/drawers/mineral_data.py">Collection method</a></footer>
+</main></body></html>

@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Deep Climate · Explore 800,000 years of ice-core CO₂ and temperature | Data Drawer</title>
+<meta name="description" content="Explore Antarctic ice-core records, compare two ages and inspect modern Mauna Loa CO₂ on a separate timeline. Download the source observations.">
+<link rel="canonical" href="https://coolcode.ca/datadrawer/deep-climate/">
+<link rel="icon" href="../mark.svg">
+<link rel="stylesheet" href="./ice.css">
+<script type="module" src="./ice.mjs"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the records</a>
+<header><a class="brand" href="https://coolcode.ca/"><img width="29" height="29" src="../mark.svg" alt="">CoolCode</a><a href="../">← Data Drawer</a><a href="#modern">Modern CO₂</a><a href="#sources">Sources</a></header>
+<main id="main">
+<div class="hero">
+<svg viewBox="0 0 440 185" aria-hidden="true">
+<defs>
+ <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#ffe7a7"/><stop offset="1" stop-color="#f38a72"/></linearGradient>
+ <linearGradient id="front" x2=".85" y2=".33"><stop stop-color="#b0e6ff"/><stop offset="1" stop-color="#427799"/></linearGradient>
+</defs>
+<circle cx="307" cy="75" r="52" fill="url(#sky)"/>
+<path fill="#285375" d="M0 158L125 100L157 111L239 55L283 85L317 84L344 67L440 117V163H0"/>
+<path fill="#8bcadf" d="M158 111L240 55L283 85L241 73L211 103L208 89Z"/>
+<path fill="url(#front)" d="M17 155L135 118L175 125L241 88L301 117L361 93L440 124V170H24Z"/>
+<path fill="#2f6c91" d="M241 88L301 117L361 93L440 124V168L311 149L233 137L262 130Z"/>
+<path fill="#ddf7ff" d="M24 159L167 142L252 136L364 144L440 138V154L270 166Z"/>
+<path fill="#1681a2" d="M0 159L252 148L368 156L440 150V166L351 170L295 164L114 179L0 166Z"/>
+<path stroke="#83dae4" stroke-width="2" fill="none" d="M89 175L168 174L204 176M231 167H297M349 172H393M271 181H335"/>
+</svg>
+<div class="kicker">Deep Climate &nbsp; / &nbsp; Antarctica</div>
+<h1>800,000 years in ice</h1>
+<p>Air bubbles preserve ancient CO₂. The ice around them holds clues to temperature. Pick an age to explore both records.</p>
+<p data-coolcode-commitments><small>No CoolCode account · No ads · <a href="/about/#our-commitments">How CoolCode works</a></small></p>
+</div>
+<section class="explorer" aria-label="Ice-core comparison">
+<p id="loading" role="status">Reading two Antarctic records…</p>
+<noscript>Enable JavaScript to compare samples, or open the original records below.</noscript>
+<div id="ready" hidden>
+<div class="toolbar">
+<div><div class="kicker">Selected age</div><h2 id="time"></h2></div>
+<div class="choices" aria-label="Chart duration" role="group">
+<button data-span="800000">800k years</button><button data-span="160000">160k</button><button data-span="40000">40k</button></div>
+</div>
+<div class="readings" id="readings" aria-live="polite" aria-atomic="true">
+<div class="gas"><h3>Air in bubbles</h3><strong id="gas-value"></strong><small id="gas-age"></small></div>
+<div class="ice"><h3>Dome C temperature</h3><strong id="ice-value"></strong><small id="ice-age"></small></div>
+</div>
+<p class="caption">The highlighted dots mark the nearest samples within the 800,000-year record. Their ages can differ. Temperature is relative to the site's last 1,000-year average.</p>
+<div class="plot">
+<svg id="plot" role="img" aria-label="Two stacked graphs of carbon dioxide and local temperature drawn from older to younger ice-core samples. Choose an age with the slider below."></svg>
+<div class="scrub"><input type="range" id="cursor" min="-800000" max="0" step="100" aria-label="Move from older to younger ages"></div>
+</div>
+<div class="row between"><span class="caption">← Older</span><span class="caption">Years before 1950</span><span class="caption">Younger →</span></div>
+<div class="row actions"><button id="pin">Pin for comparison</button><button id="share">Copy link</button>
+<form id="go" class="row"><label for="age">Jump to year BP</label><input id="age" type="number" inputmode="numeric" step="1" required min="0" max="800000"><button>Go</button></form></div>
+<div class="row quick"><span>Try an age</span><button data-age="21000">21,000</button><button data-age="125000">125,000</button><button data-age="400000">400,000</button><button data-age="750000">750,000</button></div>
+<p id="copy" role="status"></p>
+<div id="compare" hidden>
+<div class="row between"><h3 id="pin-title"></h3><button id="switch">Swap ages</button></div>
+<p id="difference"></p>
+<div id="pair"></div>
+</div>
+<details><summary>Read the sample labels and uncertainty</summary><p id="gas-detail"></p><p id="ice-detail"></p>
+<p>CO₂ is in parts per million (ppm). The uncertainty is one standard deviation. The researchers used a record average where a sample had no individual uncertainty. This describes concentration. Dating carries separate uncertainty.</p>
+<p>The gas and ice ages use different dating models. The gap between readings can be thousands of years. Connecting lines guide the eye. Small offsets cannot establish which change happened first.</p>
+</details>
+</div></section>
+<section id="modern" class="modern">
+<div><div class="kicker">Instrument readings &nbsp; / &nbsp; Hawai‘i</div><h2>What about recent air?</h2>
+<p>Mauna Loa’s annual CO₂ measurements use the same unit. Read them on their own calendar scale. These values come from air samples at an observatory.</p>
+<p class="caption" id="modern-status">Reading the annual archive…</p>
+<a id="mauna" href="../?drawer=co2&amp;id=mlo#explore">Open the annual CO₂ archive →</a>
+</div>
+<div id="recent" hidden><div class="row between"><h3 id="year"></h3><strong id="annual"></strong></div>
+<svg id="modern-plot" role="img" aria-label="Annual carbon dioxide readings at Mauna Loa in parts per million. Choose a year with the slider below."></svg>
+<input id="years" aria-label="Calendar year at Mauna Loa" type="range" step="1">
+<small id="sigma"></small></div>
+</section>
+<section id="sources"><h2>Where these numbers come from</h2>
+<p>BP means years before 1950. The Antarctic charts span 800,000 to 0 BP. Downloads include the full records, even samples outside the chart. A negative age means after 1950. Empty cells represent missing values.</p>
+<div class="tiles">
+<article><h3>Antarctic air bubbles</h3><p>Bereiter et al. (2015) combined several ice cores and corrected an earlier bias in the oldest section. Most gas ages use the AICC2012 chronology. Consult the individual records for detail within a millennium.</p>
+<p><a href="https://www.ncei.noaa.gov/access/paleo-search/study/17975">NOAA/WDS study 17975</a> · <a href="https://doi.org/10.25921/n8y4-bp27">Revised CO₂ data</a> · <a href="https://doi.org/10.1002/2014GL061957">Research paper</a></p>
+<button id="gas-csv" disabled>Download CO₂ CSV</button></article>
+<article><h3>Dome C ice</h3><p>Jouzel et al. (2007) reconstructed local temperature from hydrogen isotopes in the ice, accounting for changes in seawater composition and ice sheet elevation. The ice ages follow EDC3. For a global series see <a href="../?drawer=temp&amp;id=global#explore">NASA’s modern temperature record</a>.</p>
+<p><a href="https://www.ncei.noaa.gov/access/paleo-search/study/6080">NOAA/WDS study 6080</a> · <a href="https://doi.org/10.25921/8t7e-z147">Dome C data</a> · <a href="https://doi.org/10.1126/science.1141038">Research paper</a></p>
+<button id="ice-csv" disabled>Download temperature CSV</button></article>
+</div>
+<p id="review"></p>
+<p><a href="https://gml.noaa.gov/ccgg/trends/data.html">NOAA Global Monitoring Laboratory and Scripps</a> supply the modern series. Measurements at Maunakea fill the 2022–23 eruption interruption. Recent annual means can change.</p>
+</section>
+</main><footer>By Jeffrey Dyer · <a href="https://github.com/jsdyer/datadrawer/blob/main/scripts/deep_climate.py">Import checks</a> · <a href="https://coolcode.ca/report/?tool=datadrawer">Report an issue</a><p>Selections run in this browser and stay in the page address. External source links open their respective sites.</p></footer>
+</body></html>

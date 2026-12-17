@@ -158,8 +158,12 @@ function dayclock(host, data, state, change, signal) {
     ),
   );
   const summary = line(host, "small");
+  const clocks = link("Compare the clocks or guess the weekend share →", "./");
+  host.append(clocks);
   function update() {
     const i = +time.value;
+    const query = new URLSearchParams({people:group.value, activity:activity.value, slot:String(i)});
+    clocks.href = new URL("./life-in-minutes/?" + query, import.meta.url).href;
     title.textContent = hour(i);
     time.setAttribute("aria-valuetext", hour(i));
     const days = data[group.value][activity.value];

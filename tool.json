@@ -1,7 +1,7 @@
 {
   "id": "datadrawer",
   "title": "Data Drawer",
-  "description": "Scroll through a surprise mix of charts from public sources, follow one subject or guess the ending. Pick a date to check the numbers.",
+  "description": "Explore historical charts, compare revised figures for the same year and guess what happened next. Try two Canadian clocks, rail freight seasons or 800,000 years of ice cores.",
   "category": "explorers",
   "tags": [
     "historical",
@@ -234,7 +234,17 @@
     "municipal expenses",
     "Cape Town",
     "South Korean birth registrations",
-    "Hong Kong births"
+    "Hong Kong births",
+    "data revisions",
+    "time use",
+    "rail freight",
+    "waste diversion",
+    "public building energy",
+    "metal production",
+    "ice cores",
+    "debt service ratio",
+    "Measurement Canada",
+    "emissions inventory"
   ],
   "icon": "database",
   "url": "/datadrawer/",
@@ -243,6 +253,6 @@
   "access": "browser",
   "data_info": {
     "mode": "snapshot",
-    "detail": "Dated municipal, provincial, federal and international records. Each collection gives its publisher, units, coverage and last check."
+    "detail": "Compare dated public records by source, period and unit. Saved editions show revisions. Antarctic ice cores use a separate timeline with sample ages and source studies."
   }
 }

@@ -43,6 +43,9 @@ def generate(stage):
         if d.get("adapter") == "seasonpairs":
             from drawers.seasonpairs import publish
             publish(root, k, versions)
+        if k == "railfreight":
+            from drawers.rail_freight import publish as publish_rail
+            publish_rail(root, k, versions)
         step = d.get("interval_months") or {"year": 12, "quarter": 3, "month": 1}.get(
             d.get("period")
         )

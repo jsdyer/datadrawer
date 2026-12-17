@@ -1,0 +1,52 @@
+:root{--ink:#12363d;--text:#23464b;--east:#9b4c15;--west:#107967;--wash:#e0eeea;--line:#bdd2cb;--gold:#f4bd58;background:#f0f4ef;color:var(--ink);font:17px/1.52 system-ui,sans-serif}
+*{box-sizing:border-box}
+body{margin:auto;width:min(94%,1020px);overflow-wrap:anywhere}
+header,.mode,.links,.sources{display:flex;gap:.8rem;align-items:center;flex-wrap:wrap}
+header{padding:1rem 0}header a:first-child{margin-right:auto;font-size:1.2rem;font-weight:850;text-decoration:none}
+a{color:#105952;text-underline-offset:.2em;font-weight:650}
+p{max-width:75ch;color:var(--text);margin:.6rem 0}
+h1,h2{font:700 clamp(1.45rem,4vw,2rem)/1.12 Georgia,serif;letter-spacing:-.026em;margin:.35em 0}
+h1{font-size:clamp(2.15rem,5.8vw,3.7rem)}
+.mast{display:flex;align-items:center;gap:.7rem;padding:clamp(1rem,3vw,2rem);background:#143f46;border-radius:1rem;color:white}
+.mast p,.mast small,.mast a{color:#d4ebe5}.mast .tag{color:var(--gold)}.mast svg{width:32%;flex-shrink:0}
+.tag{text-transform:uppercase;letter-spacing:.1em;font-size:.8rem;font-weight:800}
+.mode{margin:1.35rem 0 1rem}
+.controls{display:grid;gap:.65rem;grid-template-columns:minmax(0,2.2fr) minmax(0,1fr) minmax(0,1.4fr)}
+label{font-size:.88rem;font-weight:700}
+select,button,.action{display:inline-block;color:var(--ink);background:white;border:1px solid #789b96;border-radius:.5rem;font:inherit;font-weight:650;padding:.62rem .94rem;min-height:44px;cursor:pointer}
+select{display:block;width:100%;min-width:0;margin-top:.35em;padding:.65rem .45rem;font-size:1rem;font-weight:500}
+button:hover,.action:hover{background:var(--wash)}
+button[aria-pressed=true],.action,.action:hover{background:var(--ink);color:white;border-color:var(--ink)}
+.action{text-decoration:none}.action:hover{text-decoration:underline}
+:focus-visible{outline:3px solid #be5506;outline-offset:3px}
+.card{background:white;border:1px solid var(--line);border-radius:1rem;margin:1rem 0;padding:clamp(1rem,3vw,1.7rem)}
+#headline{font-family:system-ui,sans-serif;font-size:clamp(1.65rem,5vw,3rem);font-variant-numeric:tabular-nums}
+.split{display:flex;justify-content:space-between;font-size:1.05rem;gap:.5rem;margin:1rem 0 .5rem}
+.split strong{display:block}.split>div:last-child{text-align:right}
+.east{color:var(--east)}.west{color:var(--west)}
+.bar{height:1.1rem;background:linear-gradient(to right,var(--east) var(--e),var(--west) var(--e));border-radius:1rem}
+.legend,#scope,caption{font-size:.91rem;color:#405f64}
+table{font-variant-numeric:tabular-nums;table-layout:fixed;width:100%;border-collapse:collapse;text-align:left}
+caption{text-align:left;margin-bottom:.7rem}
+td,th{padding:.35rem .45rem;border-bottom:1px solid var(--line)}
+th:first-child{width:5.5rem}
+th button{padding:.35rem .6rem;min-width:4rem}
+td span{display:block;height:.44rem;background:var(--west);margin:.25rem 0;border-radius:.15rem}
+td:last-child span{background:#758894}
+#choices{display:grid;grid-template-columns:repeat(6,1fr);gap:.5rem;margin-top:1rem}
+#choices .correct{background:var(--west);color:white}#choices .miss{background:#f7ddbd}
+#answer{font-weight:750;margin:1rem 0}
+#sources{background:#fafbf8}details{margin:1rem 0}summary{cursor:pointer;font-weight:700}
+footer{padding:.7rem 0 2.5rem}
+[hidden]{display:none!important}
+@media(max-width:700px){
+  :root{font-size:16px}header,.links,.mode{gap:.45rem}.mode button{font-size:.93rem;padding:.55rem .8rem}
+  .mast svg{display:none}.controls{grid-template-columns:minmax(0,2fr) minmax(0,3fr)}
+  .controls label:first-child{grid-column:1/-1}
+  .split{font-size:.94rem}.split span{display:block}
+  #choices{grid-template-columns:repeat(3,1fr)}
+  td,th{padding:.3rem .19rem;font-size:clamp(.8rem,3.85vw,1rem)}th:first-child{width:3.95rem}th button{padding:.2rem;min-width:3.2rem}
+  #openAnswer{margin-top:.5rem}.mast small{font-size:.77rem}
+}
+@media(max-width:390px){header{font-size:.87rem}header a:first-child{font-size:1rem}.card{padding:.85rem}.mode button{padding:.55rem}select{font-size:.95rem}}
+@media print{header,.mode,.links,footer,#play{display:none}body{width:100%;font-size:11pt}.card{break-inside:avoid}*{print-color-adjust:exact}}

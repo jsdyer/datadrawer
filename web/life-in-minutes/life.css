@@ -1,0 +1,513 @@
+:root {
+  color-scheme: light;
+  --ink: #182634;
+  --muted: #41576c;
+  --teal: #006868;
+  --day: #62edda;
+  --end: #ffc56f;
+  --line: #bbccda;
+  --night: #10253f;
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  background: #f1f6fa;
+  color: var(--ink);
+  font:
+    17px/1.48 system-ui,
+    sans-serif;
+}
+.wrap {
+  width: min(95%, 950px);
+  margin: auto;
+}
+header {
+  padding: 1rem 0;
+  border-bottom: 1px solid var(--line);
+  background: white;
+  font-weight: 680;
+}
+header a {
+  text-decoration: none;
+}
+.right {
+  float: right;
+}
+a {
+  color: var(--teal);
+  text-underline-offset: 0.17em;
+}
+.skip {
+  position: absolute;
+  top: -100%;
+}
+.skip:focus {
+  top: 0;
+  background: white;
+}
+:focus-visible {
+  outline: 3px solid #cd5060;
+  outline-offset: 3px;
+}
+.intro {
+  display: flex;
+  gap: 2rem;
+  align-items: end;
+  margin-top: 1.45rem;
+  justify-content: space-between;
+}
+.eyebrow {
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  color: var(--teal);
+  letter-spacing: 0.14em;
+  font-weight: 780;
+}
+.intro p {
+  margin: 0.22rem 0;
+  max-width: 46ch;
+}
+h1,
+h2,
+h3,
+p {
+  margin: 0.65em 0;
+}
+h1 {
+  font:
+    700 clamp(2.35rem, 5vw, 3.55rem)/1.1 Georgia,
+    serif;
+  letter-spacing: -0.05em;
+  margin: 0;
+}
+h2 {
+  line-height: 1.18;
+  letter-spacing: -0.025em;
+}
+nav,
+.actions,
+.player,
+.shortcuts {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.58rem;
+}
+nav {
+  margin: 1rem 0 0.4rem;
+}
+button,
+select,
+nav a {
+  padding: 0.57rem 0.85rem;
+  border: 1px solid #8ba5ba;
+  border-radius: 0.52rem;
+  background: white;
+  font: inherit;
+  font-weight: 630;
+  cursor: pointer;
+  color: inherit;
+  min-height: 44px;
+  max-width: 100%;
+}
+nav a {
+  text-decoration: none;
+}
+button:hover,
+nav a:hover {
+  border-color: #143954;
+  background: #ddebf4;
+}
+nav a[aria-current],
+#game {
+  background: var(--teal);
+  border-color: var(--teal);
+  color: white;
+}
+#game:hover {
+  background: var(--night);
+}
+.controls,
+.bars {
+  display: grid;
+  gap: 0.8rem;
+  margin: 0.9rem 0;
+}
+.controls {
+  grid-template-columns: 1.3fr 1fr auto;
+  align-items: end;
+}
+label {
+  font-size: 0.87rem;
+  font-weight: 750;
+  min-width: 0;
+}
+select {
+  display: block;
+  width: 100%;
+  font-size: 1rem;
+  font-weight: 520;
+  margin-top: 0.2rem;
+  text-overflow: ellipsis;
+}
+.fine,
+small,
+footer,
+.context {
+  color: var(--muted);
+  font-size: 0.91rem;
+}
+.stage {
+  color: white;
+  background: linear-gradient(118deg, #0b3141, var(--night) 50%, #293249);
+  padding: 1.25rem clamp(1rem, 3vw, 2.4rem);
+  border-radius: 1.25rem;
+}
+.stage select {
+  color: var(--ink);
+}
+.stage button {
+  background: #ffffff0b;
+  border-color: #a4bad7;
+  font-size: 0.92rem;
+}
+.stage button:hover {
+  background: #ffffff28;
+}
+.stage .accent,
+#reveal {
+  background: var(--day);
+  color: var(--night);
+  border-color: var(--day);
+}
+.stage .accent:hover,
+#reveal:hover {
+  background: white;
+}
+.stage .fine,
+.stage small {
+  color: #cbdcef;
+}
+.stage a {
+  color: var(--day);
+}
+.player {
+  text-align: center;
+  justify-content: center;
+  gap: clamp(0.7rem, 4vw, 3rem);
+}
+.player output,
+.player small {
+  display: block;
+}
+#face {
+  font-size: clamp(1.58rem, 3.5vw, 2.1rem);
+  font-weight: 760;
+  letter-spacing: -0.04em;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.12;
+}
+#interval {
+  font-size: 0.825rem;
+}
+#question {
+  text-align: center;
+  font-size: clamp(1.07rem, 2vw, 1.38rem);
+  margin: 1rem auto 0.5rem;
+  line-height: 1.24;
+}
+.dials {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.4rem;
+  text-align: center;
+  max-width: 685px;
+  margin: auto;
+}
+.dial {
+  min-width: 0;
+}
+.weekday {
+  color: var(--day);
+}
+.weekend {
+  color: var(--end);
+}
+.dial h3 {
+  margin: 0.15rem 0;
+  text-transform: uppercase;
+  letter-spacing: 0.13em;
+  font-size: 0.79rem;
+}
+.dial svg {
+  width: min(100%, 168px);
+  display: block;
+  margin: auto;
+}
+.dial strong {
+  font-size: clamp(1.7rem, 4vw, 2.3rem);
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+}
+.dial strong.missing {
+  font-size: 1rem;
+}
+.dial small {
+  display: block;
+  font-size: 0.87rem;
+}
+#diff,
+#game-panel,
+.shortcuts,
+#scale {
+  text-align: center;
+  justify-content: center;
+}
+#diff {
+  font-size: 1rem;
+  font-weight: 630;
+  margin: 0.6rem auto 0.4rem;
+}
+#game-panel {
+  max-width: 470px;
+  margin: 1rem auto;
+}
+#game-panel label {
+  font-size: 1rem;
+}
+#pick {
+  color: var(--end);
+  font-size: 1.2rem;
+  display: inline-block;
+  min-width: 3em;
+}
+input[type="range"] {
+  width: 100%;
+  min-height: 34px;
+  cursor: pointer;
+  accent-color: var(--end);
+  margin: 0.25rem 0;
+}
+.line-wrap {
+  position: relative;
+  height: 8.4rem;
+}
+#chart {
+  position: absolute;
+  inset: 6px 9px 32px;
+  width: calc(100% - 18px);
+  height: calc(100% - 38px);
+}
+#range {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  margin: 0;
+}
+.ticks {
+  display: flex;
+  justify-content: space-between;
+  color: #d5e4ed;
+  font-size: 0.82rem;
+}
+.shortcuts {
+  margin-top: 0.85rem;
+}
+#scale {
+  font-size: 0.84rem;
+  margin: 0.6rem auto 0;
+}
+.bars {
+  gap: 0.35rem;
+}
+.bars button {
+  border: 1px solid transparent;
+  display: grid;
+  grid-template-columns: 1.3fr 1.7fr 6rem;
+  align-items: center;
+  gap: 0.75rem;
+  text-align: left;
+  padding: 0.54rem 0.7rem;
+}
+.bars button[aria-pressed="true"] {
+  border-color: var(--day);
+  background: #fff1;
+}
+.bars button i {
+  display: block;
+  width: 100%;
+  background: #ffffff17;
+  height: 0.73rem;
+  border-radius: 1rem;
+  overflow: hidden;
+}
+.bars button i span {
+  display: block;
+  height: 100%;
+  background: var(--day);
+}
+.bars button strong {
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+#history button {
+  grid-template-columns: 4rem 1fr 6rem;
+}
+#history button i span {
+  background: var(--end);
+}
+.detail {
+  padding-top: 0.65rem;
+  border-top: 1px solid #ffffff50;
+  color: #dceafa;
+  font-size: 1rem;
+}
+.headline {
+  font-size: 1.25rem;
+  font-weight: 650;
+}
+details,
+#sources {
+  margin: 1rem 0;
+  border-top: 1px solid var(--line);
+  padding-top: 1rem;
+}
+summary {
+  font-weight: 680;
+  cursor: pointer;
+}
+.actions {
+  gap: 1rem;
+  flex-wrap: wrap;
+  font-weight: 650;
+}
+#credit,
+#sources p,
+footer {
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+footer {
+  margin: 2rem auto;
+  padding-bottom: 2rem;
+}
+@media (max-width: 735px) {
+  .intro {
+    display: block;
+    margin-top: 1rem;
+  }
+  .intro p {
+    max-width: none;
+  }
+  body {
+    font-size: 16px;
+  }
+  .controls {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 0.42rem;
+  }
+  .controls > :last-child {
+    grid-column: span 2;
+  }
+  nav {
+    gap: 0.32rem;
+  }
+  nav a {
+    flex: 1 1 auto;
+    text-align: center;
+    font-size: 0.9rem;
+    padding: 0.6rem 0.35rem;
+  }
+  .stage {
+    padding: 0.9rem 0.65rem;
+    border-radius: 1rem;
+  }
+  .stage button,
+  select {
+    padding: 0.42rem 0.5rem;
+    font-size: 0.89rem;
+  }
+  .player {
+    gap: 0.55rem;
+  }
+  .player button {
+    font-size: 0.87rem;
+  }
+  .dial small {
+    font-size: 0.79rem;
+  }
+  #diff {
+    font-size: 0.91rem;
+  }
+  .bars button {
+    grid-template-columns: minmax(0, 1fr) 5rem;
+    gap: 0.4rem;
+  }
+  #rank i {
+    grid-row: 2;
+    grid-column: 1/-1;
+  }
+  #history button {
+    grid-template-columns: 3rem 1fr 5.45rem;
+  }
+}
+@media (max-width: 390px) {
+  body {
+    font-size: 15px;
+  }
+  #question {
+    font-size: 1.03rem;
+  }
+  nav a {
+    font-size: 0.825rem;
+    padding: 0.6rem 0.15rem;
+  }
+  .shortcuts {
+    gap: 0.26rem;
+  }
+  .shortcuts button {
+    font-size: 0.82rem;
+    padding: 0.35rem 0.45rem;
+  }
+  #interval {
+    font-size: 0.73rem;
+  }
+  .player button {
+    padding: 0.25rem 0.42rem;
+  }
+  .actions {
+    gap: 0.7rem;
+  }
+}
+@media print {
+  * {
+    background: white !important;
+    color: black !important;
+  }
+  nav,
+  button:not(.bars button),
+  header,
+  .actions,
+  .shortcuts {
+    display: none;
+  }
+  .stage {
+    border: 1px solid;
+  }
+  .bars button {
+    break-inside: avoid;
+  }
+  .bars i span {
+    border: 3px solid black;
+  }
+}
+[hidden] {
+  display: none !important;
+}
+.stage button:disabled {
+  opacity: 0.4;
+  cursor: default;
+}

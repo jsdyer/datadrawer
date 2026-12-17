@@ -1,3 +1,4 @@
+import { exhibits as exhibitLinks } from "./routes.mjs";
 import { $, el, link, get, fmt, stamp, download as saveCSV } from "./shared.mjs";
 import { prepare, match, mix, dateText, neighbour } from "./mix.mjs";
 import { destinations, glowPlace } from "./tools.mjs";
@@ -304,6 +305,8 @@ function buildCard(host, c, d, options = {}) {
       );
     relatedLinks.replaceChildren();
     nextTool.replaceChildren();
+    for (const [label, path] of exhibitLinks(c.k, c.id, t))
+      nextTool.append(link(label, path));
     if (visual || d.explore) {
       const params = new URLSearchParams({ item: "chart-" + c.slug, at: t });
       relatedLinks.append(

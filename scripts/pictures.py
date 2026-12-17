@@ -668,6 +668,9 @@ class Pictures:
                     card = static_card(self.front[slug], "../")
                     links = [f'<a href="../?drawer={key}&amp;id={code}#explore">{escape(name)}</a>'
                              for code, name in meta.get("labels", {}).items()]
+                    if not links and story.get("exhibit"):
+                        links = [f'<a href="../?drawer={key}&amp;id={story["id"]}#explore">Inspect the numbers</a>',
+                                 f'<a href="../{escape(story["exhibit"])}{"" if "?" in story["exhibit"] else "/"}">Try the interactive exhibit →</a>']
                     if not links:
                         links = [f'<a href="../?drawer={key}&amp;id={code}#explore">{escape(name)}</a>'
                                  for code,name in zip([story["id"],story["other"]],story["names"])]

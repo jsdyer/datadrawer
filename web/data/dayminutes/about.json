@@ -1,0 +1,30 @@
+{
+  "id": "dayminutes",
+  "adapter": "time_use",
+  "region": "Canada",
+  "name": "Daily minutes spent on activities in Canada",
+  "question": "How much of the average day goes to unpaid work?",
+  "default": "r1a11y1g1",
+  "unit": "minutes per day",
+  "period": "year",
+  "complete_history": true,
+  "minimum_periods": 1,
+  "minutes": 43200,
+  "cadence": "Checked every 30 days",
+  "retain_coverage": true,
+  "keywords": "Canadians time use survey adults activities duration minutes age gender shopping care family paid work internet sleep active transport daily leisure",
+  "related": "",
+  "publisher": "Statistics Canada · Table 45-10-0104-01",
+  "url": "https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=4510010401",
+  "feed": "https://www150.statcan.gc.ca/n1/tbl/csv/45100104-eng.zip",
+  "product": "45100104",
+  "table_title": "Daily average time spent on various activities, by age group and gender, 2022",
+  "terms": "Statistics Canada Open Licence",
+  "licence": "https://www.statcan.gc.ca/en/terms-conditions/open-licence",
+  "stat_product": "Daily average time spent on various activities, by age group and gender, 2022, Table 45-10-0104-01",
+  "notes": "2022 Time Use Survey. Population averages include people who spent no time on the activity that day. Multiply the reported hours by 60. Rounding to a tenth of an hour limits precision to six minutes. Parent groups and their parts overlap, so the categories should not all be added. Activity types and age bands differ from the five-minute table. Excludes the territories and institutionalized population. E indicates use with caution. Suppressed or unavailable cells are left blank. Explore the selections in Life in Minutes.",
+  "years": [
+    2022
+  ],
+  "identity": "10270aa9558e8da2abde8030ff91ce57b0bf59690cf8cd1dbea53de292f9f1fb"
+}

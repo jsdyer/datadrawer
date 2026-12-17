@@ -1,5 +1,8 @@
 // Reviewed public destinations. Only carry identifiers supported by the receiving tool.
 const titles = {
+  depotfinder: "Depot Finder",
+  fuelwindow: "Fuel Window",
+  releasereceipt: "Release Receipt",
   priceatlas: "Canadian Grocery Price Comparison",
   springclock: "Spring Clock",
   campcalendar: "Camp Calendar",
@@ -191,6 +194,17 @@ export function origin(k) {
   return typeof id === "string" ? { id, title: titles[id] } : null;
 }
 const guides = {
+  caemissions: { pollutantledger: "See what individual facilities report. Their coverage differs from the national inventory." },
+  measures: { fuelwindow: "Explore fuel prices separately from retail pump inspections." },
+  railfreight: { prairiegrain: "Compare wheat and canola deliveries by crop year and shipping point." },
+  cametals: { importtrail: "Explore imported metal products by country of origin." },
+  camineraltrade: { importtrail: "Follow Canadian imports by product. Trade values and tonnage measure different things." },
+  onbuildingenergy: { libraryworkbench: "Look up visits and circulation at Toronto branches." },
+  onbuildingghg: { libraryworkbench: "Look up visits and circulation at Toronto branches." },
+  wastedisposal: { depotfinder: "Find a local place to return items." },
+  wastediversion: { depotfinder: "Find a local place to return items." },
+  wasteearlier: { depotfinder: "See where to return items today." },
+  wastesectors: { depotfinder: "See where to return items today." },
   pwtoutput: { metroeconomy: "Compare economic output across Canadian metropolitan areas." },
   pwtliving: { "census-lens": "Look at household incomes in Canadian communities." },
   pwtlabour: { businessbench: "Compare labour costs across Canadian industries." },
@@ -263,6 +277,9 @@ const guides = {
   scititles: {researchledger: "Compare the same title phrase in SciX and PubMed."},
   routetables: {routearchaeologist: "Replay snapshots and compare two collectors across IPv4 and IPv6."},
   freezing: {weatherarchive: "Look up a date in Weather Archive.", rinkweather: "Compare outdoor rink conditions in Montréal."},
+  dayminutes: { seabusclock: "See how the time of day affects Vancouver ferry trips." },
+  socialtime: { metroeconomy: "Follow employment and working hours by region." },
+  debtservice: { bankrates: "Explore Canadian interest rates alongside quarterly debt payments." },
   dayclock: {
     clockchanges: "Explore how local clocks change during the year.",
     seabusclock: "See which hours are busiest on the SeaBus.",
@@ -287,6 +304,7 @@ const guides = {
     radarscenes: "Compare Canadian radar imagery on two dates.",
   },
   gdprevisions: {
+    releasereceipt: "Follow separate monthly GDP releases and their revisions.",
     metroeconomy: "Explore employment in Canadian cities.",
   },
   wordhistory: {

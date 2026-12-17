@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ontario public building energy use and emissions · Data Drawer · CoolCode</title>
+<meta name="description" content="Find a school, library, hospital or other public building in Ontario. Compare annual energy use and emissions per square metre with similar properties in 2021–2025.">
+<link rel="canonical" href="https://coolcode.ca/datadrawer/building-energy/">
+<link rel="icon" href="../mark.svg">
+<link rel="stylesheet" href="./buildings.css">
+<script type="module" src="./buildings.mjs"></script>
+</head>
+<body>
+<header><a href="https://coolcode.ca/">CoolCode.ca</a><a href="../">← Data Drawer</a><a href="#sources">Methods</a></header>
+<main>
+<div class="intro">
+  <div>
+    <p class="eyebrow">Ontario · Public buildings · <span>2021–2025</span></p>
+    <h1>How does your building compare?</h1>
+    <p>See how much energy a library, school or other public building uses per square metre. Compare it with the same group of properties each year.</p>
+  </div>
+  <svg aria-hidden="true" viewBox="0 0 280 136">
+    <circle cx="198" cy="49" r="44" fill="#ffbf5c"/>
+    <path fill="#81bcb4" d="M178 47h70v75H178zM28 69h36v53H28z"/>
+    <path stroke="#173f46" stroke-width="6" stroke-dasharray="8 6" d="M190 60h50M190 74h50M190 88h50M190 102h50M36 81h25M36 95h25"/>
+    <path fill="#fff6d9" d="M51 59l68-42 70 42v9H51zM58 73h15v42H58zM85 73h15v42H85zM113 73h15v42h-15zM140 73h15v42h-15zM167 73h15v42h-15zM51 119h138v5H51z"/>
+    <circle fill="#173f46" cx="120" cy="45" r="12"/>
+    <path stroke="#ffbf5c" fill="none" stroke-width="3" d="M120 37v8l6 3"/>
+    <path stroke="#cbebde" stroke-width="3" d="M10 127h261"/>
+  </svg>
+</div>
+<p id="loading" role="status">Opening the Ontario reports…</p>
+<noscript>Enable JavaScript to compare buildings, or download the Ontario workbooks below.</noscript>
+<div hidden id="app">
+  <div class="controls">
+    <label>Building type<select id="type"></select></label>
+    <label>Filter by name, town or ID<input id="query" type="search" placeholder="Try Albion or Ottawa" autocomplete="off"></label>
+    <label><span id="total">Property</span><select id="site"></select></label>
+  </div>
+  <p id="empty" role="status" hidden>No matching properties. <button id="all">Search all types</button> <button id="clear">Clear search</button></p>
+  <div id="result">
+    <section class="card">
+      <div class="caption">
+        <div><p class="eyebrow" id="place"></p><h2 id="title"></h2></div>
+        <div class="toggle" role="group" aria-label="Choose measure">
+          <button id="energy" aria-pressed="true">Energy use</button>
+          <button id="ghg" aria-pressed="false">Emissions</button>
+        </div>
+      </div>
+      <div class="summary" aria-live="polite"><strong id="comparison"></strong><p id="explain"></p></div>
+      <p id="caution" hidden>This library has gaps. Its readings are excluded from the comparison group in every year.</p>
+      <div class="legend"><span>Selected property</span><span>Group median</span><b id="units"></b></div>
+      <div id="chart" role="group" aria-label="Choose a reporting year"></div>
+      <p class="fine" id="scale"></p>
+      <p class="fine">These figures have no weather adjustment. A cold winter, longer hours or a renovation can change the comparison.</p>
+    </section>
+    <section class="card">
+      <div class="caption"><h2 id="period"></h2><a id="source">Ontario workbook (XLSX)</a></div>
+      <dl>
+        <div><dt>Reported floor area</dt><dd id="area"></dd></div>
+        <div><dt>Energy used on site</dt><dd id="used"></dd></div>
+        <div><dt>Greenhouse gases</dt><dd id="emitted"></dd></div>
+        <div><dt>Property ID</dt><dd id="pid"></dd></div>
+      </dl>
+      <p class="fine" id="file"></p>
+      <p id="library" hidden><a id="branch"></a></p>
+      <div class="links"><button id="export">Download history CSV</button><a id="timeline">Explore group medians</a><a id="share">Link to this view</a></div>
+    </section>
+  </div>
+</div>
+<section id="sources">
+  <h2>How to read the comparison</h2>
+  <p>Each bar shows one year per square metre of floor area. The median is the middle reading when the same group of properties is sorted each year. Each property gets one vote, regardless of size. Only properties with a full series count toward it.</p>
+  <p><strong>Energy</strong> measures gigajoules used on site. One gigajoule is about 278 kilowatt-hours. <strong>Emissions</strong> measure kilograms of carbon dioxide equivalent. They use local electricity grid factors, so emissions can change even when energy use stays steady.</p>
+  <p>These are self-reported figures for selected Ontario public properties. A property can be part of a campus or a mixed-use complex, with several records at one address. Shared meters, equipment, closures and pandemic restrictions can affect readings. Use this as a starting point for questions about a building’s operations.</p>
+  <details>
+    <summary>Which properties made the cut?</summary>
+    <p>We reviewed 72,169 rows across five Ontario workbooks. We matched 3,664 properties across years in 12 property types. Schools cover the years ending August 2022–2025, drawn from the 2021–2024 workbooks. Other groups cover calendar years 2021–2025. The selection favours sites with consistent reporting.</p>
+    <p>We require a standalone record for one building with at least 100 m² of floor area. We match the Portfolio Manager ID, operator, name, location and use. Floor area may vary by up to 5% from the smallest reported value. We check that totals agree with per-metre readings within rounding and require positive site energy up to 25 GJ/m². Two rows sharing one property ID in 2024 are excluded.</p>
+    <p>Eight Toronto library branches changed property IDs. We verified them by branch name, street, postal code and unchanged floor area across all five files. Five have complete histories. For Agincourt, North York Central and Riverdale, an unavailable reading stays blank. Branch links use Toronto Public Library codes and the selected year.</p>
+    <p>The province reports emissions to tenths in the first three workbooks and hundredths from the 2024 workbook onward. Small differences can reflect rounding. The CSV includes the reporting date, annual totals, per-metre figures, group medians and source for every year shown.</p>
+  </details>
+  <details id="audit" hidden>
+    <summary>What happened to the 72,169 source rows?</summary>
+    <p>The table follows the year printed on each downloaded file. It counts each row once. The 2025 workbook contains no August school year, so its final column covers calendar-year properties only.</p>
+    <div class="tablewrap" role="region" aria-label="Annual row checks" tabindex="0">
+      <table>
+        <caption>Ontario workbook rows by outcome</caption>
+        <thead><tr><th scope="col">File</th><th scope="col">All rows</th><th scope="col">Outside scope</th>
+          <th scope="col">Set aside</th><th scope="col">No full match</th><th scope="col">In medians</th></tr></thead>
+        <tbody id="counts"></tbody>
+      </table>
+    </div>
+    <p class="fine">Outside scope includes other uses, reporting calendars, sites under 100 m² and multi-building reports. We set aside records with missing or repeated identifiers, missing readings, values outside our bounds or totals that do not reconcile after rounding. A different floor-area definition can cause this.</p>
+    <p class="fine">Rows that passed these checks still need a consistent match across all years. The three extra library histories appear separately and never count toward a median.</p>
+  </details>
+  <p id="checks" class="fine"></p>
+  <p class="fine"><a href="https://data.ontario.ca/dataset/energy-use-and-greenhouse-gas-emissions-for-the-broader-public-sector">Ontario broader public sector energy and emissions</a>. Contains information licensed under the <a href="https://www.ontario.ca/page/open-government-licence-ontario">Open Government Licence – Ontario</a>.</p>
+  <p class="fine"><a href="https://open.toronto.ca/dataset/library-branch-general-information/">Toronto Public Library branch directory</a>. Contains information licensed under the <a href="https://open.toronto.ca/open-data-licence/">Open Government Licence – Toronto</a>.</p>
+</section>
+<footer>By Jeffrey Dyer · <a href="https://github.com/jsdyer/datadrawer">Code and methods</a> · <a href="../">Data Drawer</a> · <a href="/about/#our-commitments">No account or tracking</a></footer>
+</main>
+</body>
+</html>

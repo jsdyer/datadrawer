@@ -907,3 +907,14 @@ body:has(main.wall) .drawer-views a { flex: none; font-size: .94rem }
 .wall .yearAgo { padding: .4rem .7rem; margin: 0 0 .5rem; background: #d4e7e1; color: #124c4d; font-size: .9rem }
 .wall .yearAgo:disabled { background: none; border: 0; padding-left: 0; opacity: 1; color: #485f6a; cursor: default }
 @media print { .wall .yearAgo {display:none} }
+
+.exhibitStrip {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.6rem;margin:.7rem 0 1rem}
+.exhibitStrip a {display:flex;align-items:center;gap:.8rem;background:#113d49;color:white;padding:.8rem 1rem;border-radius:.7rem;text-decoration:none;font-size:.9rem;line-height:1.4}
+.exhibitStrip svg {width:2.65rem;flex:none}
+.exhibitStrip a+a {background:#dcf3e9;color:#103946}
+.exhibitStrip a:last-child {background:#ffebbd;color:#103946}
+.exhibitStrip strong {display:block;font-size:1.03rem}
+.exhibitStrip a:hover strong {text-decoration:underline;text-underline-offset:3px}
+.exhibitStrip a:focus-visible {outline:3px solid #b95b21;outline-offset:3px}
+@media(max-width:850px){.exhibitStrip a{padding:.55rem;gap:.45rem}.exhibitStrip svg{width:2rem}}
+@media(max-width:720px){.exhibitStrip{grid-template-columns:1fr 1fr;gap:.4rem}.exhibitStrip a{font-size:.8rem}.exhibitStrip strong{font-size:.93rem}.exhibitStrip a:last-child{grid-column:1/-1;justify-content:center}.exhibitStrip a:last-child strong{display:inline;margin-right:.6rem}.exhibitStrip svg{display:none}}

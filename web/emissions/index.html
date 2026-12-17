@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Compare Canada’s greenhouse gas emissions by sector and year · Data Drawer</title>
+<meta name="description" content="Find which economic sectors increased or reduced Canadian greenhouse gas emissions. Compare two years of the federal inventory and check how earlier estimates changed.">
+<link rel="canonical" href="https://coolcode.ca/datadrawer/emissions/">
+<link rel="icon" href="../mark.svg">
+<link rel="stylesheet" href="style.css">
+<script defer src="/assets/tool-layout.js" referrerpolicy="no-referrer"></script>
+<script type="module" src="app.mjs"></script>
+</head>
+<body>
+<a href="#main" class="skip">Skip to comparison</a>
+<header><nav><a href="https://coolcode.ca/">CoolCode.ca</a><a href="../">Data Drawer</a><a href="#sources">Sources</a></nav></header>
+<main id="main">
+<div class="intro"><div class="kicker">National greenhouse gas inventory</div>
+<h1>Canada’s emissions by sector</h1>
+<p>Pick two years to see which industries and activities raised or lowered the national total. Each megatonne (Mt) equals one million tonnes of CO₂ equivalent.</p>
+</div>
+<p id="loading" role="status">Opening the latest saved inventory…</p>
+<noscript>Turn on JavaScript to compare years or use the original federal tables below.</noscript>
+<div id="viewer" hidden>
+<div class="toolbar">
+<label>From<select id="from"></select></label><label>To<select id="to"></select></label>
+<label>Show trend for<select id="series"></select></label>
+<button id="copy">Copy link</button>
+</div>
+<div id="presets"></div>
+<p id="notice" role="status"></p>
+<section class="plot" aria-labelledby="title">
+<div id="report" class="kicker"></div>
+<div aria-live="polite">
+<h2 id="title"></h2>
+<p id="change"></p></div>
+<div id="graph"></div>
+<p id="range"></p>
+<details><summary>See yearly values and earlier estimates</summary>
+<p>Each row shows the latest estimate for that emissions year. Compare reports to see how estimates for the same year changed.</p>
+<table>
+<caption id="caption"></caption>
+<thead><tr><th scope="col">Year</th><th scope="col">Mt CO₂e</th><th scope="col">Compare reports</th></tr></thead>
+<tbody id="values"></tbody>
+</table>
+</details>
+</section>
+<section class="breakdown">
+<h2 id="drivers"></h2>
+<p id="explanation"></p>
+<p>Choose a sector to see its trend above. All values are in Mt CO₂e.</p>
+<div class="legend"><span>← Decrease</span><span>Increase →</span></div>
+<div id="sectors"></div>
+<p class="notes" id="rounding"></p>
+<button id="download">Download all sectors · CSV</button>
+</section>
+<section class="past">
+<div class="kicker">Earlier reports</div>
+<h2>How did the estimate change?</h2>
+<p id="report-note"></p>
+<a id="review"></a>
+</section>
+</div>
+<section id="sources">
+<h2>What’s included?</h2>
+<p>Environment and Climate Change Canada estimates emissions from across the economy, including road travel. The national total here excludes land use, land-use change and forestry. CO₂ equivalent expresses the warming effect of different gases in the same unit.</p>
+<p>Each inventory can revise earlier years. All figures in this comparison come from a single report, so both years use the same methods. The report year is later than the last year of emissions it covers.</p>
+<div class="links"><a href="https://www.canada.ca/en/environment-climate-change/services/environmental-indicators/greenhouse-gas-emissions.html">Federal indicator and methods</a><a id="national" hidden>National CSV</a><a id="sector-data" hidden>Sector CSV</a>
+<a href="../?drawer=caemissions#explore" id="archive">Data Drawer archive</a></div>
+<p id="credit"></p>
+<a href="https://open.canada.ca/en/open-government-licence-canada">Open Government Licence – Canada</a>
+<p id="checked"></p>
+<h3>Explore facilities separately</h3>
+<p><a href="https://coolcode.ca/pollutantledger/">Pollutant Ledger</a> covers releases reported by individual facilities. It has different reporting rules and pollutants. Its figures cannot be added to this inventory.</p>
+</section>
+</main>
+<footer>By Jeffrey Dyer · <a href="../">Data Drawer</a> · <a href="https://github.com/jsdyer/datadrawer">Source code</a>
+<p>Selections stay in the link. The comparison and CSV export run in your browser.</p></footer>
+</body></html>

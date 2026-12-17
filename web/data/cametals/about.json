@@ -1,0 +1,32 @@
+{
+  "id": "cametals",
+  "name": "Canada’s monthly metal production",
+  "question": "How much copper did Canada produce this month last year?",
+  "default": "CU",
+  "unit": "metric tonnes",
+  "start": "2020-01",
+  "minimum_periods": 81,
+  "product": "16100019",
+  "table_title": "Production of metallic minerals in quantities, monthly",
+  "notes": "Each series measures one national production stage. Recoverable metal is the estimated amount of metal that can be extracted. Concentrates include other material. Refined output can use earlier inventories or imported feedstock. Adding the stages would double count material. Kilograms are divided by 1,000 to give metric tonnes. Monthly gold excludes placer gold. Blank means suppressed for confidentiality or unavailable. A published zero stays zero.",
+  "keywords": "Canadian mineral production mines critical minerals smelting refining recoverable copper nickel iron concentrates aluminum cobalt zinc silver gold lithium metals ores mining tonnes monthly",
+  "adapter": "mineral_data",
+  "region": "Canada",
+  "period": "month",
+  "complete_history": true,
+  "retain_coverage": true,
+  "interval_months": 1,
+  "minutes": 10080,
+  "cadence": "Checked weekly for monthly releases and revisions",
+  "signed": false,
+  "related": "",
+  "publisher": "Statistics Canada · Table 16-10-0019-01",
+  "url": "https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=1610001901",
+  "feed": "https://www150.statcan.gc.ca/n1/tbl/csv/16100019-eng.zip",
+  "terms": "Statistics Canada Open Licence",
+  "licence": "https://www.statcan.gc.ca/en/terms-conditions/open-licence",
+  "federal_agencies": [
+    "Statistics Canada"
+  ],
+  "attribution": "Adapted from Statistics Canada, Production of metallic minerals in quantities, monthly, table 16-10-0019-01, reference months shown. This does not constitute an endorsement by Statistics Canada of this product."
+}

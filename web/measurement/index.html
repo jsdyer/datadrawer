@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en-CA">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Gas pump and scale inspections in Canada by sector · Data Drawer</title>
+<meta name="description" content="Compare Measurement Canada’s annual compliance rates and device inspection counts for retail fuel, groceries, grain and five other trade sectors.">
+<link rel="canonical" href="https://coolcode.ca/datadrawer/measurement/">
+<link rel="icon" href="../mark.svg">
+<link rel="stylesheet" href="./measurement.css">
+<script type="module" src="./measurement.mjs"></script>
+</head>
+<body>
+<header><a href="https://coolcode.ca/">CoolCode.ca</a><a href="../">← Data Drawer</a><a href="#sources">Sources</a></header>
+<main>
+<div class="banner">
+<div><p class="tag">Device inspections · Canada</p>
+<h1>Do pumps and scales measure up?</h1>
+<p>Compare the share of inspected devices that met measurement requirements in each sector.</p>
+<small>No account · No tracking · <a href="/about/#our-commitments">How CoolCode works</a></small>
+</div>
+<svg viewBox="0 0 240 170" role="img" aria-label="Fruit on a weighing scale">
+<path fill="#1d514a" d="M42 156L65 65H175L198 156Z"/>
+<path fill="#65bd98" d="M24 55H216L188 76H52Z"/>
+<circle cx="120" cy="114" r="38" fill="#fff7e5"/>
+<path stroke="#1d514a" stroke-width="3" d="M89 114H97M143 114H151M120 82V90M98 92L104 98M142 92L136 98"/>
+<path stroke="#d83b13" stroke-width="4" d="M120 114L132 89"/><circle cx="120" cy="114" r="6" fill="#d83b13"/>
+<path stroke="#1d514a" stroke-width="6" d="M25 159H215"/>
+<circle cx="77" cy="33" r="22" fill="#e45d29"/><circle cx="119" cy="30" r="25" fill="#f2ac3f"/>
+<path fill="#1d514a" d="M79 19Q51 22 49 4Q74 1 79 19ZM161 30Q169 1 195 15Q183 33 161 30Z"/>
+<path fill="#3c9867" d="M163 22C125 69 204 63 171 25Q167 18 163 22Z"/>
+</svg>
+</div>
+<p id="message" role="status">Checking the saved editions…</p>
+<noscript>Enable JavaScript to compare sectors or open the official figures below.</noscript>
+<div id="app" hidden>
+<div class="controls">
+<label>Year <select id="year"></select></label>
+<div class="toggle" role="group" aria-label="Order sectors by"><button id="rate" aria-pressed="true">Compliance</button><button id="volume" aria-pressed="false">Devices inspected</button></div>
+</div>
+<div class="overview">
+<article class="feature" aria-live="polite">
+<p class="tag" id="period"></p>
+<h2 id="sector"></h2>
+<p id="primary"></p>
+<p id="quantity"></p>
+<p id="delta"></p>
+<p id="duplicate" hidden></p>
+<a id="trend" href="../?drawer=measures#explore">Open the annual chart →</a>
+</article>
+<section class="chart">
+<h2>Eight sectors with required inspection schedules</h2>
+<p id="hint"></p>
+<div id="list"></div>
+<div class="combined"><h3>Without a required schedule</h3><div id="other"></div>
+<small>One combined figure covers several sectors, including livestock, scrap metal and transportation.</small></div>
+</section>
+</div>
+<div class="links"><a id="share">Link to this view</a><button id="export">Download all years (CSV)</button></div>
+</div>
+<section class="help"><h2>Does your receipt seem wrong?</h2>
+<p>If the measured amount seems off, keep the receipt and try to resolve the issue with the seller. For fuel, note which pump you used and the grade you bought.</p>
+<p><a href="https://ised-isde.canada.ca/site/measurement-canada/en/file-complaint">Check Measurement Canada’s complaint steps →</a></p>
+<p>Wondering about the price instead? Compare <a href="https://coolcode.ca/fuelwindow/">gas prices in Fuel Window</a> or <a href="https://coolcode.ca/priceatlas/">grocery prices in Price Atlas</a>.</p>
+</section>
+<section id="sources"><h2>What these numbers mean</h2>
+<p>The rate describes the devices inspected in Canada that calendar year. It cannot tell you whether a specific pump or scale is accurate, whether a buyer received too much or too little, or the odds of a problem on your next visit.</p>
+<p>Measurement Canada reports whole percentages. Multiplying by the number inspected would give only an estimate of how many devices passed. Inspection volumes and the mix of devices can change from year to year.</p>
+<p>Copy of figures from Measurement Canada’s <a href="https://ised-isde.canada.ca/site/measurement-canada/en/consumers/compliance-data">Compliance data</a>. Data Drawer checks each row against <a href="https://ised-isde.canada.ca/site/mesures-canada/fr/consommateurs/donnees-conformite" lang="fr">Données de conformité</a> before saving a new edition. <a href="https://ised-isde.canada.ca/site/ised/en/terms-and-conditions">ISED reproduction terms</a>.</p>
+<p id="checked"></p>
+</section>
+</main>
+</body>
+</html>

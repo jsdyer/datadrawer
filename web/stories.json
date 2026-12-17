@@ -45,7 +45,14 @@
       "beaconparticles",
       "islandstats",
       "springdates",
-      "fraserpeaks"
+      "fraserpeaks",
+      "wastedisposal",
+      "wastediversion",
+      "wasteearlier",
+      "wastesectors",
+      "onbuildingenergy",
+      "onbuildingghg",
+      "caemissions"
     ],
     "Everyday life": [
       "maple",
@@ -78,7 +85,10 @@
       "canolashare",
       "campdays",
       "carents",
-      "cavacancy"
+      "cavacancy",
+      "dayminutes",
+      "socialtime",
+      "measures"
     ],
     "Music & film": [
       "radio",
@@ -125,7 +135,8 @@
       "nsboardings",
       "nsroomnights",
       "nscruise",
-      "nsvisits"
+      "nsvisits",
+      "railfreight"
     ],
     "People & places": [
       "bcmun",
@@ -302,7 +313,10 @@
       "estsales",
       "cawages",
       "pwtoutput",
-      "pwtlabour"
+      "pwtlabour",
+      "cametals",
+      "camineraltrade",
+      "debtservice"
     ],
     "Science & research": [
       "perimeter",
@@ -679,6 +693,136 @@
         "Halifax",
         "Vancouver"
       ]
+    },
+    {
+      "k": "railfreight",
+      "id": "ca03",
+      "slug": "wheat-on-rails",
+      "title": "When do Canadian railways load the most wheat?",
+      "label": "Wheat loaded · metric tonnes",
+      "style": "line",
+      "palette": "meadow",
+      "note": "Monthly non-intermodal freight loaded in Canada. The month a railway loads grain can differ from when a producer delivers it.",
+      "new_chart": true,
+      "recent": true,
+      "exhibit": "rail-freight"
+    },
+    {
+      "k": "caemissions",
+      "id": "canada",
+      "slug": "canada-ghg",
+      "title": "How have Canada’s emissions changed?",
+      "label": "Canadian emissions · Mt CO₂e",
+      "style": "line",
+      "palette": "meadow",
+      "note": "Figures from the latest saved inventory exclude land use, land-use change and forestry. Choose a year to compare revisions.",
+      "new_chart": true,
+      "recent": true,
+      "exhibit": "emissions"
+    },
+    {
+      "k": "debtservice",
+      "id": "v1001696813",
+      "slug": "canada-debt-payments",
+      "title": "How much household income goes to debt payments?",
+      "label": "Debt service ratio · %",
+      "style": "line",
+      "palette": "meadow",
+      "note": "The Canadian household sector’s principal and interest payments as a share of disposable income before interest. Seasonally adjusted.",
+      "new_chart": true,
+      "recent": true,
+      "exhibit": "debt-service"
+    },
+    {
+      "k": "socialtime",
+      "id": "r1y1d1",
+      "slug": "canada-time-alone",
+      "title": "How much time do Canadians spend alone?",
+      "label": "Minutes alone per day",
+      "style": "bars",
+      "palette": "meadow",
+      "note": "Seven time-use surveys. Excludes sleep and personal care. Survey methods changed, and being alone does not measure loneliness.",
+      "new_chart": true,
+      "recent": true,
+      "exhibit": "life-in-minutes/?view=alone"
+    },
+    {
+      "k": "wastediversion",
+      "id": "v1670641565",
+      "slug": "canada-diverted-plastics",
+      "title": "How much plastic was diverted from disposal?",
+      "label": "Plastics diverted · tonnes",
+      "style": "bars",
+      "palette": "meadow",
+      "note": "Reported tonnes entering diversion programmes. The dates are survey years and processing can lead to further losses.",
+      "new_chart": true,
+      "recent": true,
+      "exhibit": "waste/?material=Plastics"
+    },
+    {
+      "k": "onbuildingenergy",
+      "id": "library",
+      "slug": "ontario-library-energy",
+      "title": "How much energy do Ontario libraries use?",
+      "label": "Median site energy use · GJ/m²",
+      "style": "bars",
+      "palette": "meadow",
+      "note": "Median annual energy use per square metre for Ontario library properties matched across the published years. Weather and hours of use can differ.",
+      "new_chart": true,
+      "recent": true,
+      "exhibit": "building-energy"
+    },
+    {
+      "k": "cametals",
+      "id": "CU",
+      "slug": "canadian-copper",
+      "title": "How much copper does Canada produce?",
+      "label": "Recoverable copper · metric tonnes",
+      "style": "line",
+      "palette": "meadow",
+      "note": "Monthly recoverable copper production. Trade figures cover different product forms and are measured in dollars.",
+      "new_chart": true,
+      "recent": true,
+      "exhibit": "minerals"
+    },
+    {
+      "k": "camineraltrade",
+      "id": "X152",
+      "slug": "copper-ore-exports",
+      "title": "What are Canada’s copper ore exports worth?",
+      "label": "Copper ores and concentrates · million CAD",
+      "style": "line",
+      "palette": "meadow",
+      "note": "Monthly trade values in current dollars can change with both prices and quantities.",
+      "new_chart": true,
+      "recent": true,
+      "exhibit": "minerals"
+    },
+    {
+      "k": "wastedisposal",
+      "id": "v42133773",
+      "slug": "canada-disposal",
+      "title": "How much waste is sent for disposal?",
+      "label": "Waste disposal · tonnes",
+      "style": "bars",
+      "palette": "meadow",
+      "note": "The national series combines residential and non-residential sources. Survey coverage differs from household waste alone.",
+      "new_chart": true,
+      "recent": true,
+      "exhibit": "waste"
+    },
+    {
+      "k": "onbuildingghg",
+      "id": "library",
+      "slug": "ontario-library-emissions",
+      "title": "How much do Ontario libraries emit per square metre?",
+      "label": "Median emissions · kg CO₂e/m²",
+      "style": "bars",
+      "palette": "meadow",
+      "note": "Median greenhouse gas intensity of library properties in the matched Ontario public buildings sample.",
+      "new_chart": true,
+      "recent": true,
+      "exhibit": "building-energy/?metric=ghg"
     },
     {
       "k": "nsboardings",

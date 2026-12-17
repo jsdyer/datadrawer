@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en-CA"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>What changed? Compare data revisions for the same year or month | Data Drawer</title>
+<meta name="description" content="See earlier and later published figures for the same period, from Canadian greenhouse gases to honey production and city permits. Compare and download the two editions.">
+<link rel="canonical" href="https://coolcode.ca/datadrawer/revisions/">
+<link rel="icon" href="../mark.svg"><link rel="stylesheet" href="page.css"><script type="module" src="app.mjs"></script>
+</head><body><header><nav><a href="/">CoolCode.ca</a> / <a href="../">Data Drawer</a> / Revisions<a href="../explore/">More exhibits →</a></nav></header>
+<main>
+<div class="hero"><div><h1>What changed?</h1>
+<p>Sometimes the published number changes even when the year stays the same. See the earlier figure, the update and exactly what moved.</p></div>
+<svg aria-hidden="true" viewBox="0 0 184 93" width="184"><g transform="rotate(-7,89,50)"><rect x="9" y="10" width="101" height="70" rx="8" fill="#f7cd6b"/><path d="M23 28h28m-28 12h36m-36 12h58m-58 12h45" fill="none" stroke="#673927" stroke-width="6"/></g><g transform="rotate(6,120,50)"><rect x="71" y="11" width="103" height="71" rx="8" fill="#a6e3d3"/><path d="M86 29h28m-28 12h64m-64 12h48m-48 12h45" fill="none" stroke="#145350" stroke-width="6"/></g></svg></div>
+<nav class="try" aria-label="Examples">Try
+<a href="?drawer=honey&amp;period=2025-01&amp;id=v47879">Canada’s honey harvest</a>
+<a href="?drawer=caemissions&amp;period=2020-01&amp;id=canada">Canada’s emissions</a>
+<a href="?drawer=vanpermits&amp;period=2022-04">Vancouver permits</a></nav>
+<section class="panel">
+<div class="choice"><label>Collection<select id="drawer"></select></label>
+<label>Period measured<select id="period"></select></label></div>
+<div class="choice"><label>Earlier edition<select id="first"></select></label><label>Later edition<select id="last"></select></label></div>
+<div role="status" id="loading">Finding saved editions…</div>
+<div id="result" hidden>
+<p id="caution" hidden></p>
+<div id="focus"></div>
+<div id="links"></div>
+</div></section>
+<section id="rows" hidden>
+<h2 id="summary"></h2>
+<div class="choice"><label>Show<select id="filter"></select></label><label>Find a record<input id="q" type="search" placeholder="Name or identifier"></label></div>
+<div class="toolbar"><span id="found" role="status"></span><button id="download">Download both editions · CSV</button></div>
+<div id="list"></div>
+<button id="more" hidden>Show 40 more</button>
+<div id="sources"></div></section>
+<details><summary>How do these comparisons work?</summary>
+<p id="scope"></p><p>The menu counts compare the earliest and latest copies we have. Some copies differ only in their notes or source links. A saved date is when Data Drawer recorded the file. It can be later than the publication date. Earlier releases may be missing.</p>
+<p>We check the same identifier, name and unit in both copies. If either value is missing, or a label or unit changed, we show the difference in coverage separately. Two empty values stay empty. For percentages the difference is in percentage points.</p>
+<p>New information, corrections and evolving methods can all change an estimate. These records alone cannot tell us the cause. <a href="../?drawer=gdprevisions#explore">Explore first and revised Canadian GDP growth estimates</a> or <a href="/releasereceipt/">follow monthly GDP releases in Release Receipt</a>.</p></details>
+</main></body></html>

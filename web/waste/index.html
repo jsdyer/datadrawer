@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Canadian waste disposal and recycling by province · Waste Ledger · Data Drawer</title>
+<meta name="description" content="Compare how much Canadian waste went to disposal or sorting and processing. Explore local tonnes of plastics, paper, organics and other materials by survey year.">
+<link rel="canonical" href="https://coolcode.ca/datadrawer/waste/">
+<link rel="icon" href="../mark.svg">
+<link rel="stylesheet" href="style.css">
+<script defer src="/assets/tool-layout.js" referrerpolicy="no-referrer"></script>
+<script type="module" src="app.mjs"></script>
+</head>
+<body>
+<a href="#main" class="skip">Skip to results</a>
+<header><nav><a href="https://coolcode.ca/">CoolCode.ca</a><a href="../">Data Drawer</a><a href="#sources">Sources</a></nav></header>
+<main id="main">
+<div class="intro"><div class="kicker">Waste Ledger &nbsp; / &nbsp; Canada</div>
+<h1>Where did the waste go?</h1>
+<p>Compare what went to disposal with what went to sorting or processing. Pick a material to see where it came from.</p>
+<small>No account · No tracking · Official sources</small>
+</div>
+<p id="loading" role="status">Opening the survey years…</p>
+<noscript>Enable JavaScript to compare results. The four original tables are linked below.</noscript>
+<div id="viewer" hidden>
+<div class="toolbar">
+<label>Province or region<select id="area"></select></label>
+<label>Survey year<select id="year"></select></label>
+<button id="download">CSV · all years</button>
+<button id="copy">Copy link</button>
+</div>
+<p id="message" role="status"></p>
+<div id="headline" role="status"></div>
+<div id="totals"></div>
+<p class="caution">Some material sent for sorting still goes to disposal. Adding the two figures can count the same waste twice.</p>
+<section id="breakdown">
+<div class="kicker">Inside diversion</div>
+<h2>What went for processing?</h2>
+<div class="picker"><label>Material<select id="material"></select></label>
+<div id="jump"></div></div>
+<div id="detail" aria-live="polite"></div>
+<p id="source-note"></p>
+<details id="places"><summary>Compare regions for this material</summary>
+<h3 id="compare-title"></h3>
+<p>All sources, in tonnes. Larger populations often produce more waste. Choose a region to see its details.</p><div id="comparison"></div>
+</details>
+<p class="next">Looking for a drop-off? Try this Depot Finder example.</p>
+<a id="depot" href="https://coolcode.ca/depotfinder/"></a>
+</section>
+<section>
+<div class="kicker">Survey history</div>
+<h2 id="topic"></h2><p id="explain"></p>
+<div id="history"></div>
+<details><summary>See disposal by source</summary><div id="split"></div></details>
+</section>
+</div>
+<section id="sources">
+<div class="kicker">Records &amp; methods</div>
+<h2>What these numbers cover</h2>
+<p>These surveys cover non-hazardous waste. Disposal includes landfills, incineration and waste-to-energy sites. Statistics Canada counts waste where it originated for the disposal survey, even if it went elsewhere. Diversion measures inputs to sorting and processing. Some materials managed directly by generators are outside the surveys.</p>
+<p>The survey changed its definitions and sources in 2018. The earlier tables have separate totals by material and by source, without a cross-tabulation. Some Québec estimates use different sources. The territories are reported together. The survey omits the overall residential split in the newer table because some materials, including tires and electronics, lack that breakdown.</p>
+<p>Choose a number to open its series. “Suppressed” protects confidential data. “Unavailable” means the survey has no figure for that period. “No record” means a year or combination is absent from the table. Only an explicit zero counts as zero. The CSV includes published rows with flags and leaves absent records out. Do not sum totals with their subcategories.</p>
+<ul id="citations">
+<li><a href="https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=3810003201">Disposal · 38-10-0032-01</a></li>
+<li><a href="https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=3810017901">Diversion · 38-10-0179-01</a></li>
+<li><a href="https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=3810003401">Earlier materials · 38-10-0034-01</a></li>
+<li><a href="https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=3810003301">Earlier sources · 38-10-0033-01</a></li>
+</ul>
+<p>Adapted from Statistics Canada, tables and reference years shown above. This does not constitute an endorsement by Statistics Canada of this product. <a href="https://www.statcan.gc.ca/en/terms-conditions/open-licence">Statistics Canada Open Licence</a></p>
+</section>
+</main>
+<footer>By Jeffrey Dyer · <a href="../">Browse Data Drawer</a> · <a href="https://github.com/jsdyer/datadrawer">Source code</a><p>Selections stay in the link. Comparisons and CSV exports run in your browser. Following an external link opens its publisher’s site.</p></footer>
+</body></html>

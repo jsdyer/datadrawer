@@ -3,6 +3,7 @@
 Shuffle illustrated histories by subject or place. Inspect a date, guess the ending or open the full record to compare dates and download the source data.
 
 <!-- coolcode:guide -->
+Open Exhibits to run the weekday and weekend clocks together, guess the busiest month for rail freight or travel through 800,000 years of Antarctic ice. Choose What changed? to compare the same period in two saved editions. Start with Canada’s honey harvest or select a year in the greenhouse gas inventory, then download both sets of figures side by side.
 Choose Just added for the rent gap between Halifax and Vancouver, the shift in Canadian housing starts, or economic output per hour in Canada and France. On a single monthly chart, compare the selected month with the same month a year earlier. Missing months stay blank.
 Search Halifax, open the ferry chart and choose First. Pin that date, then choose Latest to see how boardings changed. Copy the chart link to share both dates or download a CSV of the plotted readings with units and sources.
 Try Eggs to see historical prices. Follow the link for a dozen eggs to compare recent provincial prices. The two sources cover different periods and use different methods. The honey charts also link to Canadian importers.
@@ -34,6 +35,23 @@ Try the Red River radar chart or compare Main Street with West Broadway, then op
 For a housing comparison, inspect the survey period and margin of error in the US Census rent collection. The API register links each selection to its original source and related CoolCode tool.
 Search microplastics to compare yearly title counts in PubMed. Try IPv6 to compare snapshots from London and Singapore. Open Research Ledger or Route Archaeologist from a chart to explore the source.
 <!-- /coolcode:guide -->
+
+## Interactive exhibits
+
+[Choose a question](https://coolcode.ca/datadrawer/explore/) or follow an exhibit link from a chart or archive record. The exhibits use published source data and work without an account.
+
+- [What changed?](https://coolcode.ca/datadrawer/revisions/) matches record IDs within a single collection and period. Names and units must agree and both values must be numeric to calculate a revision. Missing, renamed, added and removed entries have separate labels. Saved times describe observations by Data Drawer. A publisher may have issued earlier releases. The CSV includes the selected rows, both source references and both edition hashes. A link fixes the two edition positions in the append-only bucket.
+- [Life in Minutes](https://coolcode.ca/datadrawer/life-in-minutes/) compares five-minute time-use survey readings, average daily minutes and the history of time alone. Unusable confidence ranges stay blank. [Household debt service](https://coolcode.ca/datadrawer/debt-service/) recomputes seven quarterly ratios from published components. These are sector aggregates.
+- [Rail freight](https://coolcode.ca/datadrawer/rail-freight/) distinguishes loads and cars from grain delivered by producers. [Canadian metals](https://coolcode.ca/datadrawer/minerals/) compares production and trade with separate measures and periods. Suppression is distinct from zero.
+- [Waste](https://coolcode.ca/datadrawer/waste/) separates the survey before 2018 and leaves unmatched years and withheld cells blank. [Public building energy](https://coolcode.ca/datadrawer/building-energy/) uses matched Ontario property IDs. Its reconciliation shows why a property was excluded. Source workbook revisions and adding a year require review of the cohort.
+- [Measurement Canada](https://coolcode.ca/datadrawer/measurement/) checks the English and French releases. Rates describe inspected devices. Published rounded percentages cannot reveal exact failure counts.
+- [Deep Climate](https://coolcode.ca/datadrawer/deep-climate/) keeps Antarctic ice ages and gas ages separate from modern calendar dates. Run `python3 scripts/deep_climate.py --check` to audit the reviewed NOAA snapshot. Reread the two studies with `python3 scripts/deep_climate.py` and review provenance and age coverage before committing a replacement.
+- [Canada’s greenhouse gas emissions](https://coolcode.ca/datadrawer/emissions/) compares years from the same inventory. The revision view instead compares reports for one year. ECCC reports 2022 through 2026 were loaded in publication order from paired national and economic sector files. Each archived edition carries the actual import timestamp and a separate report year. The sector sum may differ from the separately rounded total by at most 0.85 Mt CO₂e.
+
+### Reproducing the editions
+
+For each historical ECCC year, download both original files from the addresses returned by `drawers.emissions.urls(year)` to a folder named for that report year. From a fresh collection, run `python3 scripts/collect.py --only caemissions --force --seed /path/to/2022` and repeat in order. The regular weekly check follows the paired CSV links on the official indicator page and rejects a rollback. To inspect a newer release without seeds run `python3 scripts/collect.py --only caemissions --force`. The build generates the revision index from the verified archive. Identical values remain unchanged even when source URLs or detail notes differ.
+
 
 [Browse the open API directory](https://coolcode.ca/datadrawer/?view=archive&inputs=open#updates) or [download the current source list](https://coolcode.ca/datadrawer/data/inputs.json). Both update on publication.
 

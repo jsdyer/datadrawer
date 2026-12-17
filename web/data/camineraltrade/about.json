@@ -1,0 +1,32 @@
+{
+  "id": "camineraltrade",
+  "name": "Canada’s mineral imports and exports",
+  "question": "How much copper ore does Canada export compared with its imports?",
+  "default": "X152",
+  "unit": "million CAD",
+  "start": "1988-01",
+  "minimum_periods": 466,
+  "product": "12100163",
+  "table_title": "International merchandise trade by commodity, monthly",
+  "notes": "Customs basis, all trading partners combined, unadjusted for seasonality. Values are current Canadian dollars in millions, rounded to the nearest $100,000. A displayed zero can include small flows. Changes can reflect prices and exchange rates as well as shipment volumes. Categories overlap with broader totals. Ore, concentrates and unwrought products are different forms. Trade values alone cannot show how much Canadian production was exported.",
+  "keywords": "Canadian minerals merchandise trade metals mining ores concentrates imports exports customs nickel copper iron aluminum potash diamonds radioactive gold silver alloys steel ferro-alloys platinum scrap unwrought trade balance monthly",
+  "adapter": "mineral_data",
+  "region": "Canada",
+  "period": "month",
+  "complete_history": true,
+  "retain_coverage": true,
+  "interval_months": 1,
+  "minutes": 10080,
+  "cadence": "Checked weekly for monthly releases and revisions",
+  "signed": false,
+  "related": "",
+  "publisher": "Statistics Canada · Table 12-10-0163-01",
+  "url": "https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=1210016301",
+  "feed": "https://www150.statcan.gc.ca/n1/tbl/csv/12100163-eng.zip",
+  "terms": "Statistics Canada Open Licence",
+  "licence": "https://www.statcan.gc.ca/en/terms-conditions/open-licence",
+  "federal_agencies": [
+    "Statistics Canada"
+  ],
+  "attribution": "Adapted from Statistics Canada, International merchandise trade by commodity, monthly, table 12-10-0163-01, reference months shown. This does not constitute an endorsement by Statistics Canada of this product."
+}

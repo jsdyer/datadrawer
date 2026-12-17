@@ -64,6 +64,11 @@ with sync_playwright() as p:
         check_stream(page,url)
         check_profiles(page,url)
         check_world(page,url)
+        from expansion_browser import check_expansion
+        from deep_climate_browser import check_deep_climate, check_debt_service
+        check_expansion(page,url)
+        check_deep_climate(page,url)
+        check_debt_service(page,url)
         page.goto(url+"world/?challenge=CA-HFX&end=2022-06&cut=2021-12")
         page.wait_for_selector("#guess-rate")
         assert "8.1%" in page.inner_text("#clue")

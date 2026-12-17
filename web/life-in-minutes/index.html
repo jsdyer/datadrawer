@@ -1,0 +1,264 @@
+<!doctype html>
+<html lang="en-CA">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>
+      Life in Minutes · Compare weekdays and weekends in Canada | Data Drawer
+    </title>
+    <meta
+      name="description"
+      content="Play a day in Canada five minutes at a time, guess what people do on weekends and see how time alone has changed since 1986. Explore Statistics Canada time diaries."
+    />
+    <link
+      rel="canonical"
+      href="https://coolcode.ca/datadrawer/life-in-minutes/"
+    />
+    <link rel="icon" href="../mark.svg" />
+    <link rel="stylesheet" href="./life.css" />
+    <script
+      defer
+      src="/assets/tool-layout.js"
+      referrerpolicy="no-referrer"
+    ></script>
+    <script type="module" src="./life.mjs"></script>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header>
+      <div class="wrap">
+        <a class="brand" href="https://coolcode.ca/">CoolCode.ca</a> /
+        <a href="../">Data Drawer</a
+        ><a class="right" href="https://github.com/jsdyer/datadrawer"
+          >Source code</a
+        >
+      </div>
+    </header>
+    <main class="wrap" id="main">
+      <div class="intro">
+        <div>
+          <p class="eyebrow">Canada · Time use</p>
+          <h1>Life in Minutes</h1>
+        </div>
+        <p id="intro">
+          What share of people reported sleeping at 8 am? Compare a weekday with
+          a weekend in Canada’s 2022–23 time diaries.
+        </p>
+      </div>
+      <p data-coolcode-commitments class="fine">
+        No CoolCode account · No ads ·
+        <a href="/about/#our-commitments">How CoolCode works</a>
+      </p>
+      <nav aria-label="Time use">
+        <a id="show-clock" href="./">Day clocks</a
+        ><a id="show-minutes" href="?view=minutes">Daily minutes</a
+        ><a id="show-alone" href="?view=alone">Time alone</a>
+      </nav>
+      <p id="loading" role="status">Opening the survey records…</p>
+      <noscript>Enable JavaScript to use the clocks and charts.</noscript>
+      <section hidden id="clock">
+        <div class="controls">
+          <label>Activity<select id="activity"></select></label>
+          <label>People<select id="people"></select></label>
+          <button id="game">Guess the weekend</button>
+        </div>
+        <p id="fallback" role="status" hidden></p>
+        <div class="stage">
+          <div class="player">
+            <button id="prev" aria-label="Five minutes earlier">−5 min</button>
+            <div>
+              <output id="face" for="range"></output
+              ><small id="interval"></small>
+            </div>
+            <button id="next" aria-label="Five minutes later">+5 min</button>
+          </div>
+          <h2 id="question"></h2>
+          <div class="dials">
+            <div class="dial weekday">
+              <h3>Weekday</h3>
+              <div id="dial0"></div>
+              <strong id="v0"></strong><small id="ci0"></small>
+            </div>
+            <div class="dial weekend">
+              <h3>Weekend</h3>
+              <div id="dial1"></div>
+              <strong id="v1"></strong><small id="ci1"></small>
+            </div>
+          </div>
+          <div id="game-panel" hidden>
+            <label for="guess"
+              >Guess the weekend percentage
+              <output id="pick" for="guess"></output
+            ></label>
+            <input
+              type="range"
+              id="guess"
+              min="0"
+              max="100"
+              value="50"
+            /><button id="reveal">Show the answer</button>
+          </div>
+          <p tabindex="-1" id="diff"></p>
+          <div id="timeline">
+            <div class="line-wrap">
+              <svg
+                aria-hidden="true"
+                id="chart"
+                viewBox="0 0 864 94"
+                preserveAspectRatio="none"
+              ></svg>
+              <input
+                id="range"
+                aria-label="Time of day in five-minute steps"
+                type="range"
+                min="0"
+                max="287"
+                step="1"
+                value="96"
+              />
+            </div>
+            <div class="ticks">
+              <span>12 am</span><span>6 am</span><span>Noon</span
+              ><span>6 pm</span><span>12 am</span>
+            </div>
+          </div>
+          <div class="shortcuts">
+            <button class="accent" id="play">Play day</button
+            ><button id="biggest">Largest gap</button
+            ><button id="surprise">Surprise me</button>
+          </div>
+          <p class="fine" id="scale"></p>
+        </div>
+        <p class="context" id="meaning"></p>
+        <details>
+          <summary>How to read these clocks</summary>
+          <p>
+            Statistics Canada asked people aged 15 and over about one day. A
+            clock shows the estimated percentage of the selected group doing
+            that activity in the five minutes beginning at the displayed time.
+            Each coloured arc represents that share. Lines follow the published
+            percentages through one day. A break marks an unavailable or
+            rounded-to-zero reading.
+          </p>
+          <p>
+            Weekdays are Monday to Friday and weekends are Saturday and Sunday.
+            Each range under a number is its 95% confidence interval, an
+            indication of survey uncertainty. A gap between the two percentages
+            can reflect sampling variation. No significance test is shown. Some
+            age-specific ranges in the source exclude the published estimate. In
+            those cases we flag the estimate and omit the range from the clocks
+            and CSV. Some activities and age groups lack estimates at particular
+            times.
+          </p>
+          <p>
+            “Largest gap” finds the first five-minute interval with the biggest
+            absolute difference among times with both estimates. “Guess the
+            weekend” picks a different random time with published values and
+            hides its weekend estimate. Each guess stays in this tab.
+          </p>
+          <a id="dots" href="../?card=canada-day"
+            >See this moment as a crowd of 1,000 dots</a
+          >
+        </details>
+      </section>
+      <section id="minutes" hidden>
+        <h2>Where did the day go in 2022?</h2>
+        <p>
+          These are average minutes per day across the whole group, including
+          people who spent no time on an activity. Both weekdays and weekends
+          count.
+        </p>
+        <div class="controls">
+          <label>Region<select id="region"></select></label
+          ><label>Age<select id="age"></select></label
+          ><label>Gender<select id="gender"></select></label>
+        </div>
+        <div class="stage">
+          <label
+            >Compare activities<select id="level">
+              <option value="all">Main activity groups</option>
+            </select></label
+          >
+          <p class="fine">
+            Select an activity for its time, uncertainty and survey record.
+          </p>
+          <div class="bars" id="rank"></div>
+          <div class="detail" id="reading" role="status"></div>
+        </div>
+        <details>
+          <summary>What counts in the average?</summary>
+          <p>
+            These durations are reported directly in a separate survey table.
+            The activity and age definitions differ from those in Day clocks.
+            Each group’s averages are rounded to a tenth of an hour, so times
+            appear in six-minute steps. The main categories may not total
+            exactly 24 hours. The detailed activities can omit smaller
+            categories. An E means use with caution. A dash means no estimate is
+            available.
+          </p>
+        </details>
+      </section>
+      <section id="alone" hidden>
+        <h2>Do we spend more time alone?</h2>
+        <p>
+          Compare seven surveys from 1986 to 2022. Respondents recorded the
+          activities they did without anyone else present. These estimates
+          exclude sleep and personal care.
+        </p>
+        <div class="controls">
+          <label>Region<select id="where"></select></label
+          ><label>Age<select id="years"></select></label
+          ><label>Day type<select id="day"></select></label>
+        </div>
+        <div class="stage">
+          <div class="headline" id="trajectory"></div>
+          <div class="bars" id="history"></div>
+          <div class="detail" id="point" role="status"></div>
+        </div>
+        <p>
+          Each bar is the daily average in one survey year. Values between
+          surveys are unknown. These figures tell us how people spent their
+          time. They cannot measure loneliness.
+        </p>
+        <details>
+          <summary>What changed in the survey?</summary>
+          <p>
+            Earlier surveys were conducted mostly or entirely by telephone. In
+            2022 Statistics Canada offered an online option to almost everyone.
+            Changes may reflect how people responded as well as how they spent
+            their time. The table combines all genders and household types. An E
+            means use with caution. A dash means no estimate is available.
+          </p>
+        </details>
+      </section>
+      <aside id="sources" hidden>
+        <div class="actions">
+          <a id="share" href="./">Link to this view</a
+          ><button id="csv">Download CSV</button
+          ><a id="drawer" href="../">Open saved records →</a>
+        </div>
+        <p id="credit"></p>
+        <p class="fine">
+          Covers the ten provinces, excluding people in institutions. Atlantic
+          combines the four Atlantic provinces. Prairies combines Manitoba,
+          Saskatchewan and Alberta. Men+ and Women+ each include some non-binary
+          respondents.
+        </p>
+        <p>
+          <a id="official" href="https://www.statcan.gc.ca/"
+            >Statistics Canada</a
+          >
+          · <a id="zip" href="https://www.statcan.gc.ca/">Source ZIP</a> ·
+          <a href="https://www.statcan.gc.ca/en/terms-conditions/open-licence"
+            >Statistics Canada Open Licence</a
+          >
+        </p>
+      </aside>
+      <footer>
+        By Jeffrey Dyer · Your selections stay in your browser until you share
+        the link. Following a source opens its website.
+        <a href="../">Back to the chart wall</a>
+      </footer>
+    </main>
+  </body>
+</html>

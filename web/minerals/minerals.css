@@ -1,0 +1,51 @@
+:root {color-scheme:light;font:17px/1.52 system-ui,sans-serif;--deep:#092e2c;--rust:#9a4729;--teal:#006951;--line:#bdd3ca}
+*{box-sizing:border-box}
+body{margin:0;background:#f2f5ed;color:var(--deep)}
+main,header{width:min(96%,1060px);margin:auto}
+header,.toolbar,.intro,.links{display:flex;gap:1rem;align-items:center;flex-wrap:wrap}
+header{padding:1rem .3rem}header a:first-child{margin-right:auto;font-weight:850}
+a{color:#005d4b;text-underline-offset:.17em;font-weight:620}
+a:hover{color:var(--rust)}
+:focus-visible{outline:3px solid #e08744;outline-offset:4px}
+.intro{justify-content:space-between;background:var(--deep);color:white;border-radius:20px;padding:clamp(1rem,4vw,2rem);flex-wrap:nowrap}
+.intro div{max-width:64ch}.intro svg{flex-shrink:0}.intro p{margin:.55rem 0}
+.tag{font-weight:740;font-size:.79rem;letter-spacing:.09em;color:#ffd29c;text-transform:uppercase}
+small,.key,footer{font-size:.88rem}.intro small,.intro a{color:#b3e1d1}
+h1,h2{line-height:1.1;letter-spacing:-.04em;margin:.45em 0}
+h1{font-size:clamp(2rem,4.4vw,3.4rem);margin:.15em 0}
+h2{font-size:1.4rem}
+.controls,.readings{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.85rem;margin-top:1.4rem}
+label{font-size:.87rem;font-weight:710}
+select,button{border:1px solid #668c7b;font:inherit;color:var(--deep);border-radius:.55rem;background:white;cursor:pointer;min-height:46px;padding:.55rem .7rem}
+select{display:block;width:100%;font-size:1rem;font-weight:520;margin-top:.28rem}
+button:hover:enabled{background:#daeae4}button:disabled{cursor:default;opacity:.58}
+.toolbar,.links{margin:1rem 0;gap:.6rem;font-size:.91rem}
+#summary{border-left:5px solid var(--rust);font-weight:630;padding:.4rem 1rem}
+article{background:white;box-shadow:0 1px 4px #17462c10;border:1px solid var(--line);padding:1rem;border-radius:1rem;--ink:var(--teal)}
+article:first-child{--ink:var(--rust)}article:last-child{--ink:#355e8d}
+article h3{margin:0;color:var(--ink);font-size:.95rem}
+article strong{font-variant-numeric:tabular-nums;font-size:clamp(1.62rem,3vw,2.15rem);letter-spacing:-.05em;line-height:1.1}
+article p{margin:.4rem 0;font-size:.89rem}article .detail{min-height:2.9em}
+.spark{height:80px;margin-top:1rem;display:flex;gap:3px;align-items:flex-end;border-bottom:1px solid #293835}
+.spark span{flex:1;background:var(--ink);opacity:.48;border-radius:3px 3px 0 0}.spark span:last-child,.spark span:first-child{opacity:1}
+.spark .gap{background:transparent;text-align:center;font-size:.78rem;opacity:1}
+.readings{margin-top:1rem}
+.ends{display:flex;justify-content:space-between;font-size:.79rem;color:#375f58;margin-top:.22rem}
+.key{color:#375f58}
+details,.next,#sources,footer{border-top:1px solid var(--line);padding:1.1rem 0}
+summary{cursor:pointer;font-weight:730}
+.scroll{overflow:auto}
+table{width:100%;font-size:.95rem;border-collapse:collapse;font-variant-numeric:tabular-nums}
+caption{text-align:left;padding:.75rem 0}
+td,th{text-align:right;padding:.4rem .24rem;border-bottom:1px solid var(--line)}td:first-child,th:first-child{text-align:left;white-space:nowrap}
+#sources p{max-width:80ch}
+@media(max-width:770px){
+  .intro svg{display:none}.readings{grid-template-columns:1fr}article .detail{min-height:0}.spark{height:52px;margin-top:.58rem}
+  .controls{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  .controls label:nth-child(2){grid-column:1/-1;grid-row:2}.intro small{font-size:.77rem}
+  main,header{width:min(94%,560px)}header,.toolbar{gap:.48rem;font-size:.87rem}
+  header{padding:.85rem 0}button{padding:.5rem .55rem}table{font-size:.82rem}
+}
+@media(max-width:380px){body{font-size:16px}select{padding:.5rem .15rem;font-size:.93rem}.controls{gap:.55rem}.toolbar{gap:.34rem}.toolbar button{font-size:.81rem;padding-inline:.42rem}}
+@media print{.intro{color:var(--deep);background:none}.intro small,.tag{color:var(--deep)}.toolbar,.intro svg,header{display:none}.readings{grid-template-columns:repeat(3,minmax(0,1fr))}.spark{print-color-adjust:exact}}
+#requested{background:#ffefd8;border-left:4px solid var(--rust);border-radius:.4rem;padding:.7rem 1rem}
