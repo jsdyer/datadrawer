@@ -113,11 +113,15 @@ def check_replacement(before, after, period):
             raise ValueError(f"Unique series label moved between identifiers in {period}")
         if previous.get("unit") and previous["unit"] != row.get("unit"):
             raise ValueError(f"Series unit changed or disappeared in {period}")
+    # A provider may legitimately suppress a figure. Preserve the new gap
+    # and count transitions by date and ID, including zero becoming absent.
+    return sum(r["value"] is not None and new[i]["value"] is None for i, r in old.items())
 
 
 def check_batch(folder, index, meta, incoming):
     """Exhaust and check all candidate periods before writing even the first one."""
     periods, files, feeds = set(), {}, set()
+    newly_blank = 0
     history = historical(meta)
     for period, source, rows, observed, *rest in incoming:
         if len(rest) > 1 or (rest and not isinstance(rest[0], str)):
@@ -141,12 +145,12 @@ def check_batch(folder, index, meta, incoming):
             raise ValueError(f"Stored edition is missing for {period}")
         if datetime.fromisoformat(observed) < datetime.fromisoformat(prior["observed"]):
             raise ValueError(f"Observation time moved backwards in {period}")
-        check_replacement(prior["rows"], rows, period)
+        newly_blank += check_replacement(prior["rows"], rows, period)
     check_spacing(meta, periods.union(index["latest"]))
     if meta.get("adapter") == "historical" and len(feeds) > 1:
         raise ValueError("Mixed feeds in one historical download")
     if not history:
-        return
+        return 0
     if not periods or (meta.get("complete_history") and len(periods) < meta["minimum_periods"]):
         raise ValueError("Incomplete history")
     required = set(index["latest"])
@@ -154,6 +158,7 @@ def check_batch(folder, index, meta, incoming):
         required = {t for t in required if t >= min(periods)}
     if not meta.get("exhibit") and required - periods:
         raise ValueError("A previously published period is missing. Check source coverage.")
+    return newly_blank
 
 
 def check_drawer(folder, meta, index, summary):
@@ -162,7 +167,7 @@ def check_drawer(folder, meta, index, summary):
         raise ValueError("Folder, metadata and status identify different collections")
     latest = index["latest"]
     expected = {field: index.get(field) for field in
-                ("checked", "attempted", "checked_run", "checked_method", "checked_access", "errors")}
+                ("checked", "attempted", "checked_run", "checked_method", "checked_access", "errors", "newly_blank")}
     expected.update(first=min(latest, default=""), last=max(latest, default=""), periods=len(latest),
                     rows=sum(ref["count"] for ref in latest.values()))
     if not latest and not index.get("errors"):

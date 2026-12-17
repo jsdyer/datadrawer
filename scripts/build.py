@@ -143,6 +143,9 @@ def build(root=ROOT):
             from digest import generate as publish_digest
             publish_digest(stage)
             finish_navigation(stage)
+        if tool["id"] == "datadrawer":
+            from chart_integrity import audit_charts
+            print("Verified published charts", audit_charts(stage))
         (stage / ".nojekyll").touch()
         if output.exists():
             shutil.rmtree(output)

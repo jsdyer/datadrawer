@@ -103,7 +103,7 @@ def collect(seed=None, only=None, force=False, initialize=False):
             # Incremental feeds can legitimately return no changes. Exhaust
             # every generator first so late failures cannot publish a prefix.
             incoming = list(incoming)
-            check_batch(f.parent, index, meta, incoming)
+            newly_blank = check_batch(f.parent, index, meta, incoming)
             for args in incoming:
                 add(f.parent, index, *args, meta=meta, pending=pending)
             if not index["latest"]:
@@ -116,6 +116,10 @@ def collect(seed=None, only=None, force=False, initialize=False):
             errors.append(str(exc)[:220])
         index.update(attempted=now(), errors=errors)
         if not errors:
+            index.pop("newly_blank", None)
+            if newly_blank:
+                index["newly_blank"] = newly_blank
+                print(f"::warning::{k} has {newly_blank} previously numeric readings now blank. Review source revisions.")
             index["checked"] = index["attempted"]
             if k == "bgsquakes":
                 years = sorted({t[:4] for t in index["latest"]})
@@ -174,6 +178,8 @@ def collect(seed=None, only=None, force=False, initialize=False):
             periods=len(periods),
             rows=sum(x["count"] for x in index["latest"].values())
         )
+        if index.get("newly_blank"):
+            old["drawers"][k]["newly_blank"] = index["newly_blank"]
         if index.get("checked_access"):
             old["drawers"][k]["checked_access"] = index["checked_access"]
     if initialize and not processed:

@@ -90,6 +90,14 @@ class Integrity(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "unindexed"):
             audit_archive(self.data)
 
+    def test_publisher_can_withdraw_a_number_without_silent_loss_or_filling_with_zero(self):
+        batch = [sample("2020-01"), sample("2020-02")]
+        self.assertEqual(check_batch(self.folder, self.index, self.meta, batch), 0)
+        batch[0][2][0]["value"] = None
+        batch[1][2][1]["value"] = 0
+        self.assertEqual(check_batch(self.folder, self.index, self.meta, batch), 1)
+        self.assertIsNone(batch[0][2][0]["value"])
+
     def test_edition_and_row_identity_rejections(self):
         for problem in ("source", "duplicate", "missing", "date", "lost_id", "swap", "boolean", "time"):
             first, second = sample("2020-01"), sample("2020-02")
