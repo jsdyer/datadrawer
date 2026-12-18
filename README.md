@@ -35,6 +35,7 @@ Try a tool name and a place together, such as Gov Tracker Census Langley. Follow
 Try the Red River radar chart or compare Main Street with West Broadway, then open the same year in Licence Streets. Before you links one company name to five public searches. Monthly discoveries has a free RSS feed.
 For a housing comparison, inspect the survey period and margin of error in the US Census rent collection. The API register links each selection to its original source and related CoolCode tool.
 Search microplastics to compare yearly title counts in PubMed. Try IPv6 to compare snapshots from London and Singapore. Open Research Ledger or Route Archaeologist from a chart to explore the source.
+Try Nova Scotia all-items inflation in October 2026. Open Release Receipt to check the underlying CPI levels at the exact capture time, then return to the same month. The link appears on matching charts and archive records.
 <!-- /coolcode:guide -->
 
 ## Interactive exhibits
@@ -652,3 +653,10 @@ The scheduled collector checks oil weekly and sales and fisheries every 30 days.
 ### Municipal CSV checks
 
 The Calgary transit and station tables, Nova Scotia birth, marriage and groundhog records, and Seattle Fremont Bridge counts use the publisher’s version 3 export. Each fresh download must agree with the independent row count for the same dataset and contain complete rows. The importer accepts grouped thousands in numeric fields and preserves commas in place names. Stored editions keep their original source and fingerprint. Their links open the equivalent current download. A URL migration alone does not count as a new observation.
+
+
+### Check a Canadian CPI reading in Release Receipt
+
+The [October 2026 Nova Scotia chart](https://coolcode.ca/datadrawer/?card=p-4f8455fde6b85ca8&at=2026-10&pin=2025-10) and its [archive record](https://coolcode.ca/datadrawer/?drawer=localcpi&id=CA-NS&from=2025-10&to=2026-10#explore) use StatCan v41691513. Choose **Check October 2026 in Release Receipt** to see which versions the other archive had saved by this point’s UTC capture. The two index levels, 168.8 and 178.8, give 5.9% annual growth. A missing earlier level leaves the comparison unavailable. Returning reopens that reference month and the pin or selected start date with the current chart edition.
+
+The link carries only the public vector, month, capture timestamp and chart or range keys. The chart builder uses the selected archive edition’s own timestamp. To add another shared series, verify geography, basket and table, then add the pairing to `web/cpi-receipt.mjs` here and `web/drawer.mjs` in Release Receipt. Keep the first overlapping month in step with the saved source history in both tools and `scripts/pictures.py`. Rebuild and test each project. The matching set covers all-items CPI for Canada, ten provinces and the three territorial capitals. City, category and quarterly GDP series have no equivalent in this comparison.

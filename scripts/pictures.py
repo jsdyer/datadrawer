@@ -343,7 +343,7 @@ class Pictures:
             feed=d["feed"] if k in ("dayclock", "solarplaces") else ""
         ))
 
-    def add(self, k, d, periods, rows, names, units, step, changed, documents=None, profiles=None):
+    def add(self, k, d, periods, rows, names, units, step, changed, documents=None, profiles=None, *, cpi_editions=None):
         if not self.cfg:
             return
         topic = next(
@@ -585,6 +585,13 @@ class Pictures:
                 focus=focus,
                 unit=unit,
             )
+            if cpi_editions:
+                # Use each plotted edition’s own timestamp, never the last refresh check.
+                data["receipts"] = {
+                    t: [row["vector"], cpi_editions[t]["observed"]]
+                    for t in dates if t >= "2023-11"
+                    for row in cpi_editions[t]["rows"] if row["id"] == key and row.get("vector")
+                }
             if comparison:
                 data["comparison"] = comparison
             if d.get("adapter") == "experiments":

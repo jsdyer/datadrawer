@@ -59,6 +59,19 @@ with sync_playwright() as p:
         errors = []
         page.on("pageerror", lambda e: errors.append(str(e)))
         from play_check import check_play
+        from urllib.parse import parse_qs, urlsplit
+        page.goto(url+"?drawer=localcpi&id=CA-NS&from=2025-10&to=2026-10#explore")
+        receipt=page.locator('#exhibitLinks a[href*="/releasereceipt/"]')
+        args=parse_qs(urlsplit(receipt.get_attribute("href")).query)
+        assert args["vectorAt"] == ["41691513"] and args["period"] == ["2026-10"]
+        assert args["from"] == ["2025-10"] and args["captured"][0].endswith("Z")
+        page.select_option("#series","CA-HFX")
+        assert receipt.count() == 0
+        page.goto(url+"?card=p-4f8455fde6b85ca8&at=2026-10&pin=2025-10")
+        card_link=page.locator("#prints [data-receipt]").first
+        chart=parse_qs(urlsplit(card_link.get_attribute("href")).query)
+        assert chart["captured"] == args["captured"] and chart["pin"] == ["2025-10"]
+        assert chart["card"] == ["p-4f8455fde6b85ca8"]
         check_play(page,url,out,width)
         check_wall(page,url)
         check_stream(page,url)

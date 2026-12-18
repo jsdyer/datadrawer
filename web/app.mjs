@@ -1,3 +1,4 @@
+import { receiptLink } from "./cpi-receipt.mjs";
 import { exhibits as exhibitLinks } from "./routes.mjs";
 import { calendar, setupTrails } from "./trails.mjs";
 import { destinations, visitMeasures } from "./tools.mjs";
@@ -423,6 +424,8 @@ async function start() {
     $("results").hidden = false;
     const exhibits = $("exhibitLinks");
     exhibits.replaceChildren(...exhibitLinks(k, id, b.period, a.period).map(([label, path]) => link(label, path)));
+    const receipt = receiptLink(k, id, b.period, b.map.get(id)?.vector, b.observed, {from:a.period});
+    if (receipt) exhibits.prepend(link(...receipt));
     exhibits.hidden = !exhibits.childElementCount;
     $("message").textContent =
       editions.length === 1

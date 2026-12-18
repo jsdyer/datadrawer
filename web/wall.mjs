@@ -1,3 +1,4 @@
+import { receiptLink } from "./cpi-receipt.mjs";
 import { exhibits as exhibitLinks } from "./routes.mjs";
 import { $, el, link, get, fmt, stamp, download as saveCSV } from "./shared.mjs";
 import { prepare, match, findExhibits, mix, dateText, neighbour } from "./mix.mjs";
@@ -208,6 +209,13 @@ function buildCard(host, c, d, options = {}) {
   function compare() {
     if (!comparable) return;
     const at = d.points[selected][0];
+    const open = nextTool.querySelector("[data-receipt]");
+    if (open) {
+      const url = new URL(open.href);
+      if (baseline === null) url.searchParams.delete("pin");
+      else url.searchParams.set("pin", d.points[baseline][0]);
+      open.href = url.href;
+    }
     const query = "&at=" + encodeURIComponent(at) +
       (baseline === null ? "" : "&pin=" + encodeURIComponent(d.points[baseline][0]));
     permalink.href = cardURL + query;
@@ -305,6 +313,14 @@ function buildCard(host, c, d, options = {}) {
       );
     relatedLinks.replaceChildren();
     nextTool.replaceChildren();
+    const [vector, captured] = d.receipts?.[t] || [];
+    const receipt = receiptLink(c.k, c.id, t, vector, captured, {card:c.slug});
+    if (receipt) {
+      const open = link(...receipt);
+      open.className = "handoff";
+      open.dataset.receipt = "";
+      nextTool.append(open);
+    }
     for (const [label, path] of exhibitLinks(c.k, c.id, t))
       nextTool.append(link(label, path));
     if (visual || d.explore) {
