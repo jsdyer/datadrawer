@@ -182,6 +182,7 @@
       "studyenrol",
       "chinmuseums",
       "chinclasses",
+      "nzdecades",
       "anneeditions",
       "dcgrowth",
       "gazetteerplaces",
@@ -619,7 +620,8 @@
     "nsvisits": "Estimates are rounded to the nearest hundred. The historical series ends in 2025. Unavailable figures stay blank.",
     "pwtoutput": "Divide real economic output by estimated hours worked across the economy. Workers receive only part of that output as pay.",
     "pwtlabour": "Includes estimates for self-employed workers. A country’s share can rise even if workers’ purchasing power falls.",
-    "pwtliving": "These price-adjusted figures include investment and government spending. They measure more than household spending."
+    "pwtliving": "These price-adjusted figures include investment and government spending. They measure more than household spending.",
+    "nzdecades": "Each point covers a full decade. One record can have several date or category tags. Digitisation, indexing and gaps in coverage affect the counts. The counts measure catalogue coverage."
   },
   "stories": [
     {
@@ -6341,6 +6343,28 @@
       "next": "brazil-pix-registered-users"
     },
     {
+      "k": "nzdecades",
+      "id": "images",
+      "slug": "new-zealand-catalogue-decades",
+      "title": "Which decade has the most images in DigitalNZ?",
+      "label": "DigitalNZ · Image records per decade",
+      "note": "Each point covers a full decade. One record can have several date or category tags. Digitisation, indexing and gaps in coverage affect the counts. The counts measure catalogue coverage.",
+      "style": "bars",
+      "palette": "lagoon",
+      "next": "new-zealand-newspapers-decades"
+    },
+    {
+      "k": "nzdecades",
+      "id": "newspapers",
+      "slug": "new-zealand-newspapers-decades",
+      "title": "Which decade has the most newspapers in DigitalNZ?",
+      "label": "DigitalNZ · Newspaper records per decade",
+      "note": "Each point covers a full decade. One record can have several date or category tags. Digitisation, indexing and gaps in coverage affect the counts. The counts measure catalogue coverage.",
+      "style": "bars",
+      "palette": "lagoon",
+      "next": "new-zealand-catalogue-decades"
+    },
+    {
       "k": "anneeditions",
       "id": "OL77746W",
       "slug": "anne-edition-years",
@@ -6726,7 +6750,8 @@
     "nsvisits": "https://data.novascotia.ca/d/n783-4gmh",
     "pwtoutput": "https://www.rug.nl/ggdc/productivity/pwt/?lang=en",
     "pwtlabour": "https://www.rug.nl/ggdc/productivity/pwt/?lang=en",
-    "pwtliving": "https://www.rug.nl/ggdc/productivity/pwt/?lang=en"
+    "pwtliving": "https://www.rug.nl/ggdc/productivity/pwt/?lang=en",
+    "nzdecades": "https://digitalnz.org/"
   },
   "independentSources": {
     "papertitles": "https://openalex.org/",

@@ -39,6 +39,8 @@ def number(v):
 
 
 def date_label(t, rate):
+    if rate == "decade":
+        return t[:4] + "s"
     if rate == "year":
         return t[:4]
     if rate == "quarter":
@@ -354,6 +356,8 @@ class Pictures:
             if k == "licences"
             else d.get("period") or ("check" if "T" in periods[0] else "month")
         )
+        if k == "nzdecades":
+            rate = "decade"
         if rate == "year" and not step:
             step = 12
         stories = {r["id"]: r for r in self.cfg["stories"] if r["k"] == k}
@@ -473,6 +477,8 @@ class Pictures:
             )
             fact = story.get("takeaway", world_fact(k, name, points, labels) or fact)
             peak = max(values, key=values.get)
+            if k == "nzdecades":
+                fact = f"DigitalNZ tags {values[peak]:,} {key[:-1]} records with the {labels[peak]}, the highest count shown."
             if slug == "bank-doors" and "1984-01" in dates:
                 old, latest = profiles[key]["1984-01"], profiles[key][dates[-1]]
                 fact = (

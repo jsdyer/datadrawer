@@ -18,7 +18,7 @@
     "all-parks-all-labour-day": "Labour Day",
     "all-parks-all-natal-day": "Natal Day"
   },
-  "notes": "Median days booked ahead for Friday and Saturday arrivals before the holiday, minus the median across both neighbouring weekends combined. A negative number means less advance notice. Requires at least five bookings per weekend. Only successful reservations are recorded. The data cannot show availability or unsuccessful searches.",
+  "notes": "Median days booked ahead for Friday and Saturday arrivals before the holiday, minus the median across both neighbouring weekends combined. A negative number means less advance notice. Each weekend needs at least five bookings. From the December 18, 2026 review, Camp Calendar uses detailed equipment labels. Older captures included some multi-tent stays under RVs. A gap means the comparison is unavailable. The archive cannot show availability or unsuccessful searches.",
   "publisher": "Nova Scotia provincial parks · via Camp Calendar",
   "url": "https://data.novascotia.ca/datasets/4zt7-x443",
   "feed": "https://coolcode.ca/campcalendar/data/weekends.json",

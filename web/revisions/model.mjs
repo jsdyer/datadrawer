@@ -28,6 +28,13 @@ function difference(a, b) {
 }
 
 export function toCSV(key, rows, before, after, unit) {
+  if (key === "nzdecades") {
+    const [r] = rows;
+    if (rows.length !== 1 || !["images","newspapers"].includes(r.id)) throw Error("Choose one DigitalNZ category");
+    const year = +before.period.slice(0,4);
+    return csv([["decade_start","decade_end","checked_utc",r.id+"_records"],
+      [year,year+9,before.observed,r.x.value],[year,year+9,after.observed,r.y.value]]);
+  }
   const cells = (edition, row) => [edition.observed, edition.revision, row?.name,
     row?.value, row ? row.unit ?? unit : "", row?.detail, edition.source, edition.hash];
   const fields = ["saved_utc","edition","name","value","unit","detail","source","hash"];
@@ -45,7 +52,7 @@ export function checkArchive(bucket, t, info) {
 
 export function partial(rate,t,saved) {
   const start = new Date(t.length === 7 ? t + "-01T00:00:00Z" : t);
-  if (rate === "year") start.setUTCFullYear(start.getUTCFullYear()+1);
+  if (rate === "year" || rate === "decade") start.setUTCFullYear(start.getUTCFullYear()+(rate === "decade" ? 10 : 1));
   else if (rate === "month" || rate === "quarter") start.setUTCMonth(start.getUTCMonth()+(rate === "quarter" ? 3 : 1));
   else if (rate === "day") start.setUTCDate(start.getUTCDate()+1);
   else return false;

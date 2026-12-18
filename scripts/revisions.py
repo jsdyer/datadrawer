@@ -100,7 +100,7 @@ def generate(stage):
                     periods[t]["previous"] = pair["first"]
                     periods[t]["adjacent"] = last_counts
         if periods:
-            catalog[k] = dict(name=meta["name"], rate=meta.get("period", "year" if k == "licences" else "month"),
+            catalog[k] = dict(name=meta["name"], rate="decade" if k == "nzdecades" else meta.get("period", "year" if k == "licences" else "month"),
                               default=meta.get("default", ""), unit=meta.get("unit", ""),
                               url=meta["url"], publisher=meta.get("publisher", ""), periods=periods)
             dates[k] = sorted(periods)

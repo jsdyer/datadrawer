@@ -1,3 +1,4 @@
+import { totals, totalsCSV } from "./nz-decades.mjs";
 import { receiptLink } from "./cpi-receipt.mjs";
 import { exhibits as exhibitLinks } from "./routes.mjs";
 import { calendar, setupTrails } from "./trails.mjs";
@@ -79,7 +80,7 @@ async function start() {
       m = s.drawers[key];
     box.replaceChildren();
     box.hidden = true;
-    if (m?.period !== "year" || m.categorical || !u.get("from") || !u.get("to"))
+    if (m?.period !== "year" || key === "nzdecades" || m.categorical || !u.get("from") || !u.get("to"))
       return;
     const dates = new URLSearchParams({
       first: u.get("from").slice(0, 4),
@@ -138,7 +139,8 @@ async function start() {
     xs = [],
     selected;
   const cache = new Map();
-  const date = (t) => (yearOnly(k, d) ? t.slice(0, 4) : stamp(t));
+  const date = (t) => k === "nzdecades" ? t.slice(0, 4) + "s" : yearOnly(k, d) ? t.slice(0, 4) : stamp(t);
+  const defaultExportNotes = $("exportNotes").textContent;
   const value = (r) =>
     !r
       ? "No row"
@@ -162,7 +164,8 @@ async function start() {
           " " +
           (v.periods === 1 ? "date" : "dates") +
           " · " +
-          (yearOnly(id, v) ? v.last.slice(0, 4) : v.last.slice(0, 10)),
+          (id === "nzdecades" ? v.last.slice(0, 4) + "s" :
+            yearOnly(id, v) ? v.last.slice(0, 4) : v.last.slice(0, 10)),
       ),
     );
     b.onclick = () => open(id).catch(fail);
@@ -182,6 +185,10 @@ async function start() {
     for (const b of $("drawers").children)
       b.setAttribute("aria-pressed", b.value === id);
     $("question").textContent = d.question;
+    $("json").textContent = k === "nzdecades" ? "Series JSON" : "Selected edition JSON";
+    $("exportNotes").textContent = k === "nzdecades"
+      ? "CSV and JSON include all 17 decades for the selected category and the last successful DigitalNZ check. See the source links beside the readings."
+      : defaultExportNotes;
     $("cadence").textContent = d.cadence;
     $("intro").textContent =
       date(d.first) +
@@ -324,7 +331,7 @@ async function start() {
   }
   function partners(wanted) {
     const primary = names.get($("series").value);
-    const options = primary
+    const options = primary && k !== "nzdecades"
       ? [...names.values()]
           .filter(
             (r) =>
@@ -503,7 +510,9 @@ async function start() {
       links.append(
         link("Source ↗", source(e, r)),
         " · ",
-        link("Saved file", "./data/" + k + "/" + index[e.period].file),
+        k === "nzdecades"
+          ? link("Saved counts", "./revisions/?" + new URLSearchParams({drawer: k, period: e.period, id: key}))
+          : link("Saved file", "./data/" + k + "/" + index[e.period].file),
         el("p", "Read " + stamp(r?.read_at || e.observed), "fine"),
       );
       box.append(links);
@@ -545,6 +554,13 @@ async function start() {
     chart(b);
     limit = 35;
     table();
+    if (k === "nzdecades") {
+      const data = points.map(({e, r}) => [e.period, r.value]);
+      $("json").onclick = () => download(k + "-" + id + ".json",
+        JSON.stringify(totals(id, data, d.checked), null, 2), "application/json");
+      $("csv").onclick = () => download(k + "-" + id + ".csv", totalsCSV(id, data, d.checked), "text/csv");
+      return;
+    }
     $("json").onclick = () => {
       const { map, ...data } = b;
       download(

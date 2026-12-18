@@ -207,6 +207,7 @@ export function mix(cards, seed) {
   return out;
 }
 export const dateText = (t, rate) =>
+  rate === "decade" ? t.slice(0, 4) + "s" :
   rate === "year"
     ? t.slice(0, 4)
     : rate === "quarter"

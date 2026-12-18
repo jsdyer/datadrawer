@@ -610,6 +610,7 @@ const guides = {
   beaconparticles: { "airpair": "Explore the Vancouver and Seattle air monitoring records." },
   dolfields: { "metroeconomy": "Track schema changes before reusing the tables in a labour statistics tool." },
   canexportshares: { "exportneighbours": "Compare Canada’s destination shares with the partner countries in Export Neighbours." },
+  nzdecades: { ephemeraatlas: "Explore the dates and holding institutions of individual catalogue items." },
   anneeditions: { bookgraveyard: "Read a Canadian classic and follow its dated edition record." },
   jmasakura: { weatherarchive: "Compare Canadian station weather, explore Christmas or a birthday across decades, and check the weather after Shubenacadie Sam’s predictions." },
   capedams: { radarscenes: "See how much of Theewaterskloof’s mapped footprint was water in this month.", riverpulse: "Follow Canadian river gauges, compare seasonal water levels and discharge, and retain dated source receipts." },

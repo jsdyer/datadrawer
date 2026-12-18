@@ -2887,7 +2887,7 @@
   {
     "tool": "campcalendar",
     "name": "Nova Scotia · provincial park reservations",
-    "endpoint": "https://data.novascotia.ca/api/views/4zt7-x443/rows.csv?accessType=DOWNLOAD",
+    "endpoint": "https://data.novascotia.ca/api/v3/views/4zt7-x443/export.csv",
     "view": "https://coolcode.ca/campcalendar/weekends/",
     "access": "Public dated files",
     "join_fields": "Park, equipment, arrival day, booking day and holiday",

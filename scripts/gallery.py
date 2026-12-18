@@ -159,7 +159,7 @@ def generate(stage):
             pictures.add(k, d, periods, rows, names, units, step, changed, documents, profiles,
                          cpi_editions=versions if k == "localcpi" else None)
         # Keep the exact readings here. Long chart previews deliberately skip points.
-        if d.get("period") == "year" and not d.get("categorical"):
+        if d.get("period") == "year" and not d.get("categorical") and k != "nzdecades":
             for t, edition in versions.items():
                 year = t[:4]
                 if k in annual[year]:

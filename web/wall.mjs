@@ -10,6 +10,7 @@ import { explore, landmarks, difference, previousYear } from "./stream.mjs";
 import { mountStream } from "./scroll.mjs";
 import { profileView } from "./profiles.mjs";
 import { evidence } from "./trace.mjs";
+import { totals } from "./nz-decades.mjs";
 import { readCard, chartCSV } from "./wall-data.mjs";
 import { comparePanel } from "./world.mjs";
 
@@ -83,6 +84,12 @@ function buildCard(host, c, d, options = {}) {
     : target(c.slug);
   title.append(link(c.title, cardURL));
   heading.append(sub, title, label);
+  const nz = c.k === "nzdecades";
+  if (nz) {
+    const choose = el("div", null, "related");
+    choose.append(link(c.id === "images" ? "Switch to Newspapers" : "Switch to Images", target(c.next)));
+    heading.append(choose);
+  }
   const plot = el("div", null, "picture"),
     img = el("img"),
     marker = el("span", null, "marker");
@@ -322,7 +329,7 @@ function buildCard(host, c, d, options = {}) {
       nextTool.append(open);
     }
     for (const [label, path] of exhibitLinks(c.k, c.id, t))
-      nextTool.append(link(label, path));
+      nextTool.append(link(nz ? "Compare saved counts" : label, path));
     if (visual || d.explore) {
       const params = new URLSearchParams({ item: "chart-" + c.slug, at: t });
       relatedLinks.append(
@@ -485,9 +492,17 @@ function buildCard(host, c, d, options = {}) {
   if (c.game) actions.append(twins);
   const exportValues = button("Download CSV", () => {
     saveCSV(c.slug + ".csv", chartCSV(c, d), "text/csv;charset=utf-8");
-    msg.textContent = "CSV includes all plotted periods, series IDs, units and sources.";
+    msg.textContent = nz ? "CSV includes the counts and dates for this category."
+      : "CSV includes all plotted periods, series IDs, units and sources.";
   });
   actions.append(save, exportValues, download, copy, permalink);
+  if (nz) {
+    const json = button("Download JSON", () => {
+      saveCSV(c.slug + ".json", JSON.stringify(totals(c.id, d.points, g.checked), null, 2), "application/json");
+      msg.textContent = "JSON includes the counts and dates for this category.";
+    });
+    exportValues.after(json);
+  }
   if (c.k === "courses")
     body.append(el("small", "Pick a school year to see what changed."));
   body.append(read, slider);
@@ -497,6 +512,7 @@ function buildCard(host, c, d, options = {}) {
   if (profile) body.append(profile.panel);
   if (numbers) body.append(numbers);
   if (d.note) body.append(el("p", d.note));
+  if (nz) pub.append(" · Checked " + stamp(g.checked));
   if (g.incomplete)
     pub.append(
       el("strong", " · Latest check incomplete. Showing earlier records."),

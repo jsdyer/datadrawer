@@ -1,4 +1,5 @@
 import { csv } from "./model.mjs";
+import { totalsCSV } from "./nz-decades.mjs";
 
 // A browser can load the directory and the plotted values on opposite sides
 // of a deployment. Reject mixed editions before drawing or exporting.
@@ -44,6 +45,7 @@ export async function readCard(card, signal) {
 export function chartCSV(card, data) {
   validateCard(card, data);
   const g = card.group;
+  if (card.k === "nzdecades") return totalsCSV(card.id, data.points, g.checked);
   const rows = [["period_key", "frequency", "collection", "series_id", "series",
     "value", "unit", "observation_note", "source", "source_url", "last_checked", "attribution", "terms_url"]];
   for (const [date, ...values] of data.points) {

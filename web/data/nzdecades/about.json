@@ -1,0 +1,59 @@
+{
+  "id": "nzdecades",
+  "name": "DigitalNZ images and newspapers by decade",
+  "question": "Which decades have the most records in DigitalNZ?",
+  "publisher": "DigitalNZ, National Library of New Zealand",
+  "region": "Oceania",
+  "unit": "catalogue records",
+  "labels": {
+    "images": "Images",
+    "newspapers": "Newspapers"
+  },
+  "default": "images",
+  "notes": "Each point covers a full decade. One record can have several date or category tags. Digitisation, indexing and gaps in coverage affect the counts. The counts measure catalogue coverage.",
+  "keywords": "New Zealand DigitalNZ National Library Aotearoa photographs images newspapers archives digitisation catalogue decades",
+  "related": "",
+  "terms": "DigitalNZ API terms",
+  "licence": "https://digitalnz.org/about/terms-of-use/developer-api-terms-of-use",
+  "attribution": "DigitalNZ, National Library of New Zealand · Aggregate search counts used with permission.",
+  "adapter": "historical",
+  "reader": "catalogue_decades",
+  "minutes": 43200,
+  "cadence": "Checked every 30 days",
+  "period": "year",
+  "minimum_periods": 17,
+  "retain_coverage": true,
+  "url": "https://digitalnz.org/",
+  "feed": "https://api.digitalnz.org/v3/records.json",
+  "api_access": "open",
+  "request": {
+    "service": "DigitalNZ, National Library of New Zealand",
+    "method": "GET",
+    "url": "https://api.digitalnz.org/v3/records.json",
+    "documentation": "https://digitalnz.org/developers/api-docs-v3",
+    "format": "JSON",
+    "access": "No key",
+    "selection": "Two searches request decade totals for Images and Newspapers with per_page=0. Each category includes 17 decades from the 1850s to the 2010s. No item records."
+  },
+  "connections": [
+    {
+      "tool": "ephemeraatlas",
+      "title": "Ephemera Atlas",
+      "url": "https://coolcode.ca/ephemeraatlas/",
+      "fields": [
+        "catalogue category",
+        "source decade"
+      ],
+      "status": "Proposed use",
+      "use": "Explore the dates of individual objects held by Canadian collections.",
+      "limit": "A catalogue record count is not a count of unique physical objects."
+    }
+  ],
+  "interval_months": 120,
+  "first_decade": 1850,
+  "last_decade": 2010,
+  "categories": {
+    "images": "Images",
+    "newspapers": "Newspapers"
+  }
+}

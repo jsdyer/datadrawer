@@ -21,7 +21,7 @@ const names = { changed:"Revised", same:"Unchanged", definition:"Name or unit ch
 const num = n => n.toLocaleString("en-CA",{maximumSignificantDigits:15});
 const signed = n => (n>0?"+":"") + num(n);
 const category = r => ["changed","same"].includes(r.kind) ? r.kind : "coverage";
-const date = (rate,t) => rate==="year" ? t.slice(0,4) : rate==="quarter" ?
+const date = (rate,t) => rate==="decade" ? t.slice(0,4)+"s" : rate==="year" ? t.slice(0,4) : rate==="quarter" ?
   t.slice(0,4)+" Q"+Math.ceil(+t.slice(5,7)/3) : t;
 const value = (row,unit) => !row ? "Absent" : row.value == null ? "No value" : num(row.value)+" "+(row.unit ?? unit);
 const diff = row => row.delta == null ? names[row.kind] : signed(row.delta) + " " +
@@ -109,6 +109,10 @@ function render(id) {
   search();
 }
 function copiesForSources() {
+  if(key==="nzdecades"){
+    $("sources").append(link("Current DigitalNZ query",active.y.source));
+    return;
+  }
   for(const [v,name] of [[before,"Earlier"],[after,"Later"]]){
     if(name==="Later" && before.source===after.source) continue;
     const source=key==="caemissions"&&active.id==="canada" ? v.source.replace("-sector-en.","-national-en.") : v.source;
@@ -119,6 +123,7 @@ function copiesForSources() {
 function focusRow(){
   const r=active, box=$("focus");
   const notes=[];
+  if(key==="nzdecades") notes.push("These are catalogue counts. Tags can overlap. Digitisation, indexing and collection coverage affect the totals.");
   const underway=partial(meta.rate,time,before.observed);
   if(precisionNote(r.delta,r.unit))notes.push(precisionNote(r.delta,r.unit));
   if(underway)notes.push("This period was still underway when the earlier copy was saved. Changes can include new activity.");
@@ -170,12 +175,13 @@ function list(){
   $("list").replaceChildren();
   $("found").textContent=filtered.length?num(filtered.length)+" matching records":"No matches. Try another name or filter.";
   $("more").hidden=limit>=filtered.length;
-  $("download").disabled=!filtered.length;
+  $("download").textContent=key==="nzdecades" ? "Download " + active.name + " counts · CSV" : "Download both editions · CSV";
+  $("download").disabled=key==="nzdecades" ? !filtered.includes(active) : !filtered.length;
   for (const r of filtered.slice(0,limit)){
     const b=el("button",null,"record");
     b.setAttribute("aria-pressed",String(active===r));
     b.append(el("b",r.name));
-    for(const [label,text] of [["Earlier",value(r.x,meta.unit)],["Later",value(r.y,meta.unit)],["Difference",diff(r)]]){
+    if(key!=="nzdecades") for(const [label,text] of [["Earlier",value(r.x,meta.unit)],["Later",value(r.y,meta.unit)],["Difference",diff(r)]]){
       const cell=el("span");
       cell.append(el("small",label),document.createTextNode(text));
       b.append(cell);
@@ -202,7 +208,7 @@ $("drawer").onchange=()=>choose($("drawer").value);
 $("period").onchange=()=>load();
 $("filter").onchange=$("q").oninput=search;
 $("more").onclick=()=>{limit+=40;list()};
-$("download").onclick=()=>download(key+"-"+time+"-editions.csv",toCSV(key,filtered,before,after,meta.unit),"text/csv;charset=utf-8");
+$("download").onclick=()=>download(key+"-"+time+"-editions.csv",toCSV(key,key==="nzdecades"?[active]:filtered,before,after,meta.unit),"text/csv;charset=utf-8");
 try {
   data=await get("./index.json");
   $("scope").textContent=num(data.numeric)+" of "+num(data.count)+" periods with more than one saved edition have a numeric revision between the earliest and latest copies.";

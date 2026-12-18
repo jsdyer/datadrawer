@@ -7,7 +7,7 @@ from functools import partial
 import os, shutil
 from playwright.sync_api import sync_playwright
 from exercise import check, ready
-from wall_check import check_wall, check_stream, check_profiles, check_world
+from wall_check import check_wall, check_stream, check_profiles, check_world, check_digitalnz
 
 root = Path(__file__).resolve().parents[1]
 
@@ -58,6 +58,7 @@ with sync_playwright() as p:
         page = c.new_page()
         errors = []
         page.on("pageerror", lambda e: errors.append(str(e)))
+        check_digitalnz(page, url)
         from play_check import check_play
         from urllib.parse import parse_qs, urlsplit
         page.goto(url+"?drawer=localcpi&id=CA-NS&from=2025-10&to=2026-10#explore")

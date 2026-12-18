@@ -36,6 +36,7 @@ Try the Red River radar chart or compare Main Street with West Broadway, then op
 For a housing comparison, inspect the survey period and margin of error in the US Census rent collection. The API register links each selection to its original source and related CoolCode tool.
 Search microplastics to compare yearly title counts in PubMed. Try IPv6 to compare snapshots from London and Singapore. Open Research Ledger or Route Archaeologist from a chart to explore the source.
 Try Nova Scotia all-items inflation in October 2026. Open Release Receipt to check the underlying CPI levels at the exact capture time, then return to the same month. The link appears on matching charts and archive records.
+Search DigitalNZ and switch between Images and Newspapers. Choose a decade and select Compare saved counts to follow catalogue changes over time.
 <!-- /coolcode:guide -->
 
 ## Interactive exhibits
@@ -58,7 +59,7 @@ For each historical ECCC year, download both original files from the addresses r
 
 [Browse the open API directory](https://coolcode.ca/datadrawer/?view=archive&inputs=open#updates) or [download the current source list](https://coolcode.ca/datadrawer/data/inputs.json). Both update on publication.
 
-DigitalNZ is a direct catalogue link only. The Open Library collector requests the distinct publication years for three work IDs in one monthly search. Its chart counts years with a dated edition, so five editions in one year contribute one. The archive retains query provenance and source-specific terms. Edit the work IDs in `web/data/anneeditions/about.json` and run `python scripts/collect.py --only anneeditions --force` to refresh the collection.
+The Open Library collector requests the distinct publication years for three work IDs in one monthly search. Its chart counts years with a dated edition, so five editions in one year contribute one. The archive retains query provenance and source-specific terms. Edit the work IDs in `web/data/anneeditions/about.json` and run `python scripts/collect.py --only anneeditions --force` to refresh the collection.
 
 ### Housing, pay, travel and productivity
 
@@ -106,7 +107,7 @@ Four other charts read the companion tools’ saved files on demand. Compare [20
 
 The first four collections refresh weekly from the source tools through the existing Pages workflow. To test one, use `python scripts/collect.py --only localmovements --force` with `localmovements`, `canolashare`, `cordisstarts` or `uslobbyreports`. The adapters in `scripts/drawers/companions.py` validate complete updates before saving revisions. The seasonal and software charts in `web/new-charts/partners.mjs` read their project’s public file on opening the page. Data Drawer’s own World Bank series also feed [Telecom Pulse](https://coolcode.ca/telecompulse/#world). Its monthly IRCC study permit totals feed [Processing Time History](https://coolcode.ca/processinghistory/#permit-volume).
 
-OpenPhish, GreyNoise, Last.fm, FRED, AAVSO and DigitalNZ are outside the active API registers. Keep retired charts and collection tasks disabled pending permission. The economic history search uses directly sourced public data. The routing chart credits [The CAIDA UCSD AS Rank](https://catalog.caida.org/dataset/as_rank) with the years used on each refresh.
+OpenPhish, GreyNoise, Last.fm, FRED and AAVSO are outside the active API registers. Keep retired charts and collection tasks disabled pending permission. The economic history search uses directly sourced public data. The routing chart credits [The CAIDA UCSD AS Rank](https://catalog.caida.org/dataset/as_rank) with the years used on each refresh.
 
 ### Interactive sources without accounts
 
@@ -138,6 +139,18 @@ By Jeffrey Dyer. Free access without an account. The public interface reads save
 - [Country indicators](https://coolcode.ca/datadrawer/compare-places/?topic=world&metric=under15&a=CAN&b=TZA&view=amount) uses the World Bank WDI series for ages 0–14, ages 65+, density, manufacturing value added, remittances received and annual CPI. Both years must have data for both places. Share and rate changes for these new indicators are in percentage points (pp). Inflation can be negative. The IMF World Economic Outlook chart is a separate product.
 - [Japan’s law catalogue](https://coolcode.ca/datadrawer/?card=japan-law-catalogue) counts entries returned now by e-Gov, grouped by original promulgation year. Historical totals can change as records leave the catalogue. Do not infer legislative activity or legal status.
 - [CAD per euro](https://coolcode.ca/datadrawer/?card=cad-euro-month) keeps the published monthly average and closing quotes, with ECB and Bundesbank attribution. [Rubles per CAD](https://coolcode.ca/datadrawer/?card=cad-ruble-range) uses the Bank of Russia’s official R01350 series. The row includes the effective date of each extreme. The two charts have opposite quotation directions and do not share an axis.
+
+## DigitalNZ catalogue history
+
+[DigitalNZ](https://digitalnz.org/), National Library of New Zealand, granted permission on December 18, 2026 to save and display these aggregate search counts. The [Images chart](https://coolcode.ca/datadrawer/?card=new-zealand-catalogue-decades) and [Newspapers chart](https://coolcode.ca/datadrawer/?card=new-zealand-newspapers-decades) show one category at a time. The 17 points in each cover the 1850s through the 2010s. Records may carry more than one date or category. Digitisation, indexing and collection coverage affect the totals. Avoid summing them to estimate unique items.
+
+Every 30 days the collector calls the [DigitalNZ API](https://digitalnz.org/developers/api-docs-v3) twice, once for [Images](https://api.digitalnz.org/v3/records.json?and%5Bcategory%5D=Images&facets=decade&facets_per_page=150&per_page=0) and once for [Newspapers](https://api.digitalnz.org/v3/records.json?and%5Bcategory%5D=Newspapers&facets=decade&facets_per_page=150&per_page=0). Both searches request zero items. Each accepted snapshot contains 34 counts. The archive keeps dated changes indefinitely, with links back to the queries. No images, thumbnails or item metadata are collected. Chart downloads contain only counts and dates in CSV or JSON.
+
+[Compare saved counts for the 1850s](https://coolcode.ca/datadrawer/revisions/?drawer=nzdecades&period=1850-01&id=images) to see how the Images total changed from 15,410 on December 11 to 15,431 on December 18, 2026. The standard scheduled collector handles subsequent checks. Running `python3 scripts/collect.py --only nzdecades` respects the same interval.
+
+## Camp Calendar holiday comparisons
+
+The December 18, 2026 review uses detailed Equipment labels for tent and RV stays. Twelve RV comparisons have fewer than five bookings on at least one of the three weekends. The chart leaves those comparisons blank and keeps earlier captures for review.
 
 ## Expand or customize
 

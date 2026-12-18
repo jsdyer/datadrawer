@@ -1,9 +1,39 @@
 """Exercise both browsing modes without sending analytics or a guess."""
 
 import csv
+import json
 import re
 
 from playwright.sync_api import expect
+
+
+def check_digitalnz(page, url):
+    page.goto(url + "?card=new-zealand-catalogue-decades")
+    card = page.locator(".printCard").first
+    expect(card.locator(".byline")).to_contain_text("DigitalNZ, National Library of New Zealand")
+    expect(card.locator(".readout")).to_contain_text("Images")
+    card.locator('input[type="range"]').press("Home")
+    expect(card.locator(".readout")).to_contain_text("1850s")
+    expect(card.get_by_text("Compare saved counts")).to_have_attribute("href", re.compile("period=1850-01"))
+    expect(card.locator('a[href*="api.digitalnz.org"]').first).to_have_attribute("href", re.compile("per_page=0"))
+    card.get_by_text("Switch to Newspapers").click()
+    expect(card.locator(".readout")).to_contain_text("Newspapers")
+    with page.expect_download() as transfer:
+        card.get_by_text("Download JSON").click()
+    rows = json.loads(transfer.value.path().read_text())
+    assert len(rows) == 17 and set(rows[0]) == {
+        "decade_start", "decade_end", "newspapers_records", "checked_utc"
+    }
+    assert page.evaluate("document.documentElement.scrollWidth<=innerWidth")
+    page.goto(url + "?drawer=nzdecades&id=images&compare=newspapers#explore")
+    expect(page.locator("#seriesName")).to_contain_text("Images")
+    assert page.locator("#pair").is_hidden() and not page.locator("#other").input_value()
+    with page.expect_download() as transfer:
+        page.locator("#csv").click()
+    rows = list(csv.DictReader(transfer.value.path().read_text().splitlines()))
+    assert len(rows) == 17 and set(rows[0]) == {
+        "decade_start", "decade_end", "images_records", "checked_utc"
+    }
 
 
 def check_wall(page, url):
