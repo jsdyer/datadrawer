@@ -25,6 +25,25 @@ class Sources(unittest.TestCase):
         )
         self.assertEqual(list(daily((header + body).encode())), ["2025-01-02"])
 
+    def test_quarterly_readings_and_revisions_retain_archive_keys(self):
+        def snapshot(period, value, observed):
+            return dict(period=period, observed=observed,
+                        rows=[dict(id="programs", name="Programs", value=value)])
+
+        d = dict(unit="programs", name="Listings", period="quarter")
+        a = snapshot("2021-01", 2219, "2026-12-17T00:00:00Z")
+        b = snapshot("2021-04", 2223, "2026-12-18T00:00:00Z")
+        item = candidate("albertaprograms", d, a, b, "2020s.json")
+        self.assertEqual(item["detail"], "2021 Q1 to 2021 Q2")
+        self.assertIn("from=2021-01&to=2021-04", item["url"])
+        rss = ET.fromstring(feed([item], "Changes")).find("channel/item")
+        self.assertTrue(rss.findtext("description").startswith(item["detail"]))
+        self.assertEqual(rss.findtext("guid"), "datadrawer/albertaprograms/2026-12")
+        revised = candidate("k", d, dict(a, period="2021-10"), dict(b, period="2021-10"), "2020s.json")
+        self.assertEqual(revised["detail"], "Revision to 2021 Q4 between checks on 2026-12-17 and 2026-12-18")
+        for rate, expected in (("month", "2021-01 to 2021-04"), ("year", "2021 to 2021")):
+            self.assertEqual(candidate("k", dict(d, period=rate), a, b, "2020s.json")["detail"], expected)
+
     def test_revision(self):
         def e(v):
             return dict(

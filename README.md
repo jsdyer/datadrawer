@@ -559,7 +559,7 @@ Source records retain their publishers’ terms. CoolCode is independent of the 
 
 ### Monthly discoveries and new collections
 
-The build generates `changes/feed.xml` and a feed for each collection. One item per capture month and collection favours a revision to a saved period. Otherwise it compares successive available dates. The item keeps its identifier as the month develops. The raw edition link preserves the evidence.
+The build generates `changes/feed.xml` and a feed for each collection. One item per capture month and collection favours a revision to a saved period. Otherwise it compares successive available dates. The item keeps its identifier as the month develops. The raw edition link preserves the evidence. Quarterly comparisons and revisions show the calendar quarter. Their links keep the first month of each quarter as the archive key.
 
 The scheduled collector checks provisional BC PM2.5 daily and federal hiring, service performance and the reviewed IX Ledger export weekly. A station day needs 18 distinct hours. The newest unfinished day and the rolling edge are excluded. Fire Footprints provides context. Concentration alone cannot identify smoke. Federal years start in April. The open fiscal year may be partial.
 

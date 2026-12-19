@@ -8,6 +8,8 @@ from xml.etree import ElementTree as X
 from collections import defaultdict
 import json
 
+from pictures import date_label
+
 BASE = "https://coolcode.ca/datadrawer/"
 
 
@@ -33,7 +35,10 @@ def candidate(k, d, a, b, file):
     _, name, key, r, old, unit = min(options, key=lambda v: v[:3])
 
     def label(e):
-        return e["period"][:4] if d.get("period") == "year" else e["period"]
+        # The internal quarter key identifies the first month. A monthly
+        # reading would misdate a quarterly total or quarter-end snapshot.
+        rate = d.get("period")
+        return date_label(e["period"], rate) if rate in ("year", "quarter") else e["period"]
 
     dates = (
         (
