@@ -36,7 +36,27 @@ def check_digitalnz(page, url):
     }
 
 
+def check_canadian_exports(page, url):
+    card = page.locator(".printCard").first
+    for slug, reading, source, earliest in [
+        ("iqaluit-eggs", "5.22", "priceatlas", "item=eggs-large"),
+        ("peace-arch-standard", "94.89%", "borderpulse", "month=2019-04"),
+        ("federal-it-target", "44.44%", "servicepromise", "month=2019-04"),
+        ("highway-3-november", "4 days", "roadpulse", "year=2006"),
+        ("alberta-child-care", "3,087 programs", "carecompass", "month=2021-03"),
+    ]:
+        page.goto(url + "?card=" + slug)
+        expect(card).to_have_attribute("data-slug", slug)
+        expect(card.locator(".readout")).to_contain_text(reading)
+        link = card.locator(f'a.handoff[href*="/{source}/"]')
+        expect(link).to_be_visible()
+        card.locator('input[type="range"]').press("Home")
+        expect(link).to_have_attribute("href", re.compile(earliest))
+        assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+
+
 def check_wall(page, url):
+    check_canadian_exports(page, url)
     page.goto(url, timeout=90000)
     card = page.locator(".printCard").first
     card.locator(".readout, .exPanel").wait_for(timeout=60000)

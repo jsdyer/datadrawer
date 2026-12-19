@@ -1,0 +1,36 @@
+{
+  "id": "ssctarget",
+  "name": "Federal IT incident resolution",
+  "question": "Did Shared Services Canada meet its four-hour target?",
+  "publisher": "Shared Services Canada",
+  "url": "https://open.canada.ca/data/en/dataset/62f76982-ee86-43f5-90d5-146d9eeeded1",
+  "region": "Canada",
+  "unit": "%",
+  "labels": {
+    "monthly": "Resolved within four hours",
+    "target": "Target"
+  },
+  "default": "monthly",
+  "notes": "The 60% target covers critical incidents under SSC control. May 2019 had no critical incidents, so its resolution rate is blank. The percentages describe monthly incident resolution. They cannot measure website uptime.",
+  "terms": "Open Government Licence – Canada",
+  "licence": "https://open.canada.ca/en/open-government-licence-canada",
+  "attribution": "Contains information licensed under the Open Government Licence – Canada.",
+  "keywords": "Federal IT incident resolution Shared Services Canada Resolved within four hours Target",
+  "period": "month",
+  "adapter": "reviewed",
+  "feed": "https://coolcode.ca/servicepromise/editions/ssc-2026-10.json",
+  "exports": {
+    "https://coolcode.ca/servicepromise/editions/ssc-2026-10.json": "d5996beab574981d19d9766fdb77292f027aa66be5b8b1c168d5c973c21e7ebc"
+  },
+  "minimum_periods": 91,
+  "interval_months": 1,
+  "minutes": 0,
+  "cadence": "Reviewed archive · fixed edition",
+  "complete_history": true,
+  "retain_coverage": true,
+  "reviewed": "2026-12-19T01:18:29Z",
+  "federal_agencies": [
+    "Shared Services Canada"
+  ],
+  "figures_sha256": "de89337783d2e982b828f0d7cbf49454cd83fe7e41e352cc9766794ed580b05e"
+}

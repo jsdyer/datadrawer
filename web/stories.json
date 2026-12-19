@@ -88,7 +88,8 @@
       "cavacancy",
       "dayminutes",
       "socialtime",
-      "measures"
+      "measures",
+      "iqaluiteggs"
     ],
     "Music & film": [
       "radio",
@@ -136,7 +137,9 @@
       "nsroomnights",
       "nscruise",
       "nsvisits",
-      "railfreight"
+      "railfreight",
+      "borderstandards",
+      "bcclosures"
     ],
     "People & places": [
       "bcmun",
@@ -193,7 +196,8 @@
       "older65",
       "density",
       "cahousing",
-      "pwtliving"
+      "pwtliving",
+      "albertaprograms"
     ],
     "Technology": [
       "internet",
@@ -218,7 +222,8 @@
       "routegrowth",
       "releasecalendar",
       "uspatents",
-      "oonivolume"
+      "oonivolume",
+      "ssctarget"
     ],
     "Money & public life": [
       "jobbank",
@@ -621,7 +626,12 @@
     "pwtoutput": "Divide real economic output by estimated hours worked across the economy. Workers receive only part of that output as pay.",
     "pwtlabour": "Includes estimates for self-employed workers. A country’s share can rise even if workers’ purchasing power falls.",
     "pwtliving": "These price-adjusted figures include investment and government spending. They measure more than household spending.",
-    "nzdecades": "Each point covers a full decade. One record can have several date or category tags. Digitisation, indexing and gaps in coverage affect the counts. The counts measure catalogue coverage."
+    "nzdecades": "Each point covers a full decade. One record can have several date or category tags. Digitisation, indexing and gaps in coverage affect the counts. The counts measure catalogue coverage.",
+    "iqaluiteggs": "Iqaluit first dipped below the published Nunavut price in March 2017. The survey lists ten communities in 2013 and 25 from 2014. Prices may include estimates. Each point represents one March survey.",
+    "borderstandards": "Compare the two B.C. crossings in the same month. These percentages measure time within the service standard. They cannot tell you how many travellers waited or for how long. Pandemic restrictions affected travel.",
+    "ssctarget": "The 60% target covers critical incidents under SSC control. May 2019 had no critical incidents, so its resolution rate is blank. The percentages describe monthly incident resolution. They cannot measure website uptime.",
+    "bcclosures": "Count each date once across the provincial Highway 3 label, even if several updates mention a closure. Reports appeared on 29 of 30 dates in 2010 and 2016. A mention cannot establish closure duration or current road conditions.",
+    "albertaprograms": "Count each program ID once per edition from the 2021 rule change. September 2021 and March and June 2026 are missing. A listing can represent an agency. Changes alone cannot establish openings, closures or available spaces."
   },
   "stories": [
     {
@@ -6475,6 +6485,86 @@
       "palette": "maple",
       "note": "Median days booked ahead for Friday and Saturday arrivals before the holiday, minus the median across both neighbouring weekends combined. A negative number means less advance notice. Requires at least five bookings per weekend. Only successful reservations are recorded. The data cannot show availability or unsuccessful searches.",
       "next": "nova-scotia-dandelions"
+    },
+    {
+      "k": "iqaluiteggs",
+      "id": "iqaluit",
+      "slug": "iqaluit-eggs",
+      "title": "What did a dozen large eggs cost in Iqaluit?",
+      "label": "March survey · Canadian dollars per dozen",
+      "style": "line",
+      "palette": "ice",
+      "note": "Iqaluit first dipped below the published Nunavut price in March 2017. The survey lists ten communities in 2013 and 25 from 2014. Prices may include estimates. Each point represents one March survey.",
+      "next": "peace-arch-standard",
+      "new_chart": true,
+      "recent": true,
+      "other": "nunavut",
+      "names": [
+        "Iqaluit",
+        "Nunavut"
+      ]
+    },
+    {
+      "k": "borderstandards",
+      "id": "douglas",
+      "slug": "peace-arch-standard",
+      "title": "How often did Peace Arch and Pacific Highway meet the border standard?",
+      "label": "Canada-bound · share of time each month (%)",
+      "style": "line",
+      "palette": "lagoon",
+      "note": "Compare the two B.C. crossings in the same month. These percentages measure time within the service standard. They cannot tell you how many travellers waited or for how long. Pandemic restrictions affected travel.",
+      "next": "federal-it-target",
+      "new_chart": true,
+      "recent": true,
+      "other": "pacific",
+      "names": [
+        "Douglas (Peace Arch)",
+        "Pacific Highway"
+      ]
+    },
+    {
+      "k": "ssctarget",
+      "id": "monthly",
+      "slug": "federal-it-target",
+      "title": "Did Shared Services Canada meet its four-hour target?",
+      "label": "Critical incidents resolved within four hours each month (%)",
+      "style": "line",
+      "palette": "night",
+      "note": "The 60% target covers critical incidents under SSC control. May 2019 had no critical incidents, so its resolution rate is blank. The percentages describe monthly incident resolution. They cannot measure website uptime.",
+      "next": "highway-3-november",
+      "new_chart": true,
+      "recent": true,
+      "other": "target",
+      "names": [
+        "SSC result",
+        "Target"
+      ]
+    },
+    {
+      "k": "bcclosures",
+      "id": "closed",
+      "slug": "highway-3-november",
+      "title": "On how many November days did DriveBC mention a Highway 3 closure?",
+      "label": "Dates with a closure mention each November · across B.C.",
+      "style": "bars",
+      "palette": "maple",
+      "note": "Count each date once across the provincial Highway 3 label, even if several updates mention a closure. Reports appeared on 29 of 30 dates in 2010 and 2016. A mention cannot establish closure duration or current road conditions.",
+      "next": "alberta-child-care",
+      "new_chart": true,
+      "recent": true
+    },
+    {
+      "k": "albertaprograms",
+      "id": "programs",
+      "slug": "alberta-child-care",
+      "title": "How many child care programs appeared in Alberta’s directory?",
+      "label": "Distinct program IDs at quarter end · Alberta",
+      "style": "bars",
+      "palette": "meadow",
+      "note": "Count each program ID once per edition from the 2021 rule change. September 2021 and March and June 2026 are missing. A listing can represent an agency. Changes alone cannot establish openings, closures or available spaces.",
+      "next": "iqaluit-eggs",
+      "new_chart": true,
+      "recent": true
     }
   ],
   "publicSources": {
@@ -6751,7 +6841,12 @@
     "pwtoutput": "https://www.rug.nl/ggdc/productivity/pwt/?lang=en",
     "pwtlabour": "https://www.rug.nl/ggdc/productivity/pwt/?lang=en",
     "pwtliving": "https://www.rug.nl/ggdc/productivity/pwt/?lang=en",
-    "nzdecades": "https://digitalnz.org/"
+    "nzdecades": "https://digitalnz.org/",
+    "iqaluiteggs": "https://www.gov.nu.ca/en/nunavummit-kiglisiniartiit-nunavut-bureau-statistics/prices-and-cost-of-living-statistics",
+    "borderstandards": "https://open.canada.ca/data/en/dataset/000fe5aa-1d77-42d1-bfe7-458c51dacfef",
+    "ssctarget": "https://open.canada.ca/data/en/dataset/62f76982-ee86-43f5-90d5-146d9eeeded1",
+    "bcclosures": "https://catalogue.data.gov.bc.ca/dataset/historical-drivebc-events",
+    "albertaprograms": "https://open.canada.ca/data/en/dataset/e4ecb4fa-28b5-4abb-8c32-b2a76d2a6ee0"
   },
   "independentSources": {
     "papertitles": "https://openalex.org/",
@@ -7355,6 +7450,21 @@
       "default": "KOR",
       "kind": "Economy",
       "heading": "Compare two economies in the same year"
+    },
+    "iqaluiteggs": {
+      "default": "nunavut",
+      "kind": "Place",
+      "heading": "Compare two places"
+    },
+    "borderstandards": {
+      "default": "pacific",
+      "kind": "Crossing",
+      "heading": "Compare two crossings"
+    },
+    "ssctarget": {
+      "default": "target",
+      "kind": "Measure",
+      "heading": "Compare result and target"
     }
   }
 }

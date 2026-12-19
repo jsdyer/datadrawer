@@ -1,0 +1,33 @@
+{
+  "id": "bcclosures",
+  "name": "Highway 3 November closure mentions",
+  "question": "On how many November days did DriveBC mention a Highway 3 closure?",
+  "publisher": "Government of British Columbia",
+  "url": "https://catalogue.data.gov.bc.ca/dataset/historical-drivebc-events",
+  "region": "Canada",
+  "unit": "days",
+  "labels": {
+    "closed": "Closure mentions by date"
+  },
+  "default": "closed",
+  "notes": "Count each date once across the provincial Highway 3 label, even if several updates mention a closure. Reports appeared on 29 of 30 dates in 2010 and 2016. A mention cannot establish closure duration or current road conditions.",
+  "terms": "Open Government Licence – British Columbia",
+  "licence": "https://pub.data.gov.bc.ca/license/OGL-vbc2.0.pdf",
+  "attribution": "Contains information licensed under the Open Government Licence – British Columbia.",
+  "keywords": "Highway 3 November closure mentions Government of British Columbia Closure mentions by date",
+  "period": "year",
+  "adapter": "reviewed",
+  "feed": "https://coolcode.ca/roadpulse/data/highways/months.json",
+  "exports": {
+    "https://coolcode.ca/roadpulse/data/highways/months.json": "527cd3f55cfa8c7a8fbf5d17f0f61920d412cf2a02d92b1b8c6d497fdd0730c5",
+    "https://coolcode.ca/roadpulse/data/highways/index.json": "c1d9ff515a92afa5b0f96360297350e8b0208115bfc12b45b30a3eb4e998d75c"
+  },
+  "minimum_periods": 20,
+  "interval_months": 12,
+  "minutes": 0,
+  "cadence": "Reviewed archive · fixed edition",
+  "complete_history": true,
+  "retain_coverage": true,
+  "reviewed": "2026-12-19T01:18:29Z",
+  "figures_sha256": "2ade461b9950388063f1775a2cda19a9ea7265fd9b1c803174356556070d251a"
+}

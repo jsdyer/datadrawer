@@ -217,6 +217,8 @@ def classify(k, d):
         url = commons_url(d)
     if services:
         return "open", {s: AG if s.startswith("Agriculture Canada") else url for s in services}
+    if d.get("figures_sha256") and d.get("exports"):
+        return "copy", {"CoolCode collection": url}
     if d.get("adapter") == "reviewed":
         return "review", {"Reviewed record": d["url"]}
     if k in COPIES:

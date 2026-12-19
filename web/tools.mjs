@@ -1,5 +1,7 @@
 // Reviewed public destinations. Only carry identifiers supported by the receiving tool.
 const titles = {
+  servicepromise: "Service Promise",
+  borderpulse: "Border Pulse",
   depotfinder: "Depot Finder",
   fuelwindow: "Fuel Window",
   releasereceipt: "Release Receipt",
@@ -162,6 +164,11 @@ const titles = {
 // Only identify a supplying tool when the collector actually reads its export.
 // Keep related suggestions independent of this register.
 const suppliers = {
+  iqaluiteggs: "priceatlas",
+  borderstandards: "borderpulse",
+  ssctarget: "servicepromise",
+  bcclosures: "roadpulse",
+  albertaprograms: "carecompass",
   localmovements: "planehere",
   springdates: "springclock",
   campdays: "campcalendar",
@@ -194,6 +201,11 @@ export function origin(k) {
   return typeof id === "string" ? { id, title: titles[id] } : null;
 }
 const guides = {
+  iqaluiteggs: { priceatlas: "Check the worksheet cells for a dozen large eggs or compare another community." },
+  borderstandards: { borderpulse: "Compare this crossing with the same month a year earlier." },
+  ssctarget: { servicepromise: "Check the monthly result against the fiscal year to date." },
+  bcclosures: { roadpulse: "Read the November reports for Highway 3 across British Columbia." },
+  albertaprograms: { carecompass: "Explore Alberta’s published listings and licensed capacity by community." },
   caemissions: { pollutantledger: "See what individual facilities report. Their coverage differs from the national inventory." },
   measures: { fuelwindow: "Explore fuel prices separately from retail pump inspections." },
   railfreight: { prairiegrain: "Compare wheat and canola deliveries by crop year and shipping point." },
@@ -1154,6 +1166,22 @@ export function destinations(k, id, other = "", period = "") {
   return Object.entries(guide).map(([tool, description]) => {
     let path = "/" + tool + "/";
     const year = period.slice(0, 4);
+    const month = /^\d{4}-(?:0[1-9]|1[0-2])$/.test(period) ? period : "";
+    if (k === "iqaluiteggs" && tool === "priceatlas")
+      path += "nunavut-food-price-survey/2013-to-2018/?a=Iqaluit&b=Nunavut&item=eggs-large#history";
+    if (k === "borderstandards" && tool === "borderpulse")
+      path += "?" + new URLSearchParams({ view: "standards",
+        port: id === "pacific" ? "pacific-highway" : "douglas-peace-arch", ...(month && { month }) });
+    if (k === "ssctarget" && tool === "servicepromise")
+      path += "incidents/#" + new URLSearchParams({ metric: "ssc", ...(month && { month }), period: "monthly" });
+    if (k === "bcclosures" && tool === "roadpulse")
+      path += "?" + new URLSearchParams({ view: "history", ...(month && { year }),
+        road: "route:Highway 3", kind: "closed", season: "11" }) + "#hh-season";
+    if (k === "albertaprograms" && tool === "carecompass") {
+      path += "alberta-history/";
+      if (month && /-(01|04|07|10)$/.test(month))
+        path += "?month=" + year + "-" + String(+month.slice(5) + 2).padStart(2, "0");
+    }
     if (k === "petlicences" && tool === "petnamewaves")
       path += "#" + new URLSearchParams({ name: id.split("|")[1] || "", year });
     if (k === "parkcounts" && tool === "parkvisits")
@@ -1182,6 +1210,14 @@ export function destinations(k, id, other = "", period = "") {
     }
     const query = (values) => "?" + new URLSearchParams(values);
     let handoff;
+    if (tool === suppliers[k])
+      handoff = {
+        iqaluiteggs: "Check the survey cells in Price Atlas →",
+        borderstandards: "Compare the same month in Border Pulse →",
+        ssctarget: "Check the fiscal year in Service Promise →",
+        bcclosures: "Read November reports in Road Pulse →",
+        albertaprograms: "Find programs in Care Compass →",
+      }[k];
     if (tool === "housing-pulse" && k === "cahousing" && /^h11-[2356]$/.test(id)) {
       path += query({province:"British Columbia"}) + "#annual";
       handoff = "Compare BC housing and earnings over time →";

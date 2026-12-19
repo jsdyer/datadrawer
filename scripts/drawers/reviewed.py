@@ -2,7 +2,14 @@ from drawers import *
 
 
 def collect_source(meta, seed, index, errors):
-    for period, url, values, note in meta["figures"]:
+    # Keep large extracts out of the shared status downloaded by every visitor.
+    if "figures_sha256" in meta:
+        figures = read(DATA / meta["id"] / "figures.json")
+        if sha(dump(figures)) != meta["figures_sha256"]:
+            raise ValueError("Reviewed figures changed")
+    else:
+        figures = meta["figures"]
+    for period, url, values, note in figures:
         rows = [
             row(k, meta["labels"][k], v, note[k] if isinstance(note, dict) else note)
             for k, v in values.items()

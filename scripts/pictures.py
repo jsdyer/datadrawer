@@ -135,7 +135,17 @@ def world_fact(k, name, points, labels):
 def insight(points, labels, unit, slug, legend, breaks=(), variant=0):
     # Specific comparisons are recomputed from the selected edition.
     first, last = points[0][1], points[-1][1]
-    if slug in {"brazil-city-prices", "south-africa-canada-policy"}:
+    if slug == "federal-it-target":
+        pairs = [(a, b) for _, a, b in points if a is not None and b is not None]
+        met = sum(a >= b for a, b in pairs)
+        return f"SSC met or exceeded the target in {met} of {len(pairs)} months with a reported rate."
+    if slug == "iqaluit-eggs":
+        i = max((j for j, (_, a, b) in enumerate(points) if a is not None and b is not None),
+                key=lambda j: abs(points[j][1] - points[j][2]))
+        _, a, b = points[i]
+        return (f"The largest price difference was ${abs(a-b):.2f} in March {labels[i]}. "
+                f"A dozen cost ${a:.2f} in Iqaluit and ${b:.2f} in the territorial survey.")
+    if slug in {"brazil-city-prices", "south-africa-canada-policy", "peace-arch-standard"}:
         i = max((j for j, (_, a, b) in enumerate(points) if a is not None and b is not None),
                 key=lambda j: abs(points[j][1]-points[j][2]))
         _, a, b = points[i]

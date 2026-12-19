@@ -1,0 +1,37 @@
+{
+  "id": "borderstandards",
+  "name": "B.C. border service standards",
+  "question": "How often did Peace Arch and Pacific Highway meet the border standard?",
+  "publisher": "Canada Border Services Agency",
+  "url": "https://open.canada.ca/data/en/dataset/000fe5aa-1d77-42d1-bfe7-458c51dacfef",
+  "region": "Canada",
+  "unit": "%",
+  "labels": {
+    "douglas": "Douglas (Peace Arch)",
+    "pacific": "Pacific Highway"
+  },
+  "default": "douglas",
+  "notes": "Compare the two B.C. crossings in the same month. These percentages measure time within the service standard. They cannot tell you how many travellers waited or for how long. Pandemic restrictions affected travel.",
+  "terms": "Open Government Licence – Canada",
+  "licence": "https://open.canada.ca/en/open-government-licence-canada",
+  "attribution": "Contains information licensed under the Open Government Licence – Canada.",
+  "keywords": "B.C. border service standards Canada Border Services Agency Douglas (Peace Arch) Pacific Highway",
+  "period": "month",
+  "adapter": "reviewed",
+  "feed": "https://coolcode.ca/borderpulse/patterns/standards.json",
+  "exports": {
+    "https://coolcode.ca/borderpulse/patterns/standards.json": "7e8cf8ca85a7ea3d20515914f32b6e5dbf3f37f97013dde361c9658645d60749",
+    "https://coolcode.ca/borderpulse/patterns/wait-sources.json": "739684c8e882b2c1ca7ee17720260f18b9cf006eae07f178a8e9d3e9a0924182"
+  },
+  "minimum_periods": 79,
+  "interval_months": 1,
+  "minutes": 0,
+  "cadence": "Reviewed archive · fixed edition",
+  "complete_history": true,
+  "retain_coverage": true,
+  "reviewed": "2026-12-19T01:18:29Z",
+  "federal_agencies": [
+    "Canada Border Services Agency"
+  ],
+  "figures_sha256": "8b2ae61bcf560bc73d8a00fc0eeb915e48ed9e4e37982394850f6847aa9960d7"
+}

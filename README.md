@@ -3,6 +3,7 @@
 Shuffle illustrated histories by subject or place. Inspect a date, guess the ending or open the full record to compare dates and download the source data.
 
 <!-- coolcode:guide -->
+Search Iqaluit to see when a dozen large eggs cost less there than in the territory-wide March survey. Try Peace Arch for two border crossings, Highway 3 for November closure mentions, or Shared Services Canada for its four-hour target. Follow a chart into the source tool to check the figures.
 Search for “ice cores” to open Deep Climate. The chart wall lists related exhibits separately from the filtered chart count. Open Exhibits to run the weekday and weekend clocks together, guess the busiest month for rail freight or travel through 800,000 years of Antarctic ice. Choose What changed? to see recent revisions. Filter by collection or record, then open a change to compare the same period in two saved editions. Try Canada’s 2025 honey harvest or choose Latest two in the greenhouse gas inventory. Download both sets of figures side by side.
 Choose Just added for the rent gap between Halifax and Vancouver, the shift in Canadian housing starts, or economic output per hour in Canada and France. On a single monthly chart, compare the selected month with the same month a year earlier. Missing months stay blank.
 Search Halifax, open the ferry chart and choose First. Pin that date, then choose Latest to see how boardings changed. Copy the chart link to share both dates or download a CSV of the plotted readings with units and sources.
@@ -96,6 +97,14 @@ Four other charts read the companion tools’ saved files on demand. Compare [20
 
 ### Charts built from other CoolCode tools
 
+Five reviewed charts link back to the original files and the tools that prepared the data.
+
+- [Iqaluit eggs](https://coolcode.ca/datadrawer/?card=iqaluit-eggs) compares six March prices with Nunavut’s published figures. Check Price Atlas for workbook cells and the changing sample. Copyright © Government of Nunavut. Independent, non-commercial use under the [territorial terms](https://www.gov.nu.ca/en/copyright).
+- [Peace Arch](https://coolcode.ca/datadrawer/?card=peace-arch-standard) compares time within the Canada-bound service standard with Pacific Highway. Border Pulse retains each monthly rate in hundredths of a percentage point. [Federal IT](https://coolcode.ca/datadrawer/?card=federal-it-target) uses Service Promise’s monthly result for incidents under SSC control. May 2019 had no incidents and no rate. Contains information licensed under the Open Government Licence – Canada.
+- [Highway 3](https://coolcode.ca/datadrawer/?card=highway-3-november) counts distinct November dates with closure mentions in Road Pulse across B.C. Reports do not establish closure duration. Contains information licensed under the Open Government Licence – British Columbia.
+- [Alberta child care](https://coolcode.ca/datadrawer/?card=alberta-child-care) counts program IDs once per quarterly edition in Care Compass, starting after the 2021 legislative change. Each period starts on the first month of the quarter and identifies the edition at quarter end. Three absent editions stay blank. Only totals are imported. Contains information licensed under the Open Government Licence – Alberta.
+
+
 [New charts](https://coolcode.ca/datadrawer/new-charts/) reads the same public files as the source tools. No additional provider keys are needed. The chart directory puts these under **Charts using another tool’s saved data**. The [other tools directory](https://coolcode.ca/datadrawer/tool-apis/) keeps provider calls separate and links the code that makes each request.
 
 * **Plane Here** supplies monthly aircraft movements. Compare local movements divided by all movements at the same airport. Only months with both counts and a positive total have a percentage.
@@ -153,6 +162,8 @@ Every 30 days the collector calls the [DigitalNZ API](https://digitalnz.org/deve
 The December 18, 2026 review uses detailed Equipment labels for tent and RV stays. Twelve RV comparisons have fewer than five bookings on at least one of the three weekends. The chart leaves those comparisons blank and keeps earlier captures for review.
 
 ## Expand or customize
+
+For the five reviewed Canadian exports, update the source URLs and SHA-256 pins in the relevant `web/data/<id>/about.json` only after checking the revised edition, its terms, the series definition and the original publisher files. Set `reviewed` to the actual UTC review time. Keep the feed URL, minimum periods, labels and matching entries in `web/stories.json` in sync. Run `python3 scripts/review_canadian_exports.py --only iqaluiteggs`, substituting `borderstandards`, `ssctarget`, `bcclosures` or `albertaprograms`. Omit `--only` for all five. Add `--local-root ..` for offline builds of sibling tools. Review the saved figures and any changes to previous editions, run the tests and offline build, then publish main. The scheduled collector preserves these dated reviews.
 
 The recent revisions list reuses the retained editions and requires no extra collector. Set a collection’s featured record in its `web/data/<id>/about.json` default, review saved records, then run `python3 scripts/build.py`. The builder in `scripts/revisions.py` generates both `revisions/index.json` and `revisions/recent.json`. It matches IDs, names and units, rejects duplicate IDs and backwards save times, and distinguishes the latest pair from the earliest versus latest summary. A period can appear in only one of those comparisons when an earlier change was reversed or the last update only changed metadata. Check the paired source hashes, change count and SHA-256 of the compact list before publishing the tested changes to main. A published revision link fixes the two saved positions. Percentage shares use percentage-point differences. We flag differences below one millionth of a percentage point as possible rounding and preserve the full readings. Free-text filters stay in the URL fragment. The flags identify periods still open when the earlier copy was saved, and pass along provisional, preliminary, incomplete and partial source notes when provided.
 

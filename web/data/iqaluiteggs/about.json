@@ -1,0 +1,33 @@
+{
+  "id": "iqaluiteggs",
+  "name": "Iqaluit and Nunavut egg prices",
+  "question": "What did a dozen large eggs cost in Iqaluit?",
+  "publisher": "Government of Nunavut",
+  "url": "https://www.gov.nu.ca/en/nunavummit-kiglisiniartiit-nunavut-bureau-statistics/prices-and-cost-of-living-statistics",
+  "region": "Canada",
+  "unit": "CAD per dozen",
+  "labels": {
+    "iqaluit": "Iqaluit",
+    "nunavut": "Nunavut"
+  },
+  "default": "iqaluit",
+  "notes": "Iqaluit first dipped below the published Nunavut price in March 2017. The survey lists ten communities in 2013 and 25 from 2014. Prices may include estimates. Each point represents one March survey.",
+  "terms": "Government of Nunavut · non-commercial reproduction",
+  "licence": "https://www.gov.nu.ca/en/copyright",
+  "attribution": "Copyright © Government of Nunavut. Nunavut Food Price Survey. CoolCode presents these figures independently for non-commercial use. No affiliation or endorsement is implied. Commercial reproduction requires written permission.",
+  "keywords": "Iqaluit and Nunavut egg prices Government of Nunavut Iqaluit Nunavut",
+  "period": "year",
+  "adapter": "reviewed",
+  "feed": "https://coolcode.ca/priceatlas/nunavut-food-price-survey/2013-to-2018/nunavut-food-prices-2013-2018.csv",
+  "exports": {
+    "https://coolcode.ca/priceatlas/nunavut-food-price-survey/2013-to-2018/nunavut-food-prices-2013-2018.csv": "11fa1a495330c1f7b91b2cf4f5b4253152918ba9a3427d0ccb16d92db3113c24"
+  },
+  "minimum_periods": 6,
+  "interval_months": 12,
+  "minutes": 0,
+  "cadence": "Reviewed archive · fixed edition",
+  "complete_history": true,
+  "retain_coverage": true,
+  "reviewed": "2026-12-19T01:18:29Z",
+  "figures_sha256": "1801a14628d379dbf3449cda019445eacd9ae87473e9d9e174e47de84cdc0860"
+}

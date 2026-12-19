@@ -158,3 +158,13 @@ test("reviewed Canadian market keys and the Halifax airport carry across tools",
   assert.equal(url("carents","v5").searchParams.has("market"), false);
   assert.equal(url("cahousing","h11-2").searchParams.get("province"), "British Columbia");
 });
+
+test("reviewed Canadian charts retain the selected period and source", () => {
+  const link = (k, id, date) => destinations(k, id, "", date)[0].path;
+  assert.match(link("iqaluiteggs", "iqaluit", "2013-01"), /item=eggs-large#history/);
+  assert.equal(link("albertaprograms", "programs", "2025-10"), "/carecompass/alberta-history/?month=2025-12");
+  assert.equal(link("albertaprograms", "programs", "2026-07"), "/carecompass/alberta-history/?month=2026-09");
+  assert.equal(link("ssctarget", "monthly", "2026-10"), "/servicepromise/incidents/#metric=ssc&month=2026-10&period=monthly");
+  assert.match(link("borderstandards", "pacific", "2024-08"), /port=pacific-highway&month=2024-08/);
+  assert.match(link("bcclosures", "closed", "2021-01"), /year=2021&road=route%3AHighway\+3&kind=closed&season=11#hh-season/);
+});
