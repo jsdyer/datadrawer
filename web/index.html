@@ -4,17 +4,38 @@
 <meta name="description" content="{{DESCRIPTION}}"><title>Shuffle charts, explore history and guess the ending | Data Drawer · CoolCode</title>
 <link rel="icon" href="./mark.svg"><link rel="stylesheet" href="./style.css">
 <link rel="alternate" type="application/rss+xml" title="Monthly discoveries" href="./changes/feed.xml">
-<link rel="stylesheet" href="./wall.css"><script>if(new URLSearchParams(location.search).has("guess"))document.documentElement.classList.add("conceal")</script><script type="module" src="./entry.mjs"></script>{{VISIT_COUNTER}}</head>
+<link rel="stylesheet" href="./wall.css"><link rel="stylesheet" href="./studio.css">
+<link rel="stylesheet" href="./archive-refresh.css"><link rel="stylesheet" href="./directory.css"><link rel="stylesheet" href="./focus.css">
+<link rel="preload" as="font" href="./fonts/SpaceGrotesk_700Bold.woff2" type="font/woff2" crossorigin>
+<script>if(new URLSearchParams(location.search).has("guess"))document.documentElement.classList.add("conceal")</script><script type="module" src="./entry.mjs"></script>{{VISIT_COUNTER}}</head>
 <body data-tool-id="{{TOOL_ID}}"><a class="skip" href="#main">Skip to the tool</a>
 <header class="mast"><div class="wrap"><a href="/">CoolCode.ca</a> / <a href="./">{{TITLE}}</a><a class="right" href="{{SOURCE_URL}}">Source code</a></div></header>
 <nav class="wrap drawer-views" aria-label="Data Drawer views"><a href="./">Chart wall</a><a href="./new-charts/">New charts</a><a href="./compare-places/">Compare places</a><a href="./world/">Canada &amp; the world</a><a href="./households/">Household surveys</a><a id="international" href="./international/">International sources</a><a href="./chart-apis/">Chart APIs</a></nav>
 <main id="main" class="wrap wall" data-no-coolcode-discovery>
 <div class="wallIntro">
-<div><h1><svg aria-hidden="true" width="44" height="42" viewBox="0 0 44 42"><rect x="1" y="1" width="42" height="40" rx="8" fill="#113d49"/><path fill="none" d="M9 30V18m9 12V8m9 22V16m9 14V11" stroke="#81dfc8" stroke-width="5"/><path fill="#ffda67" d="M6 24h32v11H6z"/><path stroke="#113d49" stroke-width="2" d="M17 28h10"/></svg>Data Drawer</h1>
+<div class="coverText">
+<div id="catalogSize">Interactive chart collection</div>
+<h1>Data <span>Drawer</span></h1>
 <p>Find a chart, pick a date and see what changed.</p>
 {{COMMITMENTS}}</div>
-<nav aria-label="More ways to explore"><a id="openStream" href="?stream=1">∞ Scroll charts</a><a class="dailyPlay" href="./play/">Play five charts</a><a id="savedWall" href="?shelf=saved">Saved charts</a></nav>
-</div>
+<img class="universe" width="1110" height="444" src="./universe.webp" fetchpriority="high" alt="">
+<nav aria-label="Explore Data Drawer">
+<button id="browseIndex" type="button" disabled><svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20"><path d="M3 6a1 1 0 0 1 1-1h6l2 2h8a1 1 0 0 1 1 1v11H3zM3 10h18"/></svg><span>Browse<span class="wideLabel"> subjects</span></span></button>
+<button id="openTours" type="button" disabled><svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20"><path d="M5 16a3 3 0 1 1-.01 0M8 19h9a4 4 0 0 0 0-8H7a3 3 0 0 1 0-6h6M16 5a3 3 0 1 0 6 0 3 3 0 1 0-6 0"/></svg><span><span class="wideLabel">Guided </span>tours</span></button>
+<a id="openStream" href="?stream=1"><svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20"><path d="M12 12c-3-4-4-5-6-5a5 5 0 0 0 0 10c5 0 7-10 12-10a5 5 0 0 1 0 10c-2 0-3-1-6-5"/></svg><span>Scroll<span class="wideLabel"> charts</span></span></a>
+<a class="dailyPlay" href="./play/"><svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20"><path d="M5 5h14q2 0 2 2v10q0 2-2 2H5q-2 0-2-2V7q0-2 2-2zM10 9l5 3-5 3z"/></svg><span>Play<span class="wideLabel"> five charts</span></span></a>
+<a id="savedWall" href="?shelf=saved"><svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20"><path d="M6 3h12v18l-6-4-6 4z"/></svg><span id="savedCount">Saved</span></a>
+<button id="openWays" type="button" disabled><svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20"><path d="M4 12h.5m7.25 0h.5m7.25 0h.5"/></svg>More</button>
+</nav></div>
+<dialog id="tourPicker" aria-labelledby="tourTitle" class="drawerPanel">
+<div class="panelTop"><h2 id="tourTitle">Guided tours</h2><button type="button" aria-label="Close tours">Close ×</button></div>
+<p>Pick a story and explore it one chart at a time.</p>
+<div id="tourChoices"></div>
+</dialog>
+<dialog id="ways" aria-labelledby="waysTitle" class="drawerPanel">
+<div class="panelTop"><h2 id="waysTitle">Explore Data Drawer</h2><button type="button" aria-label="Close menu">Close ×</button></div>
+<nav id="directLinks" aria-label="Archive and activities"><a href="?view=archive#find">Search the full archive</a>
+<a href="./yearbook/">Compare years</a><a href="./yearbook/#guess">Guess the ending</a><a href="./changes/">Monthly discoveries</a></nav>
 <nav class="exhibitStrip" aria-label="Featured exhibits">
 <a href="./revisions/?view=recent"><svg aria-hidden="true" viewBox="0 0 46 46"><rect x="4" y="4" width="31" height="31" rx="5" fill="#ffcd70"/><rect x="12" y="11" width="31" height="31" rx="5" fill="#a1e5d0"/><path d="M18 19h10m-10 7h19m-19 7h14" stroke="#133d44" stroke-width="4"/></svg><span><strong>What changed?</strong>Recent revisions</span></a>
 <a href="./life-in-minutes/"><svg aria-hidden="true" viewBox="0 0 46 46"><circle cx="23" cy="23" r="20" fill="#137269"/><path d="M23 23V3A20 20 0 0 1 40 33Z" fill="#ffcf69"/><path d="M23 8v15l11 7" stroke="#fff" fill="none" stroke-width="4"/></svg><span><strong>Life in Minutes</strong>Weekday vs. weekend</span></a>
@@ -83,6 +104,8 @@
 <a href="?card=quantum-papers">Find quantum computing titles in OpenAlex</a>
 <a href="?card=mobile-weight">Compare mobile page sizes in HTTP Archive</a>
 </details></div></details>
+</dialog>
+<noscript><style>.wallIntro nav button{display:none!important}body:has(main.wall) > .drawer-views{display:flex;flex-wrap:wrap;white-space:normal}</style><a href="./explore/">Explore all exhibits</a></noscript>
 <div id="streamBar" hidden>
 <a href="./" id="exitStream">Grid</a>
 <button id="filterStream" type="button" aria-expanded="false" aria-controls="wallFilters">Filters</button>
@@ -95,8 +118,8 @@
 <a class="siteFeed" href="/feed/">The Feed · all of CoolCode →</a>
 </div>
 <form id="wallFilters" hidden role="search" aria-label="Find charts">
-<input type="search" id="q" name="q" aria-label="Search charts by subject or place" placeholder="Search charts or places…">
-<button id="shuffle" type="button">Shuffle</button>
+<input type="search" id="q" name="q" aria-label="Search charts by subject or place" placeholder="Search charts or places…" autocomplete="off">
+<button id="shuffle" type="button"><svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20"><path d="M3 6h3c5 0 7 12 12 12h3m-3-3 3 3-3 3M3 18h3c1.5 0 2.8-1.2 4-3M14 9c1-1.6 2.5-3 4-3h3m-3-3 3 3-3 3"/></svg>Shuffle</button>
 <select id="topic" aria-label="Subject"><option value="">All subjects</option></select>
 <button type="button" id="extra" aria-expanded="false" aria-controls="period shelf">More filters</button>
 <select id="period" aria-label="Time scale"><option value="">Any scale</option><option value="check">Checks</option><option value="day">Daily</option><option value="month">Monthly</option><option value="quarter">Quarterly</option><option value="year">Yearly</option><option value="decade">Decades</option><option value="snapshot">Survey days, models and samples</option><option value="century">100+ years</option></select>
@@ -107,34 +130,29 @@
 </div>
 <button id="blind" type="button" aria-pressed="false">Guess first</button>
 </form>
+<div id="refine" hidden>
+<div id="filterTags"></div><select id="collectionFilter" aria-label="Narrow by collection" hidden></select></div>
 <div id="quickFind" hidden><a href="?shelf=recent">Just added</a><span>Try</span><button type="button" data-example="ferry">Halifax</button><button type="button" data-example="eggs-price">Eggs</button><button type="button" data-example="honey">Honey</button><button type="button">Inflation</button></div>
 <nav id="relatedPrices" aria-label="Related retail prices" hidden></nav>
 <nav id="relatedExhibits" aria-label="Related exhibits" aria-live="polite" hidden></nav>
-<div id="wallStatus"><span id="tally" role="status">From the archive</span><a id="clearWall" href="./" hidden>Clear filters</a></div>
+<div id="wallStatus"><span id="tally" role="status">From the archive</span><a id="clearWall" href="./" hidden>Clear filters</a>
+<div id="layouts" hidden role="group" aria-label="Results layout">
+<button type="button" id="asCards" aria-pressed="true"><svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></svg>Cards</button>
+<button type="button" id="asList" aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20"><path d="M3 5h1m4 0h13M3 12h1m4 0h13M3 19h1m4 0h13"/></svg>List</button>
+</div></div>
+<div id="tourGuide" hidden></div>
 <noscript>Here are four stories from the collection. Enable JavaScript to shuffle, search and inspect each reading.</noscript>
 <section class="prints" id="prints" aria-label="Charts"><!-- chart-feed --></section>
+<button id="backToSearch" type="button" hidden>↑ Search</button>
 <div id="streamEnd" hidden><p>That’s the last chart in this mix.</p><button type="button" id="restartStream">Start a new shuffle</button> <a href="?stream=1">All subjects</a></div>
 <div class="nextPage"><button id="loadMore" hidden>Show more charts ↓</button><a href="#main">Back to top ↑</a></div>
 <footer><p>Explore <a href="?q=economic+history">US economic history and the Canadian dollar</a> using records from the publishing agencies.</p><p>Charts use the latest saved edition for each date. Each graph has its own scale. For collections checked throughout the day, the feed shows the latest saved month. Open the full archive for earlier checks, single readings, revisions and downloads.</p>
 <p><a href="/facts/data-drawer/">Facts and quiz</a> · <a id="archiveSearch" href="./?view=archive#find">Search the full archive</a> · <a href="./?view=archive#updates">Sources and update schedules</a> · <a href="./tool-apis/">Other tools’ APIs</a> · <a href="./changes/">Monthly discoveries and RSS</a> · <a href="./?view=archive#before">Before you move, buy or travel</a></p>
-<p>Search runs here. Filtered URLs can include your words. Saved charts stay in this browser when storage is available. Guesses stay on this page. Opening a source visits its publisher.</p>
+<p>Search runs here. Filtered URLs can include your words. Saved charts and the dates you save stay in this browser when storage is available. Guesses stay on this page. Opening a source visits its publisher.</p>
 <p>By Jeffrey Dyer · <a href="{{SOURCE_URL}}">Source code</a> · <a href="{{SOURCE_URL}}#readme">How the charts work</a> · {{ISSUE_LINK}}</p></footer>
 </main>
 <template id="archiveView"><main id="main" class="wrap"><p><a href="./">← Shuffle through charts</a></p><div class="intro"><div class="eyebrow">Local and global records  /  A growing archive</div><h1>Data Drawer</h1><p class="lead">{{DESCRIPTION}}</p>{{COMMITMENTS}}</div>
 <noscript>Enable JavaScript for the explorer. <a href="./data/status.json">Download the archive index</a>.</noscript>
-<nav class="playLinks" aria-label="Explore by year or question">
-<a href="./yearbook/"><strong>Compare two years →</strong><span>Start with your birth year</span></a>
-<a href="./yearbook/#guess"><strong>Guess the ending →</strong><span>Finish a chart, then reveal the data</span></a>
-<a href="/facts/data-drawer/"><strong>Facts and questions →</strong><span>Check the numbers or try the quiz</span></a></nav>
-<p class="updatesLink"><a href="#updates">When is this updated?</a> Check collection dates, sources and reuse terms.</p>
-<nav class="compareLinks" aria-label="More ways to explore"><a href="./yearbook/?place=CAN#phones">When did mobile phones pass landlines?</a> · <a href="#before">Before you move, buy, travel or research a company</a> · <a href="./changes/">Monthly discoveries and RSS</a> · <a href="?drawer=particles&amp;id=E209178#calendar">Langley air calendar</a></nav>
-<details id="before" class="panel"><summary>Before you…</summary>
-<div class="trails">
-<section><h3>Move somewhere</h3><a href="/doctorcompass/">Find primary care and verify a physician</a><a href="?drawer=bcmun&amp;id=15001&amp;compare=15002#explore">Compare the two Langleys</a><a href="/movebench/">Compare living costs</a><a href="/broadbandatlas/">Check local internet coverage</a><a href="/carecompass/">Find licensed child care</a></section>
-<section><h3>Buy something</h3><a href="/recallradar/changes/">Did a recall grow?</a><a href="/noticegarage/">Compare vehicle model years</a><a href="/deviceledger/">Check a medical device identifier</a><a href="/foodlicence/">Look up a food business</a><a href="/buildingreport/">Look up a building</a><a href="?drawer=rackrates&amp;id=linux#explore">Trace a server price</a></section>
-<section><h3>Travel</h3><a href="/marketweekend/">Pick a farmers’ market date</a><a href="?drawer=standards&amp;id=passport-actual&amp;compare=passport-target#explore">Compare a passport target with results</a><a href="?drawer=boc&amp;id=FXMUSDCAD#explore">Look back at the US dollar</a><a href="?search=airport#find">Explore airport history</a><a href="/flightweather/">Check flight weather</a></section>
-<section><h3>Research a business</h3><label>Organization name<input id="organization" type="search" placeholder="Try Microsoft" maxlength="120"></label><a href="/bankfamily/">Find the legal name behind a bank brand</a><nav id="orgLinks" aria-label="Search public records"></nav><small>Each link searches separately. Compare legal names, addresses and identifiers before connecting two records. Try former names too.</small></section>
-</div></details>
 <p id="notice" role="status">Opening saved records…</p>
 <section id="find" class="finder" aria-label="Search historical charts"><div class="row"><label>Find charts across the archive<input type="search" id="search" placeholder="Try a place, subject or measurement" autocomplete="off"></label><label>Collection<select id="scope"><option value="">All collections</option></select></label></div>
 <div id="examples" role="group" aria-label="Example searches"><button value="Langley">Langley</button> <button value="Halifax">Halifax</button> <button value="Canada">Canada</button> <button value="Toronto library">Libraries</button> <button value="Nova Scotia">Nova Scotia</button> <button value="Washington">Washington</button> <button value="maple">Maple</button> <button value="Calgary">Calgary</button> <button value="climate">Climate</button> <button value="Internet">Internet</button> <button value="eclipse">Eclipses</button> <button value="radio">Radio</button> <button value="movies">Movies</button> <button value="groundhog">Groundhog Day</button> <button value="">Clear</button></div>
@@ -165,6 +183,19 @@
 <a href="?drawer=move&amp;id=Nova+Scotia-in&amp;compare=Nova+Scotia-out&amp;search=Nova+Scotia#explore">Moving into and out of Nova Scotia</a>
 <a href="?drawer=internet&amp;id=CAN&amp;compare=USA&amp;search=Internet#explore">Internet use in Canada and the US</a></nav></section>
 <details id="collections"><summary>Browse all collections</summary><section aria-label="Choose a collection" id="drawers"></section></details>
+<nav class="playLinks" aria-label="Explore by year or question">
+<a href="./yearbook/"><strong>Compare two years →</strong><span>Start with your birth year</span></a>
+<a href="./yearbook/#guess"><strong>Guess the ending →</strong><span>Finish a chart, then reveal the data</span></a>
+<a href="/facts/data-drawer/"><strong>Facts and questions →</strong><span>Check the numbers or try the quiz</span></a></nav>
+<p class="updatesLink"><a href="#updates">When is this updated?</a> Check collection dates, sources and reuse terms.</p>
+<nav class="compareLinks" aria-label="More ways to explore"><a href="./yearbook/?place=CAN#phones">When did mobile phones pass landlines?</a> · <a href="#before">Before you move, buy, travel or research a company</a> · <a href="./changes/">Monthly discoveries and RSS</a> · <a href="?drawer=particles&amp;id=E209178#calendar">Langley air calendar</a></nav>
+<details id="before" class="panel"><summary>Before you…</summary>
+<div class="trails">
+<section><h3>Move somewhere</h3><a href="/doctorcompass/">Find primary care and verify a physician</a><a href="?drawer=bcmun&amp;id=15001&amp;compare=15002#explore">Compare the two Langleys</a><a href="/movebench/">Compare living costs</a><a href="/broadbandatlas/">Check local internet coverage</a><a href="/carecompass/">Find licensed child care</a></section>
+<section><h3>Buy something</h3><a href="/recallradar/changes/">Did a recall grow?</a><a href="/noticegarage/">Compare vehicle model years</a><a href="/deviceledger/">Check a medical device identifier</a><a href="/foodlicence/">Look up a food business</a><a href="/buildingreport/">Look up a building</a><a href="?drawer=rackrates&amp;id=linux#explore">Trace a server price</a></section>
+<section><h3>Travel</h3><a href="/marketweekend/">Pick a farmers’ market date</a><a href="?drawer=standards&amp;id=passport-actual&amp;compare=passport-target#explore">Compare a passport target with results</a><a href="?drawer=boc&amp;id=FXMUSDCAD#explore">Look back at the US dollar</a><a href="?search=airport#find">Explore airport history</a><a href="/flightweather/">Check flight weather</a></section>
+<section><h3>Research a business</h3><label>Organization name<input id="organization" type="search" placeholder="Try Microsoft" maxlength="120"></label><a href="/bankfamily/">Find the legal name behind a bank brand</a><nav id="orgLinks" aria-label="Search public records"></nav><small>Each link searches separately. Compare legal names, addresses and identifiers before connecting two records. Try former names too.</small></section>
+</div></details>
 <h2 id="explore" tabindex="-1">Explore a record</h2><p><a href="#find">↑ Back to chart search</a></p>
 <section class="panel space"><div class="tag" id="cadence"></div><h2 id="question"></h2><p id="intro"></p>
 <div class="row"><label>Search this collection<input id="q" type="search" placeholder="Place, name or identifier"></label><label style="flex-grow:2">Record to follow<select id="series"></select></label><label id="pair">Compare on the same chart<select id="other"></select></label><label id="window" hidden>Archive month<select id="month"></select></label></div>

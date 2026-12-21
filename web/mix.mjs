@@ -3,6 +3,7 @@ import { linkedNames, origin } from "./tools.mjs";
 const clean = (s) =>
   fold(s)
     .replaceAll("₂", "2")
+    .replace(/\b(b\.c|a\.b|s\.k|m\.b|o\.n|q\.c|n\.[bslut]|p\.e(?:\.i)?|y\.t)\b\.?/g, s => s.replaceAll(".", ""))
     .replace(/[^\p{L}\p{N}]+/gu, " ")
     .trim();
 // Match whole words and their beginnings, so rain finds rainfall without

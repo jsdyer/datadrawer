@@ -48,9 +48,10 @@ def draw(style, palette, points, clock, breaks, labels, slug, legend, *, whole=F
     ]
     add = bits.append
 
-    def text(x, y, s, anchor="middle", size=17):
+    def text(x, y, s, anchor="middle", size=17, *, fit=None):
+        limit = f' textLength="{fit}" lengthAdjust="spacingAndGlyphs"' if fit else ""
         add(
-            f'<text x="{x:.2f}" y="{y:.2f}" text-anchor="{anchor}" font-size="{size}">{escape(str(s))}</text>'
+            f'<text x="{x:.2f}" y="{y:.2f}" text-anchor="{anchor}" font-size="{size}"{limit}>{escape(str(s))}</text>'
         )
 
     def rect(x, y, w, h, c):
@@ -202,11 +203,25 @@ def draw(style, palette, points, clock, breaks, labels, slug, legend, *, whole=F
             for t in clock
         ]
         if legend:
-            rect(left, 19, 28, 4, a)
-            text(left + 36, 27, legend[0], "start")
-            for j in (0, 12, 24):
-                rect(290 + j, 19, 7, 4, b)
-            text(329, 27, legend[1], "start")
+            # Keep full names in the 49-unit header. Allow for wider capitals
+            # and use two baselines if either name could run into its neighbour.
+            def budget(name, size=17):
+                return sum(size if c.isupper() or c in "mw" else size - 6 for c in name)
+
+            stacked = left + 36 + budget(legend[0]) > 278 or 329 + budget(legend[1]) > W - 12
+            for i, name in enumerate(legend):
+                x = left if stacked or i == 0 else 290
+                baseline = (18, 41)[i] if stacked else 27
+                if i == 0:
+                    rect(x, baseline - 8, 28, 4, a)
+                else:
+                    for j in (0, 12, 24):
+                        rect(x + j, baseline - 8, 7, 4, b)
+                start = x + (39 if stacked or i else 36)
+                space = W - 12 - start
+                size = 16 if stacked else 17
+                fit = space if budget(name, size) > space else None
+                text(start, baseline, name, "start", size, fit=fit)
         for col, c in enumerate((a, b)[: len(points[0]) - 1], 1):
             run = []
 

@@ -177,6 +177,7 @@ def check_wall(page, url):
     page.select_option("#shelf", "saved")
     page.reload()
     expect(card).to_have_attribute("data-slug", "ferry")
+    expect(card.locator(".difference")).to_contain_text("34,756")
     with page.expect_download(timeout=30000) as dl:
         card.get_by_text("Save image").click()
     assert dl.value.path().read_bytes()[:4] == b"\x89PNG"

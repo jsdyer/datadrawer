@@ -40,6 +40,13 @@ Try Nova Scotia all-items inflation in October 2026. Open Release Receipt to che
 Search DigitalNZ and switch between Images and Newspapers. Choose a decade and select Compare saved counts to follow catalogue changes over time.
 <!-- /coolcode:guide -->
 
+## Finding and keeping charts
+
+- **Browse subjects** opens the directory of chart collections. Search a subject, collection or publisher there, or type a place or chart title in the main search. Choose a collection to narrow a broad search. [Halifax in List view](https://coolcode.ca/datadrawer/?q=Halifax&layout=list) shows 40 results at a time without loading the plots. Open one and use Back to return to the list.
+- **Guided tours** follows a question across four charts. Try [A day in Halifax](https://coolcode.ca/datadrawer/?tour=halifax) or [From dial-up to today](https://coolcode.ca/datadrawer/?tour=web). Use the date shortcuts below a plot to check the question. The opening chart on a fresh wall comes from the tour selections.
+- **Expand** opens one chart with its sources and a print option. On charts with a date slider, zoom in or step one reading at a time. To revisit a comparison, pin one date, choose another and press **Save**. **Saved** restores those dates when available. Choose **Update saved dates** to change them. The saved chart list and dates stay in local browser storage. Older favourites without a stored date open at the chart’s highlighted reading. A chart link with specific dates takes priority.
+- **More** includes the full archive, comparisons, exhibits, source directories and monthly discoveries. The archive includes records that do not have a chart on the wall. Scroll mode retains the wall filters and starts with public sources. Return to Grid for the wider set of sources.
+
 ## Interactive exhibits
 
 [Choose a question](https://coolcode.ca/datadrawer/explore/) or follow an exhibit link from a chart or archive record. The exhibits use published source data and work without an account.
@@ -162,6 +169,8 @@ Every 30 days the collector calls the [DigitalNZ API](https://digitalnz.org/deve
 The December 18, 2026 review uses detailed Equipment labels for tent and RV stays. Twelve RV comparisons have fewer than five bookings on at least one of the three weekends. The chart leaves those comparisons blank and keeps earlier captures for review.
 
 ## Expand or customize
+
+Edit the tour entries in `web/tours.mjs`. Give each tour a stable id, title, description and stops using chart slugs from `web/stories.json`, with a question and optional exact period keys from the chart. The directory and counts come from the feed index. Missing stops are omitted, and a tour needs two available charts. Update the itinerary checks in `tests/tours.test.mjs` when adding tours. This needs no extra collection. Run the tests and offline build below, preview the links in `dist/`, then publish via the main branch Pages workflow. DM Sans and Space Grotesk ship locally with their OFL licences in `web/fonts/`.
 
 For the five reviewed Canadian exports, update the source URLs and SHA-256 pins in the relevant `web/data/<id>/about.json` only after checking the revised edition, its terms, the series definition and the original publisher files. Set `reviewed` to the actual UTC review time. Keep the feed URL, minimum periods, labels and matching entries in `web/stories.json` in sync. Run `python3 scripts/review_canadian_exports.py --only iqaluiteggs`, substituting `borderstandards`, `ssctarget`, `bcclosures` or `albertaprograms`. Omit `--only` for all five. Add `--local-root ..` for offline builds of sibling tools. Review the saved figures and any changes to previous editions, run the tests and offline build, then publish main. The scheduled collector preserves these dated reviews.
 

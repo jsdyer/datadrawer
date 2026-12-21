@@ -1,0 +1,170 @@
+.printCard .caption .ddExpand {
+  display:inline-flex;
+  align-items:center;
+  gap:.38rem;
+  margin-inline-start:auto;
+  padding:.4rem .58rem;
+  border:1px solid #d8dff4;
+  border-radius:.55rem;
+  color:#3143a2;
+  background:#f4f6ff;
+  font:inherit;
+  font-size:.8rem;
+  line-height:1.3;
+  letter-spacing:normal;
+  text-transform:none;
+  transition:background .15s, color .15s;
+}
+.ddExpand::before {
+  content:"";
+  width:.95rem;
+  height:.95rem;
+  background:currentColor;
+  mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M3 8V3h5m4 0h5v5m0 4v5h-5m-4 0H3v-5' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/contain no-repeat;
+}
+.printCard .caption .ddExpand:hover {
+  background:#3649b7;
+  border-color:#3649b7;
+  color:white;
+  box-shadow:none;
+}
+.ddFocus .caption .ddExpand, .ddCitation { display:none }
+@media screen {
+  html:has(.ddFocus[open]) { overflow:hidden }
+}
+.ddFocus {
+  width:min(96vw,62rem);
+  max-width:none;
+  max-height:94vh;
+  max-height:94dvh;
+  padding:0;
+  border:none;
+  border-radius:1.25rem;
+  background:white;
+  color:#132348;
+  box-shadow:0 18px 100px #07143366;
+  overscroll-behavior:contain;
+  scroll-padding-block:5rem 1rem;
+}
+.ddFocus::backdrop { background:#081532ab; backdrop-filter:blur(5px) }
+.ddFocus .printCard { border-radius:0; box-shadow:none; margin:0 }
+.ddFocus .headInk { padding-bottom:.5rem }
+.ddFocus .printCard h2 { min-height:0; color:#14224b; font-size:clamp(1.55rem,3.5vw,2.35rem) }
+.ddFocusBar {
+  position:sticky;
+  top:0;
+  z-index:5;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  flex-wrap:wrap;
+  gap:.45rem;
+  padding:.7rem 1.15rem;
+  color:white;
+  background:#14224b;
+}
+.ddFocusBar strong { margin-right:auto; font-size:1.06rem }
+.ddFocusBar button, .ddSteps button {
+  font-size:.9rem;
+  border-radius:.6rem;
+  padding:.5rem .85rem;
+  min-height:40px;
+  line-height:1.25;
+  color:#3143a2;
+  border:1px solid #d8dff4;
+  background:#f0f3fb;
+}
+.ddFocusBar button {
+  color:white;
+  border-color:#6776a0;
+  background:#223566;
+}
+.ddFocusBar button:hover, .ddFocusBar button[aria-pressed=true] {
+  background:#e1fc77;
+  color:#14224b;
+  border-color:transparent;
+  box-shadow:none;
+}
+.ddFocusBar button:last-child { color:#14224b; background:white }
+.ddFocusBar button:last-child:hover { background:#e1fc77 }
+.ddViewport.zoomed { overflow:auto; max-height:52vh; max-height:52dvh }
+.ddViewport.zoomed .picture { width:200%; touch-action:auto }
+.ddSteps {
+  display:grid;
+  grid-template-columns:auto minmax(0,1fr) auto;
+  align-items:center;
+  gap:.8rem;
+  margin:.55rem 0 .25rem;
+}
+.ddSteps input { min-width:0; accent-color:#3649b7 }
+.ddSteps button:enabled:hover { color:white; background:#3649b7; box-shadow:none }
+.ddHint { margin-bottom:.75rem }
+.ddFocus .readout { color:#132348; font-size:1.15rem }
+.ddFocus .jumps button { border-color:#c0cbe0; color:#24376b }
+.ddFocus .jumps button:last-child { color:#14224b; background:#e1fc77; border-color:#c3dd60 }
+.ddFocus .jumps button[aria-pressed=true] { color:white; background:#3649b7; border-color:#3649b7 }
+.ddFocus .difference:not(:empty) { color:#124d46; background:#e2f7ef; border-radius:.6rem }
+.ddFocus .difference a { color:#075e54 }
+@media (max-width:38rem) {
+  .ddFocus { width:100vw; max-height:100dvh; border-radius:.85rem }
+  .ddFocusBar strong { display:none }
+  .ddFocusBar { padding:.55rem .65rem }
+  .ddFocusBar button, .ddSteps button { font-size:.82rem; padding:.48rem .55rem }
+  .ddSteps { gap:.45rem }
+}
+@media print {
+  body:has(.ddFocus[open]) > :not(.ddFocus),
+  .ddFocus .ddFocusBar, .ddFocus .ddSteps, .ddFocus .ddHint,
+  .ddFocus .related, .ddFocus .actions, .ddFocus .follow, .ddFocus details,
+  .ddFocus .lower > :not(.readout,.difference,.byline,p) { display:none !important }
+  .ddFocus::backdrop { display:none; background:none }
+  .ddFocus[open], .ddFocus .printCard, .ddFocus .ddViewport.zoomed,
+  .ddFocus .ddViewport.zoomed .picture {
+    display:block;
+    position:static;
+    width:100%;
+    height:auto;
+    max-height:none;
+    overflow:visible;
+    box-shadow:none;
+    border:none;
+    padding:0;
+    margin:0;
+  }
+  .ddFocus .ddViewport.zoomed .picture { position:relative }
+  .ddFocus .printCard { break-inside:auto }
+  .ddFocus .marker:not([hidden]) { display:block !important; print-color-adjust:exact }
+  .ddFocus .printCard .ink { padding:.5rem 0 }
+  .ddFocus .printCard h2 { font-size:20pt }
+  .ddFocus .printCard p { font-size:10pt }
+  .ddFocus :is(.exPanel, .exFoot) {
+    padding:0;
+    margin:.35rem 0;
+    font-size:10pt;
+    border:0;
+    background:none;
+    print-color-adjust:exact;
+  }
+  .ddFocus .exFoot .exButtons { display:none }
+  .ddFocus .exPanel :is(label,strong,small), .ddFocus .exFoot small {
+    margin:.24rem 0;
+    line-height:1.25;
+    font-size:10pt;
+  }
+  .ddFocus .exPanel label:has(select) {
+    display:grid;
+    grid-template-columns:minmax(5em, auto) minmax(0, 1fr);
+    align-items:center;
+    gap:.6rem;
+  }
+  .ddFocus .exPanel select { margin:0; min-height:0; padding:0; border:0; appearance:none }
+  .ddFocus .exPanel canvas { max-height:35vh; object-fit:contain }
+  .ddFocus .exPanel :is(.exPair, .exSun, .exWeek), .ddFocus .exFoot { break-inside:avoid }
+  .ddFocus .ddCitation {
+    display:block;
+    border-top:1px solid #a2aec6;
+    padding-top:.65rem;
+    font-size:9pt;
+    overflow-wrap:anywhere;
+  }
+}

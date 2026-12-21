@@ -100,3 +100,13 @@ test("hands-on filters combine with public sources and guessing", () => {
     set[1],
   ]);
 });
+
+test("punctuation in provincial initials does not split them into single letters", () => {
+  const index = prepare({groups, cards:[
+    {k:"a", title:"BC and N.S.", slug:"regions"},
+    {k:"a", title:"Buy cars", slug:"cars"},
+  ]});
+  for (const q of ["BC","B.C.","NS","N.S."]) {
+    assert.deepEqual(match(index,{q},new Set()).map(c => c.slug),["regions"]);
+  }
+});

@@ -1,0 +1,157 @@
+/* A single catalogue drawer. Its header and context stay in view while the
+   collection list scrolls independently of the charts underneath. */
+html:has(#chartDirectory[open]) {overflow:hidden}
+#chartDirectory {
+  --dir-ink:#132348;
+  --dir-accent:#3649b7;
+  --dir-line:#d2dbed;
+  --dir-muted:#4a5a77;
+  margin:0 0 0 auto;
+  padding:0;
+  border:0;
+  width:min(48rem,100%);
+  max-width:none;
+  height:100vh;
+  height:100dvh;
+  max-height:none;
+  background:#f0f3fb;
+  color:var(--dir-ink);
+  font:inherit;
+  box-shadow:-8px 0 64px #08113135;
+  text-align:left;
+  line-height:1.4;
+  color-scheme:light;
+}
+#chartDirectory::backdrop {background:#09173699}
+#chartDirectory[open] {display:flex;flex-direction:column;overflow:hidden}
+#chartDirectory :is(.dd-head,.dd-actions,.dd-scroll) {padding-inline:clamp(1rem,4.5vw,1.75rem)}
+#chartDirectory :is(h2,h3,strong,p,small) {margin:0;color:inherit;font-family:inherit}
+#chartDirectory button {
+  font:inherit;
+  font-weight:700;
+  color:inherit;
+  text-align:left;
+  border-radius:.65rem;
+  min-height:2.75rem;
+  padding:.65rem .8rem;
+  border:1px solid var(--dir-line);
+  background:white;
+  box-shadow:none;
+  letter-spacing:normal;
+  cursor:pointer;
+}
+#chartDirectory button:hover {border-color:var(--dir-accent);background:#f8faff}
+#chartDirectory button:focus-visible {outline:3px solid var(--dir-accent);outline-offset:2px}
+#chartDirectory .dd-head {
+  background:#14224b;
+  display:grid;
+  grid-template-columns:minmax(0,1fr) auto;
+  align-items:center;
+  gap:0 .8rem;
+  padding-block:1.3rem;
+  color:#fff;
+}
+#chartDirectory h2 {font-size:clamp(1.4rem,4vw,1.9rem);letter-spacing:-.03em;line-height:1.1;outline:none}
+#chartDirectory .dd-count {color:#d6e2ff;font-size:.89rem}
+#chartDirectory .dd-close {
+  grid-area:1/2/3;
+  background:#ffffff0f;
+  border-color:#8997ba;
+  width:2.75rem;
+  padding:0;
+  color:white;
+  font-size:1.74rem;
+  font-weight:400;
+  text-align:center;
+}
+#chartDirectory .dd-close:hover {background:#ffffff26}
+#chartDirectory :is(.dd-close,#directoryQuery):focus-visible {outline:3px solid #e1fc77;outline-offset:2px}
+#chartDirectory .dd-search {grid-column:1/-1;position:relative;margin-top:1rem}
+#chartDirectory .dd-search::before, #chartDirectory .dd-search::after {
+  content:"";position:absolute;pointer-events:none;color:#32466b;top:50%;
+}
+#chartDirectory .dd-search::before {
+  left:1rem;width:.78rem;height:.78rem;border-radius:50%;border:2px solid;transform:translateY(-64%);
+}
+#chartDirectory .dd-search::after {
+  left:1.8rem;width:.5rem;height:2px;background:currentColor;transform:translateY(.38rem) rotate(45deg)
+}
+#chartDirectory #directoryQuery {
+  width:100%;margin:0;padding:.75rem .75rem .75rem 2.8rem;
+  border:0;border-radius:.56rem;background:white;color:var(--dir-ink);font:inherit;font-size:1rem;
+}
+#chartDirectory #directoryQuery::placeholder {color:var(--dir-muted);opacity:1}
+#chartDirectory .dd-actions:not([hidden]) {
+  display:flex;justify-content:space-between;gap:.45rem;align-items:center;
+  padding-block:.7rem;border-bottom:1px solid var(--dir-line);background:white;font-size:.92rem;
+}
+#chartDirectory .dd-back {border-color:transparent;color:var(--dir-accent);padding-inline:.25rem}
+#chartDirectory .dd-apply {background:#e1fc77;border-color:#bccf64;color:#132348;text-align:center}
+#chartDirectory .dd-apply:hover {border-color:var(--dir-ink);background:#ecffa3}
+#chartDirectory .dd-scroll {flex:1;overflow-y:auto;overscroll-behavior:contain;padding-block:1rem max(1rem,env(safe-area-inset-bottom));scroll-padding-block:.55rem}
+#chartDirectory .dd-status {font-size:.91rem;margin-bottom:.78rem;color:var(--dir-muted)}
+#chartDirectory .dd-tiles {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.75rem}
+#chartDirectory .dd-subject {
+  --icon:#3649b7;
+  --tab:#e3e7ff;
+  display:grid;
+  grid-template-columns:auto minmax(0,1fr) auto;
+  grid-template-rows:auto auto 1fr;
+  align-items:center;
+  gap:.08rem .7rem;
+  padding:1rem;
+  font-size:1.03rem;
+}
+#chartDirectory .dd-subject:nth-child(4n+2) {--icon:#08796d;--tab:#d7f6ed}
+#chartDirectory .dd-subject:nth-child(4n+3) {--icon:#8a3b19;--tab:#ffe6d6}
+#chartDirectory .dd-subject:nth-child(4n+4) {--icon:#6f338b;--tab:#f1e0ff}
+#chartDirectory .dd-subject svg {
+  grid-row:1/3;background:var(--tab);stroke:var(--icon);fill:none;stroke-width:1.8;
+  stroke-linecap:round;stroke-linejoin:round;width:2.65rem;height:2.65rem;padding:.48rem;border-radius:.7rem;
+}
+#chartDirectory .dd-subject::after,#chartDirectory .dd-collection::after {
+  content:"";width:.45rem;height:.45rem;transform:rotate(45deg);
+  border-right:2px solid var(--dir-accent);border-top:2px solid var(--dir-accent);margin-right:.12rem;
+}
+#chartDirectory .dd-subject::after {grid-area:1/3/3}
+#chartDirectory .dd-subject strong {line-height:1.22}
+#chartDirectory small {display:block;font-weight:400;font-size:.825rem;color:var(--dir-muted)}
+#chartDirectory .dd-examples {
+  align-self:start;grid-column:1/-1;display:block;font-size:.83rem;color:#405171;
+  font-weight:400;line-height:1.34;margin-top:.5rem;padding-top:.5rem;border-top:1px dashed var(--dir-line);
+}
+#chartDirectory h3 {font-size:1.12rem;margin:1rem 0 .55rem}
+#chartDirectory .dd-collection {
+  display:grid;align-items:center;grid-template-columns:minmax(0,1fr) auto auto;
+  gap:.75rem;width:100%;border-radius:0;border-block-end-width:0;padding:.85rem 1rem;
+}
+#chartDirectory .dd-collection:not(.dd-collection + .dd-collection) {border-radius:.7rem .7rem 0 0}
+#chartDirectory .dd-collection:last-child {border-bottom-width:1px;border-bottom-left-radius:.7rem;border-bottom-right-radius:.7rem}
+#chartDirectory .dd-collection small {margin-top:.15rem}
+#chartDirectory .dd-topic {display:block;color:#08796d;font-size:.795rem;margin-bottom:.15rem}
+#chartDirectory .dd-number {color:var(--dir-accent);font-size:.88rem;font-variant-numeric:tabular-nums}
+#chartDirectory .dd-collection:focus-visible {position:relative;z-index:1}
+@media(max-width:640px) {
+  #chartDirectory .dd-tiles {grid-template-columns:minmax(0,1fr);gap:.6rem}
+  #chartDirectory .dd-head {padding-block:1rem;row-gap:.2rem}
+  #chartDirectory .dd-count {font-size:.77rem}
+  #chartDirectory .dd-search {margin-top:.62rem}
+  #chartDirectory .dd-subject {padding:.8rem;font-size:1rem}
+  #chartDirectory .dd-examples {border:0;padding:0;margin-top:.25rem;font-size:.8rem}
+  #chartDirectory .dd-collection {padding:.8rem;gap:.5rem;font-size:.93rem}
+  #chartDirectory .dd-collection small {font-size:.79rem}
+  #chartDirectory .dd-number {font-size:.79rem}
+  #chartDirectory .dd-actions:not([hidden]) {font-size:.85rem}
+}
+@media(max-height:460px) {
+  #chartDirectory .dd-head {padding-block:.45rem}
+  #chartDirectory .dd-search {margin-top:.2rem}
+  #chartDirectory .dd-count {display:none}
+  #chartDirectory .dd-actions:not([hidden]) {padding-block:.25rem}
+  #chartDirectory .dd-scroll {padding-top:.5rem}
+}
+@media(prefers-reduced-motion:no-preference) {
+  #chartDirectory[open] {animation:dd-index-open .18s ease-out}
+  @keyframes dd-index-open {from {transform:translateX(2rem);opacity:.5}}
+}
+@media print {#chartDirectory[open]{display:none}}

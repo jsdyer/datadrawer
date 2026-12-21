@@ -1,0 +1,47 @@
+"""Navigation across the chart directory, list, tours and feed."""
+
+from playwright.sync_api import expect
+
+
+def check_explorer(page, url):
+    page.goto(url, timeout=90000)
+    page.click("#browseIndex")
+    page.fill("#directoryQuery", "CATSA")
+    page.locator(".dd-collection").first.click()
+    expect(page.locator("#chartDirectory")).to_be_hidden()
+    expect(page.locator("#tally")).to_contain_text("Airport screening queues")
+    assert "group=checkpointtime" in page.url
+    page.click("#clearWall")
+    page.click("#openTours")
+    page.click('[data-tour="halifax"]')
+    expect(page.locator("#prints > article")).to_have_count(1)
+    page.locator(".tourDates button").first.click()
+    expect(page.locator(".readout")).to_contain_text("2019-07")
+    page.click(".guideSteps button:last-child")
+    expect(page.locator("#prints > article")).to_have_attribute("data-slug", "stanfield-boardings")
+    page.go_back()
+    expect(page.locator("#prints > article")).to_have_attribute("data-slug", "ferry")
+    page.click(".guideTop button")
+    page.click('[data-example="ferry"]')
+    expect(page.locator("#q")).not_to_be_focused()
+    page.click("#asList")
+    rows = page.locator("#prints .chartRow")
+    expect(rows).to_have_count(40)
+    expect(page.locator("#prints img")).to_have_count(0)
+    page.click("#loadMore")
+    expect(rows).to_have_count(80)
+    slug = rows.nth(46).get_attribute("data-slug")
+    rows.nth(46).click()
+    expect(page.locator("#prints > article").first).to_have_attribute("data-slug", slug)
+    page.go_back()
+    expect(rows).to_have_count(80)
+    expect(rows.nth(46)).to_have_attribute("data-slug", slug)
+    page.select_option("#collectionFilter", "halifax")
+    expect(rows.first).to_be_visible()
+    assert "group=halifax" in page.url and "q=Halifax" in page.url
+    page.click("#openStream")
+    expect(page.locator("#exitStream")).to_have_attribute("href", "?q=Halifax&group=halifax")
+    page.click("#exitStream")
+    expect(page.locator("#q")).to_have_value("Halifax")
+    expect(page.locator("#collectionFilter")).to_have_value("halifax")
+    assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")

@@ -14,10 +14,20 @@ import { totals } from "./nz-decades.mjs";
 import { readCard, chartCSV } from "./wall-data.mjs";
 import { comparePanel } from "./world.mjs";
 
-let stopStream, loading, searchTimer;
+import { attachFocus } from "./focus.mjs";
+import { listRow, setupExplorer, setupMenu } from "./explorer.mjs";
+
+let stopStream, loading, searchTimer, explorer;
+const fields = ["q", "topic", "period", "shelf"];
+const dateKey = "coolcode:datadrawer:bookmarks";
+let bookmarks = new Map();
+try {
+  bookmarks = new Map(JSON.parse(localStorage.getItem(dateKey)));
+} catch {}
 function savedCount() {
   const n = saved.size;
-  $("savedWall").textContent = n ? "Saved (" + n + ")" : "Saved charts";
+  $("savedCount").textContent = n ? "Saved (" + n + ")" : "Saved";
+  $("savedWall").setAttribute("aria-label", n ? n + " saved charts" : "Saved charts");
 }
 const storage = "coolcode:datadrawer:prints",
   grid = $("prints"),
@@ -205,6 +215,9 @@ function buildCard(host, c, d, options = {}) {
   let selected = -1,
     baseline = null;
   const comparable = c.slug !== "groundhog" && !d.other && d.points.length > 1;
+  const explicit = c.slug === p.card && (p.at || p.pin);
+  const bookmark = !explicit && !options.date && !p.guess && p.shelf === "saved" &&
+    saved.has(c.slug) && bookmarks.get(c.slug);
   const seasonal = comparable && g.rate === "month" && !stream;
   const yearAgo = button("Compare with last year", () => {
     const i = previousYear(d.points, selected);
@@ -227,6 +240,7 @@ function buildCard(host, c, d, options = {}) {
       (baseline === null ? "" : "&pin=" + encodeURIComponent(d.points[baseline][0]));
     permalink.href = cardURL + query;
     title.firstChild.href = permalink.href;
+    savedLabel();
     flag.hidden = baseline === null || baseline === selected;
     pin.textContent = baseline === null ? "Pin date" : "Unpin";
     pin.setAttribute("aria-pressed", String(baseline !== null));
@@ -267,7 +281,7 @@ function buildCard(host, c, d, options = {}) {
     profile?.update(i);
 
     options.select?.(d.points[i][0]);
-    for (const b of jumps.querySelectorAll("[data-point]"))
+    for (const b of body.querySelectorAll(".jumps [data-point], .tourDates [data-point]"))
       b.setAttribute("aria-pressed", String(+b.dataset.point === i));
     slider.value = i;
     const row = d.points[i],
@@ -435,13 +449,19 @@ function buildCard(host, c, d, options = {}) {
     permalink = link("Chart link", target(c.slug)),
     msg = el("small");
   msg.setAttribute("role", "status");
-  const save = button("", () => {
-    if (saved.has(c.slug)) saved.delete(c.slug);
-    else saved.add(c.slug);
+  function persist(keep) {
+    if (!keep) {
+      saved.delete(c.slug);
+      bookmarks.delete(c.slug);
+    } else {
+      saved.add(c.slug);
+      if (comparable) bookmarks.set(c.slug, reading());
+    }
     try {
+      localStorage.setItem(dateKey, JSON.stringify([...bookmarks]));
       localStorage.setItem(storage, JSON.stringify([...saved]));
-      msg.textContent = saved.has(c.slug)
-        ? "In My saved charts on this browser."
+      msg.textContent = keep
+        ? comparable ? "Chart and selected dates saved in this browser." : "Chart saved in this browser."
         : "Removed from saved charts.";
     } catch {
       msg.textContent =
@@ -449,9 +469,18 @@ function buildCard(host, c, d, options = {}) {
     }
     savedLabel();
     savedCount();
-    if (p.shelf === "saved") render();
+    if (!keep && p.shelf === "saved") render();
+  }
+  const save = button("", () => persist(!saved.has(c.slug)));
+  const update = button("Update saved dates", () => persist(true));
+  const reading = () => ({
+    at: d.points[selected]?.[0],
+    pin: baseline === null ? "" : d.points[baseline][0],
   });
   function savedLabel() {
+    const current = reading(), stored = bookmarks.get(c.slug);
+    update.hidden = !comparable || !saved.has(c.slug) ||
+      (current.at === stored?.at && current.pin === stored?.pin);
     save.textContent = saved.has(c.slug) ? "★ Saved" : "☆ Save";
     save.setAttribute("aria-pressed", String(saved.has(c.slug)));
   }
@@ -495,7 +524,7 @@ function buildCard(host, c, d, options = {}) {
     msg.textContent = nz ? "CSV includes the counts and dates for this category."
       : "CSV includes all plotted periods, series IDs, units and sources.";
   });
-  actions.append(save, exportValues, download, copy, permalink);
+  actions.append(save, update, exportValues, download, copy, permalink);
   if (nz) {
     const json = button("Download JSON", () => {
       saveCSV(c.slug + ".json", JSON.stringify(totals(c.id, d.points, g.checked), null, 2), "application/json");
@@ -534,10 +563,27 @@ function buildCard(host, c, d, options = {}) {
       yearAgo.className = "yearAgo";
       jumps.after(yearAgo);
     }
-    if (p.card === c.slug && p.pin) {
-      const index = d.points.findIndex(r => r[0] === p.pin);
+    const pinned = (p.card === c.slug && p.pin) || bookmark?.pin;
+    if (pinned) {
+      const index = d.points.findIndex(r => r[0] === pinned);
       if (index >= 0) baseline = index;
       else msg.textContent = "The pinned date is unavailable. No comparison was made.";
+    }
+  }
+  if (c.tourDates?.length) {
+    const dates = el("div", null, "tourDates");
+    for (const key of c.tourDates) {
+      const i = d.points.findIndex(([t]) => t === key);
+      if (i < 0) continue;
+      const label = g.rate === "month" ? new Date(key + "-01T00:00:00Z")
+        .toLocaleDateString("en-CA", {month:"short", year:"numeric", timeZone:"UTC"}) : dateText(key, g.rate);
+      const jump = button(label, () => inspect(i));
+      jump.dataset.point = i;
+      dates.append(jump);
+    }
+    if (dates.childElementCount) {
+      dates.prepend(el("strong", "In this tour"));
+      slider.after(dates);
     }
   }
   if (stream) {
@@ -608,7 +654,7 @@ function buildCard(host, c, d, options = {}) {
       link("Keep scrolling through different subjects →", "?stream=1"),
     );
   }
-  const requested = options.date || (c.slug === p.card ? p.at : null);
+  const requested = options.date || (c.slug === p.card && p.at) || bookmark?.at;
   let i = d.points.findIndex((r) => r[0] === requested);
   if (requested && i < 0) {
     baseline = null;
@@ -674,10 +720,14 @@ async function fill(node, c, options = {}) {
       else actions.append(scroll);
       body.append(actions);
       node.replaceChildren(head, body);
+      if (!options.next && !p.guess) attachFocus(node, c);
       return;
     }
     if (p.guess) puzzle(node, c, d, (host) => buildCard(host, c, d));
-    else buildCard(node, c, d, options);
+    else {
+      buildCard(node, c, d, options);
+      if (!options.next) attachFocus(node, c);
+    }
   } catch (e) {
     if (options.signal?.aborted) return;
     node.replaceChildren(
@@ -697,7 +747,19 @@ async function fill(node, c, options = {}) {
 }
 function more(focus = false) {
   const first = shown;
-  for (const c of order.slice(shown, shown + batch)) {
+  const list = grid.classList.contains("chartList");
+  const size = list ? 40 : batch;
+  for (const c of order.slice(shown, shown + size)) {
+    if (list) {
+      const route = {...p, layout:"", card:c.slug, at:"", pin:""};
+      grid.append(listRow(c, url(route), () => {
+        p = route;
+        change();
+        showResults();
+      }));
+      shown++;
+      continue;
+    }
     const a = el("article", null, "printCard");
     a.dataset.slug = c.slug;
     a.append(el("p", "Loading chart…", "ink"));
@@ -707,7 +769,7 @@ function more(focus = false) {
   }
   $("loadMore").hidden = shown >= order.length;
   $("loadMore").textContent =
-    "Show " + Math.min(batch, order.length - shown) + " more ↓";
+    "Show " + Math.min(size, order.length - shown) + " more ↓";
   if (focus && grid.children[first]) {
     const n = grid.children[first];
     n.tabIndex = -1;
@@ -716,9 +778,15 @@ function more(focus = false) {
   }
   history.replaceState({ seed, shown, offset }, "");
 }
-function url() {
+function showResults(withFilters = false) {
+  const host = p.tour ? $("tourGuide") : withFilters ? $("wallFilters") : $("wallStatus");
+  host.tabIndex = -1;
+  host.focus({preventScroll:true});
+  host.scrollIntoView({block:"start"});
+}
+function url(state = p) {
   const q = new URLSearchParams();
-  for (const [key, v] of Object.entries(p)) if (v) q.set(key, v);
+  for (const [key, v] of Object.entries(state)) if (v) q.set(key, v);
   if (offset) {
     q.set("seed", seed);
     q.set("skip", offset);
@@ -762,18 +830,11 @@ function render(restore = batch) {
     $("extra").before(topic);
   $("position").textContent = "";
   $("blind").hidden = stream;
-  $("openStream").href =
-    "?" +
-    new URLSearchParams({
-      stream: "1",
-      ...Object.fromEntries(
-        ["q", "group", "period", "topic", "shelf"]
-          .filter((k) => p[k])
-          .map((k) => [k, p[k]]),
-      ),
-    });
-  $("clearWall").href = stream ? "?stream=1" : "./";
-  $("exitStream").href = p.shelf === "world" ? "?shelf=world" : "./";
+  const context = Object.fromEntries(
+    [...fields, "group"].filter(k => p[k]).map(k => [k,p[k]]));
+  $("openStream").href = "?" + new URLSearchParams({stream:"1", ...context});
+  $("clearWall").href = stream ? "?stream=1" : p.layout === "list" ? "?layout=list" : "./";
+  $("exitStream").href = Object.keys(context).length ? "?" + new URLSearchParams(context) : "./";
   filters(stream && $("filterStream").getAttribute("aria-expanded") === "true");
   observer?.disconnect();
   const retail = !stream && retailSearch(p.q);
@@ -787,9 +848,22 @@ function render(restore = batch) {
     related.append(el("strong", exhibits.length === 1 ? "Related exhibit" : "Related exhibits"));
     for (const { label, url } of exhibits) related.append(link(label + " →", url));
   }
-  const matched = match(cards, p, saved);
-  const deck = stream ? explore(matched, seed) : mix(matched, seed);
-  $("quickFind").hidden = stream || !!(p.q || p.card || p.group || p.shelf || p.guess || p.topic || p.period);
+  const stop = explorer.guide(p);
+  if (!stop) p.tour = "";
+  const list = !stream && !stop && !p.guess && p.layout === "list";
+  grid.classList.toggle("chartList", list);
+  const all = stop ? [stop] : match(cards, p.group && !stream ? {...p,group:""} : p, saved);
+  const matched = p.group && !stream && !stop ? all.filter(c => c.k === p.group) : all;
+  explorer.refine(p, all, list);
+  const deck = stop ? [stop] : stream ? explore(matched, seed) : mix(matched, seed);
+  $("quickFind").hidden = stream || !!stop || !!(p.q || p.card || p.group || p.shelf || p.guess || p.topic || p.period);
+  // Open with one story from the tours. Keep the rest of the deal and every
+  // filtered search, stream and shared shuffle in their usual order.
+  if (!$("quickFind").hidden && !offset) {
+    const pick = explorer.opening(seed);
+    const slot = pick ? deck.indexOf(pick) : -1;
+    if (slot > 0) deck.unshift(...deck.splice(slot, 1));
+  }
   if (offset >= deck.length) offset = 0;
   order = deck.slice(offset).concat(deck.slice(0, offset));
   const pin = order.findIndex((c) => c.slug === p.card);
@@ -821,7 +895,7 @@ function render(restore = batch) {
         : order[0]?.group.origin?.title || "Saved collection filter";
     $("tally").prepend(el("strong", label + " · "));
   }
-  $("tally").append(
+  if (!list) $("tally").append(
     el(
       "span",
       p.guess
@@ -840,7 +914,7 @@ function render(restore = batch) {
   $("blind").setAttribute("aria-pressed", String(!!p.guess));
   $("blind").textContent = p.guess ? "✓ Guess first" : "Guess first";
   $("clearWall").hidden = !Object.entries(p).some(
-    ([k, v]) => k !== "stream" && v,
+    ([k, v]) => !["stream", "layout"].includes(k) && v,
   );
   $("remix").disabled = order.length < 2;
   $("shuffle").disabled = order.length < 2;
@@ -892,7 +966,7 @@ function render(restore = batch) {
     more();
   } while (shown < Math.min(restore, order.length));
   // A few screens load naturally. Then let the reader reach the footer.
-  if ("IntersectionObserver" in window) {
+  if (!list && "IntersectionObserver" in window) {
     observer = new IntersectionObserver(
       (entries) => {
         if (
@@ -915,10 +989,9 @@ function restore() {
   const q = new URLSearchParams(location.search);
   p = Object.fromEntries(
     [
-      "q",
-      "topic",
-      "period",
-      "shelf",
+      ...fields,
+      "layout",
+      "tour",
       "group",
       "card",
       "at",
@@ -929,11 +1002,13 @@ function restore() {
       "via",
     ].map((k) => [k, q.get(k) || ""]),
   );
+  p.layout = p.layout === "list" ? "list" : "";
   p.stream = p.stream === "1" ? "1" : "";
   p.sources = p.stream && p.sources === "all" ? "all" : "";
   if (p.stream) p.guess = "";
-  else p.via = "";
-  for (const id of ["q", "topic", "period", "shelf"]) $(id).value = p[id];
+  if (p.tour && (p.stream || p.guess || p.group || fields.some(k => p[k]))) p.tour = "";
+  if (!p.stream) p.via = "";
+  for (const id of fields) $(id).value = p[id];
   seed =
     history.state?.seed ??
     (q.has("seed") ? Number(q.get("seed")) >>> 0 : random());
@@ -941,12 +1016,21 @@ function restore() {
   render(history.state?.shown || batch);
 }
 async function start() {
+  setupMenu();
   const [index, quiz] = await Promise.all([
     get("./feed/index.json"),
     get("./endings.json").catch(() => []),
   ]);
   cards = prepare(index);
   rounds = quiz;
+  explorer = setupExplorer(cards, (updates, fresh = false) => {
+    if (fresh) p = Object.fromEntries(Object.keys(p).map(key => [key, ""]));
+    Object.assign(p, updates);
+    for (const id of fields) $(id).value = p[id];
+    if (!("layout" in updates)) offset = 0;
+    change();
+    if (fresh) showResults(!p.tour);
+  });
   for (const t of [...new Set(cards.map((c) => c.group.topic))].sort())
     $("topic").add(new Option(t, t));
   $("extra").onclick = () =>
@@ -978,10 +1062,13 @@ async function start() {
   $("wallFilters").onsubmit = (e) => {
     e.preventDefault();
     if (searchTimer) change(false);
+    $("q").blur();
+    if (!p.stream) showResults();
   };
   $("loadMore").onclick = () => more(true);
-  for (const id of ["q", "topic", "period", "shelf"])
+  for (const id of fields)
     $(id).addEventListener(id === "q" ? "input" : "change", () => {
+      p.tour = "";
       p[id] = $(id).value;
       p.card = p.at = p.pin = "";
       if (id === "topic" || id === "q") p.group = "";
@@ -999,10 +1086,11 @@ async function start() {
       p.at = p.pin = "";
       offset = 0;
       change();
-      $("q").focus({preventScroll:true});
+      showResults(true);
     };
   }
   $("blind").onclick = () => {
+    p.tour = "";
     p.guess = p.guess ? "" : "1";
     p.card = p.at = p.pin = "";
     offset = 0;

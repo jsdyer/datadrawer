@@ -74,6 +74,10 @@ with sync_playwright() as p:
         assert chart["captured"] == args["captured"] and chart["pin"] == ["2025-10"]
         assert chart["card"] == ["p-4f8455fde6b85ca8"]
         check_play(page,url,out,width)
+        from explorer_check import check_explorer
+        check_explorer(page,url)
+        from focus_check import check_focus
+        check_focus(page,url)
         check_wall(page,url)
         check_stream(page,url)
         check_profiles(page,url)

@@ -80,6 +80,32 @@ class Feed(unittest.TestCase):
             insight(points, ["a", "b", "c", "d"], "people", "test", ["A", "Other"]),
         )
 
+    def test_paired_legend_preserves_names_and_plot_positions(self):
+        points = [["2020-01", 20, 45], ["2021-01", 32, 31], ["2022-01", 46, 27]]
+
+        def plot(names):
+            svg, pos = draw(
+                "line", "ice", points, [0, 1, 2], set(), ["2020", "2021", "2022"], "test", names
+            )
+            keys = [
+                el for el in ElementTree.fromstring(svg).findall("{*}text")
+                if float(el.attrib["y"]) < 49
+            ]
+            self.assertEqual([el.text for el in keys], names)
+            return [float(el.attrib["y"]) for el in keys], pos
+
+        y, expected = plot(["Canada", "Norway"])
+        self.assertEqual(y[0], y[1])
+        for names in (
+            ["Medicare Advantage and other health plans", "Original Medicare"],
+            ["All items", "Food and non-alcoholic drinks"],
+            ["All projects with Canadian participants", "Two or more Canadian organisations"],
+        ):
+            with self.subTest(names=names):
+                y, pos = plot(names)
+                self.assertGreaterEqual(y[1] - y[0], 20)
+                self.assertEqual(pos, expected)
+
     def test_stories(self):
         s = json.loads((root / "web/stories.json").read_text())
         self.assertEqual(len({r["slug"] for r in s["stories"]}), len(s["stories"]))
