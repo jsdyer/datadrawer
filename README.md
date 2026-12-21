@@ -251,6 +251,10 @@ To expand the topics, edit the Research Ledger collector's TOPICS list and publi
 
 [Compare countries](https://coolcode.ca/datadrawer/compare-places/?topic=world) uses the full archived annual observations from World Bank Indicators. Choose two economies or regional groups, pick a span and switch between values and relative change. The chart leaves missing years blank. It needs positive baseline values for both series. [Glasgow and Edinburgh](https://coolcode.ca/datadrawer/compare-places/?topic=homes&a=S12000049&b=S12000036) appear under G and E. Search for Scotland to see its council areas.
 
+The World Bank’s 16 December 2026 edition explicitly leaves 102 previously numeric observations blank. The CSV and the [World Development Indicators API](https://api.worldbank.org/v2/country/all/indicator/FP.CPI.TOTL.ZG?source=2&format=json&per_page=20000&date=1960:2025) agreed on 12 inflation, 86 manufacturing and four remittance gaps. To reproduce the comparison, use source 2 and substitute `NV.IND.MANF.ZS` or `BX.TRF.PWKR.DT.GD.ZS` for the other indicators. Match the edition date, economy and year. The API lists the low-income aggregate as XM and the CSV uses LIC. The current API may serve a later edition.
+
+The archive preserves the older values. Each reviewed gap carries a null value in the new edition and remains blank on the chart. `WDI_REVIEW` in `scripts/drawers/historical.py` lists the exact cells and SHA-256 hashes of the uncompressed CSVs. A later file can keep an existing blank. Missing rows, missing fields and new gaps still stop publication of that collection.
+
 See the [directory review](docs/directory-review.md), [new connections](https://coolcode.ca/datadrawer/tool-apis/?scope=recent) and [optional registrations](https://coolcode.ca/datadrawer/tool-apis/?scope=signup). The chart register counts only direct Data Drawer calls.
 
 ### Saved APIs and publisher files

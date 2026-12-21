@@ -46,7 +46,29 @@ def statewide(directory, fetch, url, temperature):
         raise ValueError("Missing NOAA states")
 
 
-def records(meta, fetch, *, offline=False):
+# The WDI 2026-12-16 CSV and source 2 JSON both explicitly blanked these
+# former readings. Pin the first transition to the uncompressed source file.
+# Later editions may keep a blank, but a restored value must be reviewed again
+# if it disappears. A missing year, row or truncated cell is never a blank.
+WDI_REVIEW = {
+    "FP.CPI.TOTL.ZG": (
+        "da40493a9c5c4a7c3c6cb123089906ae9e86486387dba9a3841207f8c2cf5780",
+        {"THA": (1963,), "JOR": (1986,), "NPL": range(2017, 2026), "LBY": (2025,)},
+    ),
+    "NV.IND.MANF.ZS": (
+        "a907522f03da1d4e540bb4eacf24c11ddd72bf2770510a761d510e9469ca8062",
+        {"BRA": range(1960, 1979), "TZA": range(1990, 2004), "LDC": range(1993, 1996),
+         "LIC": range(1996, 2026), "CAF": (*range(2009, 2019), 2022, 2023),
+         "MKD": range(2018, 2026)},
+    ),
+    "BX.TRF.PWKR.DT.GD.ZS": (
+        "9b07887ee54c2b4db39f1a23310aceec83c06b5be718a804c6beed28bbeeab2a",
+        {"TZA": (1978,), "IBD": (1988,), "ARB": (2008,), "TMN": (2017,)},
+    ),
+}
+
+
+def records(meta, fetch, *, offline=False, wdi_blanks=None):
     if meta.get("reader") == "canadian_life":
         from drawers.canadian_life import records as life_records
         yield from life_records(meta, fetch)
@@ -335,13 +357,24 @@ def records(meta, fetch, *, offline=False):
                 for n in z.namelist()
                 if n.startswith("API_" + meta["indicator"] + "_")
             )
-            lines = z.read(name).decode("utf-8-sig").splitlines()
+            raw = z.read(name)
+            digest, reviewed = WDI_REVIEW.get(meta["indicator"], (None, {}))
+            reviewed_file = bool(reviewed) and sha(raw) == digest
+            lines = raw.decode("utf-8-sig").splitlines()
             start = next(
                 i for i, l in enumerate(lines) if l.startswith('"Country Name"')
             )
             for x in csv.DictReader(lines[start:]):
                 if x["Indicator Code"] != meta["indicator"]:
                     raise ValueError("Wrong indicator")
+                code = x["Country Code"]
+                if wdi_blanks is not None:
+                    for year in reviewed.get(code, ()):
+                        if x.get(str(year)) == "":
+                            key = (f"{year}-01", code)
+                            if key in wdi_blanks:
+                                raise ValueError("Duplicate World Bank blank")
+                            wdi_blanks[key] = (x["Country Name"], reviewed_file)
                 for t, v in x.items():
                     if t and re.fullmatch(r"\d{4}", t) and v:
                         yield t, row(
@@ -400,7 +433,8 @@ def collect_source(meta, seed, index, errors):
         return get(url, 120000000) if body is None else get(url, 120000000, body=body)
 
     groups = defaultdict(list)
-    for t, r in records(meta, fetch, offline=seed is not None):
+    wdi_blanks = {}
+    for t, r in records(meta, fetch, offline=seed is not None, wdi_blanks=wdi_blanks):
         if meta["period"] == "year":
             t += "-01"
         groups[t].append(r)
@@ -429,6 +463,13 @@ def collect_source(meta, seed, index, errors):
                 # Both complete rankings were validated. A name may leave the list.
                 continue
             previous = files[name][v["hash"]]["rows"]
+            if wdi_blanks:
+                for prior in previous:
+                    code = prior["id"]
+                    blank = wdi_blanks.get((t, code))
+                    if blank and (blank[1] or prior["value"] is None):
+                        groups[t].append(row(code, blank[0], None,
+                            f"{meta['indicator']} · {code} · Blank in World Bank file"))
             if meta.get("reader") == "crawl":
                 current = {r["id"]: {x[0] for x in r["profile"]} for r in groups.get(t, [])}
                 for r in previous:

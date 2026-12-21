@@ -176,3 +176,48 @@ class International(unittest.TestCase):
             source = "independentSources" if d.get("independent") else "publicSources"
             self.assertEqual(cfg[source][k], d["url"])
             self.assertFalse(k in cfg["independentSources"] and k in cfg["publicSources"])
+
+    def test_reviewed_wdi_blanks_require_the_exact_download_and_cell(self):
+        import io
+        import zipfile
+        from archive import sha
+        from archive_integrity import check_replacement
+
+        indicator = "FP.CPI.TOTL.ZG"
+        meta = dict(id="annualcpi", indicator=indicator, feed="https://api.worldbank.org/",
+                    period="year", retain_coverage=True)
+        index = dict(latest={"1963-01": dict(file="1960s.json", hash="old")})
+        header = '"Country Name","Country Code","Indicator Code","1962","1963"\n'
+        main = f'"Canada","CAN","{indicator}","1","2"\n'
+        thai = f'"Thailand","THA","{indicator}","3",""\n'
+        main += f'"United States","USA","{indicator}","7","8"\n'
+        reviewed = header + main + thai
+
+        def load(csv):
+            contents = io.BytesIO()
+            with zipfile.ZipFile(contents, "w") as z:
+                z.writestr(f"API_{indicator}_DS2.csv", csv)
+            with patch.object(historical, "get", return_value=contents.getvalue()):
+                return list(historical.collect_source(meta, None, index, []))[-1][2]
+
+        with tempfile.TemporaryDirectory() as tmp, patch.object(
+            historical, "DATA", Path(tmp)
+        ), patch.dict(historical.WDI_REVIEW, {indicator: (sha(reviewed), {"THA": (1963,)})}):
+            path = Path(tmp) / "annualcpi/1960s.json"
+            before = [dict(id="THA", name="Thailand", value=7)]
+            save(path, [dict(hash="old", rows=before)])
+            after = load(reviewed)
+            self.assertIsNone(after[-1]["value"])
+            self.assertEqual(check_replacement(before, after, "1963-01"), 1)
+            later = reviewed.replace('"1"', '"4"')
+            with self.assertRaisesRegex(ValueError, "Missing previously"):
+                load(later)
+            # A later file may repeat an explicit blank only while it is still blank.
+            save(path, [dict(hash="old", rows=after)])
+            self.assertEqual(load(later), after)
+            self.assertEqual(load(later.replace('"3",""', '"3","0"'))[-1]["value"], 0)
+            for malformed in (header + main, later.replace('"3",""', '"3"'),
+                              later.replace('"4","2"', '"4",""'),
+                              later.replace('"THA"', '"XXX"')):
+                with self.subTest(file=malformed), self.assertRaisesRegex(ValueError, "Missing previously"):
+                    load(malformed)
