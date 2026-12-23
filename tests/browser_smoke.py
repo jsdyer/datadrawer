@@ -247,6 +247,7 @@ with sync_playwright() as p:
         page.wait_for_selector("#plot svg")
         assert "Bank of Japan" in page.inner_text("#source-note")
         assert "CAD" in page.inner_text("#readings") and "JPY share" in page.inner_text("#readings")
+        page.get_by_text("View the numbers", exact=True).click()
         assert "MACCV2@01 / MACCV2" in page.inner_text("#values")
         export = page.locator("#csv").evaluate("async a => (await fetch(a.href)).text()")
         assert "JP-10000_denomination_value" not in export and "JP-10000_total_notes_value" not in export
