@@ -1,4 +1,4 @@
-"""Check annual banknote alignment, source definitions and the two currency scales."""
+"""Check year-end alignment, source definitions and public banknote fields."""
 
 from pathlib import Path
 import json
@@ -8,6 +8,7 @@ from unittest.mock import patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 from drawers import bojcompare as b
+from archive_integrity import check_edition
 
 
 def canada():
@@ -43,7 +44,7 @@ def collect(records=None, latest=None):
 
 
 class BanknoteTests(unittest.TestCase):
-    def test_year_end_shares_use_published_totals_and_full_local_values(self):
+    def test_year_end_shares_publish_amounts_only_for_canada(self):
         periods = collect()
         self.assertEqual(sorted(periods), [f"{year}-01" for year in range(1978, 1983)])
         self.assertNotIn("JP-10000", periods["1981-01"])
@@ -51,9 +52,25 @@ class BanknoteTests(unittest.TestCase):
         self.assertNotIn("JP-2000", year)
         ca, jp = year["CA-100"], year["JP-10000"]
         self.assertEqual((ca["value"], ca["amount"], ca["total"], ca["currency"]), (60, 60_000, 100_000, "CAD"))
-        self.assertEqual((jp["value"], jp["amount"], jp["total"], jp["currency"]),
-                         (81, 81_000_000_000, 100_000_000_000, "JPY"))
+        self.assertEqual((jp["value"], jp["currency"], jp["series"]), (81, "JPY", "MACCV2@01"))
+        self.assertFalse({"amount", "total"} & jp.keys())
+        self.assertNotIn("81,000", jp["detail"])
         self.assertIn("December 31, 1982", ca["detail"])
+
+    def test_japanese_archive_rejects_raw_values_and_excess_precision(self):
+        doc = japan()
+        doc["RESULTSET"][0]["VALUES"]["VALUES"][1] = 1001
+        jp = collect({"CA":canada(), "JP":doc})["1982-01"]["JP-10000"]
+        self.assertEqual(jp["value"], 80.92)
+        meta = dict(id="banknotes", period="year", labels={jp["id"]: jp["name"]},
+                    sources=[dict(key="JP", source="JP")])
+        def check(item):
+            check_edition(meta, "1982-01", "https://www.bankofcanada.ca/", [item], "2026-12-13T00:00:00Z")
+        check(jp)
+        for change in (dict(amount=810), dict(total=1001), dict(detail="JPY 810 of 1001"),
+                       dict(value=80.919081), dict(series="MACCV2@05")):
+            with self.assertRaisesRegex(ValueError, "calculated shares"):
+                check(dict(jp, **change))
 
     def test_two_thousand_yen_starts_only_when_reported(self):
         doc = japan()

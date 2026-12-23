@@ -246,7 +246,11 @@ with sync_playwright() as p:
         pick_topic("banknotes")
         page.wait_for_selector("#plot svg")
         assert "Bank of Japan" in page.inner_text("#source-note")
-        assert "CAD" in page.inner_text("#readings") and "JPY" in page.inner_text("#readings")
+        assert "CAD" in page.inner_text("#readings") and "JPY share" in page.inner_text("#readings")
+        assert "MACCV2@01 / MACCV2" in page.inner_text("#values")
+        export = page.locator("#csv").evaluate("async a => (await fetch(a.href)).text()")
+        assert "JP-10000_denomination_value" not in export and "JP-10000_total_notes_value" not in export
+        assert "CA-100_denomination_value" in export and "JPY,MACCV2@01" in export
         pick_topic("births")
         page.wait_for_selector("#plot svg")
         page.select_option("#a","CA-ON")

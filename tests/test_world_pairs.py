@@ -41,7 +41,13 @@ class Comparisons(TestCase):
                 percent, amount, total, currency, code = result["places"]["CA-100"]["2025-01"]
                 self.assertAlmostEqual(percent, 100 * amount/total, places=7)
                 self.assertEqual((currency, code), ("CAD", "K1H"))
-                self.assertEqual(result["places"]["JP-10000"]["2025-01"][3], "JPY")
+                self.assertEqual(result["places"]["JP-10000"]["2025-01"],
+                                 [92.53, None, None, "JPY", "MACCV2@01"])
+                for code, years in result["places"].items():
+                    if code.startswith("JP-"):
+                        for share, amount, total, currency, source in years.values():
+                            self.assertEqual((share, amount, total, currency), (round(share, 2), None, None, "JPY"))
+                            self.assertTrue(source.startswith("MACCV2"))
             elif topic == "municipal":
                 v = result["places"]["CA-5915022"]["2020-01"]
                 self.assertAlmostEqual(v[0], 100 * v[1]/v[2], delta=0.005)

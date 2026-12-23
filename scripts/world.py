@@ -29,7 +29,8 @@ def series(base, topic):
                     raise ValueError(f"Invalid {code} in {month}")
                 point = [value]
                 if topic == "banknotes":
-                    point.extend([r["amount"], r["total"], r["currency"], r["series"]])
+                    amounts = (None, None) if code.startswith("JP-") else (r["amount"], r["total"])
+                    point.extend([*amounts, r["currency"], r["series"]])
                 if topic == "municipal":
                     groups[code] = r["scope"]
                     point.extend([r["numerator"], r["denominator"], r["currency"], r["fiscal_end"],

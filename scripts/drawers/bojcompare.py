@@ -80,16 +80,23 @@ def japan(doc, before):
     return years
 
 
+def japan_share(code, year, percentage, label, source):
+    """Publish only the original chart calculation. Keep MD05 inputs in memory."""
+    return row(f"JP-{JAPAN[code]}", label, round(percentage, 2),
+               f"Share of Japanese banknote value on December 31, {year} · MD05 {code} / MACCV2.",
+               currency="JPY", series=code, source=source)
+
+
 def collect_source(meta, seed, index, errors):
     before = int(now()[:4])
     editions = {}
-    settings = {"CA": (canada, 1978, CANADA, "CAD", 1000),
-                "JP": (japan, 1982, JAPAN, "JPY", 100_000_000)}
+    settings = {"CA": (canada, 1978, CANADA, "CAD"),
+                "JP": (japan, 1982, JAPAN, "JPY")}
     if sorted(s["key"] for s in meta["sources"]) != sorted(settings):
         raise ValueError("Both central banks are required")
     for spec in meta["sources"]:
         key = spec["key"]
-        parser, first, bills, currency, scale = settings[key]
+        parser, first, bills, currency = settings[key]
         payload = (seed / f"{key.lower()}.json").read_bytes() if seed else get(spec["url"], limit=1_000_000)
         years = parser(json.loads(payload), before)
         if len(years) < spec["minimum_years"] or sorted(years) != list(range(first, max(years) + 1)):
@@ -100,6 +107,10 @@ def collect_source(meta, seed, index, errors):
                 if total <= 0 or amount > total:
                     raise ValueError(f"Check the {currency} banknote total")
                 name = f"{key}-{bills[code]}"
+                if key == "JP":
+                    rows.append(japan_share(code, year, 100 * amount / total, meta["labels"][name], spec["source"]))
+                    continue
+                scale = 1000  # Valet K1 is reported in thousands of Canadian dollars.
                 detail = f"{currency} {amount*scale:,} out of {total*scale:,} in banknotes on December 31, {year}."
                 rows.append(row(name, meta["labels"][name], round(100 * amount / total, 9),
                                 detail, amount=amount*scale, total=total*scale, currency=currency,

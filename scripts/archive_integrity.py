@@ -84,6 +84,17 @@ def check_edition(meta, period, source, rows, observed):
     if not isinstance(observed, str) or datetime.fromisoformat(observed).tzinfo is None:
         raise ValueError(f"{period} has no zoned observation time")
     validate(rows, meta.get("signed", False))
+    if meta.get("id") == "banknotes":
+        from drawers.bojcompare import JAPAN, japan_share
+        # Check archived revisions as well as new captures before publication.
+        source_jp = next(s["source"] for s in meta["sources"] if s["key"] == "JP")
+        for item in rows:
+            key = item["id"]
+            if key.startswith("JP-"):
+                code, share = item.get("series"), item["value"]
+                if (code not in JAPAN or share is None or share > 100
+                        or item != japan_share(code, period[:4], share, meta["labels"][key], source_jp)):
+                    raise ValueError("Japanese banknotes must contain only calculated shares and source references")
     return bucket
 
 

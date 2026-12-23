@@ -31,11 +31,11 @@
   },
   "keywords": "banknotes bills cash currency money denomination paper polymer dollars yen Japan Canada Bank of Canada Bank of Japan BoC BOJ K1 MD05",
   "related": "",
-  "notes": "Each line shows one denomination’s share of the total face value of central bank notes outstanding on December 31. A single $100 bill carries as much value as five $20 bills. These shares cannot tell us how many notes people carry or how often they pay with cash. Coins are excluded. Canada’s K1K total includes retired Bank of Canada denominations still outstanding and excludes other issuers. Japan’s MACCV2 total includes older notes beyond the denominations listed. Japan’s breakdown starts in 1982 and its ¥2,000 series in 2000. Amounts are in local currency, rounded at source to thousands of Canadian dollars or hundreds of millions of yen.",
+  "notes": "Each line shows one denomination’s share of the total face value of central bank notes outstanding on December 31. A single $100 bill carries as much value as five $20 bills. These shares cannot tell us how many notes people carry or how often they pay with cash. Coins are excluded. Canada’s K1K total includes retired Bank of Canada denominations still outstanding and excludes other issuers. Japan’s MACCV2 total includes older notes beyond the denominations listed. Japan’s breakdown starts in 1982 and its ¥2,000 series in 2000. Divide the denomination value by the issuer’s total and multiply by 100. Japanese shares are rounded to two decimal places. For the original yen amounts, see the Bank of Japan’s MD05 series.",
   "url": "https://www.bankofcanada.ca/rates/banking-and-financial-statistics/bank-of-canada-note-liabilities-formerly-k1/",
-  "terms": "Bank of Canada terms and Bank of Japan non-commercial use with credit",
+  "terms": "Bank of Canada terms and Bank of Japan API notice",
   "licence": "https://www.bankofcanada.ca/terms/",
-  "attribution": "CoolCode calculated shares using Bank of Canada K1 and Bank of Japan MD05 figures, converting each source unit to dollars or yen. This service uses the API provided by the “Bank of Japan Time-Series Data Search.” The Bank of Japan does not guarantee the content of the service.",
+  "attribution": "CoolCode calculated shares using Bank of Canada K1 and Bank of Japan MD05 year-end figures. Japan’s percentages are rounded to two decimal places. This service uses the API provided by the “Bank of Japan Time-Series Data Search.” The Bank of Japan does not guarantee the content of the service.",
   "sources": [
     {
       "key": "CA",
@@ -52,7 +52,7 @@
       "url": "https://www.stat-search.boj.or.jp/api/v1/getDataCode?format=json&lang=en&db=MD05&startDate=198212&code=MACCV2,MACCV2%4001,MACCV2%4002,MACCV201D5,MACCV2%4003,MACCV2%4005",
       "source": "https://www.stat-search.boj.or.jp/ssi/cgi-bin/famecgi2?cgi=$nme_a000_en&lstSelection=MD05",
       "licence": "https://www.stat-search.boj.or.jp/ssi/docs/info/notice_en.html",
-      "terms": "Bank of Japan · attributed non-commercial statistics. API credit and release notice requested.",
+      "terms": "Bank of Japan terms · calculated shares only",
       "minimum_years": 44
     }
   ],

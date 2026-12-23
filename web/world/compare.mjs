@@ -319,9 +319,12 @@ export function toCSV(rows, topic, a, b, sources = []) {
     banknotes: ["denomination_value","total_notes_value","currency","source_code"],
     prices: ["index_year_ago","index_now","statcan_vector"],
   }[topic];
-  const detail = [a,b].map((code,i) => fields && rows[0]?.[i ? "y" : "x"].length > 1);
+  // Skip the two source amounts for Japan, including in older cached comparisons.
+  const start = [a,b].map((code,i) =>
+    !fields || !(rows[0]?.[i ? "y" : "x"].length > 1) ? 0 :
+      topic === "banknotes" && code.startsWith("JP-") ? 3 : 1);
   for (const [i,code] of [a,b].entries())
-    if (detail[i]) cols.push(...fields.map(k => code + "_" + k));
+    if (start[i]) cols.push(...fields.slice(start[i] - 1).map(k => code + "_" + k));
   if (topic === "cars") cols.push(a+"_count", b+"_count", "total_cars");
   if (topic === "mines")
     for (const code of [a,b]) cols.push(code+"_quantity", code+"_unit", code+"_provisional");
@@ -341,8 +344,8 @@ export function toCSV(rows, topic, a, b, sources = []) {
         x[0],
         y[0],
         delta,
-        ...(detail[0] ? x.slice(1) : []),
-        ...(detail[1] ? y.slice(1) : []),
+        ...(start[0] ? x.slice(start[0]) : []),
+        ...(start[1] ? y.slice(start[1]) : []),
         ...(topic === "cars" ? [x[1],y[1],x[2]] : []),
         ...(topic === "mines" ? [...x.slice(1), ...y.slice(1)] : []),
         ...(dated(topic)

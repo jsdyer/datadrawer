@@ -305,7 +305,8 @@ function start(data) {
       ? "guest nights"
       : "percentage points";
   const money = p => p[3] + " " + p[1].toLocaleString("en-CA") + " of " + p[2].toLocaleString("en-CA");
-  const detail = (p, code) => cash ? money(p) + " · " + p[4]
+  const detail = (p, code) => cash && p[3] === "JPY" ? "JPY share · " + p[4] + " / MACCV2"
+      : cash ? money(p) + " · " + p[4]
       : municipal ? money(p) + " · year ending " + p[4] +
         (p[5] ? " · preliminary" : "") + (p[6] === "reported" ? "" : " · sum of expense lines")
       : prices && p[3] ? p[3] + " · index " + p[1] + " to " + p[2]
