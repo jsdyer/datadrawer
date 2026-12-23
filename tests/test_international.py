@@ -177,6 +177,35 @@ class International(unittest.TestCase):
             self.assertEqual(cfg[source][k], d["url"])
             self.assertFalse(k in cfg["independentSources"] and k in cfg["publicSources"])
 
+    def test_reviewed_telecom_withdrawals(self):
+        for key, count in (("internet", 5), ("phones", 11), ("broadband", 9)):
+            indicator = read(DATA / key / "about.json")["indicator"]
+            digest, reviewed = historical.WDI_REVIEW[indicator]
+            self.assertRegex(digest, r"^[0-9a-f]{64}$")
+            self.assertEqual(sum(map(len, reviewed.values())), count)
+
+    def test_reviewed_vancouver_revision_requires_entire_month(self):
+        from archive_integrity import check_replacement
+        areas = ["Area unspecified", "Arbutus Ridge", "Downtown", "Dunbar-Southlands", "Fairview",
+                 "Grandview-Woodland", "Hastings-Sunrise", "Kensington-Cedar Cottage", "Kerrisdale",
+                 "Killarney", "Kitsilano", "Marpole", "Mount Pleasant", "Oakridge", "Renfrew-Collingwood",
+                 "Riley Park", "Shaughnessy", "Strathcona", "Sunset", "Victoria-Fraserview", "West End",
+                 "West Point Grey"]
+        counts = [3,14,50,24,15,17,44,52,7,20,22,16,13,26,31,22,5,3,34,22,19,17]
+        records = [dict(yearmonth="2022-10", geolocalarea=a, n=n) for a, n in zip(areas, counts)]
+        before = [dict(id="South Cambie", name="South Cambie", value=2)]
+
+        def load(data):
+            meta = read(DATA / "vanpermits/about.json")
+            return [r for _, r in historical.records(meta, lambda *_: json.dumps(data))]
+
+        after = load(records[::-1])
+        self.assertEqual(check_replacement(before, after, "2022-10"), 1)
+        self.assertEqual(after[-1]["value"], 476)
+        for partial in (records[:-1], [dict(records[0], n=1), *records[1:]]):
+            with self.assertRaisesRegex(ValueError, "Previously published row missing"):
+                check_replacement(before, load(partial), "2022-10")
+
     def test_reviewed_wdi_blanks_require_the_exact_download_and_cell(self):
         import io
         import zipfile
@@ -185,7 +214,7 @@ class International(unittest.TestCase):
 
         indicator = "FP.CPI.TOTL.ZG"
         meta = dict(id="annualcpi", indicator=indicator, feed="https://api.worldbank.org/",
-                    period="year", retain_coverage=True)
+                    period="year")
         index = dict(latest={"1963-01": dict(file="1960s.json", hash="old")})
         header = '"Country Name","Country Code","Indicator Code","1962","1963"\n'
         main = f'"Canada","CAN","{indicator}","1","2"\n'

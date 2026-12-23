@@ -86,8 +86,14 @@ def board(data, release):
                     active = node.get("id") == dataset
                 elif active and tag == "Series":
                     code = node.get("SERIES_NAME")
-                    if code in units and (node.get("UNIT") != units[code] or node.get("UNIT_MULT") != "1"):
-                        raise ValueError("Review changed Board units or index base")
+                    if code in units:
+                        # H.10 changed Number to Currency for the same daily
+                        # CAD quotation. Require both CAD identifiers on the new format.
+                        cad = release == "H10" and code == "RXI_N.B.CA" and (
+                            node.get("UNIT"), node.get("CURRENCY"), node.get("FX"), node.get("FREQ")
+                        ) == ("Currency", "CAD", "CAD", "9")
+                        if node.get("UNIT_MULT") != "1" or (node.get("UNIT") != units[code] and not cad):
+                            raise ValueError("Review changed Board units or index base")
                 elif active and tag == "Obs" and code in units:
                     if node.get("OBS_STATUS") == "ND":
                         continue

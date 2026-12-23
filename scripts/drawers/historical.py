@@ -51,6 +51,19 @@ def statewide(directory, fetch, url, temperature):
 # Later editions may keep a blank, but a restored value must be reviewed again
 # if it disappears. A missing year, row or truncated cell is never a blank.
 WDI_REVIEW = {
+    "IT.NET.USER.ZS": (
+        "acaf2c9e967557bd5bbdaf9c0100b8aec12bde0a31ed762932522b3f1576523c",
+        {"ZMB": (2019, 2020, 2021, 2023, 2024)},
+    ),
+    "IT.MLT.MAIN.P2": (
+        "e28c7d33466e4c2ad824792e640e2a841eaf5d4ee118d715de48a0d0e6c06c09",
+        {"NER": range(2019, 2023), "BGD": range(2021, 2024), "FJI": (2021, 2022),
+         "PLW": (2023,), "IRQ": (2023,)},
+    ),
+    "IT.NET.BBND.P2": (
+        "4dbc0d8d6463ef35a57fe3c769e66a22c6ed4f79e2f741a0c708cb6426e05200",
+        {"GBR": (2010,), "TZA": range(2016, 2022), "LBR": (2019, 2020)},
+    ),
     "FP.CPI.TOTL.ZG": (
         "da40493a9c5c4a7c3c6cb123089906ae9e86486387dba9a3841207f8c2cf5780",
         {"THA": (1963,), "JOR": (1986,), "NPL": range(2017, 2026), "LBY": (2025,)},
@@ -317,6 +330,10 @@ def records(meta, fetch, *, offline=False, wdi_blanks=None):
                     "BC Stats region " + x["Region"],
                 )
     elif k == "vanpermits":
+        # The revised Oct 2022 export removed South Cambie. On 2026-12-23
+        # the 476 distinct underlying permits independently matched all 22
+        # groups. Pin the complete grouped month, independent of file order.
+        reviewed = []
         totals = defaultdict(int)
         for x in json.loads(b):
             t = x["yearmonth"]
@@ -325,7 +342,12 @@ def records(meta, fetch, *, offline=False, wdi_blanks=None):
                 continue
             totals[t] += n
             name = x["geolocalarea"] or "Area unspecified"
+            if t == "2022-10":
+                reviewed.append((name, n))
             yield t, row(name, name, n, "Vancouver · local area")
+        if sha(dump(sorted(reviewed))) == "1f2268fc1b1f7b2b3b63f93d73c2245fb98a242dd6ea5bb926bfc3eaa99dbeff":
+            yield "2022-10", row("South Cambie", "South Cambie", None,
+                                 "No local-area entry in the revised 476-permit export")
         for t, n in totals.items():
             yield t, row("city", "Vancouver · all areas", n, "Sum across local areas")
     elif k in ("tpl", "loans", "cards"):
@@ -448,7 +470,7 @@ def collect_source(meta, seed, index, errors):
         seen = {r["id"] for rows in groups.values() for r in rows}
         if configured != seen:
             raise ValueError("Missing configured series")
-    if meta.get("retain_coverage") or meta.get("reader") in (
+    if meta.get("retain_coverage") or meta.get("indicator") in WDI_REVIEW or meta.get("reader") in (
         "fields_and_books", "tool_exports", "international"
     ):
         files = {}

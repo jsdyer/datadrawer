@@ -94,6 +94,12 @@ The normal scheduled collector uses public files for all eleven additions. To ch
 
 A publisher may withdraw or suppress a historical figure. When the same series and period change from a number (including zero) to an explicit blank, the historical check records the count in `newly_blank`. The chart leaves the gap in place. Check the source revision in the archive. A later successful check without further withdrawals clears the notice. Changing membership in ranked pet lists is excluded.
 
+### December 2026 source revisions
+
+The World Bank’s December 16 CSV files and its World Development Indicators API (source 2) both show withdrawals for 5 internet-use, 11 fixed-telephone and 9 fixed-broadband readings. The importer checks the exact downloaded CSV content and affected country-years before accepting a new gap. Previous editions stay in the archive.
+
+Vancouver revised October 2022 to 476 permits. A check of all 476 distinct permit records on December 23 matched the 22 published groups, including permits without a named area. South Cambie no longer has a separate entry. Only that reviewed set of counts can replace the earlier entry with a gap. The Federal Reserve’s H.10 file now labels the Canadian dollar rate as currency. The importer checks the Canadian currency codes, frequency and multiplier before using the new label.
+
 Source or identity checks can reject a new batch and retain the last accepted history. Regular series enforce declared intervals. A publisher can have genuine reporting gaps. Internal checks cannot independently establish that a publisher measured every figure correctly.
 
 ## Canadian comparisons

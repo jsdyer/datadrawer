@@ -33,20 +33,25 @@ LNS1 2020 Q01 8
             list(months([a], False))
 
     def test_board_holidays_and_unit_guard(self):
-        def sample(unit):
+        def sample(unit, attrs=""):
             out = io.BytesIO()
             with zipfile.ZipFile(out, "w") as z:
                 z.writestr("H10_data.xml", f"""
                 <DataSet id="H10" xmlns="urn:test">
-                  <Series SERIES_NAME="RXI_N.B.CA" UNIT="{unit}" UNIT_MULT="1">
+                  <Series SERIES_NAME="RXI_N.B.CA" UNIT="{unit}" UNIT_MULT="1" {attrs}>
                     <Obs OBS_STATUS="ND" OBS_VALUE="-9999" TIME_PERIOD="2020-01-01"/>
                     <Obs OBS_STATUS="A" OBS_VALUE="1.3" TIME_PERIOD="2020-01-02"/>
                   </Series>
                 </DataSet>""")
             return out.getvalue()
         self.assertEqual(board(sample("Number"), "H10")["RXI_N.B.CA"], {"2020-01-02": 1.3})
-        with self.assertRaises(ValueError):
-            board(sample("Percent"), "H10")
+        cad = 'CURRENCY="CAD" FX="CAD" FREQ="9"'
+        self.assertEqual(board(sample("Currency", cad), "H10"), board(sample("Number"), "H10"))
+        for unit, attrs in (("Percent", cad), ("Currency", ""), ("Currency", cad.replace("CAD", "USD", 1)),
+                            ("Currency", cad.replace('FX="CAD"', 'FX="JPY"')),
+                            ("Currency", cad.replace('FREQ="9"', 'FREQ="1"'))):
+            with self.subTest(attrs=attrs), self.assertRaises(ValueError):
+                board(sample(unit, attrs), "H10")
 
     def test_reject_unreviewed_feed_before_fetching(self):
         meta = dict(read(DATA / "loonie/about.json"), feed="https://example.org/series")
