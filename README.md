@@ -47,6 +47,12 @@ Search DigitalNZ and switch between Images and Newspapers. Choose a decade and s
 - **Expand** opens one chart with its sources and a print option. On charts with a date slider, zoom in or step one reading at a time. To revisit a comparison, pin one date, choose another and press **Save**. **Saved** restores those dates when available. Choose **Update saved dates** to change them. The saved chart list and dates stay in local browser storage. Older favourites without a stored date open at the chart’s highlighted reading. A chart link with specific dates takes priority.
 - **More** includes the full archive, comparisons, exhibits, source directories and monthly discoveries. The archive includes records that do not have a chart on the wall. Scroll mode retains the wall filters and starts with public sources. Return to Grid for the wider set of sources.
 
+### Computers for Schools Plus
+
+[Compare laptops and desktops](https://coolcode.ca/datadrawer/?card=computers-for-schools) or [download all four device types as CSV](https://coolcode.ca/datadrawer/data/cfsplus/figure-17.csv). The first year with more laptops than desktops was 2021–22. The chart uses the starting year of each fiscal year. [ISED’s 2023 evaluation](https://www.ised-isde.canada.ca/site/audits-evaluations/en/evaluation/evaluation-computers-schools-plus-cfs-and-computer-schools-intern-cfsi-programs) reports what program affiliates distributed. Figure 17 excludes the Connecting Families Initiative and gives separate figures for printers and monitors.
+
+To review a new edition, compare its scope and overlapping years with the text table in Figure 17. Keep the original fiscal years and column order in `web/data/cfsplus/figure-17.csv`, match the values and source links in `web/data/cfsplus/about.json`, and update the UTC review time. Run `python3 scripts/collect.py --only cfsplus --force` and follow the tests and publication steps below.
+
 ## Interactive exhibits
 
 [Choose a question](https://coolcode.ca/datadrawer/explore/) or follow an exhibit link from a chart or archive record. The exhibits use published source data and work without an account.

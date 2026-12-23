@@ -57,6 +57,17 @@ def check_canadian_exports(page, url):
 
 def check_wall(page, url):
     check_canadian_exports(page, url)
+    page.goto(url + "?card=computers-for-schools")
+    devices = page.locator('[data-slug="computers-for-schools"]').first
+    expect(devices.locator(".readout")).to_contain_text("25,699")
+    expect(devices.locator(".readout")).to_contain_text("23,154")
+    devices.locator("input[type=range]").press("ArrowLeft")
+    expect(devices.locator(".readout")).to_contain_text("29,051")
+    with page.expect_download() as transfer:
+        devices.get_by_role("link", name="All four device types (CSV)").click()
+    rows = list(csv.DictReader(transfer.value.path().read_text().splitlines()))
+    assert len(rows) == 6 and rows[0]["Fiscal Year"] == "2021-2022"
+    assert rows[0]["Printers"] == "12144" and rows[0]["Monitors"] == "1512"
     page.goto(url, timeout=90000)
     card = page.locator(".printCard").first
     card.locator(".readout, .exPanel").wait_for(timeout=60000)

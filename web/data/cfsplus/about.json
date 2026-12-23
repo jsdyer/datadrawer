@@ -1,0 +1,103 @@
+{
+  "id": "cfsplus",
+  "name": "Computers for Schools Plus device distribution",
+  "question": "When did Computers for Schools Plus distribute more laptops than desktops?",
+  "publisher": "Innovation, Science and Economic Development Canada",
+  "url": "https://www.ised-isde.canada.ca/site/audits-evaluations/en/evaluation/evaluation-computers-schools-plus-cfs-and-computer-schools-intern-cfsi-programs",
+  "region": "Canada",
+  "unit": "devices",
+  "labels": {
+    "laptop": "Laptops",
+    "desktop": "Desktops",
+    "printers": "Printers",
+    "monitors": "Monitors"
+  },
+  "default": "laptop",
+  "related": "",
+  "notes": "Each year marks the start of a Canadian fiscal year. In 2021–22 the program distributed 25,699 laptops and 23,154 desktops. ISED counted devices distributed by program affiliates and excluded the Connecting Families Initiative.",
+  "keywords": "Canada federal CFS+ ISED Computers for Schools Plus donated refurbished laptops desktops monitors printers technology education digital access",
+  "terms": "Government of Canada terms and conditions",
+  "licence": "https://www.canada.ca/en/transparency/terms.html",
+  "attribution": "Source · Innovation, Science and Economic Development Canada, Computers for Schools Plus evaluation (2023), Figure 17, text version.",
+  "adapter": "reviewed",
+  "feed": "https://www.ised-isde.canada.ca/site/audits-evaluations/en/evaluation/evaluation-computers-schools-plus-cfs-and-computer-schools-intern-cfsi-programs",
+  "period": "year",
+  "minutes": 0,
+  "cadence": "2023 evaluation · manual review",
+  "minimum_periods": 6,
+  "interval_months": 12,
+  "retain_coverage": true,
+  "complete_history": true,
+  "reviewed": "2026-12-23T04:39:18Z",
+  "federal_agencies": [
+    "Innovation, Science and Economic Development Canada"
+  ],
+  "figures": [
+    [
+      "2016-01",
+      "https://www.ised-isde.canada.ca/site/audits-evaluations/en/evaluation/evaluation-computers-schools-plus-cfs-and-computer-schools-intern-cfsi-programs",
+      {
+        "desktop": 60285,
+        "laptop": 18077,
+        "printers": 1515,
+        "monitors": 24867
+      },
+      "Fiscal 2016–17 · ISED Figure 17 · devices distributed"
+    ],
+    [
+      "2017-01",
+      "https://www.ised-isde.canada.ca/site/audits-evaluations/en/evaluation/evaluation-computers-schools-plus-cfs-and-computer-schools-intern-cfsi-programs",
+      {
+        "desktop": 44218,
+        "laptop": 19753,
+        "printers": 1026,
+        "monitors": 15117
+      },
+      "Fiscal 2017–18 · ISED Figure 17 · devices distributed"
+    ],
+    [
+      "2018-01",
+      "https://www.ised-isde.canada.ca/site/audits-evaluations/en/evaluation/evaluation-computers-schools-plus-cfs-and-computer-schools-intern-cfsi-programs",
+      {
+        "desktop": 33757,
+        "laptop": 24712,
+        "printers": 955,
+        "monitors": 13348
+      },
+      "Fiscal 2018–19 · ISED Figure 17 · devices distributed"
+    ],
+    [
+      "2019-01",
+      "https://www.ised-isde.canada.ca/site/audits-evaluations/en/evaluation/evaluation-computers-schools-plus-cfs-and-computer-schools-intern-cfsi-programs",
+      {
+        "desktop": 41552,
+        "laptop": 27602,
+        "printers": 646,
+        "monitors": 16901
+      },
+      "Fiscal 2019–20 · ISED Figure 17 · devices distributed"
+    ],
+    [
+      "2020-01",
+      "https://www.ised-isde.canada.ca/site/audits-evaluations/en/evaluation/evaluation-computers-schools-plus-cfs-and-computer-schools-intern-cfsi-programs",
+      {
+        "desktop": 30837,
+        "laptop": 29051,
+        "printers": 2877,
+        "monitors": 12961
+      },
+      "Fiscal 2020–21 · ISED Figure 17 · devices distributed"
+    ],
+    [
+      "2021-01",
+      "https://www.ised-isde.canada.ca/site/audits-evaluations/en/evaluation/evaluation-computers-schools-plus-cfs-and-computer-schools-intern-cfsi-programs",
+      {
+        "desktop": 23154,
+        "laptop": 25699,
+        "printers": 12144,
+        "monitors": 1512
+      },
+      "Fiscal 2021–22 · ISED Figure 17 · devices distributed"
+    ]
+  ]
+}

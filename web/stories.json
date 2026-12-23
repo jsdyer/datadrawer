@@ -223,7 +223,8 @@
       "releasecalendar",
       "uspatents",
       "oonivolume",
-      "ssctarget"
+      "ssctarget",
+      "cfsplus"
     ],
     "Money & public life": [
       "jobbank",
@@ -631,7 +632,8 @@
     "borderstandards": "Compare the two B.C. crossings in the same month. These percentages measure time within the service standard. They cannot tell you how many travellers waited or for how long. Pandemic restrictions affected travel.",
     "ssctarget": "The 60% target covers critical incidents under SSC control. May 2019 had no critical incidents, so its resolution rate is blank. The percentages describe monthly incident resolution. They cannot measure website uptime.",
     "bcclosures": "Count each date once across the provincial Highway 3 label, even if several updates mention a closure. Reports appeared on 29 of 30 dates in 2010 and 2016. A mention cannot establish closure duration or current road conditions.",
-    "albertaprograms": "Count each program ID once per edition from the 2021 rule change. September 2021 and March and June 2026 are missing. A listing can represent an agency. Changes alone cannot establish openings, closures or available spaces."
+    "albertaprograms": "Count each program ID once per edition from the 2021 rule change. September 2021 and March and June 2026 are missing. A listing can represent an agency. Changes alone cannot establish openings, closures or available spaces.",
+    "cfsplus": "Each year marks the start of a Canadian fiscal year. In 2021–22 the program distributed 25,699 laptops and 23,154 desktops. ISED counted devices distributed by program affiliates and excluded the Connecting Families Initiative."
   },
   "stories": [
     {
@@ -6565,6 +6567,24 @@
       "next": "iqaluit-eggs",
       "new_chart": true,
       "recent": true
+    },
+    {
+      "k": "cfsplus",
+      "id": "laptop",
+      "other": "desktop",
+      "slug": "computers-for-schools",
+      "title": "When did Computers for Schools Plus distribute more laptops than desktops?",
+      "label": "Refurbished computers distributed in Canada",
+      "names": [
+        "Laptops",
+        "Desktops"
+      ],
+      "note": "Each year marks the start of a Canadian fiscal year. In 2021–22 the program distributed 25,699 laptops and 23,154 desktops. ISED counted devices distributed by program affiliates and excluded the Connecting Families Initiative.",
+      "style": "line",
+      "palette": "night",
+      "next": "online",
+      "new_chart": true,
+      "recent": true
     }
   ],
   "publicSources": {
@@ -6846,7 +6866,8 @@
     "borderstandards": "https://open.canada.ca/data/en/dataset/000fe5aa-1d77-42d1-bfe7-458c51dacfef",
     "ssctarget": "https://open.canada.ca/data/en/dataset/62f76982-ee86-43f5-90d5-146d9eeeded1",
     "bcclosures": "https://catalogue.data.gov.bc.ca/dataset/historical-drivebc-events",
-    "albertaprograms": "https://open.canada.ca/data/en/dataset/e4ecb4fa-28b5-4abb-8c32-b2a76d2a6ee0"
+    "albertaprograms": "https://open.canada.ca/data/en/dataset/e4ecb4fa-28b5-4abb-8c32-b2a76d2a6ee0",
+    "cfsplus": "https://www.ised-isde.canada.ca/site/audits-evaluations/en/evaluation/evaluation-computers-schools-plus-cfs-and-computer-schools-intern-cfsi-programs"
   },
   "independentSources": {
     "papertitles": "https://openalex.org/",
@@ -7465,6 +7486,11 @@
       "default": "target",
       "kind": "Measure",
       "heading": "Compare result and target"
+    },
+    "cfsplus": {
+      "default": "desktop",
+      "kind": "Device type",
+      "heading": "Compare devices distributed by Computers for Schools Plus"
     }
   }
 }

@@ -525,6 +525,11 @@ function buildCard(host, c, d, options = {}) {
       : "CSV includes all plotted periods, series IDs, units and sources.";
   });
   actions.append(save, update, exportValues, download, copy, permalink);
+  if (c.k === "cfsplus") {
+    const devices = link("All four device types (CSV)", "./data/cfsplus/figure-17.csv");
+    devices.download = "computers-for-schools.csv";
+    exportValues.after(devices);
+  }
   if (nz) {
     const json = button("Download JSON", () => {
       saveCSV(c.slug + ".json", JSON.stringify(totals(c.id, d.points, g.checked), null, 2), "application/json");

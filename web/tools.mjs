@@ -1,5 +1,6 @@
 // Reviewed public destinations. Only carry identifiers supported by the receiving tool.
 const titles = {
+  retrocomputerstore: "Retro Computer Store",
   servicepromise: "Service Promise",
   borderpulse: "Border Pulse",
   depotfinder: "Depot Finder",
@@ -201,6 +202,10 @@ export function origin(k) {
   return typeof id === "string" ? { id, title: titles[id] } : null;
 }
 const guides = {
+  cfsplus: {
+    retrocomputerstore: "Browse historical Canadian computer prices in newspaper ads.",
+    broadbandatlas: "Explore internet coverage across Canada.",
+  },
   iqaluiteggs: { priceatlas: "Check the worksheet cells for a dozen large eggs or compare another community." },
   borderstandards: { borderpulse: "Compare this crossing with the same month a year earlier." },
   ssctarget: { servicepromise: "Check the monthly result against the fiscal year to date." },
