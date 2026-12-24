@@ -803,3 +803,20 @@ summary {
 #inputDirectory #updateFilter { display: block; width: 100%; max-width: 100%; }
 #inputDirectory h2 { margin-top: 0; }
 #inputDirectory summary { font-size: 1rem; }
+
+#stationStanding {
+  border-block: 1px solid #95b6ba;
+  margin-block: 1.2rem;
+  max-width: 46rem;
+}
+.stationLine {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: .2rem 1rem;
+  padding-bottom: .8rem;
+  margin-block: .8rem;
+  background: linear-gradient(to right, var(--fill, var(--gold)) var(--portion),
+    #375e68 var(--portion)) left bottom / 100% .5rem no-repeat;
+}
+.stationLine + .stationLine { --fill: #7fe2ca; }

@@ -21,7 +21,7 @@ import {
   download,
   svg,
 } from "./shared.mjs";
-import { latest, match, delta, changed, csv } from "./model.mjs";
+import { latest, match, delta, changed, csv, stationStanding } from "./model.mjs";
 async function start() {
   setupTrails();
   const reveal = () => {
@@ -550,6 +550,7 @@ async function start() {
       ),
     );
     if (other) $("legend").append(el("span", label(other), "otherLine"));
+    stationContext(b, id);
     bars(b, id);
     chart(b);
     limit = 35;
@@ -615,6 +616,37 @@ async function start() {
         ]),
         "text/csv",
       );
+  }
+  function stationContext(b, id) {
+    const box = $("stationStanding");
+    box.replaceChildren();
+    const result = k === "cstation" && stationStanding(b.rows, id);
+    box.hidden = !result;
+    if (!result) return;
+    const {station, rank, count, total, tied, pair, combined, gap} = result;
+    const share = (100 * station.value / total).toFixed(1);
+    box.append(
+      el("h3", station.name + " · " + date(b.period)),
+      el("p", (tied ? "Tied for rank " : "Rank ") + rank + " of " + count +
+        " stations · " + share + "% of " + fmt(total) + " recorded boardings."),
+    );
+    if (pair) {
+      const scale = Math.max(station.value, combined, 1);
+      for (const [title, value] of [[station.name, station.value],
+        [pair.map(r => r.name).join(" + "), combined]]) {
+        const line = el("div", null, "stationLine");
+        line.append(el("span", title), el("strong", fmt(value)));
+        line.style.setProperty("--portion", (100 * value / scale) + "%");
+        box.append(line);
+      }
+      box.append(el("p", gap === 0
+        ? station.name + " matched the next two stations combined."
+        : station.name + " recorded " + fmt(Math.abs(gap)) +
+          (gap > 0 ? " more" : " fewer") + " boardings than the next two stations combined."));
+    }
+    const note = el("p", "A rider who boards twice counts twice. ", "fine");
+    note.append(link("Calgary Transit station counts ↗", d.url));
+    box.append(note);
   }
   function bars(b, id) {
     const box = $("bars");

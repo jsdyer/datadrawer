@@ -196,6 +196,18 @@ def check(p, w):
             "document.querySelector('#credit').textContent.includes('City of Calgary')"
         )
         assert p.locator("#bars button, #chart circle").count() > 0
+        if p.locator('#series option[value="City Hall"]').count():
+            p.select_option("#series", "City Hall")
+            standings = p.locator("#stationStanding")
+            assert standings.is_visible()
+            before = standings.inner_text()
+            if "2025" in standings.locator("h3").inner_text():
+                assert "1,097,447 more" in before and "11.3%" in before
+                p.select_option("#series", "Somerset-Bridlewood")
+                assert "Rank 2 of 45" in standings.inner_text()
+            p.fill("#q", "City Hall")
+            assert standings.inner_text() == before
+            p.fill("#q", "")
 
     p.select_option("#scope", "")
     p.fill("#search", "")

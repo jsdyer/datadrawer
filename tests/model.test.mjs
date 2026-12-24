@@ -225,3 +225,24 @@ test("direct place matches stay ahead of unrelated rows sharing a collection key
     ["1", "2", "CAN002014", "CAN007008"],
   );
 });
+
+import { stationStanding } from "../web/model.mjs";
+test("station ranks use the complete year and only unambiguous pairs", () => {
+  const rows = [2385044, 5742168, 2259677, null, 0].map((value, i) => ({
+    id: String(i), name: String(i), value,
+  }));
+  const first = stationStanding(rows, "1");
+  assert.equal(first.rank, 1);
+  assert.equal(first.count, 4);
+  assert.equal(first.total, 10386889);
+  assert.equal(first.combined, 4644721);
+  assert.equal(first.gap, 1097447);
+  assert.equal(stationStanding(rows, "0").rank, 2);
+  assert.equal(stationStanding(rows, "3"), null);
+  assert.equal(stationStanding(rows, "4").pair, undefined);
+  rows[4].value = rows[2].value;
+  assert.equal(stationStanding(rows, "1").pair, undefined);
+  assert.equal(stationStanding(rows, "4").rank, 3);
+  assert.ok(stationStanding(rows, "2").tied);
+  assert.equal(stationStanding([{id:"0", value:0}], "0"), null);
+});
