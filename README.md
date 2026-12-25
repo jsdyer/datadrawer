@@ -98,7 +98,11 @@ A publisher may withdraw or suppress a historical figure. When the same series a
 
 The World Bank’s December 16 CSV files and its World Development Indicators API (source 2) both show withdrawals for 5 internet-use, 11 fixed-telephone and 9 fixed-broadband readings. The importer checks the exact downloaded CSV content and affected country-years before accepting a new gap. Previous editions stay in the archive.
 
-Vancouver revised October 2022 to 476 permits. A check of all 476 distinct permit records on December 23 matched the 22 published groups, including permits without a named area. South Cambie no longer has a separate entry. Only that reviewed set of counts can replace the earlier entry with a gap. The Federal Reserve’s H.10 file now labels the Canadian dollar rate as currency. The importer checks the Canadian currency codes, frequency and multiplier before using the new label.
+In the December 23 export, Vancouver revised October 2022 to 476 permits. A check of all 476 distinct permit records on December 23 matched the 22 published groups, including permits without a named area. That edition omitted South Cambie. Only that reviewed set of counts can replace the earlier entry with a gap.
+
+The December 25 check matched all 53,114 distinct permit numbers to the 2,752 published month and area groups. October 2022 now has 475 records, including two in South Cambie. [Compare the saved South Cambie editions](https://coolcode.ca/datadrawer/revisions/?drawer=vanpermits&period=2022-10&id=South%20Cambie&earlier=2&later=3). The three World Bank downloads matched the earlier CSV checksums, with the same 25 gaps in both the CSV and JSON. The archive still shows those gaps.
+
+The Federal Reserve’s H.10 file now labels the Canadian dollar rate as currency. The importer checks the Canadian currency codes, frequency and multiplier before using the new label.
 
 Source or identity checks can reject a new batch and retain the last accepted history. Regular series enforce declared intervals. A publisher can have genuine reporting gaps. Internal checks cannot independently establish that a publisher measured every figure correctly.
 
