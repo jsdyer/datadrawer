@@ -58,6 +58,8 @@ with sync_playwright() as p:
         page = c.new_page()
         errors = []
         page.on("pageerror", lambda e: errors.append(str(e)))
+        from network_check import check_network
+        check_network(page, url)
         check_digitalnz(page, url)
         from play_check import check_play
         from urllib.parse import parse_qs, urlsplit

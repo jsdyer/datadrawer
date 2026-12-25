@@ -35,7 +35,7 @@
 <dialog id="ways" aria-labelledby="waysTitle" class="drawerPanel">
 <div class="panelTop"><h2 id="waysTitle">Explore Data Drawer</h2><button type="button" aria-label="Close menu">Close ×</button></div>
 <nav id="directLinks" aria-label="Archive and activities"><a href="?view=archive#find">Search the full archive</a>
-<a href="./yearbook/">Compare years</a><a href="./yearbook/#guess">Guess the ending</a><a href="./changes/">Monthly discoveries</a></nav>
+<a href="./yearbook/">Compare years</a><a href="./yearbook/#guess">Guess the ending</a><a href="./changes/">Monthly discoveries</a><a href="?view=checks">How big is a web request?</a></nav>
 <nav class="exhibitStrip" aria-label="Featured exhibits">
 <a href="./revisions/?view=recent"><svg aria-hidden="true" viewBox="0 0 46 46"><rect x="4" y="4" width="31" height="31" rx="5" fill="#ffcd70"/><rect x="12" y="11" width="31" height="31" rx="5" fill="#a1e5d0"/><path d="M18 19h10m-10 7h19m-19 7h14" stroke="#133d44" stroke-width="4"/></svg><span><strong>What changed?</strong>Recent revisions</span></a>
 <a href="./life-in-minutes/"><svg aria-hidden="true" viewBox="0 0 46 46"><circle cx="23" cy="23" r="20" fill="#137269"/><path d="M23 23V3A20 20 0 0 1 40 33Z" fill="#ffcf69"/><path d="M23 8v15l11 7" stroke="#fff" fill="none" stroke-width="4"/></svg><span><strong>Life in Minutes</strong>Weekday vs. weekend</span></a>
@@ -147,10 +147,40 @@
 <div id="streamEnd" hidden><p>That’s the last chart in this mix.</p><button type="button" id="restartStream">Start a new shuffle</button> <a href="?stream=1">All subjects</a></div>
 <div class="nextPage"><button id="loadMore" hidden>Show more charts ↓</button><a href="#main">Back to top ↑</a></div>
 <footer><p>Explore <a href="?q=economic+history">US economic history and the Canadian dollar</a> using records from the publishing agencies.</p><p>Charts use the latest saved edition for each date. Each graph has its own scale. For collections checked throughout the day, the feed shows the latest saved month. Open the full archive for earlier checks, single readings, revisions and downloads.</p>
-<p><a href="/facts/data-drawer/">Facts and quiz</a> · <a id="archiveSearch" href="./?view=archive#find">Search the full archive</a> · <a href="./?view=archive#updates">Sources and update schedules</a> · <a href="./tool-apis/">Other tools’ APIs</a> · <a href="./changes/">Monthly discoveries and RSS</a> · <a href="./?view=archive#before">Before you move, buy or travel</a></p>
+<p><a href="?view=checks">What CoolCode downloads</a> · <a href="/facts/data-drawer/">Facts and quiz</a> · <a id="archiveSearch" href="./?view=archive#find">Search the full archive</a> · <a href="./?view=archive#updates">Sources and update schedules</a> · <a href="./tool-apis/">Other tools’ APIs</a> · <a href="./changes/">Monthly discoveries and RSS</a> · <a href="./?view=archive#before">Before you move, buy or travel</a></p>
 <p>Search runs here. Filtered URLs can include your words. Saved charts and the dates you save stay in this browser when storage is available. Guesses stay on this page. Opening a source visits its publisher.</p>
 <p>By Jeffrey Dyer · <a href="{{SOURCE_URL}}">Source code</a> · <a href="{{SOURCE_URL}}#readme">How the charts work</a> · {{ISSUE_LINK}}</p></footer>
 </main>
+<template id="checksView">
+<link rel="stylesheet" href="./checks.css">
+<main id="main" class="wrap checkSheet">
+<p><a href="./">← Data Drawer chart wall</a></p>
+<div class="eyebrow">Inside CoolCode · Network traffic</div>
+<h1>How big is a web request?</h1>
+<p>A request can fetch a tiny icon or a directory with thousands of records. Pick a dataset to see how much data crossed the network.</p>
+{{COMMITMENTS}}
+<section class="dark" aria-labelledby="sampleTitle">
+<h2 id="sampleTitle">Same records, fewer bytes</h2>
+<label>Public file checked on December 25, 2026 UTC<select id="fileChoice"></select></label>
+<div id="fileBars" aria-live="polite"></div>
+<p>We asked for gzip compression, unpacked both responses and ran the usual record checks. The bars compare each body before and after unpacking. They exclude headers.</p>
+<details><summary>Check the files and the math</summary><p id="fileMath"></p>
+<p>We divide the reduction in bytes by the unpacked size. One MB means one million bytes. The live files may have changed since this test.</p>
+<p><a href="/carecompass/data/latest.json">Care Compass JSON</a> · <a href="/govtrackercensus/data/current.json">Gov Tracker Census JSON</a> · <a href="?card=dial-up">Try the web on dial-up</a></p></details>
+</section>
+<section class="panel" aria-labelledby="dailyTitle">
+<h2 id="dailyTitle">How does the average change by day?</h2>
+<p>Compare the daily average response size for CoolCode’s own checks or a reported crawler name. A few large downloads can pull the average up.</p>
+<p id="dayStatus" role="status">Reading Robot Watch’s public figures…</p>
+<div id="trendControls" hidden><label>Reported name<select id="familyChoice"></select></label>
+<label>End of 14-day view, UTC<select id="endDate"></select></label></div>
+<div id="dayBars" aria-live="polite"></div>
+<p><small>Robot Watch divides traffic by software name. A name can be imitated. Here we divide response bytes, including headers and cached replies, by requests for that name. These figures cannot tell us how many people visited or how often GitHub served the files.</small></p>
+<nav aria-label="Robot Watch sources"><a href="/robotwatch/#downloads">Compare downloads in Robot Watch →</a> · <a href="/robotwatch/#field-guide">Look up a crawler</a> · <a href="/robotwatch/data/requests.json">Public JSON</a></nav>
+</section>
+<footer><p>Only this view loads Robot Watch’s public daily totals. Your choices stay in this tab.</p>
+<p>By Jeffrey Dyer · <a href="{{SOURCE_URL}}">Source code</a> · {{ISSUE_LINK}}</p></footer>
+</main></template>
 <template id="archiveView"><main id="main" class="wrap"><p><a href="./">← Shuffle through charts</a></p><div class="intro"><div class="eyebrow">Local and global records  /  A growing archive</div><h1>Data Drawer</h1><p class="lead">{{DESCRIPTION}}</p>{{COMMITMENTS}}</div>
 <noscript>Enable JavaScript for the explorer. <a href="./data/status.json">Download the archive index</a>.</noscript>
 <p id="notice" role="status">Opening saved records…</p>
