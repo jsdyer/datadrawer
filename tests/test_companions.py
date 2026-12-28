@@ -13,9 +13,25 @@ class Companion(unittest.TestCase):
                 "file",
             )
         )
-        self.assertEqual(
-            [(a["id"], a["value"]) for a in r[0][2]], [("all", 1), ("CA", 1)]
-        )
+        values = {row["id"]: row["value"] for row in r[0][2]}
+        self.assertEqual(values, dict(all=1, CA=1, ARC=0, NAL=0, TA=0, JD=0, Other=0, Ongoing=0))
+
+    def test_dated_outcome_corrected_without_losing_history(self):
+        records = [dict(end="2025-05-02", outcome="New"),
+                   dict(end="2026-07-01", outcome="Ongoing")]
+        before = list(series("mergers", records, "url"))
+        records[1]["outcome"] = "TA"
+        after = list(series("mergers", records, "url"))
+        def by_year(groups):
+            return {yr: {r["id"]: r["value"] for r in rows} for yr, _, rows in groups}
+        old, new = by_year(before), by_year(after)
+        self.assertEqual(old["2026-01"]["Ongoing"], 1)
+        self.assertEqual(new["2026-01"]["Ongoing"], 0)
+        self.assertEqual(new["2026-01"]["TA"], 1)
+        self.assertEqual(new["2025-01"]["New"], 1)
+        for year, values in new.items():
+            self.assertEqual(set(old[year]), set(values))
+            self.assertEqual(sum(v for k,v in values.items() if k!="all"), values["all"])
 
     def test_last_daily_observation(self):
         r = list(

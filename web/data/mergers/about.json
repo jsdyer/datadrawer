@@ -6,7 +6,7 @@
   "url": "https://open.canada.ca/data/en/dataset/c85cc13e-c571-4b02-845c-897e8e63db4d",
   "unit": "report rows",
   "default": "all",
-  "notes": "Count rows with a conclusion date across the archived and current reports. Each row counts once in its reported conclusion year. The two reports meet in 2023. A year with zero for one outcome has no row carrying that code. This counts published reviews. Parties may appear repeatedly and completion of a deal requires separate evidence. The latest year is partial.",
+  "notes": "Count rows with a conclusion date across the archived and current reports. Each row counts once in its reported conclusion year. The two reports meet in 2023. A zero means no dated row carried that outcome in that year. Dated rows marked ongoing are preserved as reported. Reviews without a conclusion date are excluded. This counts published reviews. Parties may appear repeatedly and completion of a deal requires separate evidence. The latest year is partial.",
   "keywords": "merger acquisitions corporate takeover competition reviews consent agreements Canada",
   "adapter": "companions",
   "minutes": 10080,

@@ -118,6 +118,10 @@ These three archives use public companion snapshots. The existing collection job
 
 Four other charts read the companion tools’ saved files on demand. Compare [2021 estimates and 2025 winners](https://coolcode.ca/datadrawer/new-charts/#voting) on common federal riding boundaries, [modelled and observed waves](https://coolcode.ca/datadrawer/new-charts/#height) at a buoy, [samples after wet and dry spells](https://coolcode.ca/datadrawer/new-charts/#samples) at a beach, or [recorded layers](https://coolcode.ca/datadrawer/new-charts/#layers) at a chosen depth in selected well logs. The beach comparison is historical and cannot establish the cause of a reading or whether a beach is safe today.
 
+### Merger Diary outcomes
+
+The merger drawer counts report rows by conclusion year. A review with no end date stays outside the total. The series “Dated rows marked ongoing” covers the unusual case where a row has both a conclusion date and that label. If the publisher corrects the label, the series can return to zero without losing the year or any earlier edition. Run `python3 scripts/collect.py --only mergers --force` to recheck the published Merger Diary records and compare each yearly total with the sum of its outcome counts.
+
 ### Charts built from other CoolCode tools
 
 Five reviewed charts link back to the original files and the tools that prepared the data.

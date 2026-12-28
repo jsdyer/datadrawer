@@ -173,7 +173,6 @@ def series(k, doc, url):
         for x in doc:
             if x["end"]:
                 years[x["end"][:4]][x["outcome"]] += 1
-        codes = sorted({x for v in years.values() for x in v})
         names = {
             "ARC": "Advance ruling certificates",
             "NAL": "No action letters",
@@ -181,7 +180,11 @@ def series(k, doc, url):
             "TA": "Abandoned by parties",
             "JD": "Judicial decisions",
             "Other": "Other outcome",
+            "Ongoing": "Dated rows marked ongoing",
         }
+        # A correction can remove the last dated example of an outcome.
+        # Keep every historical series comparable, including explicit zeros.
+        codes = sorted(names.keys() | {code for v in years.values() for code in v})
         for y, v in sorted(years.items()):
             yield y + "-01", url, [
                 row(
