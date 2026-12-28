@@ -3,7 +3,9 @@
 import calendar
 import csv
 from datetime import date
-from io import StringIO
+from io import BytesIO, StringIO, TextIOWrapper
+from urllib.error import HTTPError
+from zipfile import ZipFile
 import re
 
 from drawers import DATA, get, now, read, row
@@ -33,10 +35,50 @@ AREAS = {
 }
 
 
-def read_rates(payload, today, labels):
+BULK = "https://data.bis.org/static/bulk/WS_CBPOL_csv_flat.zip"
+
+
+def bulk_records(payload):
+    """Read the BIS labelled flat file one row at a time, including the ZIP CRC."""
+    with ZipFile(BytesIO(payload)) as package:
+        entries = package.infolist()
+        if (len(entries) != 1 or entries[0].filename != "WS_CBPOL_csv_flat.csv"
+                or not 0 < entries[0].file_size <= 650_000_000):
+            raise ValueError("Unexpected BIS bulk package")
+        with package.open(entries[0]) as source, TextIOWrapper(source, encoding="utf-8-sig", newline="") as stream:
+            rows = csv.reader(stream, strict=True)
+            fields = [field.partition(":")[0] for field in next(rows)]
+            if len(fields) != len(set(fields)) or not {
+                "STRUCTURE", "STRUCTURE_ID", "ACTION", "FREQ", "REF_AREA",
+                "TIME_PERIOD", "OBS_VALUE", "UNIT_MEASURE", "UNIT_MULT",
+                "SOURCE_REF", "TITLE", "OBS_STATUS", "OBS_CONF"
+            }.issubset(fields):
+                raise ValueError("Unexpected BIS bulk columns")
+            freq, country = fields.index("FREQ"), fields.index("REF_AREA")
+            for values in rows:
+                if len(values) != len(fields):
+                    raise ValueError("Malformed BIS bulk row")
+                if not values[freq].startswith("M:") or values[country].partition(":")[0] not in AREAS:
+                    continue
+                item = dict(zip(fields, values))
+                if (item["STRUCTURE"] != "dataflow" or item["ACTION"] != "I" or
+                        item["STRUCTURE_ID"] != "BIS:WS_CBPOL(1.0): Central bank policy rates"):
+                    raise ValueError("Wrong BIS bulk series")
+                if not re.fullmatch(r"\d{4}-\d{2}", item["TIME_PERIOD"]):
+                    raise ValueError("Unexpected BIS month")
+                if item["TIME_PERIOD"] < "2000-01":
+                    continue
+                item["DATAFLOW"] = "BIS:WS_CBPOL(1.0)"
+                for field in ("FREQ", "REF_AREA", "UNIT_MEASURE", "UNIT_MULT", "OBS_STATUS", "OBS_CONF"):
+                    item[field] = item[field].partition(":")[0]
+                yield item
+
+
+def read_rates(payload, today, labels, *, bulk=False):
     """Validate the SDMX identity, annual percentage units and release status."""
     observations = {}
-    for record in csv.DictReader(StringIO(payload.decode("utf-8-sig"))):
+    records = bulk_records(payload) if bulk else csv.DictReader(StringIO(payload.decode("utf-8-sig")))
+    for record in records:
         area = record["REF_AREA"]
         if (record["DATAFLOW"] != "BIS:WS_CBPOL(1.0)" or record["FREQ"] != "M"
                 or record["UNIT_MEASURE"] != "368" or record["UNIT_MULT"] != "0"
@@ -113,11 +155,20 @@ def check_coverage(observations, base, latest):
 
 def collect_source(meta, seed, index, errors):
     request = meta["request"]
-    payload = ((seed / "WS_CBPOL.csv").read_bytes() if seed else
-               get(request["url"], accept=request["headers"]["Accept"]))
+    bulk = False
+    try:
+        payload = ((seed / "WS_CBPOL.csv").read_bytes() if seed else
+                   get(request["url"], accept=request["headers"]["Accept"]))
+    except HTTPError as error:
+        if seed or error.code not in (500, 502, 503, 504):
+            raise
+        print(f"BIS SDMX HTTP {error.code}. Checking the official WS_CBPOL bulk release.")
+        payload = get(BULK, limit=12_000_000)
+        bulk = True
     captured = now()
-    rates = read_rates(payload, date.fromisoformat(captured[:10]), meta["labels"])
+    rates = read_rates(payload, date.fromisoformat(captured[:10]), meta["labels"], bulk=bulk)
     check_coverage(rates, DATA / meta["id"], index.get("latest", {}))
+    index["download_url"] = BULK if bulk else request["url"]
     for month, by_code in sorted(rates.items()):
         rows = [by_code[k] for k in meta["labels"] if k in by_code]
         yield month, meta["url"], rows, captured

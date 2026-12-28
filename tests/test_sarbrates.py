@@ -104,3 +104,49 @@ class MonthEndTest(unittest.TestCase):
             del history["2010-12"]["PER"]
             with self.assertRaisesRegex(ValueError, "gap for PER"):
                 rates.check_coverage(history, base, {})
+
+class BulkReleaseTests(unittest.TestCase):
+    @staticmethod
+    def archive(*rows, filename="WS_CBPOL_csv_flat.csv"):
+        import zipfile
+        from io import BytesIO
+        data = BytesIO()
+        labelled = []
+        for raw in rows:
+            item = {**raw, "STRUCTURE": "dataflow", "ACTION": "I",
+                    "STRUCTURE_ID": raw["DATAFLOW"] + ": Central bank policy rates"}
+            del item["DATAFLOW"]
+            labelled.append({k + ":Label": (v + ": Description" if k in
+                ("FREQ", "REF_AREA", "UNIT_MEASURE", "UNIT_MULT", "OBS_STATUS", "OBS_CONF") else v)
+                for k, v in item.items()})
+        with zipfile.ZipFile(data, "w") as z:
+            z.writestr(filename, payload(*labelled))
+        return data.getvalue()
+
+    def test_fallback_is_exactly_the_monthly_series_and_records_its_origin(self):
+        body = self.archive(observation(FREQ="D"), observation(REF_AREA="GB"),
+                            observation(month="1999-12"), observation())
+        self.assertEqual(rates.read_rates(body, date(2024, 3, 31), META["labels"], bulk=True),
+                         parse(observation()))
+        index = {}
+        error = rates.HTTPError("https://stats.bis.org/", 503, "Unavailable", {}, None)
+        with patch.object(rates, "get", side_effect=[error, body]), \
+                patch.object(rates, "check_coverage") as coverage:
+            rows = list(rates.collect_source(META, None, index, []))
+        self.assertEqual(len(rows), 1)
+        self.assertEqual(index["download_url"], rates.BULK)
+        coverage.assert_called_once()
+
+    def test_malformed_zip_contents_and_mislabeled_series_fail_closed(self):
+        for body in [self.archive(observation(), filename="unrelated.csv"),
+                     self.archive(observation(OBS_CONF="C")),
+                     self.archive(observation(UNIT_MEASURE="20")),
+                     self.archive(observation(DATAFLOW="wrong")),
+                     self.archive(observation(), observation())]:
+            with self.assertRaises(ValueError):
+                rates.read_rates(body, date(2024, 3, 31), META["labels"], bulk=True)
+        for code in [403, 429]:
+            with patch.object(rates, "get", side_effect=rates.HTTPError("url", code, "", {}, None)) as fetch:
+                with self.assertRaises(rates.HTTPError):
+                    list(rates.collect_source(META, None, {}, []))
+                fetch.assert_called_once()
