@@ -58,6 +58,16 @@ with sync_playwright() as p:
         page = c.new_page()
         errors = []
         page.on("pageerror", lambda e: errors.append(str(e)))
+        page.goto(url.rstrip("/") + "/international/?county=53033&start=2010#i5")
+        scope = page.locator("#county-chart")
+        scope.get_by_text("King County, WA · 2010–2020").wait_for(timeout=9000)
+        assert scope.locator("tbody tr").count() == 2
+        scope.get_by_label("Washington county").select_option("53073")
+        scope.get_by_label("Start year").select_option("1970")
+        assert scope.locator("tbody tr").count() == 6
+        assert scope.get_by_role("cell", name="100,064").is_visible()
+        assert scope.get_by_text("CSV", exact=True).get_attribute("download") == "wa-53073-1970-2020.csv"
+        assert scope.evaluate("el => el.scrollWidth <= el.clientWidth + 1")
         from network_check import check_network
         check_network(page, url)
         check_digitalnz(page, url)

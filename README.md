@@ -38,6 +38,7 @@ For a housing comparison, inspect the survey period and margin of error in the U
 Search microplastics to compare yearly title counts in PubMed. Try IPv6 to compare snapshots from London and Singapore. Open Research Ledger or Route Archaeologist from a chart to explore the source.
 Try Nova Scotia all-items inflation in October 2026. Open Release Receipt to check the underlying CPI levels at the exact capture time, then return to the same month. The link appears on matching charts and archive records.
 Search DigitalNZ and switch between Images and Newspapers. Choose a decade and select Compare saved counts to follow catalogue changes over time.
+Compare population and housing growth along I-5 south of B.C. Choose a Washington county and a census year, then download the counts behind the chart.
 <!-- /coolcode:guide -->
 
 ## Finding and keeping charts
@@ -280,6 +281,14 @@ The [reuse notes](https://coolcode.ca/datadrawer/tool-apis/?scope=notes) include
 [PubMed](https://coolcode.ca/datadrawer/?drawer=medtitles&id=microplastics#explore) and [NASA SciX](https://coolcode.ca/datadrawer/?drawer=scititles&id=wildfire#explore) read the title totals in Research Ledger's weekly export. The charts keep each database separate. The [IPv6 chart](https://coolcode.ca/datadrawer/?drawer=routetables&id=route-views.linx#explore) reads the RouteViews Project counts published by Route Archaeologist. A collector with no contributing IPv6 peer has no chart value that day. Move the chart cursor and follow the link below it to open the selected year and topic or the selected date and collectors. Comparisons carry over, too.
 
 To expand the topics, edit the Research Ledger collector's TOPICS list and publish a fresh capture. The charts discover topics and collectors from the exports. Run `python scripts/collect.py --only medtitles --force` or substitute `scititles` or `routetables`. These three sources use public CoolCode exports with no extra key. Rebuild with `python scripts/build.py`.
+
+### Washington counties on I-5
+
+[Change the county and baseline](https://coolcode.ca/datadrawer/international/#i5) in Data Drawer or open the same module in Main Street Census. Five whole counties run from the B.C. border to Tacoma. Choose any census from 1970 through 2010 as the base. Each line measures percentage growth since that census. Downloads include just the displayed county and years with both counts and source links. The chart uses saved public U.S. Census Bureau tables. The selections stay in the browser unless a reader shares the chart URL.
+
+This is a fixed, directly sourced edition. For 1970–2010 use [CPH-2-49, Table 4, printed page 6](https://www2.census.gov/library/publications/decennial/2010/cph-2/cph-2-49.pdf#page=36), including its revisions to 2000. For 2020 use the [Washington P.L. 94-171 ZIP](https://www2.census.gov/programs-surveys/decennial/2020/data/01-Redistricting_File--PL_94-171/Washington/wa2020.pl.zip), file wageo2020.pl, summary level 050, geographic ID matched by state and county FIPS, POP100 and HU100. Preserve the source vintages when comparing totals. County boundaries may differ. Housing units include vacant homes.
+
+To extend the comparison, verify both series in the original tables and edit the north-to-south list and year sequence in web/international/counties.mjs. Review the sources, revision notes, growth scale, downloads and tests together. Retain the named mountCorridor export for Main Street Census. Run the standard tests and build, then check the chart at phone and desktop widths in both tools.
 
 ### Directory review and international comparisons
 
