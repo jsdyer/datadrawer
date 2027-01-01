@@ -28,24 +28,25 @@ def add(dates, number, issued):
     dates[number] = issued
 
 
-def mentions_both_stages(description):
-    return all(re.search(r"\bstage " + n + r"\b", description, re.I) for n in ("1", "2"))
+EXACT = tuple(re.compile(r"\bstage " + n + r"\b", re.I) for n in ("1", "2"))
+VARIANTS = tuple(re.compile(r"\bstage\s*#?\s*(?:" + n + r")\b", re.I) for n in ("1|one|i", "2|two|ii"))
 
 
-def parse_november(stream, stages=None):
+def parse_november(stream, stages=None, variants=None):
     rows = csv.DictReader(stream, delimiter=";", strict=True)
     fields = rows.fieldnames or []
     if len(fields) != len(set(fields)) or not {"permitnumber", "issuedate", "yearmonth"} <= set(fields):
         raise ValueError("Unexpected November CSV header")
-    if stages is not None and "projectdescription" not in fields:
+    if (stages is not None or variants is not None) and "projectdescription" not in fields:
         raise ValueError("Missing November project description column")
     dates = {}
     for row in rows:
         if None in row or None in row.values() or row["issuedate"][:7] != row["yearmonth"]:
             raise ValueError("Malformed November CSV row or inconsistent issue month")
         add(dates, row["permitnumber"], row["issuedate"])
-        if stages is not None and mentions_both_stages(row["projectdescription"]):
-            stages.add(row["permitnumber"])
+        for ids, patterns in ((stages, EXACT), (variants, VARIANTS)):
+            if ids is not None and all(p.search(row["projectdescription"]) for p in patterns):
+                ids.add(row["permitnumber"])
     return dates
 
 
@@ -76,15 +77,16 @@ def compare(path, report=None):
     raw = path.read_bytes()
     if sha(raw) != NOVEMBER_SHA256:
         raise ValueError("November CSV SHA-256 mismatch. Use the original bytes from " + SOURCE)
-    stages = set()
+    stages, variants = set(), set()
     with io.TextIOWrapper(io.BytesIO(raw), encoding="utf-8-sig", newline="") as stream:
-        earlier = parse_november(stream, stages)
+        earlier = parse_november(stream, stages, variants)
     later = baseline()
     if (len(earlier), len(later), len(earlier.keys() & later.keys())) != (52722, 53170, 52716):
         raise ValueError("Unexpected permit coverage")
     if report is not None:
-        for group, (count, total) in zip(("Changed", "Unchanged"), stage_counts(earlier, later, stages)):
-            print(f"{group} dates mentioning both stages: {count}/{total} ({count/total:.2%})", file=report)
+        for method, ids in (("Exact phrases", stages), ("Including variants", variants)):
+            for group, (count, total) in zip(("changed", "unchanged"), stage_counts(earlier, later, ids)):
+                print(f"{method}, {group} dates: {count}/{total} ({count/total:.2%})", file=report)
     return differences(earlier, later)
 
 

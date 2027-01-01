@@ -71,7 +71,11 @@
       <div aria-hidden="true" style="--share:0.5298%"></div>
     </div>
     <p>The City defines IssueDate as first issuance and describes the prior-year extract as static. The pattern points to construction stages as a clue. Only the City can confirm how it chose the dates.</p>
-    <details><summary>How we counted mentions</summary><p>For each matching number, we checked the November project description for both “Stage 1” and “Stage 2” as whole phrases, ignoring capitalization. Other formats can slip through. A mention alone can’t show why a date changed. In the January file, 213 dates moved earlier and 220 moved later.</p><a href="https://github.com/jsdyer/datadrawer/blob/main/scripts/permit_comparison.py">Reproduce the comparison</a></details>
+    <details><summary>What if the notes say “Stage #1”?</summary>
+      <p>The bars count November descriptions containing both “Stage 1” and “Stage 2” as whole phrases, ignoring capitalization. That misses BU468027 itself, which uses “Stage #1” and “Stage #2”.</p>
+      <p>Allowing an optional #, spacing variations, number words and Roman numerals brings the counts to <strong>359 of 433</strong> changed dates (82.9%) and <strong>452 of 52,283</strong> unchanged dates (0.86%). Both searches count wording, so neither can establish the reason for a particular change.</p>
+      <p>In the January file, 213 dates moved earlier and 220 moved later.</p><a href="https://github.com/jsdyer/datadrawer/blob/main/scripts/permit_comparison.py">Reproduce both searches</a>
+    </details>
     <section class="lookup" aria-labelledby="check-heading">
       <h3 id="check-heading">Check the 433 differences</h3>
       <a href="permit-dates.csv" download>Download the three-column CSV</a>

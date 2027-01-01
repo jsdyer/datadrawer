@@ -115,7 +115,7 @@ cmp /tmp/permit-dates.csv web/oddities/permit-dates.csv
 
 The November file contains 52,722 numbers. The January 1 City download contains 53,170. Of 52,716 shared numbers, 433 have different dates. Only two moved within the same month. No conclusion about deletion follows from a number found on only one side. Source data from City of Vancouver under the [Open Government Licence – Vancouver](https://opendata.vancouver.ca/pages/licence/). For another comparison, preserve the old files and use a new dated CSV with both snapshots identified. Run the repository tests and build before publishing through the usual main branch workflow.
 
-The script also writes the stage comparison to standard error. In the November project descriptions, 228 of 433 changed permits and 277 of 52,283 unchanged permits mention both “Stage 1” and “Stage 2” (whole phrases with one space, ignoring case). This counts a textual clue. It cannot establish the reason for any revision.
+The script also writes the stage comparison to standard error. In the November project descriptions, 228 of 433 permits with different dates and 277 of 52,283 with matching dates mention both “Stage 1” and “Stage 2” (whole phrases with one space, ignoring case). Including an optional #, spacing variations, number words and Roman numerals gives 359 and 452 respectively. This counts a textual clue. It cannot establish the reason for any revision.
 
 ### Vancouver permit history from January 2027
 

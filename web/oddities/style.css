@@ -63,7 +63,7 @@ mark{background:none;color:#ffd181}
 .finding p{margin:.18rem 0 0}
 .shares{margin:.8rem 0;font-variant-numeric:tabular-nums;font-size:.95rem}
 .shares div:not([aria-hidden]){display:flex;gap:.6rem;justify-content:space-between;align-items:end}
-.shares strong{font-size:1.12rem}
+.shares strong{font-size:1.12rem;white-space:nowrap;flex:none}
 .shares [aria-hidden]{height:.8rem;border-radius:.25rem;margin:.22rem 0 .6rem;background:linear-gradient(to right,var(--accent) var(--share),#dceae3 var(--share))}
 summary{font-weight:700;color:var(--accent);cursor:pointer;padding:.44rem 0}
 article footer{gap:.7rem 1.15rem;margin-top:1rem;flex-wrap:wrap;border-top:1px solid var(--rule);padding-top:1rem;font-size:.93rem;font-weight:700}

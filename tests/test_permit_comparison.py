@@ -48,10 +48,15 @@ class PermitComparison(unittest.TestCase):
                   'B;2017-01-02;2017-01;Stage 1 Stage 20\n'
                   'C;2017-01-02;2017-01;Stage 1 + stage 2\n'
                   'D;2017-01-02;2017-01;Backstage 1 Stage 2\n'
-                  'E;2017-01-02;2017-01;Stage 1 stage 2\n')
-        stages = set()
-        earlier = parse_november(io.StringIO(sample), stages)
+                  'E;2017-01-02;2017-01;Stage 1 stage 2\n'
+                  'G;2017-01-02;2017-01;Stage #1 Stage #2\n'
+                  'H;2017-01-02;2017-01;Stage I stage II\n'
+                  'J;2017-01-02;2017-01;Stage one stage two\n'
+                  'K;2017-01-02;2017-01;Stage1 Stage  IIa\n')
+        stages, variants = set(), set()
+        earlier = parse_november(io.StringIO(sample), stages, variants)
         self.assertEqual(stages, {"A", "C", "E"})
+        self.assertEqual(variants, stages | {"G", "H", "J"})
         later = {"A": "2017-01-01", "B": "2017-01-05", "C": earlier["C"],
                  "D": earlier["D"], "F": "2017-05-11"}
         self.assertEqual(stage_counts(earlier, later, stages), ((1, 2), (1, 2)))
