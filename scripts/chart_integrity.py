@@ -1,6 +1,7 @@
 """Read back the actual visitor-facing chart files against the dated archive."""
 
 from collections import defaultdict
+from datetime import date
 from hashlib import sha256
 from urllib.parse import parse_qs, urlsplit
 
@@ -8,11 +9,12 @@ from archive import read
 
 
 def source_rows(folder, latest, meta):
-    # Real-time previews only include the final month. The archive audit
-    # separately verifies every saved month, including older revisions.
+    # Audit the 31 UTC dates ending on the last real-time check, including
+    # dates from earlier monthly files. Older editions get a full archive audit.
     if meta["minutes"] == 0 and "T" in max(latest):
-        month = max(latest)[:7]
-        latest = {t: ref for t, ref in latest.items() if t.startswith(month)}
+        end = date.fromisoformat(max(latest)[:10])
+        latest = {t: ref for t, ref in latest.items()
+                  if (end - date.fromisoformat(t[:10])).days < 31}
     series, labels, units = defaultdict(dict), {}, defaultdict(set)
     for name in sorted({ref["file"] for ref in latest.values()}):
         by_date = {e["period"]: e for e in read(folder / name)}

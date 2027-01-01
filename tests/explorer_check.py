@@ -7,7 +7,9 @@ def check_explorer(page, url):
     page.goto(url, timeout=90000)
     page.click("#browseIndex")
     page.fill("#directoryQuery", "CATSA")
-    page.locator(".dd-collection").first.click()
+    airport = page.locator(".dd-collection").filter(has_text="Airport screening queues")
+    expect(airport).to_be_visible()
+    airport.click()
     expect(page.locator("#chartDirectory")).to_be_hidden()
     expect(page.locator("#tally")).to_contain_text("Airport screening queues")
     assert "group=checkpointtime" in page.url

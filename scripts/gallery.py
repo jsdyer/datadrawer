@@ -4,6 +4,7 @@ import json, math
 from findings import find
 from pictures import Pictures
 from collections import defaultdict
+from datetime import date, timedelta
 from pathlib import Path
 
 
@@ -25,10 +26,13 @@ def generate(stage):
             continue
         folder = root / k
         index = read(folder / "index.json")["latest"]
-        # Fast feeds can grow indefinitely. Read only files needed by the preview.
+        # A new month initially has only one check. Dropping the previous
+        # bucket then removes every fast chart, even when its history is valid.
+        # Anchor the bounded preview to the last saved UTC day, not build time.
         periods = sorted(index)
         if d["minutes"] == 0 and "T" in periods[-1]:
-            periods = [t for t in periods if t.startswith(periods[-1][:7])]
+            start = (date.fromisoformat(periods[-1][:10]) - timedelta(days=30)).isoformat()
+            periods = [t for t in periods if t >= start]
             index = {t: index[t] for t in periods}
         versions = {}
         for name in sorted({v["file"] for v in index.values()}):
