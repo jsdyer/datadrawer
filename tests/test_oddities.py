@@ -47,3 +47,23 @@ class OddityTests(unittest.TestCase):
         groups = list(permit_changes(dict(source="city", editions=editions)))
         self.assertEqual([g["hits"][0]["flags"] for g in groups],
                          [["permit_date","permit_area"],["permit_missing"],["permit_back"]])
+
+    def test_month_inventory_separates_capture_date_from_reporting_period(self):
+        from collections import defaultdict
+        import csv
+        from tempfile import TemporaryDirectory
+        from oddities import write_coverage
+        groups = comparisons([row(100)], [row(300)])
+        coverage = defaultdict(Counter)
+        report = {"groups":groups, "drawers":{"lab":{"name":"=Lab", "publisher":"P", "url":"https://example.org"}}}
+        ledger = {"files":[{"drawer":"lab", "observed":"2027-02-01", "accepted":False}],
+                  "checks":[], "failures":[{"drawer":"lab","first":"2027-02-01"}]}
+        with TemporaryDirectory() as d:
+            base = Path(d)
+            (base / "oddities/scan").mkdir(parents=True)
+            write_coverage(base, coverage, report, ledger)
+            with (base / "oddities/scan/coverage.csv").open() as f:
+                a,b = csv.DictReader(f)
+        self.assertEqual(a["capture_month_utc"], "2027-01")
+        self.assertEqual((a["name"],a["priority_flags"],a["file_captures"]), ("'=Lab","1","0"))
+        self.assertEqual((b["file_captures"],b["accepted_file_captures"],b["failure_episodes_started"]), ("1","0","1"))

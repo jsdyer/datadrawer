@@ -39,3 +39,12 @@ with open("first-permits.json", "xb") as out:
 print(item["observed"], item["sha256"])
 PY
 ```
+
+## Reading the monthly inventory
+
+[Download coverage.csv](https://coolcode.ca/datadrawer/oddities/scan/coverage.csv). Group by collection or by UTC capture month. An archive import can retain an older observation time. A January observation about a past December belongs to January here. Unchanged checks without retained events do not generate entries. A missing month cannot prove the collector was offline.
+
+* **current_reviewed_inputs** counts URLs on the current original-file list. Each month's **file_captures** counts retained receipts, including identical bodies reused across episodes. **accepted_file_captures** counts those saved with successful validations. A response fingerprint can represent several downloads. These are separate from hashes of chart observations.
+* **period_editions** counts the saved versions of reporting periods, including the first. **revised_editions** excludes the first. **archived_rows** includes the records in all these editions. The separate individual permit and service logs contribute flags without adding to chart row counts.
+* **flagged_rows** counts a record once per comparison. **priority_flags** excludes records flagged only for their age. **failure_episodes_started** counts the first month only, even when a failure spans months.
+* The collection name, publisher, source and reviewed URL count describe the current configuration. The file ledger and saved editions carry the specific historical sources.

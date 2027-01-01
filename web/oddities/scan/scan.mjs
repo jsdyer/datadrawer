@@ -10,6 +10,7 @@ const params = new URLSearchParams(location.search);
 const view = modes.includes(params.get("view")) ? params.get("view") : "flags";
 let firstPair = view==="flags" && params.get("reason")==="permit_date" && params.get("pair")==="1";
 const pin = el("p","Showing the first two City downloads on January 1, 2027. Reset to see all checks.");
+let month = !firstPair && view==="flags" && /^\d{4}-(?:0[1-9]|1[0-2])$/.test(params.get("month")) ? params.get("month") : "";
 const batch = 12;
 let report, ledger, rows, results, start = 0;
 const title = k => report.drawers[k]?.name || k;
@@ -32,6 +33,14 @@ function setup() {
         ["Honey value","drawer=honey"],["Sign changes","reason=sign"],["Older revisions","reason=old"]]) {
       nav.append(link(text,"?"+query));
     }
+    const previous = new Date(report.checked);
+    if (Number.isFinite(+previous)) {
+      previous.setUTCDate(1);
+      previous.setUTCMonth(previous.getUTCMonth()-1);
+      nav.append(link(previous.toLocaleString("en-CA",{month:"long", year:"numeric", timeZone:"UTC"}),
+        "?month="+previous.toISOString().slice(0,7)));
+    }
+    if (month) pin.textContent="Showing changes saved in "+month+" UTC. Reset to see all months.";
     help.append(nav,pin);
     rows = allFlags(report);
     const reasons = [["focus","Priority flags ("+count(t.focus)+")"],["","All reasons ("+count(t.flagged)+")"],
@@ -44,7 +53,7 @@ function setup() {
     $("export").textContent = "Download results (JSON)";
     if (view === "files") {
       rows = ledger.files.slice().sort((a,b)=>b.observed.localeCompare(a.observed));
-      help.append("Original response bytes from selected public downloads, wrapped in gzip. Unpack once to recover the file. The SHA-256 is for the unpacked bytes. The date is when we checked the source. Earlier chart copies may predate file capture. ",
+      help.append(count(new Set(rows.map(r=>r.drawer)).size)+" of "+count(t.drawers)+" collections have saved downloads. Original response bytes from selected public downloads, wrapped in gzip. Unpack once to recover the file. The SHA-256 is for the unpacked bytes. The date is when we checked the source. Earlier chart copies may predate file capture. ",
         link("Download the full manifest","evidence.json"));
       $("find").placeholder="File, checksum or date";
     } else {
@@ -66,7 +75,7 @@ function setup() {
   $("prev").onclick=()=>turn(-batch);
   $("next").onclick=()=>turn(batch);
   $("clear").onclick=()=>{
-    firstPair=false;
+    firstPair=false; month="";
     $("find").value=$("collection").value="";
     if (view==="flags") $("reason").value="focus";
     render(0);
@@ -85,8 +94,8 @@ function turn(by) {
 
 function render(offset) {
   start=offset;
-  pin.hidden=!firstPair;
-  results=find(firstPair ? rows.filter(r=>r.group.period==="permits" && r.group.later===1) : rows,{drawer:$("collection").value, reason:$("reason").value, search:$("find").value});
+  pin.hidden=!firstPair && !month;
+  results=find(firstPair ? rows.filter(r=>r.group.period==="permits" && r.group.later===1) : month ? rows.filter(r=>r.saved.startsWith(month)) : rows,{drawer:$("collection").value, reason:$("reason").value, search:$("find").value});
   const slice=results.slice(start,start+batch);
   $("range").textContent=slice.length ? count(start+1)+"–"+count(start+slice.length)+" of "+count(results.length) : "No matches";
   $("export").disabled=$("prev").disabled=!results.length;

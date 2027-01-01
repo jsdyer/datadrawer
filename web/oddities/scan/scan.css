@@ -52,3 +52,4 @@ article p{margin:.3rem 0;font-size:.95rem}
 }
 @media print{.intro,.intro .series,.counters strong{background:white;color:black}.searchbar,.actions button,.views,.choices{display:none}}
 .intro .privacy{font-size:.84rem;color:#b7e7dc;line-height:1.35}
+#coverage{margin:0 0 1.1rem;font-size:.98rem} #coverage summary{font-size:1rem}

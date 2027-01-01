@@ -2,6 +2,7 @@
 from collections import Counter, defaultdict
 from datetime import date, datetime, timedelta, timezone
 from math import isclose
+import csv
 import os
 import re
 
@@ -155,7 +156,7 @@ def permit_changes(log):
                        file='permit-log.json')
 
 
-def scan(root):
+def scan(root, coverage=None):
     status = read(root / 'status.json')
     totals = Counter(drawers=len(status['drawers']), numeric=0, editions=0, periods=0, pairs=0, rows=0)
     groups, names = [], {}
@@ -166,6 +167,11 @@ def scan(root):
         for filename in sorted({entry['file'] for entry in latest.values()}):
             by_period = defaultdict(list)
             for e in read(folder / filename):
+                if coverage is not None:
+                    entry = coverage[key, e["observed"][:7]]
+                    entry["editions"] += 1
+                    entry["rows"] += len(e["rows"])
+                    entry["revisions"] += int(bool(by_period[e["period"]]))
                 by_period[e['period']].append(e)
                 totals['rows'] += len(e['rows'])
             for t, editions in sorted(by_period.items()):
@@ -186,6 +192,34 @@ def scan(root):
                 thresholds=THRESHOLDS, counts=tags, drawers=names, groups=groups)
 
 
+def write_coverage(stage, coverage, report, ledger):
+    """One line per collection and UTC capture month. A reporting period can be much older."""
+    from raw_evidence import REVIEWED
+    for g in report["groups"]:
+        entry = coverage[g["drawer"], g["saved"][:7]]
+        entry["flags"] += len(g["hits"])
+        entry["priority"] += sum(h["flags"] != ["old"] for h in g["hits"])
+    for name, key in [("files","observed"), ("checks","observed"), ("failures","first")]:
+        for item in ledger[name]:
+            rec = coverage[item["drawer"], item[key][:7]]
+            rec[name] += 1
+            if name == "files":
+                rec["accepted"] += int(item["accepted"])
+    columns = ["editions", "rows", "revisions", "flags", "priority", "files", "accepted", "checks", "failures"]
+    def safe(value):
+        return "'" + value if value.lstrip().startswith(("=", "+", "-", "@")) else value
+    with (stage / "oddities/scan/coverage.csv").open("w", encoding="utf-8", newline="") as f:
+        out = csv.writer(f)
+        out.writerow(["capture_month_utc", "collection", "name", "publisher", "source",
+                      "current_reviewed_inputs", "period_editions", "archived_rows", "revised_editions",
+                      "flagged_rows", "priority_flags", "file_captures", "accepted_file_captures",
+                      "response_fingerprints", "failure_episodes_started"])
+        for (drawer, month), stats in sorted(coverage.items()):
+            meta = report["drawers"][drawer]
+            out.writerow([month, drawer, safe(meta["name"]), safe(meta["publisher"]), meta["url"],
+                          len(REVIEWED.get(drawer, {})), *(stats[c] for c in columns)])
+
+
 def generate(stage):
     from raw_evidence import audit_evidence
     root = stage / 'data'
@@ -197,11 +231,13 @@ def generate(stage):
             print(f"::warning::Plan to partition data/{path.relative_to(root)} ({size // 2**20} MiB).")
     if sum(sizes.values()) >= 500 * 2**20:
         print("::warning::Data archive above 500 MiB. Review storage and plan a migration.")
-    report = scan(root)
+    coverage = defaultdict(Counter)
+    report = scan(root, coverage)
     report['originals'] = len(ledger['files'])
     report['failures'] = ledger['failures']
     save(stage / 'oddities/scan/report.json', report)
     save(stage / 'oddities/scan/evidence.json', ledger)
+    write_coverage(stage, coverage, report, ledger)
     counts = report['totals']
     print('Checked Data oddities', dict(counts), 'original captures', report['originals'])
     if os.getenv('GITHUB_STEP_SUMMARY') and os.getenv('GITHUB_ACTIONS') == 'true':

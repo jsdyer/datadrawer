@@ -43,3 +43,14 @@ def check_scan(page, url):
     assert hashlib.sha256(data).hexdigest() == article.locator("code").inner_text()
     visit("view=errors")
     assert page.locator("#list").inner_text()
+    visit("month=2026-12")
+    expect(page.locator("#help")).to_contain_text("2026-12 UTC")
+    page.fill("#find","Quebec honey 2025")
+    expect(page.locator("#list")).to_contain_text("15,611,000")
+    page.locator("#coverage summary").click()
+    with page.expect_download() as inventory:
+        page.locator('#coverage a[download]').click()
+    with inventory.value.path().open(encoding="utf-8-sig") as f:
+        months = {r["capture_month_utc"]:r for r in csv.DictReader(f) if r["collection"] == "vanpermits"}
+    assert months["2026-12"]["file_captures"] == "0"
+    assert int(months["2027-01"]["accepted_file_captures"]) >= 3
