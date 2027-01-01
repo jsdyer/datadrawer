@@ -1,4 +1,5 @@
 import { $, el, link, get, select, fold, download } from "../shared.mjs";
+import { showPermitHistory } from "./permit-view.mjs";
 import { showRecent } from "./recent.mjs";
 import { compare, toCSV, checkArchive, partial, warning, differenceUnit, verifyRecent, precisionNote } from "./model.mjs";
 
@@ -8,6 +9,7 @@ const fragment=new URLSearchParams(location.hash.slice(1));
 if(fragment.has("find"))args.set("find",fragment.get("find"));
 const queryHash=args.get("find")?"#"+new URLSearchParams({find:args.get("find")}):"";
 const recent=args.get("view")==="recent";
+let landingTarget = ["#permit-trail","#focus"].includes(location.hash) ? location.hash : "";
 $("comparison").hidden=recent;
 $("recent").hidden=!recent;
 $(recent?"open-recent":"open-compare").setAttribute("aria-current","page");
@@ -37,6 +39,7 @@ function fail(message) {
 function choose(k, p, id) {
   key=k;
   meta=data.drawers[key];
+  showPermitHistory(k==="vanpermits");
   const periods=Object.entries(meta.periods).sort(([a],[b])=>b.localeCompare(a));
   const best=periods.find(([,r])=>r.changed) ?? periods.find(([,r])=>r.coverage) ?? periods[0];
   if (p && !Object.hasOwn(meta.periods,p)) {
@@ -158,7 +161,10 @@ function focusRow(){
   const params=new URLSearchParams({drawer:key,period:time,id:r.id,earlier:$("first").value,later:$("last").value});
   const page=new URLSearchParams(params);
   if(args.has("sample"))for(const k of ["sample","collection","closed"])if(args.has(k))page.set(k,args.get(k));
-  history.replaceState(null,"","?"+page+queryHash);
+  const target = key==="vanpermits" && landingTarget ? landingTarget : queryHash;
+  history.replaceState(null,"","?"+page+target);
+  if (target && target === landingTarget) $(target.slice(1)).scrollIntoView();
+  landingTarget = "";
   $("open-compare").href="?"+page+queryHash;
   $("links").replaceChildren(link("See this series over time","../?"+new URLSearchParams({drawer:key,id:r.id,to:time})+"#explore"),link("Link to this comparison","?"+params));
   if(key==="caemissions") $("links").append(link("Explore the sectors","../emissions/?"+new URLSearchParams({id:r.id,to:time.slice(0,4)})));

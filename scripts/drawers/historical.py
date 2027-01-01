@@ -333,15 +333,17 @@ def records(meta, fetch, *, offline=False, wdi_blanks=None):
         # The revised Oct 2022 export removed South Cambie. On 2026-12-23
         # the 476 distinct underlying permits independently matched all 22
         # groups. Pin the complete grouped month, independent of file order.
-        reviewed = []
+        from vanpermits import area_name
+        reviewed, seen = [], set()
         totals = defaultdict(int)
         for x in json.loads(b):
-            t = x["yearmonth"]
-            n = int(x["n"])
-            if not t:
-                continue
+            t, n = x["yearmonth"], x["n"]
+            name = area_name(x["geolocalarea"])
+            if (not re.fullmatch(r"[0-9]{4}-(?:0[1-9]|1[0-2])", t)
+                    or type(n) is not int or n < 1 or (t, name) in seen):
+                raise ValueError("Invalid or duplicate Vancouver permit group")
+            seen.add((t, name))
             totals[t] += n
-            name = x["geolocalarea"] or "Area unspecified"
             if t == "2022-10":
                 reviewed.append((name, n))
             yield t, row(name, name, n, "Vancouver · local area")

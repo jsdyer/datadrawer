@@ -103,6 +103,9 @@ def collect(seed=None, only=None, force=False, initialize=False):
             # Incremental feeds can legitimately return no changes. Exhaust
             # every generator first so late failures cannot publish a prefix.
             incoming = list(incoming)
+            if k == "vanpermits":
+                from vanpermits import reconcile
+                reconcile(f.parent, index, incoming, pending, seed)
             newly_blank = check_batch(f.parent, index, meta, incoming)
             for args in incoming:
                 add(f.parent, index, *args, meta=meta, pending=pending)

@@ -7,6 +7,7 @@ from functools import partial
 import os, shutil
 from playwright.sync_api import sync_playwright
 from exercise import check, ready
+from try_permit_browser import check_permits
 from wall_check import check_wall, check_stream, check_profiles, check_world, check_digitalnz
 
 root = Path(__file__).resolve().parents[1]
@@ -388,6 +389,7 @@ with sync_playwright() as p:
         page.fill("#apiFilter", "Chess.com")
         assert page.locator("#companionList a[href*='github.com/jsdyer/openingdiary/blob/']").count()>=1
         assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+        check_permits(page, url)
         assert not errors, errors
         c.close()
     b.close()

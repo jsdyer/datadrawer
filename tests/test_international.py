@@ -186,7 +186,7 @@ class International(unittest.TestCase):
 
     def test_reviewed_vancouver_revision_requires_entire_month(self):
         from archive_integrity import check_replacement
-        areas = ["Area unspecified", "Arbutus Ridge", "Downtown", "Dunbar-Southlands", "Fairview",
+        areas = [None, "Arbutus Ridge", "Downtown", "Dunbar-Southlands", "Fairview",
                  "Grandview-Woodland", "Hastings-Sunrise", "Kensington-Cedar Cottage", "Kerrisdale",
                  "Killarney", "Kitsilano", "Marpole", "Mount Pleasant", "Oakridge", "Renfrew-Collingwood",
                  "Riley Park", "Shaughnessy", "Strathcona", "Sunset", "Victoria-Fraserview", "West End",

@@ -238,6 +238,11 @@ def check_drawer(folder, meta, index, summary):
             if entry["hash"] != ref["hash"] or len(entry["rows"]) != ref["count"]:
                 raise ValueError(f"Latest edition hash or row count mismatch in {period}")
             check_feed(meta, entry["source"])
+    if key == "vanpermits":
+        from vanpermits import LOG
+        # Legacy aggregate-only editions retain their original seal until the first baseline.
+        if (folder / LOG).exists():
+            seal.update(dump([LOG, sha((folder / LOG).read_bytes())]).encode())
     digest = seal.hexdigest()
     if "archive_sha256" in summary and summary["archive_sha256"] != digest:
         raise ValueError("Archive checksum mismatch. Review changed or missing history.")
