@@ -13,6 +13,7 @@ export function exhibits(k, id, t, from, dates=periods) {
   }
   if(Object.hasOwn(dates,k) && dates[k].includes(t))
     add("Compare saved editions","revisions",{drawer:k,period:t,id});
+  if(k==="eclipse") add("Follow Ontario’s eclipse on the power grid","new-charts/eclipse");
   const year=t.slice(0,4);
   if(k==="caemissions") add("Compare seven sectors","emissions",{id,to:year,...(from<t?{from:from.slice(0,4)}:{})});
   if(k==="dayclock") add("Compare two clocks","life-in-minutes");

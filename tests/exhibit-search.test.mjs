@@ -5,8 +5,8 @@ import { findExhibits } from "../web/mix.mjs";
 
 test("all interactive exhibits are discoverable and have a destination", () => {
   const directory = readFileSync(new URL("../web/explore/index.html", import.meta.url), "utf8");
-  const paths = new Set([...directory.matchAll(/href="\.\.\/([a-z-]+)\//g)].map((m) => "./" + m[1] + "/"));
-  const queries = ["honey revisions", "weekend clocks", "rail freight", "ice cores", "plastic", "Ontario library", "copper", "greenhouse gas", "household debt", "Measurement Canada"];
+  const paths = new Set([...directory.matchAll(/href="\.\.\/([a-z-]+(?:\/[a-z-]+)*)\//g)].map((m) => "./" + m[1] + "/"));
+  const queries = ["honey revisions", "weekend clocks", "rail freight", "ice cores", "plastic", "Ontario library", "copper", "greenhouse gas", "household debt", "Measurement Canada", "Ontario solar eclipse"];
   const urls = queries.map((q) => {
     const [hit] = findExhibits(q);
     assert.ok(hit, q);

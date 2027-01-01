@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en-CA"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ontario’s solar eclipse in three charts · Data Drawer</title>
+<meta name="description" content="Follow Ontario’s grid solar output and electricity demand through April 8, 2024. Compare the eclipse with four other Mondays, hour by hour.">
+<link rel="canonical" href="https://coolcode.ca/datadrawer/new-charts/eclipse/">
+<link rel="icon" href="../../mark.svg">
+<link rel="stylesheet" href="./eclipse.css">
+<script defer src="/assets/tool-layout.js" referrerpolicy="no-referrer"></script>
+<script type="module" src="./view.mjs"></script>
+</head><body>
+<a class="skip" href="#main">Skip to the charts</a>
+<header><nav><a href="/">CoolCode.ca</a> / <a href="../../">Data Drawer</a> / <a href="../">New charts</a></nav></header>
+<main id="main">
+<div class="intro">
+ <div><p class="eyebrow">Ontario &nbsp; / &nbsp; April 2024</p>
+ <h1>A shadow on the grid</h1>
+ <p>Can you spot the eclipse in a day of electricity readings?</p></div>
+ <span class="sun" aria-hidden="true"></span>
+</div>
+<section id="lab" aria-label="Ontario hourly electricity charts" hidden>
+ <div class="views" role="group" aria-label="Choose a chart">
+  <button data-view="solar">Grid solar</button><button data-view="demand">Demand</button><button data-view="mondays">Five Mondays</button>
+ </div>
+ <div class="sub">
+  <label><span class="sr">Monday</span><select id="day"></select></label>
+  <span id="when"></span>
+ </div>
+ <div class="stats" role="status" aria-live="polite" aria-atomic="true">
+  <div><span>Grid solar</span><strong id="solar"></strong><small id="solarDelta"></small></div>
+  <div><span>Ontario demand</span><strong id="demand"></strong><small id="demandDelta"></small></div>
+ </div>
+ <div id="profile">
+  <div class="legend"><span id="metric"></span><span>Other Mondays’ mean</span></div>
+  <svg id="plot" role="img" aria-label="Hourly profile. Use the time slider or read the table below."></svg>
+ </div>
+ <div id="mondays" hidden>
+  <p id="compareLabel"></p>
+  <div id="pairs"></div>
+ </div>
+ <div class="stepper">
+  <button id="back" aria-label="Previous hour">←</button>
+  <input type="range" min="0" max="23" id="hour" aria-label="Start of hour, Toronto time">
+  <button id="next" aria-label="Next hour">→</button>
+ </div>
+ <div class="actions"><button id="reset">Eclipse hour</button><button id="copy">Copy view link</button></div>
+ <p id="hint"></p>
+ <p class="caveat">The two readings cover different parts of the grid. Local solar panels are missing from this solar series. Hourly readings alone can’t tell us how much of a demand change the eclipse caused.</p>
+</section>
+<p id="loading" role="status">Opening five Monday profiles…</p>
+<noscript>The charts need JavaScript. The CSV and Field Note below include the source values.</noscript>
+<section class="notes">
+<h2>Why Hour 15?</h2>
+<p>At Niagara Falls, totality came around 3:20 pm on April 8. Ontario’s Independent Electricity System Operator (IESO) uses Eastern Standard Time all year. Its Hour 15 ended at 4 pm on the local daylight clock. The charts label each interval by its start. Every value is an hourly average in megawatts (MW).</p>
+<p><a href="/field-notes/quebec-electricity-montreal-eclipse/#ontario">Compare the same hour in Québec →</a> &nbsp; <a href="/gridpulse/?series=on&amp;source=hourly#calculator">Explore Grid Pulse →</a></p>
+<details id="records" hidden><summary>Hourly table for the selected Monday</summary>
+<table><caption id="caption"></caption><thead><tr><th scope="col">Start<br>EDT</th><th scope="col">IESO<br>hour</th><th scope="col">Solar<br>MW</th><th scope="col">Demand<br>MW</th></tr></thead><tbody></tbody></table>
+</details>
+<h2>Check the readings</h2>
+<p><a href="./april.csv" download>Download the five Mondays (CSV)</a> · <a href="https://github.com/jsdyer/datadrawer/blob/main/scripts/ontario_eclipse.py">Rebuild the extract</a></p>
+<p>Source · IESO. <a href="https://reports-public.ieso.ca/public/Demand/PUB_Demand_2024.csv">Ontario Demand</a> (January 31, 2025 edition) and <a href="https://reports-public.ieso.ca/public/GenOutputbyFuelHourly/PUB_GenOutputbyFuelHourly_2024.xml">grid-connected solar generation</a> (January 1, 2025 edition). The first local hour uses Hour 24 from the preceding report day. Read <a href="https://www.ieso.ca/en/Sector-Participants/IESO-News/2024/04/Managing-the-Electricity-Grid-During-the-Solar-Eclipse">IESO’s account of the eclipse</a>.</p>
+<p>Selections update this page’s link. The chart uses a saved extract and makes no requests to IESO. Share a link to send someone the same date, hour and chart.</p>
+</section>
+<footer>By Jeffrey Dyer · <a href="../../explore/">All exhibits</a> · <a href="https://coolcode.ca/report/?tool=datadrawer">Report an issue</a></footer>
+</main></body></html>

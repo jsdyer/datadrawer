@@ -220,6 +220,7 @@ export const dateText = (t, rate) =>
 // These are interactive exhibits outside the wall's chart catalogue. Keep
 // them out of counts, guesses and the shuffle, even when a search finds both.
 const exhibits = [
+  ["new-charts/eclipse", "A shadow on the grid · Ontario’s solar eclipse", "power Ontario April 8 2024 electricity demand grid solar eclipse Niagara Falls megawatts hourly Monday IESO"],
   ["revisions", "Compare saved editions", "what changed revisions honey harvest"],
   ["life-in-minutes", "Life in Minutes · weekday and weekend clocks", "two clocks time use sleep asleep"],
   ["rail-freight", "Rail freight by month", "train railway seasons wheat cargo"],

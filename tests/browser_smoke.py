@@ -317,6 +317,22 @@ with sync_playwright() as p:
         assert page.locator("#measure option").count() >= 19
         assert not page.locator("#feedback").is_visible()
         assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+        page.goto(url+"new-charts/eclipse/")
+        page.locator("#lab").wait_for()
+        assert page.inner_text("#solar") == "80 MW"
+        assert page.inner_text("#demand") == "15,930 MW"
+        page.locator('[data-view=demand]').click()
+        page.locator("#next").click()
+        assert page.inner_text("#demand") == "15,219 MW"
+        page.locator("#reset").click()
+        page.locator('[data-view=mondays]').click()
+        assert "Only April 8" in page.inner_text("#hint")
+        page.locator("#pairs button").first.click()
+        assert page.input_value("#day") == "1"
+        page.reload()
+        page.locator("#lab").wait_for()
+        assert page.input_value("#day") == "1"
+        assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
         page.goto(url+"new-charts/#spring")
         page.select_option("#pair-display select[name=region]", "ON")
         page.select_option("#pair-display select[name=a]", "ON-ice-ice-off")
