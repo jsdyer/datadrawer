@@ -136,6 +136,9 @@ def build(root=ROOT):
             generate(stage)
             from revisions import generate as publish_revisions
             publish_revisions(stage)
+            if tool["id"] == "datadrawer":
+                from oddities import generate as publish_oddities
+                publish_oddities(stage)
             from inputs import generate as publish_inputs
             publish_inputs(stage)
             from world import generate as publish_world

@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en-CA">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Find unusual revisions in public data · Data Drawer</title>
+<meta name="description" content="Find numbers that changed after publication. Check both saved editions, look up failed checks and download preserved source files.">
+<link rel="canonical" href="https://coolcode.ca/datadrawer/oddities/scan/">
+<link rel="icon" href="../../mark.svg">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="scan.css">
+<script type="module" src="scan.mjs"></script>
+</head>
+<body>
+<header><nav aria-label="Breadcrumb"><a href="../../">Data Drawer</a><span>/</span><a href="../">Data oddities</a><a class="revisions" href="../../revisions/?view=recent">Revisions →</a></nav></header>
+<main>
+<div class="intro"><p class="series">Automatic checks · <span id="asof">Reading archive</span></p>
+<h1>What changed?</h1>
+<p>Compare the same record in successive editions. A flag is a reason to look closer. Routine revisions show up here too.</p>
+<p class="privacy">No account · Search stays in your browser · Sources linked</p>
+<div class="counters" id="counts"></div></div>
+<p id="loading" role="status">Checking the saved editions…</p>
+<section id="review" hidden aria-label="Browse the archive">
+<nav class="views" aria-label="Archive view">
+<a href="?" data-mode="flags">Flagged changes</a>
+<a href="?view=files" data-mode="files">Original files</a>
+<a href="?view=errors" data-mode="errors">Failed checks</a>
+</nav>
+<div id="help"></div>
+<div class="searchbar">
+<label>Collection<select id="collection"></select></label>
+<label id="typeLabel">Reason<select id="reason"></select></label>
+<label>Search within results<input id="find" type="search" placeholder="Try Quebec or 1979"></label>
+</div>
+<div class="actions"><button type="button" id="clear">Reset</button><span id="range" role="status"></span><button type="button" id="export">Download results ↓</button></div>
+<div id="list"></div>
+<div class="pages"><span id="page"></span><button id="prev" aria-label="Previous page">←</button><button id="next" aria-label="Next page">→</button></div>
+</section>
+<details id="method"><summary>What gets flagged?</summary>
+<p>Every build checks the full history of Data Drawer. We compare adjacent copies of each period in the order they were saved. A flag counts once per record and comparison, even when several rules apply.</p>
+<p>For the same ID, name and unit, we look for a switch to or from zero, a sign change, a change of at least 25% of the earlier magnitude, a tenfold difference or a return to a previous value. Very small differences within one part in a trillion are ignored. A separate filter includes changes saved at least ten years after the period ended.</p>
+<p>We also flag numbers replaced by blanks, disappearing rows, changes of name or unit, and different IDs that would match after collapsing spaces. No automatic trimming, merging or correction is applied. An absent row can reflect a ranking change. Some sources revise several years in one release.</p>
+<p>Individual Vancouver permits are checked from the January 1, 2027 baseline onward, including dates that move within a month. The <a href="../#vancouver">earlier 433-permit comparison</a> uses a separate outside copy. For <a href="../#standard">service standard 766</a> the extra check compares individual targets and assessments. <a href="https://coolcode.ca/buoybench/#month-end">Buoy Bench</a> checks marine XML separately.</p>
+<p>Original file capture began January 1, 2027 for 30 selected collections. We store the first eligible public response and retain changes with new records or changes in validation status. A download may cover only the fields we requested. For example, the permit file excludes addresses. Earlier chart editions can survive without their original files. <a href="https://github.com/jsdyer/datadrawer/blob/main/docs/evidence.md">Read the retention rules</a>.</p>
+<p>Search stays in this browser. The CSV contains matching flags, record IDs, editions, source references and hashes. Times use UTC. The flags are regenerated from the saved data, so a later correction leaves the earlier comparison available.</p>
+<a href="report.json" download>Scan results (JSON)</a> · <a href="evidence.json" download>File and check history (JSON)</a> · <a href="https://github.com/jsdyer/datadrawer/blob/main/scripts/oddities.py">Check the rules</a>
+</details>
+<p class="credits"><a href="../">Browse investigations</a> · <a href="../../revisions/">Compare any saved editions</a> · <a href="https://coolcode.ca/report/?tool=datadrawer">Report a correction</a></p>
+</main></body></html>

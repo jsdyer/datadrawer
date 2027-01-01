@@ -1,6 +1,7 @@
 """Small shared helpers. The deployed repositories each carry their own copy."""
 
 from pathlib import Path
+from contextlib import contextmanager
 from datetime import datetime, timezone
 import os, json, time, hashlib, urllib.request, urllib.error
 
@@ -58,6 +59,20 @@ def sha(b):
     return hashlib.sha256(b if isinstance(b, bytes) else b.encode()).hexdigest()
 
 
+_observer = None
+
+
+@contextmanager
+def observe_public_gets(observer):
+    # Drawers run serially. A drawer may share this hook with its download threads.
+    global _observer
+    prior, _observer = _observer, observer
+    try:
+        yield
+    finally:
+        _observer = prior
+
+
 def get(url, limit=55000000, *, body=None, accept=None):
     headers = {"User-Agent": "CoolCode.ca public archive (+https://coolcode.ca/about/)"}
     if accept:
@@ -83,6 +98,8 @@ def get(url, limit=55000000, *, body=None, accept=None):
                     raise ValueError("Unexpected document size")
                 if length is not None and int(length) != len(b):
                     raise OSError("Incomplete download, size differs from Content-Length")
+                if _observer is not None and body is None and "Authorization" not in headers:
+                    _observer(url, b)
                 return b
         except (OSError, urllib.error.URLError):
             if n == 2:

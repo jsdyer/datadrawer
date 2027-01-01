@@ -98,7 +98,7 @@ def summarize(kind, raw):
             yield y[:4] + "-01", rows
 
 
-def collect_source(meta, seed, index, errors):
+def collect_source(meta, seed, index, errors, *, targets=None):
     kind = meta["id"]
     key = meta["url"].split("/")[-1]
     if seed:
@@ -128,6 +128,8 @@ def collect_source(meta, seed, index, errors):
         else:
             raw = get(u, 100000000)
             t = now()
+        if targets is not None and kind == "standards":
+            targets.append((u, raw, t))
         for period, rows in summarize(kind, raw):
             if period in out:
                 raise ValueError("Conflicting fiscal sources")

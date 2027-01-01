@@ -122,3 +122,12 @@ thead tr{background:#e6f2eb}
  .proof,.proof strong,.proof .arrow,.proof mark{background:white;color:black}
  .proof,.finding,tr,article footer{break-inside:avoid}
 }
+.feed{display:flex;align-items:center;gap:1rem;background:#dfefe7;border:1px solid #afcfc0;border-radius:12px;padding:1rem 1.2rem;margin:0 0 1.3rem}
+.feed div{flex:1}
+.feed p{font-size:.95rem;margin-top:.14rem}
+.feed a{font-weight:700;font-size:.95rem}
+.feed a:first-of-type{color:white;border-radius:9px;background:var(--accent);padding:.65rem .85rem;text-decoration:none}
+.feed a:hover{text-decoration:underline}
+@media(max-width:740px){.feed{flex-wrap:wrap;padding:.85rem;gap:.75rem}.feed div{flex-basis:100%}.feed a{font-size:.88rem}}
+@media(max-width:570px){#honey .proof strong{font-size:clamp(1.05rem,5.6vw,1.9rem)}}
+@media(min-width:851px){aside{max-height:calc(100vh - 2rem);overflow:auto}}

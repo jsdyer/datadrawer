@@ -31,7 +31,7 @@ function clearResults() {
 
 function entry({observed, issuedate, area}) {
   const row = el("li");
-  const stamp = el("time", "Saved " + observed.slice(0, 10));
+  const stamp = el("time", "Saved " + observed.slice(0, 16).replace("T", " ") + " UTC");
   stamp.dateTime = observed;
   row.append(stamp);
   if (issuedate) {

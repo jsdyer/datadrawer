@@ -1,6 +1,7 @@
 """A drawer owns its source, history, check state and errors. No cross-drawer joins."""
 
 from archive import *
+from raw_evidence import Capture, audit_evidence, save_evidence
 from municipal_csv import previous_download
 from lunar_sources import PREVIOUS as PREVIOUS_MOON
 from importlib import import_module
@@ -51,6 +52,7 @@ def add(folder, index, period, source, rows, observed, revision="", *, meta=None
 def collect(seed=None, only=None, force=False, initialize=False):
     old = read(DATA / "status.json", dict(drawers={}))
     at = datetime.now(timezone.utc)
+    ledger = audit_evidence(DATA)
     processed = False
     recheck_registration = initialize or os.getenv("GITHUB_EVENT_NAME") == "workflow_dispatch"
     for f in sorted(DATA.glob("*/about.json")):
@@ -93,20 +95,33 @@ def collect(seed=None, only=None, force=False, initialize=False):
         errors, pending = [], {}
         index.pop("retry_after", None)
         prior_index, prior_meta = deepcopy(index), deepcopy(meta)
+        capture = Capture(k)
+        targets = []
         try:
-            module = import_module("drawers." + meta.get("adapter", k))
-            incoming = (
-                module.collect_source(meta, seed, index, errors)
-                if meta.get("adapter")
-                else module.collect(seed, index, errors)
-            )
-            # Incremental feeds can legitimately return no changes. Exhaust
-            # every generator first so late failures cannot publish a prefix.
-            incoming = list(incoming)
-            if k == "vanpermits":
-                from vanpermits import reconcile
-                reconcile(f.parent, index, incoming, pending, seed)
-            newly_blank = check_batch(f.parent, index, meta, incoming)
+            with observe_public_gets(capture if not seed and not meta.get("credential_provider") else None):
+                module = import_module("drawers." + meta.get("adapter", k))
+                incoming = (
+                    module.collect_source(meta, seed, index, errors,
+                                          **({"targets": targets} if k == "standards" else {}))
+                    if meta.get("adapter")
+                    else module.collect(seed, index, errors)
+                )
+                # Incremental feeds can legitimately return no changes. Exhaust
+                # every generator first so late failures cannot publish a prefix.
+                incoming = list(incoming)
+                if k == "vanpermits":
+                    from vanpermits import reconcile
+                    reconcile(f.parent, index, incoming, pending, seed)
+            if errors:
+                # Some adapters report individual failures without raising.
+                # A surviving prefix cannot replace a complete historical observation.
+                index, meta = prior_index, prior_meta
+                pending.clear()
+                incoming = []
+            newly_blank = 0 if errors else check_batch(f.parent, index, meta, incoming)
+            if not errors and k == "standards" and targets:
+                from standard_target import reconcile
+                reconcile(f.parent, targets, pending)
             for args in incoming:
                 add(f.parent, index, *args, meta=meta, pending=pending)
             if not index["latest"]:
@@ -118,6 +133,8 @@ def collect(seed=None, only=None, force=False, initialize=False):
                 index["retry_after"] = exc.retry_after
             errors.append(str(exc)[:220])
         index.update(attempted=now(), errors=errors)
+        if not seed:
+            capture.record(DATA, ledger, index["attempted"], errors, bool(pending))
         if not errors:
             index.pop("newly_blank", None)
             if newly_blank:
@@ -190,6 +207,7 @@ def collect(seed=None, only=None, force=False, initialize=False):
     if not any(d["periods"] for d in old["drawers"].values()):
         raise ValueError("No saved data")
     audit_archive(DATA, seal=True, status=old)
+    save_evidence(DATA, ledger, old)
     finish(old, [k + " · " + e for k, d in old["drawers"].items() for e in d["errors"]])
 
 
