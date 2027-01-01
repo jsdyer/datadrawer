@@ -9,7 +9,7 @@ import unittest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 from archive import DATA, sha
-from permit_comparison import HEADER, baseline, compare, differences, parse_november
+from permit_comparison import HEADER, baseline, compare, differences, parse_november, stage_counts
 
 
 class PermitComparison(unittest.TestCase):
@@ -25,6 +25,8 @@ class PermitComparison(unittest.TestCase):
         self.assertEqual(sum(a[:7] != b[:7] for _, a, b in rows), 431)
         self.assertEqual(sum(a[:4] != b[:4] for _, a, b in rows), 230)
         self.assertEqual(sum(max(a, b) < "2026-01-01" for _, a, b in rows), 401)
+        self.assertEqual(sum(b < a for _, a, b in rows), 213)
+        self.assertEqual(sum(b > a for _, a, b in rows), 220)
         pairs = {k: (a, b) for k, a, b in rows}
         self.assertEqual(pairs["BU468027"], ("2017-06-07", "2017-01-11"))
         self.assertEqual(pairs["BP-2021-03085"], ("2022-02-09", "2022-05-13"))
@@ -39,6 +41,20 @@ class PermitComparison(unittest.TestCase):
         earlier = parse_november(io.StringIO(sample))
         later = {"BP-1": "2017-03-01", "BP-2": "2020-01-01", "BP-4": "2026-01-01"}
         self.assertEqual(differences(earlier, later), [("BP-1", "2017-03-02", "2017-03-01")])
+
+    def test_stage_words_and_shared_denominators(self):
+        sample = ('permitnumber;issuedate;yearmonth;projectdescription\n'
+                  'A;2017-01-02;2017-01;"stage 2;\nSTAGE 1"\n'
+                  'B;2017-01-02;2017-01;Stage 1 Stage 20\n'
+                  'C;2017-01-02;2017-01;Stage 1 + stage 2\n'
+                  'D;2017-01-02;2017-01;Backstage 1 Stage 2\n'
+                  'E;2017-01-02;2017-01;Stage 1 stage 2\n')
+        stages = set()
+        earlier = parse_november(io.StringIO(sample), stages)
+        self.assertEqual(stages, {"A", "C", "E"})
+        later = {"A": "2017-01-01", "B": "2017-01-05", "C": earlier["C"],
+                 "D": earlier["D"], "F": "2017-05-11"}
+        self.assertEqual(stage_counts(earlier, later, stages), ((1, 2), (1, 2)))
 
     def test_unreviewed_csv_rejected(self):
         with tempfile.TemporaryDirectory() as folder:

@@ -61,6 +61,10 @@ mark{background:none;color:#ffd181}
 .sheet.bad strong{color:#ae452a}
 .finding{border-left:4px solid #49a68b;padding:.8rem 1rem;background:#edf7f0;border-radius:0 8px 8px 0;margin:1.15rem 0}
 .finding p{margin:.18rem 0 0}
+.shares{margin:.8rem 0;font-variant-numeric:tabular-nums;font-size:.95rem}
+.shares div:not([aria-hidden]){display:flex;gap:.6rem;justify-content:space-between;align-items:end}
+.shares strong{font-size:1.12rem}
+.shares [aria-hidden]{height:.8rem;border-radius:.25rem;margin:.22rem 0 .6rem;background:linear-gradient(to right,var(--accent) var(--share),#dceae3 var(--share))}
 summary{font-weight:700;color:var(--accent);cursor:pointer;padding:.44rem 0}
 article footer{gap:.7rem 1.15rem;margin-top:1rem;flex-wrap:wrap;border-top:1px solid var(--rule);padding-top:1rem;font-size:.93rem;font-weight:700}
 #move{justify-content:space-between;gap:1rem;font-weight:700;margin-top:1.15rem}

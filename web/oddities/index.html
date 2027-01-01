@@ -63,7 +63,15 @@
     <div class="proof stats"><div><strong>433</strong>dates differ</div><div><strong>431</strong>change month</div><div><strong>230</strong>change year</div></div>
     <p>We matched <strong>52,716 permit numbers</strong> in a copy published by a UBC student team in November 2026 and a City download checked on January 1, 2027. For 401 of the 433 differences, both dates fall before 2026.</p>
     <div class="finding"><h3>Two dates, two stages</h3><p>For <strong>BU468027</strong>, the November file says June 7, 2017. The January file says January 11, 2017. The City’s description ties June to full construction and January to excavation and foundations. For <strong>BP-2021-03085</strong>, the date moved the other way, from grading to full issuance.</p></div>
-    <p>The City defines IssueDate as first issuance. Its catalogue describes the prior-year extract as static. How the export chooses between stages remains open.</p>
+    <h3>How often do the notes mention both stages?</h3>
+    <div class="shares">
+      <div>Dates changed · 228 of 433 <strong>52.7%</strong></div>
+      <div aria-hidden="true" style="--share:52.6559%"></div>
+      <div>Dates stayed the same · 277 of 52,283 <strong>0.53%</strong></div>
+      <div aria-hidden="true" style="--share:0.5298%"></div>
+    </div>
+    <p>The City defines IssueDate as first issuance and describes the prior-year extract as static. The pattern points to construction stages as a clue. Only the City can confirm how it chose the dates.</p>
+    <details><summary>How we counted mentions</summary><p>For each matching number, we checked the November project description for both “Stage 1” and “Stage 2” as whole phrases, ignoring capitalization. Other formats can slip through. A mention alone can’t show why a date changed. In the January file, 213 dates moved earlier and 220 moved later.</p><a href="https://github.com/jsdyer/datadrawer/blob/main/scripts/permit_comparison.py">Reproduce the comparison</a></details>
     <section class="lookup" aria-labelledby="check-heading">
       <h3 id="check-heading">Check the 433 differences</h3>
       <a href="permit-dates.csv" download>Download the three-column CSV</a>

@@ -28,16 +28,24 @@ def add(dates, number, issued):
     dates[number] = issued
 
 
-def parse_november(stream):
+def mentions_both_stages(description):
+    return all(re.search(r"\bstage " + n + r"\b", description, re.I) for n in ("1", "2"))
+
+
+def parse_november(stream, stages=None):
     rows = csv.DictReader(stream, delimiter=";", strict=True)
     fields = rows.fieldnames or []
     if len(fields) != len(set(fields)) or not {"permitnumber", "issuedate", "yearmonth"} <= set(fields):
         raise ValueError("Unexpected November CSV header")
+    if stages is not None and "projectdescription" not in fields:
+        raise ValueError("Missing November project description column")
     dates = {}
     for row in rows:
         if None in row or None in row.values() or row["issuedate"][:7] != row["yearmonth"]:
             raise ValueError("Malformed November CSV row or inconsistent issue month")
         add(dates, row["permitnumber"], row["issuedate"])
+        if stages is not None and mentions_both_stages(row["projectdescription"]):
+            stages.add(row["permitnumber"])
     return dates
 
 
@@ -57,15 +65,26 @@ def differences(earlier, later):
             if earlier[key] != later[key]]
 
 
-def compare(path):
+def stage_counts(earlier, later, stages):
+    shared = earlier.keys() & later.keys()
+    changed = {key for key in shared if earlier[key] != later[key]}
+    unchanged = shared - changed
+    return ((len(changed & stages), len(changed)), (len(unchanged & stages), len(unchanged)))
+
+
+def compare(path, report=None):
     raw = path.read_bytes()
     if sha(raw) != NOVEMBER_SHA256:
         raise ValueError("November CSV SHA-256 mismatch. Use the original bytes from " + SOURCE)
+    stages = set()
     with io.TextIOWrapper(io.BytesIO(raw), encoding="utf-8-sig", newline="") as stream:
-        earlier = parse_november(stream)
+        earlier = parse_november(stream, stages)
     later = baseline()
     if (len(earlier), len(later), len(earlier.keys() & later.keys())) != (52722, 53170, 52716):
         raise ValueError("Unexpected permit coverage")
+    if report is not None:
+        for group, (count, total) in zip(("Changed", "Unchanged"), stage_counts(earlier, later, stages)):
+            print(f"{group} dates mentioning both stages: {count}/{total} ({count/total:.2%})", file=report)
     return differences(earlier, later)
 
 
@@ -73,7 +92,7 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__, epilog=SOURCE)
     parser.add_argument("november_csv", type=Path, help="Original unedited raw_data.csv")
     try:
-        changes = compare(parser.parse_args().november_csv)
+        changes = compare(parser.parse_args().november_csv, report=sys.stderr)
     except (ValueError, OSError, csv.Error, KeyError, IndexError) as exc:
         parser.error(str(exc))
     sys.stdout.reconfigure(newline="")
