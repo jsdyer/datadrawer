@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Data oddities · Data Drawer · CoolCode</title>
+<meta name="description" content="Explore a December 32 forecast, 433 permits with two dates and other oddities in public records. Compare the original evidence and see which questions remain open.">
+<link rel="canonical" href="https://coolcode.ca/datadrawer/oddities/">
+<link rel="icon" href="../mark.svg">
+<link rel="stylesheet" href="style.css">
+<script type="module" src="cases.mjs"></script>
+</head>
+<body>
+<a class="skip" href="#story">Skip to the evidence</a>
+<header><nav aria-label="Breadcrumb"><a href="https://coolcode.ca/">CoolCode.ca</a><span>/</span><a href="../">Data Drawer</a><a class="revisions" href="../revisions/?view=recent">Recent revisions →</a></nav></header>
+<main>
+<div class="heading">
+  <div><p class="series">Data Drawer &nbsp; / &nbsp; Field collection</p><h1>Data oddities</h1>
+    <p class="lede">An impossible date. A vanishing planet. Pick a case and check the evidence.</p></div>
+  <svg viewBox="0 0 210 112" width="186" aria-hidden="true">
+    <g transform="rotate(-8 102 70)" stroke="#123e45" stroke-width="3.4" stroke-linejoin="round" stroke-linecap="round">
+      <path fill="#f1b954" d="M16 84V18q0-5 5-5h42l13 11h66v64H16z"/>
+      <rect x="33" y="27" width="98" height="60" rx="3" fill="#fffef8" transform="rotate(12 82 57)"/>
+      <path fill="#90dcbe" d="M14 90l14-44q1-4 5-4h125l-13 50q-1 5-6 5H19q-6 0-5-7Z"/>
+      <path d="M55 59h35m-40 11h26"/>
+    </g>
+    <g stroke="#123e45" stroke-width="4"><path stroke-width="14" stroke-linecap="round" d="m161 72 27 25"/><circle cx="141" cy="52" r="35" fill="#fff"/><circle cx="141" cy="52" r="28" fill="#ffdda1" stroke-width="2"/></g>
+    <text x="141" y="65" font-family="Georgia,serif" text-anchor="middle" font-size="39" font-weight="bold" fill="#123e45">?</text>
+  </svg>
+</div>
+<div class="layout">
+  <aside>
+    <div class="folder-title"><span>Case index</span><span id="case-count"></span></div>
+    <nav aria-label="Cases" id="index">
+      <a href="#forecast">December 32</a>
+      <a href="#vancouver">One permit, two dates</a>
+      <a href="#oats">The tenfold breakfast</a>
+      <a href="#planet">A planet leaves the list</a>
+      <a href="#internet">Two suspicious zeros</a>
+      <a href="#space">The invisible space</a>
+      <a href="#train">The last train home</a>
+      <a href="#requests">999 requests for a tree plan</a>
+    </nav>
+    <label class="picker" hidden>Choose a case<select id="pick"></select></label>
+  </aside>
+  <div id="story" tabindex="-1">
+  <article id="forecast">
+    <div class="line"><span>Halifax Harbour · Marine weather</span><b class="error">Invalid date</b></div>
+    <h2>How did December get a 32nd day?</h2>
+    <div class="proof dates">
+      <div><div class="sheet bad"><small>December</small><strong>32</strong></div><span>As printed in UTC</span></div>
+      <div class="arrow" aria-hidden="true">→</div>
+      <div><div class="sheet"><small>January</small><strong>01</strong></div><span>From local time</span></div>
+    </div>
+    <p>Environment and Climate Change Canada put two issue times in the same Halifax Harbour forecast. One said <strong>8 pm Atlantic Standard Time on December 31, 2026</strong>. The other said midnight UTC on December 32.</p>
+    <div class="finding"><h3>Check the clock</h3><p>AST is four hours behind UTC. Add four hours and you reach midnight on January 1, 2027. The hour works. The date ran past the end of the year.</p></div>
+    <details><summary>See the two timestamps</summary><p>In the regular forecast, the UTC field reads <code>202612320000</code>. The local field reads <code>202612312000</code> with offset <code>−4</code>. Buoy Bench keeps the original XML and uses the valid local time with its offset when the UTC date fails.</p></details>
+    <footer><a href="https://coolcode.ca/buoybench/data/month-end/2026-12/98a4fd19cd16439847cf318369fb6aec3458241bf59494a374695ca4ddae5a90.xml.txt">Read the saved XML</a><a href="https://coolcode.ca/buoybench/#month-end">Buoy Bench archive</a></footer>
+  </article>
+  <article id="vancouver">
+    <div class="line"><span>Vancouver · Building permits</span><b>Open question</b></div>
+    <h2>Which day did the City issue the permit?</h2>
+    <div class="proof stats"><div><strong>433</strong>dates differ</div><div><strong>431</strong>change month</div><div><strong>230</strong>change year</div></div>
+    <p>We matched <strong>52,716 permit numbers</strong> in a copy published by a UBC student team in November 2026 and a City download checked on January 1, 2027. For 401 of the 433 differences, both dates fall before 2026.</p>
+    <div class="finding"><h3>Two dates, two stages</h3><p>For <strong>BU468027</strong>, the November file says June 7, 2017. The January file says January 11, 2017. The City’s description ties June to full construction and January to excavation and foundations. For <strong>BP-2021-03085</strong>, the date moved the other way, from grading to full issuance.</p></div>
+    <p>The City defines IssueDate as first issuance. Its catalogue describes the prior-year extract as static. How the export chooses between stages remains open.</p>
+    <section class="lookup" aria-labelledby="check-heading">
+      <h3 id="check-heading">Check the 433 differences</h3>
+      <a href="permit-dates.csv" download>Download the three-column CSV</a>
+      <div id="search" hidden>
+        <div class="fields"><label>Permit number<input type="search" id="permit" maxlength="24" placeholder="Try BU468027" autocomplete="off" spellcheck="false"></label>
+          <label>Show<select id="where"><option value="all">All changes</option><option value="month">Changed month</option><option value="year">Changed year</option><option value="same">Same month</option><option value="earlier">Moved earlier</option><option value="later">Moved later</option></select></label>
+        </div>
+        <p class="note">Search stays in this browser. Dates use year-month-day.</p>
+        <div class="pages"><span id="matches" role="status"></span><button id="prev" type="button" aria-label="Previous results">←</button><button id="next" type="button" aria-label="Next results">→</button></div>
+        <table><caption class="sr">Issue dates for the same permit in two files</caption><thead><tr><th scope="col">Permit</th><th scope="col">Nov 2026</th><th scope="col">Jan 2027</th></tr></thead><tbody id="results"></tbody></table>
+      </div>
+      <p id="load-status" role="status"></p>
+    </section>
+    <details><summary>Is BU467876 one of the 433?</summary><p>No. Both files give September 18, 2019. A <a href="https://github.com/mehmetimga/individual-building-permits/blob/115a214a519c0e585af1cbfaa5c10779fe446d01/data/raw/issued-building-permits.csv#L50028">different copy published in March 2026</a> gives March 23, 2017, the full permit date in the <a href="https://plposweb.vancouver.ca/Public/Default.aspx?PossePresentation=Guest&amp;PosseObjectId=39125118">City register</a>. This makes it a candidate for a separate change in the monthly totals.</p><p>Data Drawer kept December’s counts by month and area. Only the January baseline preserves individual permit numbers. The old totals can’t identify the missing row.</p></details>
+    <footer><a href="../revisions/?drawer=vanpermits&amp;period=2017-03&amp;id=city&amp;earlier=3&amp;later=4#permit-trail">March 2017 investigation</a><a href="https://opendata.vancouver.ca/explore/dataset/issued-building-permits/">City catalogue</a><a href="https://github.com/UBC-MDS-2026-27/DSCI-522-Group-38-Predicting-Vancouver-Building-Permit-Times/blob/2f8df874750543e29264088c229f3e3064310829/data/raw/raw_data.csv#L226226">November copy</a><a href="../data/vanpermits/permit-log.json">January baseline and log</a><a href="https://opendata.vancouver.ca/pages/licence/">Open Government Licence – Vancouver</a><a href="https://opendata.vancouver.ca/api/explore/v2.1/catalog/datasets/issued-building-permits/records?where=permitnumber%3D%22BU468027%22">BU468027 description</a></footer>
+  </article>
+  <article id="oats">
+    <div class="line"><span>Canada · 1924 food prices</span><b>Copies disagree</b></div>
+    <h2>Did a pound of oats really cost ten times as much?</h2>
+    <div class="proof"><div><strong>5.6¢</strong>Printed page</div><div class="arrow" aria-hidden="true">≠</div><div><strong>56¢</strong>Web table</div></div>
+    <p>Look up a pound of rolled oats in the 1924 column of the 1927–28 <em>Canada Year Book</em>. The scan on page 794 gives $0.056. The web table gives $0.560.</p>
+    <div class="finding"><h3>Read across the row</h3><p>The neighbouring years show 5.5¢ in 1923 and 6.1¢ in 1925. That makes the printed figure look more plausible. The scan is the evidence for what the book printed.</p></div>
+    <footer><a href="https://www66.statcan.gc.ca/eng/1927-28/192708360794_p.%20794.pdf">Printed page 794 (PDF)</a><a href="https://www65.statcan.gc.ca/acyb02/1927/acyb02_19270793008-eng.htm">Statistics Canada web table</a></footer>
+  </article>
+  <article id="planet">
+    <div class="line"><span>NASA · 2016 discoveries</span><b class="explained">Reclassification</b></div>
+    <h2>How can 2016 lose a planet ten years later?</h2>
+    <div class="proof"><div><strong>1,504</strong>Dec 9, 2026</div><div class="arrow" aria-hidden="true">→</div><div><strong>1,503</strong>Dec 16, 2026</div></div>
+    <p>Between two weekly checks of the NASA Exoplanet Archive, the total for 2016 dropped by one. The count of discoveries made by watching a star dim as something passed in front of it also fell by one, from 1,432 to 1,431.</p>
+    <div class="finding"><h3>A star in disguise</h3><p>On December 11, the archive reclassified Kepler-1541 b as a false positive. It had been listed as a 2016 transit discovery. New measurements favour a white dwarf. The timing and method fit the change, although the two saved totals alone can’t identify the missing object.</p></div>
+    <footer><a href="../revisions/?drawer=planets&amp;period=2016-01&amp;id=all&amp;earlier=0&amp;later=1">Compare the counts</a><a href="https://exoplanetarchive.ipac.caltech.edu/docs/exonews_archive.html#11Dec2026">NASA archive announcement</a><a href="https://exoplanetarchive.ipac.caltech.edu/overview/Kepler-1541">Kepler-1541</a><a href="https://arxiv.org/html/2612.06171v1#S6.SS2">Gaia analysis</a></footer>
+  </article>
+  <article id="internet">
+    <div class="line"><span>World Bank · Internet use in 2025</span><b>Open question</b></div>
+    <h2>When does zero need a second look?</h2>
+    <div class="proof"><div><strong>0%</strong>Dec 8, 2026</div><div class="arrow" aria-hidden="true">→</div><div><strong>75.5%</strong>Dec 23, 2026</div></div>
+    <p>Both figures describe the share of people using the internet in the World Bank’s Small states group in 2025. Only the edition changed. A second group, code MNA, went from 0% to 68.8%.</p>
+    <div class="finding"><h3>Zero or unavailable?</h3><p>The November archive returns the number zero for both groups. We kept those zeros. We don’t know whether they represented a measured share, a missing estimate or a value later corrected.</p></div>
+    <footer><a href="../revisions/?drawer=internet&amp;period=2025-01&amp;id=SST&amp;earlier=0&amp;later=1">Small states editions</a><a href="../revisions/?drawer=internet&amp;period=2025-01&amp;id=MNA&amp;earlier=0&amp;later=1">MNA editions</a><a href="https://api.worldbank.org/v2/sources/57/country/SST/series/IT.NET.USER.ZS/time/YR2025/version/202611/data?format=json">November archive</a><a href="https://data.worldbank.org/indicator/IT.NET.USER.ZS">Indicator definition</a></footer>
+  </article>
+  <article id="space">
+    <div class="line"><span>NameBio · Domain sales</span><b class="explained">Corrected</b></div>
+    <h2>Can one space create another domain ending?</h2>
+    <div class="proof keys"><div><strong>.bot</strong>Four characters</div><div class="arrow" aria-hidden="true">≠</div><div><strong>.bot<mark>␣</mark></strong>Five characters</div></div>
+    <p>In the December 22, 2026 TLDStats download, one row ended in a space. To a reader the two endings looked identical. To a program they were different keys, with sales figures split between them.</p>
+    <div class="finding"><h3>Check before combining</h3><p>Trimming the space exposed the match. Adding every column could double-count overlapping periods. NameBio corrected the export on December 29. The next day’s file contained one .bot row.</p></div>
+    <footer><a href="https://coolcode.ca/domainalmanac/records/tld-bot/">Explore .bot</a><a href="https://github.com/jsdyer/domainalmanac#readme">How the rows were handled</a><a href="https://api.namebio.com/docs/">NameBio documentation</a></footer>
+  </article>
+  <article id="train">
+    <div class="line"><span>Waterfront · January 1, 2027</span><b class="explained">Corrected</b></div>
+    <h2>How late was the last train supposed to leave?</h2>
+    <div class="proof"><div><strong>1:40</strong>Announcement</div><div class="arrow" aria-hidden="true">→</div><div><strong>1:52</strong>Holiday schedule</div></div>
+    <p>TransLink’s announcement and holiday timetable gave different last departures from Waterfront to Production Way–University. The gap was 12 minutes. Two other destinations differed by three minutes and one minute.</p>
+    <div class="finding"><h3>Keep the first comparison</h3><p>The holiday schedule was confirmed. By December 31 the announcements matched all five departures. These are scheduled times in the morning, Pacific time. Actual departures could differ.</p></div>
+    <footer><a href="https://coolcode.ca/field-notes/translink-new-years-eve-tap-out/#last-trains">Read the correction</a><a href="https://coolcode.ca/field-notes/translink-new-years-eve-tap-out/data.csv">Five original comparisons (CSV)</a><a href="https://buzzer.translink.ca/2026/12/how-to-ride-transit-free-on-new-years-eve/">The Buzzer</a></footer>
+  </article>
+  <article id="requests">
+    <div class="line"><span>Federal records · Port Hope, Ontario</span><b>Open question</b></div>
+    <h2>Did one tree plan attract 999 requests?</h2>
+    <div class="proof"><div><strong>999</strong>One file in February</div><div class="arrow" aria-hidden="true">?</div><div><strong>46</strong>Full reporting year</div></div>
+    <p>A February 2025 portal row shows 999 informal requests for a tree assessment and protection plan for Smith Street. The other rows for Atomic Energy of Canada Limited add up to 41 from April 2024 through March 2025.</p>
+    <div class="finding"><h3>What counts as a request?</h3><p>AECL’s annual report lists 46 informal requests received for that year. The portal and agency may count different events. The row alone can’t tell us whether 999 is a literal count or a special reporting value.</p></div>
+    <footer><a href="https://coolcode.ca/atippopularity/#record=3c1be26542a25dbff394488d5d1d5368">See file A-2024-014</a><a href="https://open.canada.ca/data/en/dataset/2916fad5-ebcc-4c86-b0f3-4f619b29f412">Open Government Analytics</a><a href="https://publications.gc.ca/collections/collection_2025/eacl-aecl/CC1-4-2025-eng.pdf#page=7">AECL report, pp. 7–8 (PDF)</a></footer>
+  </article>
+  <nav id="move" aria-label="More cases" hidden><a id="back"></a><a id="forward"></a></nav>
+  </div>
+</div>
+<p class="credits">Reviewed January 1, 2027 · Public records and saved editions · <a href="../revisions/">Compare other revisions</a> · <a href="https://coolcode.ca/report/?tool=datadrawer">Report a correction</a></p>
+</main>
+</body></html>

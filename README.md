@@ -3,6 +3,7 @@
 Shuffle illustrated histories by subject or place. Inspect a date, guess the ending or open the full record to compare dates and download the source data.
 
 <!-- coolcode:guide -->
+Choose Data oddities from More to check a December 32 forecast, a tenfold difference in the price of rolled oats and a reclassified planet. Search 433 Vancouver permit numbers with different issue dates in two editions or download their dates.
 In What changed? choose Vancouver permit mystery to see how seven dates could explain 14 monthly changes. Look up a permit to follow its issue date and local area in copies saved from January 1, 2027.
 Search for “solar eclipse” to follow the Ontario grid through April 8, 2024. Start at 3 pm, switch to Five Mondays and compare the next hour. Only eclipse Monday showed a rise in grid solar between those two hours.
 Search Iqaluit to see when a dozen large eggs cost less there than in the territory-wide March survey. Try Peace Arch for two border crossings, Highway 3 for November closure mentions, or Shared Services Canada for its four-hour target. Follow a chart into the source tool to check the figures.
@@ -98,6 +99,21 @@ The build then reads the generated chart files back from the staged site. It che
 The normal scheduled collector uses public files for all eleven additions. To check one now, run `python3 scripts/collect.py --only nsboardings --force` and inspect the resulting index and status. Canadian housing and pay come from four Statistics Canada bulk tables. Review the vector, geography and year inventory when a release changes coverage. Keep the derived housing measures, CMHC notices and reference dates together. The Nova Scotia reader checks licence, coverage, field layout and counts from the open data catalogue against the actual downloads. Equal airport repeats count once. Conflicts reject the batch. Unavailable observations keep their place in the archive.
 
 A publisher may withdraw or suppress a historical figure. When the same series and period change from a number (including zero) to an explicit blank, the historical check records the count in `newly_blank`. The chart leaves the gap in place. Check the source revision in the archive. A later successful check without further withdrawals clears the notice. Changing membership in ranked pet lists is excluded.
+
+### Data oddities
+
+[Data oddities](https://coolcode.ca/datadrawer/oddities/) brings together public examples, including source errors, different editions, corrections and open questions. The case labels describe what the cited evidence establishes. Follow a case link to share that example, or choose another case from the index. Each has a public source or archived comparison. No correspondence is published. The permit table loads only when someone visits the Vancouver case. Search and filters run locally.
+
+To add or revise a case, edit the matching navigation link and article in `web/oddities/index.html`, giving both the same unique fragment. Include the observation dates, what each number measures, any remaining uncertainty and a public source. Keep the original reading when adding a correction. Case order, the mobile list and previous and next links follow the index. The cases are editorial snapshots. They do not change with the weekly collection.
+
+To reproduce the [433-row comparison](https://coolcode.ca/datadrawer/oddities/#vancouver), download the original [November CSV](https://raw.githubusercontent.com/UBC-MDS-2026-27/DSCI-522-Group-38-Predicting-Vancouver-Building-Permit-Times/3032b0997693c27afb23960cbbe072e4e28cd819/data/raw/raw_data.csv) unchanged. The UBC student team committed this City of Vancouver copy on November 20, 2026. The exact download time is unknown. The script checks its SHA-256 and the first permit-log edition. It joins exact permit numbers and emits only IDs and the two differing issue dates. Neither the December counts nor the older March GitHub copy enter the calculation.
+
+```sh
+python3 scripts/permit_comparison.py /path/to/raw_data.csv > /tmp/permit-dates.csv
+cmp /tmp/permit-dates.csv web/oddities/permit-dates.csv
+```
+
+The November file contains 52,722 numbers. The January 1 City download contains 53,170. Of 52,716 shared numbers, 433 have different dates. Only two moved within the same month. No conclusion about deletion follows from a number found on only one side. Source data from City of Vancouver under the [Open Government Licence – Vancouver](https://opendata.vancouver.ca/pages/licence/). For another comparison, preserve the old files and use a new dated CSV with both snapshots identified. Run the repository tests and build before publishing through the usual main branch workflow.
 
 ### Vancouver permit history from January 2027
 
