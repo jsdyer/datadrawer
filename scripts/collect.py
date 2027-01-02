@@ -69,7 +69,9 @@ def collect(seed=None, only=None, force=False, initialize=False):
             and bool(os.getenv("BLS_REGISTRATION_KEY", "").strip())
             and index.get("checked_access") != "Repository credential"
         )
-        verify_access = not seed and (openalex_access_changed or bls_registration_pending)
+        bot_pending = (k == "thaidebt" and recheck_registration and
+                       (not index.get("checked_access") or index.get("errors")))
+        verify_access = not seed and (openalex_access_changed or bls_registration_pending or bot_pending)
         first_provider_capture = meta.get("reader") == "provider_series" and not index.get("latest")
         if initialize and not (first_provider_capture or verify_access):
             continue
@@ -184,6 +186,13 @@ def collect(seed=None, only=None, force=False, initialize=False):
             index.update(checked=meta["reviewed"], attempted=meta["reviewed"], checked_run="", checked_method="Manual document review")
         for bucket, versions in pending.items():
             save(f.parent / bucket, versions)
+        if k == "thaidebt":
+            from drawers.thaidebt import planned_pause, PAUSE_END
+            if planned_pause(index):
+                # An announced outage must stay visible, without retries every
+                # 30 minutes or stalling the other collections during the pause.
+                index["retry_after"] = PAUSE_END
+                print("::warning::Bank of Thailand API unavailable during scheduled maintenance.")
         save(path, index)
         periods = sorted(index["latest"])
         old["drawers"][k] = dict(
@@ -198,6 +207,8 @@ def collect(seed=None, only=None, force=False, initialize=False):
             periods=len(periods),
             rows=sum(x["count"] for x in index["latest"].values())
         )
+        if k == "thaidebt" and planned_pause(index):
+            old["drawers"][k]["maintenance_until"] = PAUSE_END
         if index.get("newly_blank"):
             old["drawers"][k]["newly_blank"] = index["newly_blank"]
         if index.get("checked_access"):
@@ -208,7 +219,9 @@ def collect(seed=None, only=None, force=False, initialize=False):
         raise ValueError("No saved data")
     audit_archive(DATA, seal=True, status=old)
     save_evidence(DATA, ledger, old)
-    finish(old, [k + " · " + e for k, d in old["drawers"].items() for e in d["errors"]])
+    finish(old, [k + " · " + e for k, d in old["drawers"].items()
+                 if not (k == "thaidebt" and d.get("maintenance_until", "") > now())
+                 for e in d["errors"]])
 
 
 if __name__ == "__main__":

@@ -327,7 +327,9 @@ def api_register(directory, guides):
             for field in ("additional_requests", "connections", "federal_agencies", "checked_access", "checked", "first", "last", "archive"):
                 if item.get(field):
                     collection[field] = item[field]
-            if item.get("request") and not item.get("first"):
+            # A reviewed table can supply real rows before an API has passed.
+            if item.get("request") and (not item.get("first") or
+                                        key == "thaidebt" and not item.get("checked_access")):
                 awaiting.append(dict(service=name, **collection))
                 continue
             access = item.get("request", {}).get("access") or ("No key" if item["method"] == "open" else "Credentials required")

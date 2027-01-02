@@ -10,6 +10,7 @@ from urllib.request import HTTPRedirectHandler, Request, build_opener
 
 # Provider, authorized host, carrier and the repository binding for each field.
 ACCESS = {
+    "bot": ("gateway.api.bot.or.th", "header", {"Authorization": "BOT_STATS_TOKEN"}),
     "comtrade": ("comtradeapi.un.org", "header", {"Ocp-Apim-Subscription-Key": "UN_COMTRADE_API_KEY"}),
     "unpopulation": ("population.un.org", "bearer", {"Authorization": "UN_POPULATION_TOKEN"}),
     "epa": ("aqs.epa.gov", "query", {"email": "EPA_AQS_EMAIL", "key": "EPA_AQS_API_KEY"}),

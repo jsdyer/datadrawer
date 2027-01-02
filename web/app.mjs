@@ -139,7 +139,8 @@ async function start() {
     xs = [],
     selected;
   const cache = new Map();
-  const date = (t) => k === "nzdecades" ? t.slice(0, 4) + "s" : yearOnly(k, d) ? t.slice(0, 4) : stamp(t);
+  const date = (t) => k === "thaidebt" ? t.slice(0, 4) + " Q" + Math.ceil(Number(t.slice(5, 7)) / 3)
+    : k === "nzdecades" ? t.slice(0, 4) + "s" : yearOnly(k, d) ? t.slice(0, 4) : stamp(t);
   const defaultExportNotes = $("exportNotes").textContent;
   const value = (r) =>
     !r
@@ -218,6 +219,11 @@ async function start() {
       "Last successful check ",
       ...verification(d).childNodes,
     );
+    if (k === "thaidebt") {
+      $("health").append(" · ", link("How the bank calculates the ratios", d.reference));
+      if (d.maintenance_until)
+        $("health").append(" · ", link("Scheduled API maintenance", "https://www.bot.or.th/en/maintenance-notice.html"));
+    }
     const schedules = el("a", "All schedules and sources");
     schedules.href = "#updates";
     $("health").append(" · ", schedules);
@@ -281,10 +287,11 @@ async function start() {
     const end = editions.at(-1).period;
     const annual =
       k === "jobbank" ? Number(end.slice(0, 4)) - 1 + end.slice(4) : "";
+    const thaiPair = k === "thaidebt" && !opt.has("id") && !opt.has("compare");
     select(
       "a",
       opts,
-      opt.get("from") || (index[annual] ? annual : editions[0].period),
+      opt.get("from") || (thaiPair && !opt.has("to") && editions.at(-2)?.period) || (index[annual] ? annual : editions[0].period),
     );
     select("b", opts, opt.get("to") || end);
     $("archive").replaceChildren(
@@ -299,8 +306,8 @@ async function start() {
     );
     series(
       opt.get("id"),
-      opt.get("compare"),
-      !opt.has("from") && !opt.has("to"),
+      thaiPair ? "income" : opt.get("compare"),
+      !thaiPair && !opt.has("from") && !opt.has("to"),
     );
   }
   function fitDates() {
@@ -536,6 +543,13 @@ async function start() {
     } else {
       $("figures").append(...endpoints.map((e) => reading(e, id, false)));
       $("delta").textContent = change(id);
+    }
+    if (k === "thaidebt" && other && a !== b) {
+      const left = delta(row(a, id), row(b, id));
+      const right = delta(row(a, other), row(b, other));
+      $("delta").textContent = left * right < 0
+        ? "The ratios moved in opposite directions. Compare how the same debt looks against output and against household income."
+        : "Both percentages compare total debt with a full year of output or income. Neither measures monthly payments.";
     }
     points = editions.map((e) => ({
       e,

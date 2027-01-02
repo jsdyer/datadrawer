@@ -131,6 +131,11 @@ def build(root=ROOT):
         if tool["id"] == "datadrawer":
             from archive_integrity import audit_archive
             print("Verified saved archive", audit_archive(stage / "data"))
+            from drawers.thaidebt import diagnostics
+            from archive import read, save
+            thai_index = read(stage / "data/thaidebt/index.json")
+            if thai_index:
+                save(stage / "api-health.json", [diagnostics(thai_index)])
         if is_coolcode(tool):
             from gallery import generate
             generate(stage)

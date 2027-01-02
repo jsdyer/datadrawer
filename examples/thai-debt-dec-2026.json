@@ -1,0 +1,13 @@
+{
+  "source": "https://app.bot.or.th/BTWS_STAT/statistics/BOTWEBSTAT.aspx?language=TH&reportID=987",
+  "released": "2026-12-30",
+  "table": "EC_FS_001_S2, rows 28 (GDP) and 29 (household disposable income), percent",
+  "quarters": {
+    "2025-Q2": {"gdp": 86.4, "income": 147.1},
+    "2025-Q3": {"gdp": 86.5, "income": 147.2},
+    "2025-Q4": {"gdp": 86.7, "income": 148.2},
+    "2026-Q1": {"gdp": 85.8, "income": 147.9},
+    "2026-Q2": {"gdp": 85.0, "income": 148.0},
+    "2026-Q3": {"gdp": 84.1, "income": 148.3}
+  }
+}

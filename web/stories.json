@@ -323,7 +323,8 @@
       "pwtlabour",
       "cametals",
       "camineraltrade",
-      "debtservice"
+      "debtservice",
+      "thaidebt"
     ],
     "Science & research": [
       "perimeter",
@@ -735,6 +736,21 @@
       "recent": true,
       "exhibit": "emissions",
       "next": "ontario-library-emissions"
+    },
+    {
+      "k": "thaidebt",
+      "id": "gdp",
+      "other": "income",
+      "slug": "thai-household-debt",
+      "title": "Can Thailand’s household debt ratios move in opposite directions?",
+      "label": "Household debt as a share of each · %",
+      "style": "line",
+      "palette": "lagoon",
+      "names": ["GDP", "Disposable income"],
+      "note": "Try Q2 and Q3 of 2026. Both lines use the same household debt. GDP measures economic output, while disposable income measures what households have left after taxes and transfers.",
+      "new_chart": true,
+      "recent": true,
+      "next": "canada-debt-payments"
     },
     {
       "k": "debtservice",

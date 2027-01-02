@@ -94,6 +94,7 @@ jobs:
           US_CENSUS_API_KEY: ${{ secrets.US_CENSUS_API_KEY }}
           DATA_COMMONS_API_KEY: ${{ secrets.DATA_COMMONS_API_KEY }}
           EIA_API_KEY: ${{ secrets.EIA_API_KEY }}
+          BOT_STATS_TOKEN: ${{ secrets.BOT_STATS_TOKEN }}
           BEA_API_KEY: ${{ secrets.BEA_API_KEY }}
           BLS_REGISTRATION_KEY: ${{ secrets.BLS_REGISTRATION_KEY }}
           USDA_NASS_API_KEY: ${{ secrets.USDA_NASS_API_KEY }}
