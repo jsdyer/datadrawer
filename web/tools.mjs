@@ -296,6 +296,7 @@ const guides = {
   freezing: {weatherarchive: "Look up a date in Weather Archive.", rinkweather: "Compare outdoor rink conditions in Montréal."},
   dayminutes: { seabusclock: "See how the time of day affects Vancouver ferry trips." },
   socialtime: { metroeconomy: "Follow employment and working hours by region." },
+  thaidebt: { bankrates: "Compare Thai and Canadian policy rates on the Thai announcement date." },
   debtservice: { bankrates: "Explore Canadian interest rates alongside quarterly debt payments." },
   dayclock: {
     clockchanges: "Explore how local clocks change during the year.",
@@ -1347,7 +1348,9 @@ export function destinations(k, id, other = "", period = "") {
     }
     if (tool === "govtrackercensus" && period)
       path += "#" + new URLSearchParams({ visit: period, id });
-    if (tool === "bankrates" && k !== "yieldgap") {
+    if (tool === "bankrates" && k === "thaidebt") {
+      path += "#thailand";
+    } else if (tool === "bankrates" && k !== "yieldgap") {
       const series = k === "loonie" ? "FXUSDCAD" : id.replace(/^FXM/, "FX");
       path += query({
         view: "fx",

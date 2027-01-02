@@ -16,6 +16,10 @@ test("every published collection has distinct local destinations with explanatio
     }
   }
 });
+test("household ratios open the Thai rate panel without passing a ratio as a currency", () => {
+  for (const key of ["gdp", "income"])
+    assert.equal(destinations("thaidebt", key)[0].path, "/bankrates/#thailand");
+});
 test("carry only known geographic IDs, including leading zeros and both Langleys", () => {
   assert.equal(
     destinations("bcmun", "15001", "15002")[0].path,
