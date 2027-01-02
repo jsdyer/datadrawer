@@ -1,3 +1,5 @@
+from contextlib import redirect_stdout
+from io import StringIO
 import json
 import os
 from datetime import date, datetime, timezone
@@ -92,8 +94,14 @@ class ThaiDebt(unittest.TestCase):
                     return api_register(inventory(archive.read(data / "status.json")["drawers"], []), [])
                 self.assertFalse(register()["active"])
                 fetch.side_effect = ValueError("bot returned HTTP 503")
-                with patch.object(bot, "PAUSE_START", "2000-01-01T00:00:00Z"), patch.object(bot, "PAUSE_END", "2099-01-01T00:00:00Z"):
+                # Assert the real warning format locally. GitHub interprets
+                # printed workflow commands as production annotations.
+                with (patch.object(bot, "PAUSE_START", "2000-01-01T00:00:00Z"),
+                      patch.object(bot, "PAUSE_END", "2099-01-01T00:00:00Z"),
+                      redirect_stdout(StringIO()) as outage):
                     collect.collect(initialize=True)
+                self.assertIn("::warning::Bank of Thailand API unavailable during scheduled maintenance.",
+                              outage.getvalue())
                 paused = archive.read(folder / "index.json")
                 self.assertEqual(paused["retry_after"], "2099-01-01T00:00:00Z")
                 self.assertEqual(bot.diagnostics(paused)["status"], "upstream")
@@ -109,7 +117,10 @@ class ThaiDebt(unittest.TestCase):
                 self.assertEqual(bot.diagnostics(normal)["status"], "ok")
                 self.assertEqual(register()["active"][0]["name"], "Bank of Thailand Statistics")
                 fetch.side_effect = ValueError("bot returned HTTP 401")
-                collect.collect(force=True)
+                with redirect_stdout(StringIO()) as rejection:
+                    collect.collect(force=True)
+                self.assertIn("::warning::Earlier records retained", rejection.getvalue())
+                self.assertIn(bot.ERRORS["rejected"], rejection.getvalue())
                 failed = archive.read(folder / "index.json")
                 self.assertEqual(failed["latest"], normal["latest"])
                 self.assertEqual(bot.diagnostics(failed)["lastSuccessAt"], normal["checked"])
